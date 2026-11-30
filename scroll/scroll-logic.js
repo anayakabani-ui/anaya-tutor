@@ -63,6 +63,26 @@ export function lessonLine(card, now) {
   return "You had " + card.lesson + when + ". Here's where it shows up in real life.";
 }
 
+// 2026-11-30: short curiosity videos and proper thumbnails.
+export function ytId(link) {
+  const m = /(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{11})/.exec(link || "");
+  return m ? m[1] : "";
+}
+export function durWords(seconds) {
+  const n = Math.floor(Number(seconds) || 0);
+  return n > 0 ? Math.floor(n / 60) + ":" + pad2(n % 60) : "";
+}
+// The player that stays inside the Scroll (no YouTube tab, no autoplay of
+// anything else after it).
+export function embedUrl(link) {
+  const id = ytId(link);
+  return id ? "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&modestbranding=1&playsinline=1" : "";
+}
+// Only pictures from places the laptop picked them from.
+export function safeThumb(url) {
+  return /^https:\/\/(i\.ytimg\.com|upload\.wikimedia\.org|[a-z0-9.-]+)\//i.test(url || "") && !/["'<>\s]/.test(url) ? url : "";
+}
+
 export function openWords(card) {
   if (card.src_kind === "video") return "Watch on YouTube";
   if (card.src_kind === "wiki") return "Read on Wikipedia";
