@@ -1,0 +1,36 @@
+// Wanderwhy Scroll's own service worker (2026-11-20f). Its scope is this
+// folder only, so it never touches the tutor website's cache. The shell is
+// kept here; the cards are kept by Firestore's own copy on the device and a
+// spare copy of the newest batch in localStorage (scroll.js), so the last
+// batch works with no signal.
+const CACHE = "wanderwhy-scroll-s1";
+const SHELL = ["./", "./index.html", "./scroll.css", "./scroll.js", "./scroll-logic.js",
+               "./scroll-config.js", "../firebase-config.js", "./manifest.webmanifest",
+               "./icon-192.png", "./icon-512.png"];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(caches.keys().then((keys) => Promise.all(
+    keys.filter((k) => k.startsWith("wanderwhy-scroll-") && k !== CACHE).map((k) => caches.delete(k)))));
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  const mine = url.origin === self.location.origin;
+  const sdk = url.hostname === "www.gstatic.com" || url.hostname === "fonts.googleapis.com" ||
+              url.hostname === "fonts.gstatic.com";
+  if (!mine && !sdk) return;              // Firestore and sign in go straight out
+  event.respondWith(
+    fetch(event.request).then((answer) => {
+      const copy = answer.clone();
+      caches.open(CACHE).then((c) => c.put(event.request, copy));
+      return answer;
+    }).catch(() => caches.match(event.request))
+  );
+});
