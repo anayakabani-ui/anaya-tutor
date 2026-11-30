@@ -373,7 +373,35 @@ export function reflectionTally(reflections, today, days = 7) {
 // covers a stretch of time; this adds those up by what she called it.
 export const RING_KEYS = ["worth", "okay", "not"];
 // 2026-10-06j: "instead of ok it sohuld be 'mixed' so its like bad AND good".
-export const RING_NAMES = { worth: "Useful", okay: "Mixed", not: "Wasted" };
+export const RING_NAMES = { worth: "Useful", okay: "Mixed", not: "Wasted", curious: "Curious" };
+
+// 2026-11-20f: "Time spent [on Wanderwhy Scroll] is logged in the tutor as
+// 'curious', separate from useful and wasted, and shown that way in the
+// analytics ring." The laptop keeps minutes a day in scroll/state.curious.
+export function curiousIn(curious, bounds) {
+  let total = 0;
+  Object.entries(curious || {}).forEach(([day, minutes]) => {
+    const at = new Date(day + "T12:00:00").getTime();
+    if (isNaN(at) || at < bounds.from - 12 * 3600000 || at > bounds.to + 12 * 3600000) return;
+    total += Math.max(0, Number(minutes) || 0);
+  });
+  return Math.round(total);
+}
+
+// The Wonder log, newest first, from scroll/wonderlog.
+export function wonderEntries(doc) {
+  return ((doc && doc.items) || []).filter((w) => w && (w.ended || w.started))
+    .map((w) => ({ id: String(w.id || ""), started: String(w.started || ""), ended: String(w.ended || ""),
+                   surprise: String(w.surprise || ""), cards: Number(w.cards) || 0,
+                   trail: Array.isArray(w.trail) ? w.trail : [], source: w.source || "scroll" }))
+    .sort((a, b) => b.ended.localeCompare(a.ended));
+}
+
+export function wonderMatch(entry, words) {
+  const q = String(words || "").trim().toLowerCase();
+  if (!q) return true;
+  return [entry.surprise, ...entry.trail.map((t) => t.headline || "")].join(" ").toLowerCase().includes(q);
+}
 
 // Minutes one answer stands for: from..to when both are there and sane,
 // otherwise the 20 it was asked about.
@@ -1380,7 +1408,9 @@ export const TAB_GROUPS = [
   // 2026-10-19i: the Day page, her "Power Page", first.
   { name: "Plan", tabs: [["page", "Day page"], ["talk", "Tutor chat"], ["calendar", "Calendar"], ["notes", "Notes"]] },
   { name: "School", tabs: [["school", "School"], ["lessons", "Review"], ["subjects", "Subjects"]] },
-  { name: "More", tabs: [["youtube", "YouTube"]] },
+  // 2026-11-20f: "my answer and the trail are saved to the Wonder log
+  // (shown on the tutor website too)".
+  { name: "More", tabs: [["youtube", "YouTube"], ["wonder", "Wonder log"]] },
 ];
 
 export function sideKeys() {
@@ -1684,7 +1714,7 @@ export const CAL_LOCK_HOUR = 5;
 
 // 2026-10-17b: "version of the pwa. just a little thing in the left menu".
 // The same number as sw.js's cache: change both together.
-export const APP_VERSION = "v112";   // 2026-11-26: was v111 (2026-11-21: was v110 (2026-11-20f: was v109 (2026-11-20c: was v108 (2026-11-20: was v107 (2026-11-19: was v106 (2026-11-13c: was v105 (2026-11-13: was v104 (2026-11-10e: was v103 (2026-11-10: was v102 (2026-11-07b: was v101 (2026-11-07: was v100 (2026-11-06c: was v99 (2026-10-30e: was v98 (2026-10-30d: was v97 (2026-10-30c: was v96 (2026-10-30b: was v95 (2026-10-30: was v94 (2026-10-29: was v93 (26: was v92 (25g: was v91 (25f: was v90). 2026-10-25f: was v90 (24d and 24e: was v89 (24b: was v88) (24: was v87) (23d: was v86) (23b: was v85) (23: was v84) (22b: was v82, 22: was v81))))))))))))))))))
+export const APP_VERSION = "v113";   // 2026-11-30: Wanderwhy Scroll live, was v112 (2026-11-26: was v111 (2026-11-21: was v110 (2026-11-20f: was v109 (2026-11-20c: was v108 (2026-11-20: was v107 (2026-11-19: was v106 (2026-11-13c: was v105 (2026-11-13: was v104 (2026-11-10e: was v103 (2026-11-10: was v102 (2026-11-07b: was v101 (2026-11-07: was v100 (2026-11-06c: was v99 (2026-10-30e: was v98 (2026-10-30d: was v97 (2026-10-30c: was v96 (2026-10-30b: was v95 (2026-10-30: was v94 (2026-10-29: was v93 (26: was v92 (25g: was v91 (25f: was v90). 2026-10-25f: was v90 (24d and 24e: was v89 (24b: was v88) (24: was v87) (23d: was v86) (23b: was v85) (23: was v84) (22b: was v82, 22: was v81)))))))))))))))))))
 
 // 2026-10-17b: "in calender, by default, set the height where u will be on
 // as where the red bar is". With today showing, it opens with now about an
