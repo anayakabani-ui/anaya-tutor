@@ -129,3 +129,36 @@ label { display: block; margin: 14px 0 0; font-size: 0.9rem; color: var(--muted)
 .toast { position: fixed; bottom: calc(18px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
          background: var(--text); color: var(--bg); border-radius: var(--r-control); padding: 8px 14px; margin: 0;
          font-size: 0.9rem; z-index: 9; box-shadow: var(--shadow-up); }
+
+/* 2026-11-30: pictures, short videos, and a few Highlit touches in the
+   Scroll's own blues: pill buttons and chips, cards rising in, a "+1"
+   floating off "New to me", the toast as a pill. */
+button, .button, a.open { border-radius: 999px; font-weight: 700; }
+button:hover, a.open:hover { transform: scale(1.03); }
+button:active { transform: scale(0.98); }
+.tag { border-radius: 999px; font-weight: 700; }
+.toast { border-radius: 999px; padding: 9px 18px; font-weight: 500; }
+.media { display: block; position: relative; width: calc(100% + 48px); margin: -24px -24px 16px; padding: 0;
+         aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-card) var(--r-card) 0 0;
+         background: var(--soft); border: 0; box-shadow: none; cursor: pointer; }
+.media:hover { transform: none; box-shadow: none; }
+.media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.media:hover img { transform: scale(1.03); }
+.media .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px;
+               border-radius: 999px; background: rgba(10, 20, 30, 0.62); color: #fff; font-size: 1.5rem;
+               display: flex; align-items: center; justify-content: center; padding-left: 4px;
+               -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform var(--ease); }
+.media:hover .play { transform: translate(-50%, -50%) scale(1.08); }
+.media .dur { position: absolute; right: 10px; bottom: 10px; background: rgba(10, 20, 30, 0.78); color: #fff;
+              font-size: 0.78rem; font-weight: 700; border-radius: 999px; padding: 2px 9px; }
+.player { width: calc(100% + 48px); margin: -24px -24px 16px; aspect-ratio: 16 / 9; border: 0; display: block;
+          border-radius: var(--r-card) var(--r-card) 0 0; background: #000; }
+.card { animation: rise 0.32s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.float-up { position: fixed; z-index: 10; transform: translate(-50%, 0); color: var(--accent); font-weight: 700;
+            pointer-events: none; animation: floatup 0.9s ease-out forwards; }
+@keyframes floatup { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -46px); } }
+@media (prefers-reduced-motion: reduce) {
+  .card, .float-up { animation: none; }
+  button:hover, a.open:hover, .media:hover img { transform: none; }
+}
