@@ -3,7 +3,7 @@
 // kept here; the cards are kept by Firestore's own copy on the device and a
 // spare copy of the newest batch in localStorage (scroll.js), so the last
 // batch works with no signal.
-const CACHE = "wanderwhy-scroll-s1";
+const CACHE = "wanderwhy-scroll-s2";   // 2026-11-30: was s1
 const SHELL = ["./", "./index.html", "./scroll.css", "./scroll.js", "./scroll-logic.js",
                "./scroll-config.js", "../firebase-config.js", "./manifest.webmanifest",
                "./icon-192.png", "./icon-512.png"];
