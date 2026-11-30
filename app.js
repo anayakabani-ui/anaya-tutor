@@ -10,7 +10,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-         collection, doc, onSnapshot, addDoc, setDoc, deleteDoc, getDocs, query, orderBy, where }
+         collection, doc, onSnapshot, addDoc, setDoc, deleteDoc, getDocs, getDoc, query, orderBy, where }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { noteLines, todayLines, todayLook, alarmsOf, alarmWhen, alarmOptions, alarmLabel, TODAY_GIFT, giftWithLinks, giftName, counterOf, settleTicks, FILE_TYPES, isoDay, isoNow, daysUntil, clock12, dayText, minutesText,
          sizeText, inDays, rankSubjects, youtubeToday, reflectionDue, reflectionTally,
@@ -18,7 +18,7 @@ import { noteLines, todayLines, todayLook, alarmsOf, alarmWhen, alarmOptions, al
          groupPapers, minutesForMarks, clockText, timerLeft, examEdit, examWords,
          schoolWork, workAsTasks, comingEvents, googleStatus,
          lessonSubjects, lessonDays, lessonDayWords,
-         ringWords, RING_KEYS, RING_NAMES,
+         ringWords, RING_KEYS, RING_NAMES, curiousIn, wonderEntries, wonderMatch,
          parseUsage, rangeBounds, rangeWords, usageTotals, appParts, secondsWords,
          usefulTotals, historyDays, dayHours, hourLine, viewLines, hiddenOptional,
          savedCopies, goBackWords,
@@ -399,23 +399,31 @@ function ringCard() {
     if (!totals.total) empty = "Nothing counted for " + rangeWords(state.ringRange) + " yet. The laptop counts what's in front while the tutor is open, and sends it here.";
   } else {
     const time = usefulTotals(state.reflections, state.history, bounds);
-    const asked = time.total;
+    // 2026-11-20f: Wanderwhy Scroll time is "curious": its own arc and line,
+    // never counted as useful or wasted.
+    const curious = curiousIn((state.scrollState || {}).curious, bounds);
+    const asked = time.total + curious;
     if (asked) {
       const share = time.worth / asked;
       if (time.worth) arc({ start: 0, length: share === 1 ? 1 : Math.max(0.02, share - 0.018) }, null, "worth",
         { colour: "var(--accent)", name: RING_NAMES.worth, time: ringWords(time.worth),
           share: shareWords(time.worth, asked) });
+      const cshare = curious / asked;
+      if (curious) arc({ start: share, length: cshare === 1 ? 1 : Math.max(0.02, cshare - 0.018) }, "var(--group)", "curious",
+        { colour: "var(--group)", name: RING_NAMES.curious + " (Scroll)", time: ringWords(curious),
+          share: shareWords(curious, asked) });
     }
     line("worth", RING_NAMES.worth, ringWords(time.worth));
     line("okay", RING_NAMES.okay, ringWords(time.okay));
     line("not", RING_NAMES.not, ringWords(time.not));
+    line("", RING_NAMES.curious + " (Scroll)", ringWords(curious), "var(--group)");
     const done = el("li", "ring-line ring-done");
     done.append(el("span", "grow", "Tasks ticked off"), el("span", "side", String(time.tasks)));
     legend.append(done);
     big = ringWords(time.worth);
     small = asked ? "useful of " + ringWords(asked) : rangeWords(state.ringRange);
     svg.setAttribute("aria-label", "Useful " + ringWords(time.worth) + " of " + ringWords(asked));
-    if (!time.answers) empty = "No answers for " + rangeWords(state.ringRange) + " yet. It fills in as you answer the 20 minute question.";
+    if (!time.answers && !curious) empty = "No answers for " + rangeWords(state.ringRange) + " yet. It fills in as you answer the 20 minute question.";
   }
   const ringBox = el("div", "ring-box");
   const mid = el("div", "ring-middle");
@@ -4720,6 +4728,86 @@ function drawSubjects(force) {
 
 const ANSWERS = { worth: "Useful", okay: "Mixed", not: "Wasted" };
 
+// ---- 2026-11-20f: the Wonder log, from Wanderwhy Scroll. "my answer and
+// the trail are saved to the Wonder log (shown on the tutor website too)".
+// One small document (scroll/wonderlog), read when this page is open and
+// at most every 5 minutes, so the cloud's free reads stay free.
+const WONDER_EVERY_MS = 5 * 60000;
+async function loadWonder() {
+  if (!cloud || state.wonderBusy || Date.now() - (state.wonderAt || 0) < WONDER_EVERY_MS) return;
+  state.wonderBusy = true;
+  try {
+    const snap = await getDoc(doc(cloud.db, cloud.base + "scroll/wonderlog"));
+    state.wonder = wonderEntries(snap.exists() ? snap.data() : null);
+    state.wonderAt = Date.now();
+  } catch (error) { /* offline: what's here stays */ }
+  state.wonderBusy = false;
+  drawWonder();
+}
+
+function wonderWhen(stamp) {
+  const d = new Date(stamp);
+  if (isNaN(d)) return stamp || "";
+  return d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }) + ", " + clock12(d);
+}
+
+function drawWonder() {
+  const box = $("tab-wonder");
+  if (!box) return;
+  if (state.tab === "wonder") loadWonder();
+  const typing = document.activeElement && document.activeElement.id === "wonder-search";
+  const keepSearch = $("wonder-search") ? $("wonder-search").value : "";
+  box.replaceChildren();
+  box.append(el("h2", "", "Wonder log"));
+  const s = state.scrollState || {};
+  const top = el("div", "row");
+  const open = el("a", "button-link", "Open Wanderwhy Scroll");
+  open.href = "scroll/";
+  open.title = "Your scroll feed. It installs as its own app.";
+  top.append(open);
+  if (s.new_count) top.append(el("span", "muted", s.new_count + " things new to you so far"));
+  box.append(top);
+  const search = el("input");
+  search.id = "wonder-search";
+  search.placeholder = "Search what surprised you and the cards";
+  search.title = "Type to filter your Wonder log";
+  search.value = keepSearch;
+  search.addEventListener("input", () => drawWonder());
+  box.append(search);
+  if (typing) { search.focus(); search.selectionStart = search.selectionEnd = search.value.length; }
+  if (!state.wonder) { box.append(el("p", "empty", "Loading your Wonder log...")); return; }
+  const items = state.wonder.filter((w) => wonderMatch(w, keepSearch));
+  if (!items.length) { box.append(el("p", "empty", keepSearch ? "Nothing matches that." : "Nothing here yet. When a Scroll session ends, what surprised you lands here.")); return; }
+  const list = el("ul", "wonder-list");
+  items.forEach((w) => {
+    const item = el("li", "wonder-item");
+    item.append(el("p", "muted", wonderWhen(w.ended) + ", " + w.cards + (w.cards === 1 ? " card" : " cards")));
+    item.append(el("p", "wonder-surprise", w.surprise || "(no answer)"));
+    if (w.trail.length) {
+      const more = el("details", "wonder-trail");
+      more.append(el("summary", "", "The trail (" + w.trail.length + ")"));
+      const ol = el("ol");
+      w.trail.forEach((t) => {
+        const li = el("li");
+        if (t.link) {
+          const a = el("a", "", t.headline || t.link);
+          a.href = t.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.title = "Opens in a new tab";
+          li.append(a);
+        } else {
+          li.append(el("span", "", t.headline || "Quick question"));
+        }
+        if (t.how) li.append(el("span", "muted", t.how === "new" ? "  new to me" : t.how === "knew" ? "  knew it" : ""));
+        ol.append(li);
+      });
+      more.append(ol);
+      item.append(more);
+    }
+    list.append(item);
+  });
+  box.append(list);
+}
+
 function drawYoutube() {
   const box = $("tab-youtube");
   box.replaceChildren();
@@ -7950,6 +8038,7 @@ function drawAll() {
   drawCalendarSoft(); drawNotes();      // 2026-10-10q; 2026-10-18 soft
   drawTalk();                           // 2026-10-17
   drawYoutube(); drawReflect(); drawSync();
+  try { drawWonder(); } catch (error) { /* never stops the page */ }   // 2026-11-20f
   // The form and an open paper are left alone while she's using them.
   if (state.chatView !== "new") drawChats();
   if (!state.fileView) drawPapers();
@@ -8279,6 +8368,7 @@ function selectTab(key, focus) {
   if (key === "page" && state.tab !== "page") page.split = false;
   state.tab = key;
   if (key === "talk") setTimeout(talkToBottom, 0);     // 2026-10-18
+  if (key === "wonder") { try { drawWonder(); } catch (error) { /* never stops the page */ } }   // 2026-11-20f
   document.querySelectorAll(TAB_BUTTONS).forEach((other) => {
     const on = other.dataset.tab === key;
     other.setAttribute("aria-selected", String(on));
@@ -8516,6 +8606,12 @@ function start() {
       }, () => { $("status").textContent = "Can't reach the cloud right now"; }));
     since("day", HISTORY_SITE_DAYS)("youtube_visits", "visits");
     since("day", HISTORY_SITE_DAYS)("reflections", "reflections");
+    // 2026-11-20f: Wanderwhy Scroll's one small state document (curious
+    // minutes for the ring, the new-to-me count).
+    stops.push(onSnapshot(doc(db, base + "scroll/state"), how, (snap) => {
+      state.scrollState = snap.exists() ? snap.data() : {};
+      drawAll();
+    }, () => {}));
     since("at", 2)("review_asks", "asks");
     // Tell the laptop where this web app lives, once per sign in.
     touchInbox().catch(() => {});
