@@ -18,7 +18,7 @@ import { firebaseConfig } from "../firebase-config.js";
 import { SCROLL_NAME } from "./scroll-config.js";
 import { isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, needMore, capFor,
          freshSession, sessionOver, overWords, checkAnswer, commentsFor, foldWords, minutesBetween,
-         counterWords, endWords, CAT_NAMES, REACT_FLUSH_AT, testWords } from "./scroll-logic.js";
+         counterWords, endWords, CAT_NAMES, REACT_FLUSH_AT, testWords, ytId, durWords, embedUrl, safeThumb } from "./scroll-logic.js";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -146,6 +146,8 @@ function cardNode(card) {
   });
   box.append(tags);
   if (card.kind === "question") return questionNode(card, box);
+  const media = mediaNode(card);
+  if (media) box.prepend(media);           // the picture sits on top, above the tags
   const line = lessonLine(card, now);
   if (line) box.append(el("p", "lesson-line", line));
   box.append(el("h2", "headline", card.title || card.headline || ""));
@@ -162,6 +164,10 @@ function cardNode(card) {
     open.target = "_blank";
     open.rel = "noopener noreferrer";
     open.title = "Opens " + (card.source || "the source") + " in a new tab";
+    if (card.src_kind === "video") {
+      // the laptop lets a Scroll video through without counting it as YouTube time
+      open.addEventListener("click", () => sendEdit({ do: "watch", card: card.id, title: card.title || "" }));
+    }
     box.append(open);
   }
   const react = el("div", "row react");
@@ -182,6 +188,55 @@ function cardNode(card) {
   return box;
 }
 
+// 2026-11-30: a proper picture on top. A video plays right here.
+function mediaNode(card) {
+  const thumb = safeThumb(card.thumb);
+  if (!thumb) return null;
+  const video = card.src_kind === "video" && ytId(card.link);
+  const box = el(video ? "button" : "a", "media" + (video ? " video" : ""));
+  const img = el("img");
+  img.src = thumb;
+  img.alt = "";
+  img.loading = "lazy";
+  img.referrerPolicy = "no-referrer";
+  img.addEventListener("error", () => box.remove());
+  box.append(img);
+  if (video) {
+    box.type = "button";
+    box.title = "Play it here";
+    box.setAttribute("aria-label", "Play " + (card.title || "the video"));
+    box.append(el("span", "play", "\u25B6"));
+    const dur = durWords(card.dur);
+    if (dur) box.append(el("span", "dur", dur));
+    box.addEventListener("click", () => {
+      const frame = el("iframe", "player");
+      frame.src = embedUrl(card.link);
+      frame.title = card.title || "Video";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      box.replaceWith(frame);
+    });
+  } else {
+    box.href = card.link;
+    box.target = "_blank";
+    box.rel = "noopener noreferrer";
+    box.title = "Opens " + (card.source || "the source") + " in a new tab";
+  }
+  return box;
+}
+
+// A little "+1" that floats up off the button (the Highlit touch).
+function floatUp(from, text) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = from.getBoundingClientRect();
+  const f = el("span", "float-up", text);
+  f.style.left = (r.left + r.width / 2) + "px";
+  f.style.top = r.top + "px";
+  document.body.append(f);
+  setTimeout(() => f.remove(), 900);
+}
+
 function setReaction(card, what, on, off) {
   if (local.reacted[card.id] === what) return;
   local.reacted[card.id] = what;
@@ -191,6 +246,7 @@ function setReaction(card, what, on, off) {
   if (what === "new") {
     state.new_count = (Number(state.new_count) || 0) + 1;
     drawCounter();
+    floatUp(on, "+1 new");
   }
   toast(what === "new" ? "Nice. Added to your new-to-me total." : "Got it. That angle won't come back.");
 }
