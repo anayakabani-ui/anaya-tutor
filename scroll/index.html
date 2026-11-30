@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121A21" media="(prefers-color-scheme: dark)">
+  <title>Wanderwhy Scroll</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="scroll.css">
+</head>
+<body>
+  <main id="signin" class="sheet" hidden>
+    <h1 class="app-name">Wanderwhy Scroll</h1>
+    <p class="muted">Sign in with your tutor's email and password.</p>
+    <form id="signin-form">
+      <label>Email <input id="email" type="email" autocomplete="username" required></label>
+      <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="primary" title="Sign in to your tutor account">Sign in</button>
+      <p id="signin-error" class="error" role="alert"></p>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <header id="top">
+      <span class="app-name" title="Your feed, made by your laptop tutor">Wanderwhy Scroll</span>
+      <span id="counter" class="muted" title="How many cards you marked new to me"></span>
+      <button id="menu-button" class="ghost" title="Settings and more" aria-haspopup="true">Menu</button>
+    </header>
+    <div id="menu" class="menu" hidden>
+      <label title="How many cards before it asks what surprised you">Cards a session
+        <input id="cap-cards" type="number" min="5" max="200" step="1"></label>
+      <label title="How long before it asks what surprised you">Minutes a session
+        <input id="cap-minutes" type="number" min="5" max="240" step="1"></label>
+      <p class="muted small" title="On school nights after 8:30 pm the feed stops at 10 cards">School nights after 8:30 pm: 10 cards max.</p>
+      <button id="save-settings" class="primary" title="Keep these and tell the laptop">Save</button>
+      <button id="end-now" title="Stop here and say what surprised you">End session</button>
+      <a id="to-tutor" href="../index.html" title="Back to your tutor website">Tutor website</a>
+      <button id="signout" class="ghost" title="Sign out on this device">Sign out</button>
+    </div>
+    <main id="feed" tabindex="0" aria-label="Your feed. Swipe or scroll up for the next card."></main>
+    <p id="toast" class="toast" role="status" hidden></p>
+  </div>
+  <script type="module" src="scroll.js"></script>
+</body>
+</html>
