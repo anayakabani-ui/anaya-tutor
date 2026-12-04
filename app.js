@@ -4908,6 +4908,41 @@ function drawReflect() {
   });
 }
 
+// ------------------------------------------------------------- French (2026-12-04)
+// Salman: "something that encourages me to type stuff from memory and
+// schedules regular sessions". The trainer is french.js, loaded only when
+// the tab opens, so if it ever breaks the rest of the site still works.
+// Its progress is one document, users/<uid>/french/state, with a copy on
+// this device in case the cloud's out.
+const FRENCH_DOC = "french/state";
+const frenchStore = {
+  async load() {
+    for (let i = 0; i < 40 && !cloud; i += 1) await new Promise((r) => setTimeout(r, 250));   // signing in
+    if (cloud) {
+      const snap = await getDoc(doc(cloud.db, cloud.base + FRENCH_DOC));
+      if (snap.exists()) return snap.data();
+    }
+    try { return JSON.parse(localStorage.getItem("tutor-french") || "null"); } catch (error) { return null; }
+  },
+  async save(s) {
+    try { localStorage.setItem("tutor-french", JSON.stringify(s)); } catch (error) { /* private window */ }
+    if (!cloud) return;
+    await setDoc(doc(cloud.db, cloud.base + FRENCH_DOC), { ...s, at: isoNow(new Date()) });
+    // The laptop opens the Warriors events and moves the French nudge from
+    // this. Only when a session starts or ends or the time changes, not on
+    // every memory hook she types.
+    const key = JSON.stringify([s.live ? s.live.started : "", s.time, s.weekendTime, (s.sessions || []).length]);
+    if (key !== frenchTold) { frenchTold = key; touchInbox({ french: isoNow(new Date()) }).catch(() => { frenchTold = ""; }); }
+  },
+};
+let frenchTold = "";
+function openFrench() {
+  const box = $("tab-french");
+  if (!box) return;
+  import("./french.js").then((m) => m.mountFrench(box, frenchStore))
+    .catch(() => { box.textContent = "French didn't load. Refresh the page and try again."; });
+}
+
 async function touchInbox(extra) {
   const stamp = isoNow(new Date());
   // site: where this web app lives, so the laptop can open it.
@@ -8450,6 +8485,7 @@ function selectTab(key, focus) {
   state.tab = key;
   if (key === "talk") setTimeout(talkToBottom, 0);     // 2026-10-18
   if (key === "wonder") { try { drawWonder(); } catch (error) { /* never stops the page */ } }   // 2026-11-20f
+  if (key === "french") openFrench();   // 2026-12-04
   document.querySelectorAll(TAB_BUTTONS).forEach((other) => {
     const on = other.dataset.tab === key;
     other.setAttribute("aria-selected", String(on));
