@@ -1714,7 +1714,7 @@ export const CAL_LOCK_HOUR = 5;
 
 // 2026-10-17b: "version of the pwa. just a little thing in the left menu".
 // The same number as sw.js's cache: change both together.
-export const APP_VERSION = "v114";   // 2026-11-30b: Scroll pictures and videos, was v113 (2026-11-30: Wanderwhy Scroll live, was v112 (2026-11-26: was v111 (2026-11-21: was v110 (2026-11-20f: was v109 (2026-11-20c: was v108 (2026-11-20: was v107 (2026-11-19: was v106 (2026-11-13c: was v105 (2026-11-13: was v104 (2026-11-10e: was v103 (2026-11-10: was v102 (2026-11-07b: was v101 (2026-11-07: was v100 (2026-11-06c: was v99 (2026-10-30e: was v98 (2026-10-30d: was v97 (2026-10-30c: was v96 (2026-10-30b: was v95 (2026-10-30: was v94 (2026-10-29: was v93 (26: was v92 (25g: was v91 (25f: was v90). 2026-10-25f: was v90 (24d and 24e: was v89 (24b: was v88) (24: was v87) (23d: was v86) (23b: was v85) (23: was v84) (22b: was v82, 22: was v81))))))))))))))))))))
+export const APP_VERSION = "v115";   // 2026-12-04: range pills, was v114 (2026-11-30b: Scroll pictures and videos, was v113 (2026-11-30: Wanderwhy Scroll live, was v112 (2026-11-26: was v111 (2026-11-21: was v110 (2026-11-20f: was v109 (2026-11-20c: was v108 (2026-11-20: was v107 (2026-11-19: was v106 (2026-11-13c: was v105 (2026-11-13: was v104 (2026-11-10e: was v103 (2026-11-10: was v102 (2026-11-07b: was v101 (2026-11-07: was v100 (2026-11-06c: was v99 (2026-10-30e: was v98 (2026-10-30d: was v97 (2026-10-30c: was v96 (2026-10-30b: was v95 (2026-10-30: was v94 (2026-10-29: was v93 (26: was v92 (25g: was v91 (25f: was v90). 2026-10-25f: was v90 (24d and 24e: was v89 (24b: was v88) (24: was v87) (23d: was v86) (23b: was v85) (23: was v84) (22b: was v82, 22: was v81))))))))))))))))))))
 
 // 2026-10-17b: "in calender, by default, set the height where u will be on
 // as where the red bar is". With today showing, it opens with now about an
@@ -3798,7 +3798,7 @@ export function draftPieces(text, marks, from) {
   for (let i = 0; i + 1 < pts.length; i++) {
     const flags = new Set();
     (marks || []).forEach(([a, b, f]) => { if (a - from <= pts[i] && b - from >= pts[i + 1]) [...f].forEach((c) => flags.add(c)); });
-    out.push({ text: text.slice(pts[i], pts[i + 1]), flags: [..."bius"].filter((c) => flags.has(c)).join("") });
+    out.push({ text: text.slice(pts[i], pts[i + 1]), flags: [..."biusp"].filter((c) => flags.has(c)).join("") });   // 2026-12-04: p, a range pill
   }
   return out;
 }
@@ -4025,18 +4025,52 @@ export function taskEstimateMinutes(text) {
 // round it. "1--6" stays as text: a hyphen that's never a range (‑).
 export const DRAFT_RANGE_MOST = 30;
 export const DRAFT_DASH = "‑";
-const STEP_LINE = /^([ \t]+(?:'?[ \t]*-{1,3}>|>)|'[ \t]*-{1,3}>)([ \t]*)(.*)$/;
+// 2026-12-04: "> question 1-19" (a task, not only a step) too: "when i
+// wrote x-y itd fill it out". ">>" at the start is a literal, never a task.
+const STEP_LINE = /^([ \t]+(?:'?[ \t]*-{1,3}>|>)|'[ \t]*-{1,3}>|>(?!>))([ \t]*)(.*)$/;
 const RANGE = /(^|[^\d.\-‑\/])(\d{1,3})[ \t]*(--|[-–])[ \t]*(\d{1,3})(?![\d.\-‑\/])/;
-export function draftNumberFix(text, marks) {
+// 2026-12-04: "after i write the number, it goes into a lil circly
+// rectangle thing ... if it goes into a rounded rectangle, that means those
+// are the values that itll make a repeat of". Where the ranges that will be
+// made are: [[start, end], ...] round "1-19" itself, offsets in the whole text.
+export function draftPills(text) {
+  const out = [];
+  let pos = 0;
+  String(text || "").split("\n").forEach((line) => {
+    const step = line.match(STEP_LINE);
+    if (step) {
+      const r = step[3].match(RANGE);
+      if (r && r[3] !== "--") {
+        const a = Number(r[2]), b = Number(r[4]);
+        if (b > a && b - a + 1 <= DRAFT_RANGE_MOST) {
+          const at = pos + step[1].length + step[2].length + r.index + r[1].length;
+          out.push([at, at + r[0].length - r[1].length]);
+        }
+      }
+    }
+    pos += line.length + 1;
+  });
+  return out;
+}
+// A pill back to plain words: its dash becomes the hyphen that's never a range.
+export function draftUnpill(text, pill) {
+  const src = String(text || "");
+  const piece = src.slice(pill[0], pill[1]);
+  const dash = piece.search(/[-\u2013]/);
+  if (dash < 0) return src;
+  return src.slice(0, pill[0] + dash) + DRAFT_DASH + src.slice(pill[0] + dash + 1);
+}
+// keep: a line number left as it is (the one she's still typing on).
+export function draftNumberFix(text, marks, keep) {
   const src = String(text || "");
   const lines = src.split("\n");
   const outLines = [];
   const made = [];
   const map = new Array(src.length + 1).fill(0);
-  let pos = 0, out = 0, changed = false;
+  let pos = 0, out = 0, changed = false, outCount = 0;   // outCount: lines so far in the new text, so Undo finds a later range too
   lines.forEach((line, li) => {
     let result = [line];
-    const step = line.match(STEP_LINE);
+    const step = li === keep ? null : line.match(STEP_LINE);
     if (step) {
       const body = step[3];
       const r = body.match(RANGE);
@@ -4048,7 +4082,8 @@ export function draftNumberFix(text, marks) {
         } else if (b > a && b - a + 1 <= DRAFT_RANGE_MOST) {
           result = [];
           for (let n = a; n <= b; n++) result.push(step[1] + step[2] + body.slice(0, at) + n + body.slice(end));
-          made.push({ line: li, from: a, to: b, words: (body.slice(0, at) + "#" + body.slice(end)).trim(), original: line });
+          made.push({ line: outCount, from: a, to: b,
+            words: (body.slice(0, at) + "#" + body.slice(end)).trim(), original: line });
         }
       }
     }
@@ -4059,10 +4094,11 @@ export function draftNumberFix(text, marks) {
     pos += line.length + 1;
     out += joined.length + 1;
     outLines.push(joined);
+    outCount += result.length;
   });
   const textOut = outLines.join("\n");
   const marksOut = (marks || []).map((m) => [map[Math.min(m[0], src.length)], map[Math.min(m[1], src.length)], m[2]]).filter((m) => m[1] > m[0]);
-  return { text: textOut, marks: draftMarksClean(marksOut, textOut), changed, made };
+  return { text: textOut, marks: draftMarksClean(marksOut, textOut), changed, made, map };
 }
 // Back from a range: the line as she typed it, its dash kept as text so it
 // doesn't come straight back. {from, to, original} from draftNumberFix.
