@@ -52,7 +52,7 @@ import { noteLines, todayLines, todayLook, alarmsOf, alarmWhen, alarmOptions, al
          draftParse, draftLeaves, draftDone, draftPickText, draftsOf, draftAsk, draftIncoming, DRAFT_MOST, DRAFT_TEXT_MAX,
          draftSelectKeys, draftMarksClean, draftMarksSame, draftPieces, draftSplitFix, draftColour,
          companionOf, taskBarLeft, taskBarLook, taskBarWords, projectPct, lettersUnread,   // 2026-11-20c
-         draftNumberFix, draftNumberUndo } from "./logic.js";   // 2026-11-26   // 2026-11-13c   // 2026-11-13: drafts   // 2026-10-23   // 2026-10-20h, 20j   // 2026-10-20d, 20e   // 2026-10-19o: smart plan
+         draftNumberFix, draftNumberUndo, draftPills, draftUnpill } from "./logic.js";   // 2026-12-04: pills   // 2026-11-26   // 2026-11-13c   // 2026-11-13: drafts   // 2026-10-23   // 2026-10-20h, 20j   // 2026-10-20d, 20e   // 2026-10-19o: smart plan
 
 const $ = (id) => document.getElementById(id);
 // 2026-10-18b: a line's subject, by its words, from the bank's subject lists.
@@ -7331,15 +7331,10 @@ function draftBox(d) {
 function draftFixBox(id, box) {
   // 2026-11-26: not while she's typing (it waits for the next stop), and "Module 1-6" on a step becomes the six steps
   if (drafts.shown === id && draftTyping(DRAFT_FIX_IDLE_MS)) return false;
-  const nums = draftNumberFix(box.text, box.marks);
+  // 2026-12-04: the line she's on stays a pill till she moves off it, so Backspace can still keep it as words
+  const typedAt = draftCaret(id);
+  const nums = draftNumberFix(box.text, box.marks, typedAt >= 0 ? box.text.slice(0, typedAt).split("\n").length - 1 : -1);
   if (nums.changed) {
-    let caret = -1;
-    const sel = getSelection();
-    if (drafts.shown === id && document.activeElement === drafts.area && sel.rangeCount && drafts.area.contains(sel.anchorNode)) {
-      caret = draftScan(drafts.area, { probes: [[sel.anchorNode, sel.anchorOffset]] }).at[0];
-    }
-    const lineStart = nums.made.length ? box.text.split("\n").slice(0, nums.made[0].line).join("\n").length : box.text.length;
-    const grew = nums.text.length - box.text.length;
     box.text = nums.text;
     box.marks = nums.marks;
     if (nums.made.length) {
@@ -7349,7 +7344,7 @@ function draftFixBox(id, box) {
     }
     if (drafts.shown === id) {
       draftWrite(drafts.area, box.text, box.marks);
-      if (caret >= 0) { const c = Math.min(box.text.length, caret > lineStart ? caret + grew : caret); draftSetSel(c, c); }
+      if (typedAt >= 0) { const c = Math.min(box.text.length, nums.map[Math.min(typedAt, nums.map.length - 1)]); draftSetSel(c, c); }
     }
   }
   const fix = draftSplitFix(box.text, box.marks);
@@ -7370,6 +7365,76 @@ function draftFixBox(id, box) {
     drafts.sayOnce = "Put each > on its own line. Type >> for a > that stays.";
   }
   return true;
+}
+// Where her cursor is in her words, or -1 when it isn't in this draft's box.
+function draftCaret(id) {
+  if (!drafts.area || drafts.shown !== id || document.activeElement !== drafts.area) return -1;
+  const sel = getSelection();
+  if (!sel.rangeCount || !drafts.area.contains(sel.anchorNode)) return -1;
+  return draftScan(drafts.area, { probes: [[sel.anchorNode, sel.anchorOffset]] }).at[0];
+}
+// 2026-12-04: "like google docs ... after i write the number, it goes into a
+// lil circly rectangle thign and if i clikc backspace itll undo it". While
+// she types, a range on a task or step line ("> question 1-19") is a pill.
+// It's made into one line a number when she moves off that line (or the box
+// saves); Backspace straight after the pill keeps it as words instead.
+function draftPillSync() {
+  const id = drafts.current;
+  const box = drafts.boxes.get(id);
+  if (!box || drafts.shown !== id || !drafts.area || drafts.composing) return;
+  const pills = draftPills(box.text);
+  const drawn = [...drafts.area.querySelectorAll(".draft-pill")];
+  if (!pills.length && !drawn.length) return;
+  const caret = draftCaret(id);
+  const line = caret >= 0 ? box.text.slice(0, caret).split("\n").length - 1 : -1;
+  const lineOf = (at) => box.text.slice(0, at).split("\n").length - 1;
+  if (caret >= 0 && pills.some(([a]) => lineOf(a) !== line)) {
+    // she's moved off a pill's line: make it
+    const nums = draftNumberFix(box.text, box.marks, line);
+    if (nums.made.length) {
+      box.text = nums.text;
+      box.marks = nums.marks;
+      const m = nums.made[nums.made.length - 1];
+      drafts.undoFor = { id, made: m, atMs: Date.now() };
+      draftWrite(drafts.area, box.text, box.marks);
+      const c = Math.min(box.text.length, nums.map[Math.min(caret, nums.map.length - 1)]);
+      draftSetSel(c, c);
+      draftEdited(true);
+      drafts.sayOnce = "Made " + m.words.replace("#", m.from) + " to " + m.words.replace("#", m.to) + ".";
+      drawDrafts();
+      return;
+    }
+  }
+  // the pills drawn should be the pills in her words (a space typed into one, a number added to it)
+  const want = pills.map(([a, b]) => box.text.slice(a, b)).join("|");
+  const have = drawn.map((n) => n.textContent.replace(/\u200B/g, "")).join("|");
+  if (want !== have) {
+    draftWrite(drafts.area, box.text, box.marks);
+    if (caret >= 0) draftSetSel(caret, caret);
+  }
+  const here = pills.find(([a]) => lineOf(a) === line);
+  if (here) {
+    const words = box.text.slice(here[0], here[1]).split(/\s*[-\u2013]\s*/);
+    drafts.said.textContent = words[0] + " to " + words[1] + " makes one line a number when you go to the next line. Backspace keeps it as words.";
+  }
+}
+// Backspace straight after a pill: the range stays as plain words.
+function draftPillBack(e) {
+  if (e.inputType !== "deleteContentBackward") return;
+  const id = drafts.current;
+  const box = drafts.boxes.get(id);
+  const sel = getSelection();
+  if (!box || !sel.rangeCount || !sel.isCollapsed) return;
+  const caret = draftCaret(id);
+  if (caret < 0) return;
+  const pill = draftPills(box.text).find(([, b]) => b === caret);
+  if (!pill) return;
+  e.preventDefault();
+  box.text = draftUnpill(box.text, pill);
+  draftWrite(drafts.area, box.text, box.marks);
+  draftSetSel(caret, caret);
+  draftEdited();
+  drafts.said.textContent = "Kept " + box.text.slice(pill[0], pill[1]) + " as words.";
 }
 function draftSend(id) {
   const box = drafts.boxes.get(id);
@@ -7445,7 +7510,8 @@ function draftScan(root, opts) {
       if (k.nodeType === 3) {
         const raw = k.nodeValue.replace(/ /g, " ").replace(/​/g, "");
         probes.forEach((p, j) => { if (at[j] < 0 && p[0] === k) at[j] = pos + Math.min(p[1], raw.length); });
-        targets.forEach((t, j) => { if (!where[j] && t >= pos && t <= pos + raw.length && !raw.includes("\n")) where[j] = [k, Math.min(t - pos, k.nodeValue.length)]; });
+        const inPill = k.parentNode && k.parentNode.closest && k.parentNode.closest(".draft-pill");   // 2026-12-04: the cursor goes after a pill, not in it
+        targets.forEach((t, j) => { if (!where[j] && t >= pos && t <= pos + raw.length && !raw.includes("\n") && !(inPill && t === pos + raw.length)) where[j] = [k, Math.min(t - pos, k.nodeValue.length)]; });
         raw.split("\n").forEach((part, j) => { if (j) push(); add(part, fl); });
         continue;
       }
@@ -7487,13 +7553,21 @@ const DRAFT_TAGS = { b: "b", i: "i", u: "u", s: "s" };
 function draftWrite(root, text, marks) {
   const frag = document.createDocumentFragment();
   let off = 0;
+  const looks = (marks || []).concat(draftPills(text).map(([a, b]) => [a, b, "p"]));   // 2026-12-04: range pills
   String(text).split("\n").forEach((line) => {
     const div = document.createElement("div");
     if (!line) div.append(document.createElement("br"));
-    else draftPieces(line, marks, off).forEach((piece) => {
+    else draftPieces(line, looks, off).forEach((piece, n, all) => {
       let node = document.createTextNode(piece.text);
-      [...piece.flags].forEach((c) => { const wrap = document.createElement(DRAFT_TAGS[c]); wrap.append(node); node = wrap; });
+      [...piece.flags].forEach((c) => {
+        const wrap = document.createElement(c === "p" ? "span" : DRAFT_TAGS[c]);
+        if (c === "p") wrap.className = "draft-pill";
+        wrap.append(node);
+        node = wrap;
+      });
       div.append(node);
+      // a pill at the end of a line gets a spot after it for the cursor (an invisible space, never in her words)
+      if (piece.flags.includes("p") && n === all.length - 1) div.append(document.createTextNode("\u200B"));
     });
     off += line.length + 1;
     frag.append(div);
@@ -7510,7 +7584,7 @@ function draftSetSel(a, b) {
   sel.removeAllRanges();
   sel.addRange(range);
 }
-function draftEdited() {
+function draftEdited(quiet) {
   const id = drafts.current;
   const box = drafts.boxes.get(id);
   if (!box) return;
@@ -7526,6 +7600,7 @@ function draftEdited() {
   box.timer = setTimeout(() => draftSend(id), DRAFT_SEND_MS);
   drafts.said.textContent = "Typing. It saves when you stop.";
   drawDraftLook();
+  if (quiet !== true) draftPillSync();
 }
 function draftFormat(command) {
   try { document.execCommand("styleWithCSS", false, false); } catch (error) { /* older browsers */ }
@@ -7650,7 +7725,9 @@ function draftBuild(tab) {
   drafts.area.setAttribute("aria-label", "Your draft");
   drafts.area.dataset.placeholder = "> a task\n'--> a step under it\n(Tab, then > ) a step too\n> subject ; another task";
   try { document.execCommand("defaultParagraphSeparator", false, "div"); } catch (error) { /* older browsers */ }
-  drafts.area.addEventListener("input", draftEdited);
+  drafts.area.addEventListener("input", (e) => { drafts.composing = Boolean(e && e.isComposing); draftEdited(); });
+  drafts.area.addEventListener("compositionend", () => { drafts.composing = false; setTimeout(draftPillSync, 0); });
+  drafts.area.addEventListener("beforeinput", draftPillBack);   // 2026-12-04
   drafts.area.addEventListener("keydown", (e) => {
     if (e.key === "Tab" && !e.ctrlKey && !e.altKey && !e.metaKey) { e.preventDefault(); draftShift(e.shiftKey ? -1 : 1); return; }
     if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "x" || e.key === "X")) { e.preventDefault(); draftFormat("strikeThrough"); }
@@ -7667,7 +7744,11 @@ function draftBuild(tab) {
   });
   document.addEventListener("selectionchange", () => {
     const sel = getSelection();
-    if (sel && sel.rangeCount && drafts.area && drafts.area.contains(sel.anchorNode)) drafts.lastRange = sel.getRangeAt(0).cloneRange();
+    if (sel && sel.rangeCount && drafts.area && drafts.area.contains(sel.anchorNode)) {
+      drafts.lastRange = sel.getRangeAt(0).cloneRange();
+      // 2026-12-04: moving off a pill's line makes it (once the click or arrow has settled)
+      if (!drafts.pillTick) drafts.pillTick = requestAnimationFrame(() => { drafts.pillTick = 0; draftPillSync(); });
+    }
   });
   drafts.tools = el("div", "draft-tools");
   const tool = (label, cls, tip, run) => {
