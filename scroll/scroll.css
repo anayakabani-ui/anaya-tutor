@@ -212,3 +212,22 @@ button.lib-item:hover { transform: none; }
 .vocab-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; background: var(--card);
              border-radius: var(--r-control); padding: 10px 14px; box-shadow: var(--shadow); }
 .vocab-row button { margin-left: auto; padding: 4px 10px; font-size: 0.8rem; }
+
+/* 2026-12-16: Learn sessions */
+.learn-bar { position: fixed; z-index: 5; left: 0; right: 0; top: calc(52px + env(safe-area-inset-top));
+             display: flex; align-items: center; gap: 10px; padding: 6px 14px; background: var(--bg);
+             font-size: 0.85rem; font-weight: 600; }
+.learn-bar .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--accent-soft); overflow: hidden; }
+.learn-bar .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
+.learn-bar button { padding: 4px 12px; font-size: 0.8rem; }
+.learn-pick h3 { margin: 10px 0 2px; font-size: 1rem; }
+.learn-pick select, .learn-pick input { font: inherit; padding: 8px 10px; border-radius: var(--r-control); }
+.chips { flex-wrap: wrap; gap: 8px; }
+.chips button { padding: 8px 14px; }
+.card.fun .tag.kind { background: #FFE9A8; color: #6B4E00; }
+.card.breather { justify-content: center; text-align: center; }
+.learn-list { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; text-align: left; }
+.learn-row { display: flex; align-items: center; gap: 8px; background: var(--card); border-radius: var(--r-control);
+             padding: 8px 12px; box-shadow: var(--shadow); }
+.learn-row span { flex: 1; font-size: 0.9rem; }
+.learn-row button { padding: 4px 10px; font-size: 0.8rem; }
