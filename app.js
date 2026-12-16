@@ -4931,7 +4931,7 @@ const frenchStore = {
     // The laptop opens the Warriors events and moves the French nudge from
     // this. Only when a session starts or ends or the time changes, not on
     // every memory hook she types.
-    const key = JSON.stringify([s.live ? s.live.started : "", s.time, s.weekendTime, (s.sessions || []).length]);
+    const key = JSON.stringify([s.live ? s.live.started : "", s.time, s.weekendTime, (s.sessions || []).length, s.echo ? s.echo.ready + s.echo.done : ""]);   // 2026-12-14: + later check
     if (key !== frenchTold) { frenchTold = key; touchInbox({ french: isoNow(new Date()) }).catch(() => { frenchTold = ""; }); }
   },
 };
