@@ -13,6 +13,17 @@
 //   time       "17:00" when the session is due on school days (Sun to Thu)
 //   weekendTime "13:00" on Friday and Saturday (2026-12-04c)
 //   secs       seconds for the write step (5 by default)
+//   echo       the "later today" check: { day, ids, ready, done, right, total }
+//   echoes     [{ day, right, total }] past later-checks (last 60)
+//
+// Desirable difficulties (2026-12-14, from the Air Force Academy / spacing
+// article Salman sent): learning that feels harder sticks longer. So:
+//   - a guess before you see a brand new word (pretest)
+//   - a 15 second maths break between the out-loud steps and the write step,
+//     so the write is real recall, not reading off short-term memory
+//   - a "later today" check, 2 hours on, of the words that were new or shaky
+//   - the score that matters is "after a gap" (words last seen 3+ days ago),
+//     not today's quick score
 
 import { VOCAB } from "./french-vocab.js";
 export { VOCAB };
@@ -26,6 +37,10 @@ export const MAX_REVIEWS = 25;       // older words due, per session at most
 // Until she picks one: unit 7 (Les tâches ménagères), where her l'armoire and
 // débarrasser la table come from.
 export const DEFAULT_UNIT = 7;
+export const BREAK_SECS = 15;        // maths break before writing (the 1972 Iowa State study used 15 s)
+export const ECHO_AFTER_MIN = 120;   // the later check opens this long after the session
+export const ECHO_MAX = 12;          // words in a later check at most
+export const GAP_DAYS = 3;           // a word last typed this many days ago counts as "after a gap"
 export const ACCENT_CYCLE = {
   a: "aàâä", e: "eéèêë", i: "iîï", o: "oôö", u: "uùûü", c: "cç", y: "yÿ",
   A: "AÀÂÄ", E: "EÉÈÊË", I: "IÎÏ", O: "OÔÖ", U: "UÙÛÜ", C: "CÇ",
@@ -49,7 +64,7 @@ export function monday(day) { const d = parseDay(day); const back = (d.getDay() 
 
 // ---------------------------------------------------------------- state
 export function freshState(today, startUnit = 1) {
-  return { v: 1, startDay: today, startUnit, words: {}, hooks: {}, sessions: [], time: "17:00", weekendTime: "13:00", secs: 5 };
+  return { v: 1, startDay: today, startUnit, words: {}, hooks: {}, sessions: [], time: "17:00", weekendTime: "13:00", secs: 5, echo: null, echoes: [] };
 }
 
 export function cleanState(raw, today) {
@@ -65,7 +80,15 @@ export function cleanState(raw, today) {
     time: /^\d\d:\d\d$/.test(s.time || "") ? s.time : base.time,
     weekendTime: /^\d\d:\d\d$/.test(s.weekendTime || "") ? s.weekendTime : base.weekendTime,
     secs: [5, 8, 10, 15].includes(s.secs) ? s.secs : 5,
+    echo: cleanEcho(s.echo),
+    echoes: Array.isArray(s.echoes) ? s.echoes.slice(-60) : [],
+    grammar: s.grammar && typeof s.grammar === "object" ? s.grammar : null,   // french-grammar.js (2026-12-15)
   };
+}
+
+function cleanEcho(e) {
+  if (!e || typeof e !== "object" || typeof e.day !== "string" || !Array.isArray(e.ids)) return null;
+  return { day: e.day, ids: e.ids.filter((id) => WORDS.has(id)), ready: String(e.ready || ""), done: Boolean(e.done), right: e.right || 0, total: e.total || 0 };
 }
 
 function clampUnit(n) { return Math.max(1, Math.min(LAST_UNIT, Math.round(Number(n) || 1))); }
@@ -192,6 +215,70 @@ export function setHook(state, id, text) {
   const clean = String(text || "").trim().slice(0, 300);
   if (clean) hooks[id] = clean; else delete hooks[id];
   return { ...state, hooks };
+}
+
+// ---------------------------------------------------------------- desirable difficulties
+// A brand new word: she's never typed it. She has a guess before seeing it.
+export function isBrandNew(state, id) { return !state.words[id]; }
+
+// Is this go a real "after a gap" test? Last typed GAP_DAYS or more ago.
+export function isGapReview(state, id, today) {
+  const e = state.words[id];
+  return Boolean(e && e.last && daysBetween(e.last, today) >= GAP_DAYS);
+}
+
+// The honest score: how many "after a gap" words were typed right first go,
+// over the last `days` days of sessions. null when there's nothing yet.
+export function gapScore(state, today, days = 14) {
+  const from = addDays(today, -days + 1);
+  let right = 0, total = 0;
+  state.sessions.forEach((x) => { if (x.day >= from && x.gapTotal) { right += x.gapRight || 0; total += x.gapTotal; } });
+  return total ? { right, total, pct: Math.round((right / total) * 100) } : null;
+}
+
+// Simple sums for the break. rand is Math.random (tests pass their own).
+export function makeSums(n = 6, rand = Math.random) {
+  const out = [];
+  for (let i = 0; i < n; i += 1) {
+    const kind = Math.floor(rand() * 3);
+    const a = 2 + Math.floor(rand() * 11), b = 2 + Math.floor(rand() * 11);
+    if (kind === 0) out.push({ q: a + " + " + (b + 10), a: a + b + 10 });
+    else if (kind === 1) out.push({ q: (a + b + 10) + " - " + a, a: b + 10 });
+    else out.push({ q: a + " × " + b, a: a * b });
+  }
+  return out;
+}
+
+// After a session: the words that were new or shaky come back later today.
+// "Shaky" = box 2 or under after today's marking, or missed today.
+export function planEcho(state, today, ids, now = new Date()) {
+  const pick = ids.filter((id) => { const e = state.words[id]; return !e || e.b <= 2 ; }).slice(0, ECHO_MAX);
+  if (!pick.length) return { ...state, echo: null };
+  const ready = new Date(now.getTime() + ECHO_AFTER_MIN * 60000).toISOString();
+  return { ...state, echo: { day: today, ids: pick, ready, done: false, right: 0, total: 0 } };
+}
+
+export function echoWaiting(state, today) { return Boolean(state.echo && state.echo.day === today && !state.echo.done && state.echo.ids.length); }
+export function echoDue(state, now) { return echoWaiting(state, isoDay(now)) && now.getTime() >= Date.parse(state.echo.ready); }
+export function echoMinutesLeft(state, now) { return echoWaiting(state, isoDay(now)) ? Math.max(0, Math.ceil((Date.parse(state.echo.ready) - now.getTime()) / 60000)) : 0; }
+
+// Marking the later check. Right: nothing moves (today's first go already
+// counted). Wrong: it slipped, so it comes back tomorrow whatever its box.
+export function gradeEcho(state, id, right, today) {
+  let words = state.words;
+  const e = words[id];
+  if (!right && e) {
+    const tomorrow = addDays(today, 1);
+    words = { ...words, [id]: { ...e, b: Math.min(e.b, 1), due: e.due > tomorrow ? tomorrow : e.due, slip: (e.slip || 0) + 1 } };
+  }
+  const echo = state.echo ? { ...state.echo, total: state.echo.total + 1, right: state.echo.right + (right ? 1 : 0) } : state.echo;
+  return { ...state, words, echo };
+}
+
+export function finishEcho(state, today) {
+  if (!state.echo) return state;
+  const echoes = [...state.echoes, { day: today, right: state.echo.right, total: state.echo.total }].slice(-60);
+  return { ...state, echo: { ...state.echo, done: true }, echoes };
 }
 
 // ---------------------------------------------------------------- the schedule
