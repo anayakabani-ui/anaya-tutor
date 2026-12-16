@@ -32,7 +32,13 @@
       <span id="counter" class="muted" title="How many cards you marked new to me"></span>
       <button id="menu-button" class="ghost" title="Settings and more" aria-haspopup="true">Menu</button>
     </header>
+    <div id="learn-bar" class="learn-bar" hidden>
+      <span id="learn-left"></span>
+      <div class="bar" aria-hidden="true"><i id="learn-fill"></i></div>
+      <button id="learn-end" class="ghost" title="Stop the session here and see what you learnt">End</button>
+    </div>
     <div id="menu" class="menu" hidden>
+      <button id="open-learn" class="primary" title="Pick how many minutes you've got. It teaches you, with fun breaks in between.">Learn session</button>
       <p id="stock" class="muted small" title="Cards saved on this device, so you can scroll offline"></p>
       <div class="more-row">
         <input id="more-count" type="number" min="10" max="150" step="10" value="30" aria-label="How many new cards"
@@ -52,6 +58,22 @@
       <button id="signout" class="ghost" title="Sign out on this device">Sign out</button>
     </div>
     <main id="feed" tabindex="0" aria-label="Your feed. Swipe or scroll up for the next card."></main>
+    <section id="learn-pick" class="library" hidden aria-label="Learn session">
+      <header class="lib-top">
+        <h1>Learn session</h1>
+        <button id="learn-close" class="ghost" title="Back to the feed">Close</button>
+      </header>
+      <div class="lib-body learn-pick">
+        <h3>How long have you got?</h3>
+        <div id="learn-chips" class="row chips"></div>
+        <label>Or type minutes <input id="learn-mins" type="number" min="2" max="90" step="1" value="10"></label>
+        <h3>What on?</h3>
+        <select id="learn-subject" aria-label="Subject"></select>
+        <p id="learn-plan" class="muted"></p>
+        <p class="muted small">Learn cards, French stories and quick questions, with a Harry Potter short after every three.</p>
+        <button id="learn-start" class="primary" title="Start the timer and the cards">Start</button>
+      </div>
+    </section>
     <section id="library" class="library" hidden aria-label="Library">
       <header class="lib-top">
         <button id="library-back" class="ghost" title="Back" hidden>Back</button>
