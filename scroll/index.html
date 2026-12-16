@@ -30,6 +30,7 @@
     <header id="top">
       <span class="app-name" title="Your feed, made by your laptop tutor">Wanderwhy Scroll</span>
       <span id="counter" class="muted" title="How many cards you marked new to me"></span>
+      <button id="feed-subject" class="chip on" title="Scrolling one subject. Tap to scroll everything." hidden></button>
       <button id="menu-button" class="ghost" title="Settings and more" aria-haspopup="true">Menu</button>
     </header>
     <div id="learn-bar" class="learn-bar" hidden>
@@ -38,6 +39,7 @@
       <button id="learn-end" class="ghost" title="Stop the session here and see what you learnt">End</button>
     </div>
     <div id="menu" class="menu" hidden>
+      <button id="open-home" title="Pick what to scroll, start a Learn session, or open the Library">Home</button>
       <button id="open-learn" class="primary" title="Pick how many minutes you've got. It teaches you, with fun breaks in between.">Learn session</button>
       <p id="stock" class="muted small" title="Cards saved on this device, so you can scroll offline"></p>
       <div class="more-row">
@@ -58,6 +60,19 @@
       <button id="signout" class="ghost" title="Sign out on this device">Sign out</button>
     </div>
     <main id="feed" tabindex="0" aria-label="Your feed. Swipe or scroll up for the next card."></main>
+    <section id="home" class="library home" hidden aria-label="Scroll home">
+      <div class="lib-body">
+        <h1 class="home-title">What do you feel like?</h1>
+        <p id="home-stock" class="muted small"></p>
+        <h3>Scroll</h3>
+        <div id="home-subjects" class="row chips"></div>
+        <button id="home-go" class="primary big" title="Start the feed">Start scrolling</button>
+        <h3>Or</h3>
+        <button id="home-learn" title="Pick how many minutes you've got. It teaches you, with Harry Potter shorts in between.">Learn session</button>
+        <button id="home-library" title="Everything you've seen, by subject, plus Kept cards and your French words">Library</button>
+        <button id="home-more" class="ghost" title="Asks your laptop for 30 new cards">Make 30 more cards</button>
+      </div>
+    </section>
     <section id="learn-pick" class="library" hidden aria-label="Learn session">
       <header class="lib-top">
         <h1>Learn session</h1>
@@ -81,6 +96,17 @@
         <button id="library-close" class="ghost" title="Back to the feed">Close</button>
       </header>
       <div id="library-body" class="lib-body"></div>
+    </section>
+    <section id="comments-sheet" class="sheet-up" hidden aria-label="Comments">
+      <header class="lib-top">
+        <h1 id="comments-title">Comments</h1>
+        <button id="comments-close" class="ghost" title="Close comments">Close</button>
+      </header>
+      <div id="comments-list" class="sheet-body"></div>
+      <form id="comment-form" class="reply-box">
+        <input id="comment-input" maxlength="400" placeholder="Add a comment..." aria-label="Add a comment">
+        <button class="primary" type="submit" title="Send your comment">Send</button>
+      </form>
     </section>
     <p id="toast" class="toast" role="status" hidden></p>
   </div>
