@@ -7,7 +7,8 @@ export const SESSION_GAP_MIN = 30;        // away this long and it's a new sessi
 export const REACT_FLUSH_AT = 8;          // reactions sent up in one edit
 
 export const KIND_WORDS = {
-  wow: "Wow story", lesson: "Lesson link", question: "Quick question", whimsy: "Whimsy"
+  wow: "Wow story", lesson: "Lesson link", question: "Quick question", whimsy: "Whimsy",
+  learn: "Learn", story: "French story"            // 2026-12-16
 };
 export const CAT_NAMES = { jayfeather: "Jayfeather", graystripe: "Graystripe", firestar: "Firestar" };
 
@@ -204,4 +205,133 @@ export function endWords(state, nowMs) {
   if (state && state.building) return "More cards are being made on your laptop. They'll be here in a minute or two.";
   if (awake) return "Asked your laptop for more. They'll show up here soon.";
   return "That's all for now. More comes when your laptop's back on.";
+}
+
+
+// ---------------------------------------------------------------- 2026-12-16
+// Offline cards. "ability to have some offline cards available (generate
+// when online automatically. and i can force-create and itll create x
+// amount of new ones when im online, storing it locally so i can always
+// scroll useful knowledge)". Plus Learn cards, French stories, the Library.
+
+export const STOCK_WANT = 60;             // fewer unseen than this on the phone: ask for more
+export const ASK_AGAIN_MIN = 180;         // asked and nothing came: ask again after 3 hours
+export const MORE_MIN = 10, MORE_MAX = 150, MORE_DEFAULT = 30;
+export const STASH_BATCHES = 80;          // batches kept on the phone (about 2,400 cards)
+export const KEEP_STEPS = [1, 3, 7, 21, 60];   // days before a kept card comes back
+
+// Ask the laptop to top the phone up? Below the stock, once per newest
+// batch, but again if a few hours went by and nothing turned up (a build
+// that failed used to leave the phone waiting for ever).
+export function wantStock(left, newestId, askedFor, askedAtMs, nowMs) {
+  if (left >= STOCK_WANT) return false;
+  if (askedFor !== (newestId || "none")) return true;
+  return !askedAtMs || nowMs - askedAtMs > ASK_AGAIN_MIN * 60000;
+}
+
+export function moreCount(n) {
+  const v = Math.round(Number(n));
+  if (!isFinite(v) || v <= 0) return MORE_DEFAULT;
+  return Math.max(MORE_MIN, Math.min(MORE_MAX, v));
+}
+
+// Pack cards (written for her, saved with the site) mixed in with the
+// laptop's: one in three while both last.
+export function mixQueue(queue) {
+  const packs = queue.filter((c) => String(c.id).startsWith("p")), rest = queue.filter((c) => !String(c.id).startsWith("p"));
+  const out = [];
+  while (packs.length || rest.length) {
+    if (rest.length && (out.length % 3 !== 1 || !packs.length)) out.push(rest.shift());
+    else out.push(packs.shift());
+  }
+  return out;
+}
+
+// Which batches the phone keeps: every pack, and the newest laptop ones.
+export function stashTrim(ids, max) {
+  const packs = ids.filter((id) => String(id).startsWith("p"));
+  const rest = ids.filter((id) => !String(id).startsWith("p")).sort();
+  return [...packs, ...rest.slice(-Math.max(1, (max || STASH_BATCHES) - packs.length))];
+}
+
+// Out of new cards (offline, say): go round the ones she's seen again,
+// oldest first, without the ones she said she knew.
+export function rerunQueue(batches, doneIds, reacted, rerunDone) {
+  const all = new Map(queueFrom(batches, []).map((c) => [c.id, c]));
+  const skip = new Set(rerunDone || []);
+  const out = [];
+  (doneIds || []).forEach((id) => {
+    const c = all.get(id);
+    if (c && !skip.has(id) && (reacted || {})[id] !== "knew" && c.kind !== "question") out.push(c);
+  });
+  return out;
+}
+
+// Keep it: it comes back after 1, 3, 7, 21 then 60 days.
+export function keepNext(step, nowMs) {
+  const i = Math.max(0, Math.min(KEEP_STEPS.length - 1, Number(step) || 0));
+  return nowMs + KEEP_STEPS[i] * 86400000;
+}
+export function keepsDue(keeps, nowMs) {
+  return Object.entries(keeps || {}).filter(([, k]) => k && k.due && k.due <= nowMs)
+    .sort((a, b) => a[1].due - b[1].due).map(([id]) => id);
+}
+
+// French words: the word, or the word without its l' / d' (same rule as
+// the laptop's scroll_learn.gloss_for).
+const ELIDE = /^(l|d|j|qu|n|s|c|m|t|jusqu|lorsqu|puisqu)'/i;
+export function glossFor(word, glossary) {
+  const g = glossary || {};
+  const w = String(word || "").toLowerCase().replace(/’/g, "'");
+  if (g[w]) return g[w];
+  const bare = w.replace(ELIDE, "");
+  if (g[bare]) return g[bare];
+  const head = ELIDE.exec(w);
+  return head && g[head[0].toLowerCase()] ? g[head[0].toLowerCase()] : "";
+}
+// A line cut into words and the bits between them, so each word can be tapped.
+export function frPieces(line) {
+  const out = [];
+  const re = /[A-Za-zÀ-ſŒœ]+(?:['’][A-Za-zÀ-ſŒœ]+)?/g;
+  let at = 0, m;
+  const text = String(line || "");
+  while ((m = re.exec(text))) {
+    if (m.index > at) out.push({ text: text.slice(at, m.index), word: false });
+    out.push({ text: m[0], word: true });
+    at = m.index + m[0].length;
+  }
+  if (at < text.length) out.push({ text: text.slice(at), word: false });
+  return out;
+}
+
+// The Library: shelves by subject, newest first. Only cards she's been
+// through count as history; the rest are "still to come".
+export const SHELF_ORDER = ["Biology", "Chemistry", "Physics", "Design Technology", "Business", "Maths",
+  "Geography", "French", "English"];
+export function shelfOf(card) {
+  if (card.kind === "story") return "French";
+  if (card.subject) return card.subject;
+  if (card.kind === "learn") return "Big ideas";
+  return "Wonders";
+}
+export function shelvesFrom(batches, doneIds) {
+  const seen = new Set(doneIds || []);
+  const shelves = {};
+  queueFrom(batches, []).forEach((c) => {
+    const name = shelfOf(c);
+    const s = shelves[name] || (shelves[name] = { name, seen: [], later: 0 });
+    if (seen.has(c.id)) s.seen.push(c); else s.later += 1;
+  });
+  const order = (n) => { const i = SHELF_ORDER.indexOf(n); return i < 0 ? 50 + (n === "Big ideas" ? 0 : 1) : i; };
+  return Object.values(shelves).sort((a, b) => order(a.name) - order(b.name) || a.name.localeCompare(b.name))
+    .map((s) => ({ ...s, seen: s.seen.sort((a, b) => String(b.id).localeCompare(String(a.id))) }));
+}
+
+export function stockWords(unseen, total, state, online) {
+  const bits = [unseen + " new card" + (unseen === 1 ? "" : "s") + " saved on this device"];
+  if (total > unseen) bits.push((total - unseen) + " seen");
+  let tail = online ? "" : " You're offline: scrolling what's saved.";
+  if (state && state.building) tail = " Your laptop is making more right now.";
+  else if (state && Number(state.want) > 0) tail = " " + state.want + " more on the way when your laptop's online.";
+  return bits.join(", ") + "." + tail;
 }
