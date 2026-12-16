@@ -3,10 +3,10 @@
 // kept here; the cards are kept by Firestore's own copy on the device and a
 // spare copy of the newest batch in localStorage (scroll.js), so the last
 // batch works with no signal.
-const CACHE = "wanderwhy-scroll-s2";   // 2026-11-30: was s1
+const CACHE = "wanderwhy-scroll-s3";   // 2026-12-16: was s2 (offline cards, Library)
 const SHELL = ["./", "./index.html", "./scroll.css", "./scroll.js", "./scroll-logic.js",
                "./scroll-config.js", "../firebase-config.js", "./manifest.webmanifest",
-               "./icon-192.png", "./icon-512.png"];
+               "./icon-192.png", "./icon-512.png", "./packs/index.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
