@@ -8,7 +8,8 @@ export const REACT_FLUSH_AT = 8;          // reactions sent up in one edit
 
 export const KIND_WORDS = {
   wow: "Wow story", lesson: "Lesson link", question: "Quick question", whimsy: "Whimsy",
-  learn: "Learn", story: "French story"            // 2026-12-16
+  learn: "Learn", story: "French story",           // 2026-12-16
+  fun: "Fun break"
 };
 export const CAT_NAMES = { jayfeather: "Jayfeather", graystripe: "Graystripe", firestar: "Firestar" };
 
@@ -99,6 +100,7 @@ export function queueFrom(batches, doneIds) {
   [...(batches || [])].sort((a, b) => String(a.id).localeCompare(String(b.id))).forEach((batch) => {
     (batch.cards || []).forEach((card) => {
       if (!card || !card.id || done.has(card.id)) return;
+      if (card.kind === "fun") return;          // 2026-12-16: fun breaks only show in Learn sessions
       if (card.link && seenLinks.has(card.link)) return;
       if (card.link) seenLinks.add(card.link);
       out.push(card);
@@ -334,4 +336,132 @@ export function stockWords(unseen, total, state, online) {
   if (state && state.building) tail = " Your laptop is making more right now.";
   else if (state && Number(state.want) > 0) tail = " " + state.want + " more on the way when your laptop's online.";
   return bits.join(", ") + "." + tail;
+}
+
+
+// ---------------------------------------------------------------- 2026-12-16: Learn sessions
+// "card sessions where i can pick x amount of mins i have and itll just
+// basically teach me and in between itll find those shorts of harry potter"
+export const SESSION_MINS = [5, 10, 15, 20, 30];
+export const SESSION_MIN = 2, SESSION_MAX = 90;
+export const FUN_EVERY = 3;                  // a fun break after every 3 teaching cards
+const SECS = { learn: 90, story: 150, question: 30, lesson: 45, wow: 40, whimsy: 35 };
+
+export function sessionMins(v) {
+  const n = Math.round(Number(v));
+  if (!Number.isFinite(n)) return 10;
+  return Math.max(SESSION_MIN, Math.min(SESSION_MAX, n));
+}
+
+// Rough reading time for one card, in seconds.
+export function cardSecs(card) {
+  if (!card) return 0;
+  if (card.kind === "fun") return Math.max(20, Math.min(180, Number(card.dur) || 60));
+  if (card.kind === "breather") return 20;
+  return SECS[card.kind] || 45;
+}
+
+function subjectOf(card) {
+  if (card.kind === "story") return "French";
+  return card.subject || (card.kind === "learn" ? "Big ideas" : "");
+}
+
+// Every card a session could teach, with link repeats taken out.
+function allCards(batches) {
+  const out = [], ids = new Set(), links = new Set();
+  [...(batches || [])].sort((a, b) => String(a.id).localeCompare(String(b.id))).forEach((b) => {
+    (b.cards || []).forEach((c) => {
+      if (!c || !c.id || ids.has(c.id)) return;
+      if (c.link && links.has(c.link)) return;
+      ids.add(c.id);
+      if (c.link) links.add(c.link);
+      out.push(c);
+    });
+  });
+  return out;
+}
+
+// The subjects a session can be about, with how many teaching cards each has.
+export function sessionSubjects(batches) {
+  const n = {};
+  allCards(batches).forEach((c) => {
+    if (!["learn", "story", "question", "lesson"].includes(c.kind)) return;
+    const s = subjectOf(c);
+    if (s) n[s] = (n[s] || 0) + 1;
+  });
+  const order = (x) => { const i = SHELF_ORDER.indexOf(x); return i < 0 ? 60 : i; };
+  return Object.keys(n).sort((a, b) => order(a) - order(b) || a.localeCompare(b)).map((name) => ({ name, n: n[name] }));
+}
+
+// The session plan: teaching cards she hasn't seen first (Learn and French
+// stories, then quick questions and lesson links), then kept cards that are
+// due, then older Learn cards for a second look. A fun break after every
+// FUN_EVERY teaching cards. Runs until the minutes are filled.
+// Returns {cards, secs, fun}. A "breather" stands in when no fun is saved.
+export function sessionPlan(batches, opts) {
+  const o = Object.assign({ mins: 10, subject: "", done: [], keeps: {}, reacted: {}, now: Date.now() }, opts || {});
+  const budget = sessionMins(o.mins) * 60;
+  const done = new Set(o.done || []);
+  const all = allCards(batches);
+  const fits = (c) => !o.subject || subjectOf(c) === o.subject;
+  const fresh = (kinds) => all.filter((c) => kinds.includes(c.kind) && !done.has(c.id) && fits(c));
+  const due = new Set(keepsDue(o.keeps || {}, o.now));
+  // Any subject: take turns round the subjects, so it isn't six Biology in a row
+  const turns = (list) => {
+    if (o.subject) return list;
+    const by = new Map();
+    list.forEach((c) => { const k = subjectOf(c) || "?"; if (!by.has(k)) by.set(k, []); by.get(k).push(c); });
+    const out = [];
+    while (by.size) for (const [k, q] of [...by]) { out.push(q.shift()); if (!q.length) by.delete(k); }
+    return out;
+  };
+  const teach = [
+    ...turns(mixQueue(fresh(["learn", "story"]))),
+    ...fresh(["question"]),
+    ...fresh(["lesson"]),
+    ...all.filter((c) => due.has(c.id) && fits(c) && c.kind !== "fun"),
+    ...all.filter((c) => (c.kind === "learn" || c.kind === "story") && done.has(c.id) && !due.has(c.id)
+                  && (o.reacted || {})[c.id] !== "knew" && fits(c)),
+  ];
+  const seenIds = new Set();
+  const fun = all.filter((c) => c.kind === "fun" && !done.has(c.id));
+  const out = [];
+  let secs = 0, taught = 0, funN = 0, breathers = 0;
+  for (const c of teach) {
+    if (secs >= budget) break;
+    if (seenIds.has(c.id)) continue;
+    seenIds.add(c.id);
+    out.push(c);
+    secs += cardSecs(c);
+    taught += 1;
+    if (taught % FUN_EVERY === 0 && secs < budget) {
+      const f = fun.shift();
+      const brk = f || { id: "breather-" + (++breathers), kind: "breather" };
+      out.push(brk);
+      secs += cardSecs(brk);
+      if (f) funN += 1;
+    }
+  }
+  if (out.length && out[out.length - 1].kind !== "fun" && out[out.length - 1].kind !== "breather" && fun.length && taught >= 2) {
+    out.push(fun.shift());          // finish on a fun one
+    funN += 1;
+    secs += cardSecs(out[out.length - 1]);
+  }
+  return { cards: out, secs, fun: funN, taught };
+}
+
+// "7:32 left"
+export function timeLeftWords(endMs, nowMs) {
+  const left = Math.max(0, Math.round((endMs - nowMs) / 1000));
+  if (!left) return "Time's up";
+  const m = Math.floor(left / 60), s = left % 60;
+  return m + ":" + String(s).padStart(2, "0") + " left";
+}
+
+export function planWords(plan, mins) {
+  if (!plan || !plan.taught) return "Nothing saved to learn on this yet. Try Any subject, or Make more.";
+  const short = plan.secs < sessionMins(mins) * 60 * 0.8;
+  return "About " + plan.taught + " card" + (plan.taught === 1 ? "" : "s") + " to learn"
+    + (plan.fun ? ", " + plan.fun + " fun break" + (plan.fun === 1 ? "" : "s") : "")
+    + "." + (short ? " That's everything saved for now, so it may finish early." : "");
 }
