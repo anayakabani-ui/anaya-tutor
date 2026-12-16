@@ -20,7 +20,8 @@ import { isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, ne
          freshSession, sessionOver, overWords, checkAnswer, commentsFor, foldWords, minutesBetween,
          counterWords, endWords, CAT_NAMES, REACT_FLUSH_AT, testWords, ytId, durWords, embedUrl, safeThumb,
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
-         shelvesFrom, stockWords, MORE_DEFAULT } from "./scroll-logic.js";
+         shelvesFrom, stockWords, MORE_DEFAULT,
+         SESSION_MINS, sessionMins, sessionPlan, sessionSubjects, timeLeftWords, planWords } from "./scroll-logic.js";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -45,7 +46,9 @@ export const local = Object.assign({ done: [], reacted: {}, liked: {}, pending: 
                               session: null, batches: {}, revealed: {}, answered: {},
                               // 2026-12-16: offline cards, Keep, French words, re-scroll
                               keeps: {}, vocab: {}, tried: {}, rerun: false, rerunDone: [], askedAt: 0,
-                              moreQueued: 0 }, load());
+                              moreQueued: 0,
+                              learn: null,     // 2026-12-16: a Learn session, while one runs
+                              learnLast: { mins: 10, subject: "" } }, load());
 function save() {
   try {
     local.done = local.done.slice(-3000);
@@ -184,7 +187,12 @@ window.addEventListener("pagehide", () => { logTime(true); flushReactions(true);
 function batchesList() { return Object.values(local.batches); }
 let cardIndex = null;        // id -> card, rebuilt when a batch comes in
 function cardsById() {
-  if (!cardIndex) cardIndex = new Map(queueFrom(batchesList(), []).map((c) => [c.id, c]));
+  if (!cardIndex) {
+    cardIndex = new Map(queueFrom(batchesList(), []).map((c) => [c.id, c]));
+    batchesList().forEach((b) => (b.cards || []).forEach((c) => {   // fun breaks too (Learn sessions)
+      if (c && c.id && c.kind === "fun" && !cardIndex.has(c.id)) cardIndex.set(c.id, c);
+    }));
+  }
   return cardIndex;
 }
 function batchIn(batch) {
@@ -235,6 +243,7 @@ function cardNode(card) {
     }
     box.append(open);
   }
+  if (card.kind === "fun") return box;      // a fun break: just the video
   const react = el("div", "row react");
   const was = local.reacted[card.id];
   const isNew = button("New to me", "Didn't know this. Counts towards your new-to-me total.", was === "new" ? "on" : "");
@@ -678,7 +687,9 @@ function endNode() {
   row.append(more);
   const lib = button("Library", "Everything you've seen, by subject", "ghost");
   lib.addEventListener("click", () => openLibrary());
-  row.append(lib);
+  const learn = button("Learn session", "Pick how many minutes you've got and it teaches you, with fun breaks", "ghost");
+  learn.addEventListener("click", () => openLearnPick());
+  row.append(lib, learn);
   box.append(row);
   box.dataset.end = "1";
   return box;
@@ -752,6 +763,7 @@ function nextCards() {
 // The page: the cards she's allowed this session, then one last slot (the
 // end card, or "what surprised you?" once the cap's reached).
 function draw() {
+  if (local.learn) { drawLearn(); return; }   // 2026-12-16: a Learn session has the feed
   const feed = $("feed");
   const s = sessionNow();
   if (pageSession !== s.started) {           // a new session: start clean
@@ -819,6 +831,7 @@ function seen(entries) {
     if (!entry.isIntersecting) return;
     const id = entry.target.dataset.id;
     if (entry.target.dataset.surprise) return;
+    if (entry.target.dataset.summary) { endLearn(false); return; }
     if (entry.target.dataset.end) {
       // really out of cards (every batch the laptop listed is here): ask
       const loaded = (state.batches || []).every((b) => local.batches[b]);
@@ -832,6 +845,7 @@ function seen(entries) {
       kept.due = keepNext(kept.step, Date.now());
       save();
     }
+    if (local.learn) { learnSeen(id); return; }
     if (local.done.includes(id)) {
       if (local.rerun && !local.rerunDone.includes(id)) {
         local.rerunDone.push(id);
@@ -855,6 +869,193 @@ function seen(entries) {
   });
 }
 setInterval(() => { if (cloud && sessionOver(local.session, settings(), Date.now(), cap()) === "time") draw(); }, 30000);
+
+
+// ---------------------------------------------------------------- 2026-12-16: Learn sessions
+// "pick x amount of mins i have and itll just basically teach me and in
+// between itll find those shorts of harry potter". The plan comes from
+// cards saved on this phone, so it works offline too (videos need signal).
+const BREATHERS = [
+  ["Say it back", "Say the last idea out loud, like you're explaining it to a friend. That's what makes it stick."],
+  ["Quick breather", "Stand up and stretch for 20 seconds. Then carry on."],
+  ["Eyes off the screen", "Look at something far away for 20 seconds. Your eyes will thank you."],
+];
+let learnPick = { mins: 10, subject: "" };
+
+function openLearnPick() {
+  closeWordPop();
+  $("menu").hidden = true;
+  learnPick = Object.assign({ mins: 10, subject: "" }, local.learnLast || {});
+  const subj = $("learn-subject");
+  subj.replaceChildren();
+  const any = el("option", "", "Any subject");
+  any.value = "";
+  subj.append(any);
+  sessionSubjects(batchesList()).forEach((x) => {
+    const o = el("option", "", x.name + " (" + x.n + ")");
+    o.value = x.name;
+    subj.append(o);
+  });
+  subj.value = [...subj.options].some((o) => o.value === learnPick.subject) ? learnPick.subject : "";
+  learnPick.subject = subj.value;
+  const chips = $("learn-chips");
+  chips.replaceChildren();
+  SESSION_MINS.forEach((m) => {
+    const b = button(m + " min", "A " + m + " minute session", "chip");
+    b.dataset.mins = m;
+    b.addEventListener("click", () => { learnPick.mins = m; $("learn-mins").value = m; drawLearnPick(); });
+    chips.append(b);
+  });
+  $("learn-mins").value = learnPick.mins;
+  $("learn-pick").hidden = false;
+  drawLearnPick();
+}
+
+function drawLearnPick() {
+  learnPick.mins = sessionMins($("learn-mins").value || learnPick.mins);
+  learnPick.subject = $("learn-subject").value;
+  $("learn-chips").querySelectorAll("button").forEach((b) => b.classList.toggle("on", Number(b.dataset.mins) === learnPick.mins));
+  const plan = sessionPlan(batchesList(), { mins: learnPick.mins, subject: learnPick.subject, done: local.done,
+                                            keeps: local.keeps, reacted: local.reacted, now: Date.now() });
+  $("learn-plan").textContent = planWords(plan, learnPick.mins);
+  $("learn-start").disabled = !plan.taught;
+  return plan;
+}
+
+function startLearn(mins, subject) {
+  const plan = sessionPlan(batchesList(), { mins, subject, done: local.done, keeps: local.keeps,
+                                            reacted: local.reacted, now: Date.now() });
+  if (!plan.taught) { toast("Nothing saved to learn on that yet."); return; }
+  const now = Date.now();
+  local.learnLast = { mins: sessionMins(mins), subject: subject || "" };
+  local.learn = { started: now, ends: now + sessionMins(mins) * 60000, mins: sessionMins(mins), subject: subject || "",
+                  ids: plan.cards.map((c) => c.id), breathers: {}, seen: [], over: false };
+  plan.cards.forEach((c, i) => { if (c.kind === "breather") local.learn.breathers[c.id] = i % BREATHERS.length; });
+  save();
+  $("learn-pick").hidden = true;
+  redrawFeed();
+  toast(sessionMins(mins) + " minutes. Swipe up to start.");
+}
+
+function breatherNode(id) {
+  const [head, text] = BREATHERS[(local.learn && local.learn.breathers[id]) || 0];
+  const box = el("article", "card breather");
+  box.dataset.breather = id;
+  const tags = el("div", "tags");
+  tags.append(el("span", "tag kind", "Break"));
+  box.append(tags, el("h2", "headline", head), el("p", "hook", text));
+  return box;
+}
+
+function learnSeen(id) {
+  const L = local.learn;
+  if (!local.done.includes(id)) local.done.push(id);
+  if (!L.seen.includes(id)) L.seen.push(id);
+  save();
+  const left = queueFrom(batchesList(), local.done).length;
+  if (wantStock(left, state.newest, local.askedFor, local.askedAt, Date.now())) askForMore(false);
+}
+
+function learnSummary() {
+  const L = local.learn;
+  const box = el("article", "card end learn-summary");
+  box.dataset.summary = "1";
+  const mins = Math.max(1, Math.round((Math.min(Date.now(), L.ends) - L.started) / 60000));
+  const learnt = L.seen.map(cardById).filter((c) => c && c.kind !== "fun");
+  box.append(el("h2", "headline", Date.now() >= L.ends ? "Time's up. Nice one." : "Session done"));
+  box.append(el("p", "hook", learnt.length
+    ? "You went through " + learnt.length + " card" + (learnt.length === 1 ? "" : "s") + " in about " + mins
+      + " minute" + (mins === 1 ? "" : "s") + ". Keep the ones you want to see again."
+    : "Nothing learnt this time. Want another go?"));
+  const list = el("div", "learn-list");
+  learnt.forEach((c) => {
+    const rowEl = el("div", "learn-row");
+    rowEl.append(el("span", "", (c.subject ? c.subject + ": " : c.kind === "story" ? "French: " : "") + (c.title || c.headline || "")));
+    rowEl.append(keepButton(c));
+    list.append(rowEl);
+  });
+  box.append(list);
+  const row = el("div", "row");
+  const again = button("Another " + Math.min(10, L.mins) + " minutes", "Same subject, new cards", "primary");
+  again.addEventListener("click", () => { const sub = L.subject, m = Math.min(10, L.mins); local.learn = null; startLearn(m, sub); });
+  const pick = button("Pick again", "Choose a different time or subject");
+  pick.addEventListener("click", () => openLearnPick());
+  const back = button("Back to the feed", "Your normal scroll", "ghost");
+  back.addEventListener("click", () => { local.learn = null; save(); drawLearnBar(); redrawFeed(); });
+  row.append(again, pick, back);
+  box.append(row);
+  return box;
+}
+
+// Time's up, or she reached the end: no more cards past the one she's on.
+function endLearn(byTime) {
+  const L = local.learn;
+  if (!L || L.over) return;
+  L.over = true;
+  save();
+  if (byTime) {
+    const feed = $("feed");
+    const here = currentId();
+    let past = false;
+    [...feed.querySelectorAll(".slot")].forEach((sl) => {
+      const c = sl.firstChild;
+      if (past && c && !c.dataset.summary) sl.remove();
+      if (c && c.dataset.id && c.dataset.id === here) past = true;
+    });
+    toast("Time's up. Nice work.");
+  }
+  logTime(true);
+  drawLearnBar();
+}
+
+function drawLearn() {
+  const feed = $("feed");
+  const L = local.learn;
+  if (pageSession !== "L" + L.started) {
+    pageSession = "L" + L.started;
+    page = [];
+    feed.replaceChildren();
+  }
+  if (!L.over && Date.now() >= L.ends) endLearn(true);
+  if (!L.over) {
+    L.ids.forEach((id) => {
+      if (page.includes(id)) return;
+      let node = null;
+      if (id.startsWith("breather")) node = breatherNode(id);
+      else { const c = cardById(id); if (c) node = cardNode(c); }
+      if (!node) return;
+      const sl = slot(node);
+      feed.append(sl);
+      if (node.dataset.id) ensureObserver().observe(node);
+      page.push(id);
+    });
+  }
+  const trailer = feed.querySelector(".slot.trailer");
+  if (trailer) trailer.remove();
+  const last = slot(learnSummary());
+  last.classList.add("trailer");
+  feed.append(last);
+  ensureObserver().observe(last.firstChild);
+  drawnIds = [...page];
+  drawLearnBar();
+}
+
+function drawLearnBar() {
+  const L = local.learn;
+  const bar = $("learn-bar");
+  bar.hidden = !L;
+  if (!L) return;
+  const total = L.ends - L.started;
+  const gone = Math.min(total, Date.now() - L.started);
+  $("learn-fill").style.width = (L.over ? 100 : Math.round(100 * gone / total)) + "%";
+  $("learn-left").textContent = L.over ? "Session done" : timeLeftWords(L.ends, Date.now())
+    + (L.subject ? " · " + L.subject : "");
+  $("learn-end").textContent = L.over ? "Close" : "End";
+}
+setInterval(() => {
+  if (!local.learn || local.learn.over) return;
+  if (Date.now() >= local.learn.ends) { endLearn(true); drawLearn(); } else drawLearnBar();
+}, 1000);
 
 async function askForMore(fromEnd) {
   if (!cloud || !state.laptop_at) return;          // nothing heard from the laptop yet
@@ -1083,6 +1284,20 @@ function start() {
   $("menu-button").addEventListener("click", () => { $("menu").hidden = !$("menu").hidden; drawStock(); });
   $("make-more").addEventListener("click", () => { makeMore($("more-count").value); $("menu").hidden = true; });
   $("open-library").addEventListener("click", () => openLibrary());
+  $("open-learn").addEventListener("click", () => openLearnPick());
+  $("learn-close").addEventListener("click", () => { $("learn-pick").hidden = true; });
+  $("learn-mins").addEventListener("input", () => drawLearnPick());
+  $("learn-subject").addEventListener("change", () => drawLearnPick());
+  $("learn-start").addEventListener("click", () => { const p = drawLearnPick(); if (p.taught) { local.learn = null; startLearn(learnPick.mins, learnPick.subject); } });
+  $("learn-end").addEventListener("click", () => {
+    if (!local.learn) return;
+    if (!local.learn.over) {
+      endLearn(false);
+      drawLearn();
+      const last = $("feed").querySelector(".learn-summary");
+      if (last) last.parentElement.scrollIntoView({ behavior: "smooth" });
+    } else { local.learn = null; save(); drawLearnBar(); redrawFeed(); }
+  });
   $("library-close").addEventListener("click", () => { $("library").hidden = true; });
   $("new-cards").addEventListener("click", () => {
     local.rerun = false;
