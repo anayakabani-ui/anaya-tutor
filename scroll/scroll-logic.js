@@ -172,7 +172,7 @@ export function checkAnswer(given, model) {
 // replies". threads: {cardId: [{id, parent, who, text, at}]}.
 export function commentsFor(card, threads) {
   const extra = (threads || {})[card.id] || [];
-  return (card.comments || []).map((c) => {
+  const base = (card.comments || []).map((c) => {
     const own = [...(c.replies || [])];
     const ids = new Set([c.id, ...own.map((r) => r.id)]);
     // her replies, and the cats' answers to them, always show; the cats'
@@ -181,7 +181,15 @@ export function commentsFor(card, threads) {
     extra.forEach((r) => { if (ids.has(r.parent)) { talk.push(r); ids.add(r.id); } });
     const shown = [...own.slice(0, 1), ...talk];
     return { ...c, replies: [...own, ...talk], shown, folded: Math.max(0, own.length - 1) };
-  }).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+  });
+  // 2026-12-16: her own new comments (no parent), with the answers under them
+  const tops = extra.filter((r) => !r.parent).map((r) => {
+    const ids = new Set([r.id]);
+    const talk = [];
+    extra.forEach((x) => { if (x.parent && ids.has(x.parent)) { talk.push(x); ids.add(x.id); } });
+    return { id: r.id, who: r.who, text: r.text, at: r.at, queued: r.queued, replies: talk, shown: talk, folded: 0 };
+  });
+  return [...tops, ...base].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 }
 
 export function foldWords(n) {
@@ -239,8 +247,50 @@ export function moreCount(n) {
 
 // Pack cards (written for her, saved with the site) mixed in with the
 // laptop's: one in three while both last.
-export function mixQueue(queue) {
-  const packs = queue.filter((c) => String(c.id).startsWith("p")), rest = queue.filter((c) => !String(c.id).startsWith("p"));
+// A steady "random" number per card: the order looks shuffled but doesn't
+// jump about under her between redraws. seed changes it per phone.
+export function cardHash(id, seed) {
+  let h = 2166136261;
+  const str = String(seed || "") + "|" + String(id);
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;   // mix well
+  return h >>> 0;
+}
+
+// 2026-12-16: "not randomized if its bio". Shuffle, then take turns round
+// the subjects so the same subject doesn't come three times running.
+export function spreadCards(cards, seed) {
+  const sorted = [...(cards || [])].sort((a, b) => cardHash(a.id, seed) - cardHash(b.id, seed));
+  const by = new Map();
+  sorted.forEach((c) => { const k = shelfOf(c); if (!by.has(k)) by.set(k, []); by.get(k).push(c); });
+  const keys = [...by.keys()].sort((a, b) => cardHash(a, seed) - cardHash(b, seed));
+  const out = [];
+  while (keys.length) {
+    for (let i = 0; i < keys.length; i++) {
+      const q = by.get(keys[i]);
+      out.push(q.shift());
+      if (!q.length) { keys.splice(i, 1); i--; }
+    }
+  }
+  return out;
+}
+
+// Only one subject's cards ("" = everything). Same names as the Library.
+export function onlySubject(cards, subject) {
+  return subject ? (cards || []).filter((c) => shelfOf(c) === subject) : (cards || []);
+}
+
+// The subjects she can scroll, with how many new cards each has saved.
+export function feedSubjects(batches, doneIds) {
+  const n = {};
+  queueFrom(batches, doneIds).forEach((c) => { const k = shelfOf(c); n[k] = (n[k] || 0) + 1; });
+  const order = (x) => { const i = SHELF_ORDER.indexOf(x); return i < 0 ? 50 + (x === "Big ideas" ? 0 : 1) : i; };
+  return Object.keys(n).sort((a, b) => order(a) - order(b)).map((name) => ({ name, n: n[name] }));
+}
+
+export function mixQueue(queue, seed) {
+  const isPack = (c) => String(c.id).startsWith("p");
+  const packs = spreadCards(queue.filter(isPack), seed), rest = queue.filter((c) => !isPack(c));
   const out = [];
   while (packs.length || rest.length) {
     if (rest.length && (out.length % 3 !== 1 || !packs.length)) out.push(rest.shift());
@@ -399,7 +449,7 @@ export function sessionSubjects(batches) {
 // FUN_EVERY teaching cards. Runs until the minutes are filled.
 // Returns {cards, secs, fun}. A "breather" stands in when no fun is saved.
 export function sessionPlan(batches, opts) {
-  const o = Object.assign({ mins: 10, subject: "", done: [], keeps: {}, reacted: {}, now: Date.now() }, opts || {});
+  const o = Object.assign({ mins: 10, subject: "", done: [], keeps: {}, reacted: {}, now: Date.now(), seed: "" }, opts || {});
   const budget = sessionMins(o.mins) * 60;
   const done = new Set(o.done || []);
   const all = allCards(batches);
@@ -408,7 +458,7 @@ export function sessionPlan(batches, opts) {
   const due = new Set(keepsDue(o.keeps || {}, o.now));
   // Any subject: take turns round the subjects, so it isn't six Biology in a row
   const turns = (list) => {
-    if (o.subject) return list;
+    if (o.subject) return [...list].sort((a, b) => cardHash(a.id, o.seed) - cardHash(b.id, o.seed));
     const by = new Map();
     list.forEach((c) => { const k = subjectOf(c) || "?"; if (!by.has(k)) by.set(k, []); by.get(k).push(c); });
     const out = [];
@@ -416,7 +466,7 @@ export function sessionPlan(batches, opts) {
     return out;
   };
   const teach = [
-    ...turns(mixQueue(fresh(["learn", "story"]))),
+    ...turns(mixQueue(fresh(["learn", "story"]), o.seed)),
     ...fresh(["question"]),
     ...fresh(["lesson"]),
     ...all.filter((c) => due.has(c.id) && fits(c) && c.kind !== "fun"),
