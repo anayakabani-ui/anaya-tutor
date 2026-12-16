@@ -231,3 +231,34 @@ button.lib-item:hover { transform: none; }
              padding: 8px 12px; box-shadow: var(--shadow); }
 .learn-row span { flex: 1; font-size: 0.9rem; }
 .learn-row button { padding: 4px 10px; font-size: 0.8rem; }
+
+/* 2026-12-16: Scroll home + one-subject pill */
+.home .lib-body { padding-top: 24px; gap: 10px; }
+.home-title { font-size: 1.5rem; margin: 0; }
+.home h3 { margin: 14px 0 0; font-size: 1rem; }
+button.big { padding: 14px 18px; font-size: 1.05rem; }
+#feed-subject { padding: 4px 10px; font-size: 0.8rem; }
+
+/* 2026-12-16: YouTube-style side rail and comments sheet */
+.slot { position: relative; }
+.card.has-rail { padding-right: 72px; }
+.rail { position: absolute; z-index: 3; bottom: calc(34px + env(safe-area-inset-bottom));
+        right: calc(max(14px, (100% - 620px) / 2) + 6px); display: flex; flex-direction: column; gap: 12px; }
+.rail-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; background: none;
+            box-shadow: none; border: 0; color: var(--text); font-size: 0.72rem; font-weight: 600; min-width: 52px; }
+.rail-btn:hover { transform: none; }
+.rail-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem;
+             background: var(--accent-soft); color: var(--accent); transition: transform 0.15s ease; }
+.rail-btn:active .rail-icon { transform: scale(0.9); }
+.rail-btn.on .rail-icon { background: var(--accent); color: var(--on-accent); }
+.star-pop { position: absolute; right: 58px; bottom: 60px; display: flex; gap: 2px; background: var(--card);
+            border-radius: 999px; padding: 6px 8px; box-shadow: var(--shadow-up); }
+.star-pop button { padding: 4px 6px; font-size: 1.3rem; background: none; box-shadow: none; color: #C9C9C9; }
+.star-pop button.on { color: #F5B301; background: none; }
+.sheet-up { position: fixed; z-index: 9; left: 0; right: 0; bottom: 0; max-height: 72vh; display: flex; flex-direction: column;
+            background: var(--bg); border-radius: 18px 18px 0 0; box-shadow: var(--shadow-up);
+            padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); }
+.sheet-up[hidden] { display: none; }
+.sheet-body { overflow-y: auto; flex: 1; max-width: 620px; width: 100%; margin: 0 auto; }
+.sheet-up .reply-box { max-width: 620px; width: 100%; margin: 8px auto 0; }
+.rail-btn.on, .rail-btn.on:hover { background: none; box-shadow: none; color: var(--accent); }
