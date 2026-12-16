@@ -33,6 +33,14 @@
       <button id="menu-button" class="ghost" title="Settings and more" aria-haspopup="true">Menu</button>
     </header>
     <div id="menu" class="menu" hidden>
+      <p id="stock" class="muted small" title="Cards saved on this device, so you can scroll offline"></p>
+      <div class="more-row">
+        <input id="more-count" type="number" min="10" max="150" step="10" value="30" aria-label="How many new cards"
+               title="How many new cards to make (10 to 150)">
+        <button id="make-more" class="primary" title="Asks your laptop to make this many new cards. Offline? It asks when you're back.">Make more</button>
+      </div>
+      <button id="open-library" title="Everything you've seen, by subject, plus Kept cards and your French words">Library</button>
+      <button id="new-cards" class="ghost" title="Back to new cards after re-scrolling saved ones">New cards only</button>
       <label title="How many cards before it asks what surprised you">Cards a session
         <input id="cap-cards" type="number" min="5" max="200" step="1"></label>
       <label title="How long before it asks what surprised you">Minutes a session
@@ -44,6 +52,14 @@
       <button id="signout" class="ghost" title="Sign out on this device">Sign out</button>
     </div>
     <main id="feed" tabindex="0" aria-label="Your feed. Swipe or scroll up for the next card."></main>
+    <section id="library" class="library" hidden aria-label="Library">
+      <header class="lib-top">
+        <button id="library-back" class="ghost" title="Back" hidden>Back</button>
+        <h1 id="library-title">Library</h1>
+        <button id="library-close" class="ghost" title="Back to the feed">Close</button>
+      </header>
+      <div id="library-body" class="lib-body"></div>
+    </section>
     <p id="toast" class="toast" role="status" hidden></p>
   </div>
   <script type="module" src="scroll.js"></script>
