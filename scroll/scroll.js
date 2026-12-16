@@ -18,7 +18,9 @@ import { firebaseConfig } from "../firebase-config.js";
 import { SCROLL_NAME } from "./scroll-config.js";
 import { isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, needMore, capFor,
          freshSession, sessionOver, overWords, checkAnswer, commentsFor, foldWords, minutesBetween,
-         counterWords, endWords, CAT_NAMES, REACT_FLUSH_AT, testWords, ytId, durWords, embedUrl, safeThumb } from "./scroll-logic.js";
+         counterWords, endWords, CAT_NAMES, REACT_FLUSH_AT, testWords, ytId, durWords, embedUrl, safeThumb,
+         wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
+         shelvesFrom, stockWords, MORE_DEFAULT } from "./scroll-logic.js";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -40,15 +42,63 @@ function load() {
   try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; }
 }
 export const local = Object.assign({ done: [], reacted: {}, liked: {}, pending: [], sent: [], askedFor: "",
-                              session: null, batches: {}, revealed: {}, answered: {} }, load());
+                              session: null, batches: {}, revealed: {}, answered: {},
+                              // 2026-12-16: offline cards, Keep, French words, re-scroll
+                              keeps: {}, vocab: {}, tried: {}, rerun: false, rerunDone: [], askedAt: 0,
+                              moreQueued: 0 }, load());
 function save() {
   try {
-    local.done = local.done.slice(-400);
-    const ids = Object.keys(local.batches).sort().slice(-2);   // the last batch works offline
-    local.batches = Object.fromEntries(ids.map((id) => [id, local.batches[id]]));
-    localStorage.setItem(KEY, JSON.stringify(local));
+    local.done = local.done.slice(-3000);
+    local.rerunDone = (local.rerunDone || []).slice(-3000);
+    // 2026-12-16: every batch lives in this device's own database (stash
+    // below); the quick copy here only holds the newest two, for a fast start.
+    const quick = Object.keys(local.batches).filter((id) => !id.startsWith("p")).sort().slice(-2);
+    const copy = { ...local, batches: Object.fromEntries(quick.map((id) => [id, local.batches[id]])) };
+    localStorage.setItem(KEY, JSON.stringify(copy));
   } catch (e) { /* storage full or blocked: the feed still works */ }
 }
+
+// ---------------------------------------------------------------- 2026-12-16: the stash
+// Every batch the phone has ever been sent, in IndexedDB, so the Scroll
+// works with no signal. Packs (written for her, saved with the site) too.
+const STASH = "wanderwhy-stash";
+let stashDb = null;
+function openStash() {
+  if (stashDb) return Promise.resolve(stashDb);
+  return new Promise((resolve) => {
+    try {
+      const req = indexedDB.open(STASH, 1);
+      req.onupgradeneeded = () => { req.result.createObjectStore("batches", { keyPath: "id" }); };
+      req.onsuccess = () => { stashDb = req.result; resolve(stashDb); };
+      req.onerror = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+}
+async function stashAll() {
+  const db = await openStash();
+  if (!db) return [];
+  return new Promise((resolve) => {
+    const req = db.transaction("batches").objectStore("batches").getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => resolve([]);
+  });
+}
+async function stashPut(batch) {
+  const db = await openStash();
+  if (!db) return;
+  try {
+    const tx = db.transaction("batches", "readwrite");
+    tx.objectStore("batches").put({ ...batch, got: Date.now() });
+    const keep = new Set(stashTrim(Object.keys(local.batches)));
+    Object.keys(local.batches).forEach((id) => {
+      if (!keep.has(id)) { tx.objectStore("batches").delete(id); delete local.batches[id]; }
+    });
+  } catch (e) { /* full: the cards on screen still work */ }
+}
+async function loadStash() {
+  (await stashAll()).forEach((b) => { if (b && b.id && !local.batches[b.id]) local.batches[b.id] = { id: b.id, cards: b.cards || [] }; });
+}
+function online() { return navigator.onLine !== false; }
 
 let cloud = null;            // {db, base}
 let state = {};              // scroll/state
@@ -132,6 +182,16 @@ window.addEventListener("pagehide", () => { logTime(true); flushReactions(true);
 
 // ---------------------------------------------------------------- drawing
 function batchesList() { return Object.values(local.batches); }
+let cardIndex = null;        // id -> card, rebuilt when a batch comes in
+function cardsById() {
+  if (!cardIndex) cardIndex = new Map(queueFrom(batchesList(), []).map((c) => [c.id, c]));
+  return cardIndex;
+}
+function batchIn(batch) {
+  local.batches[batch.id] = batch;
+  cardIndex = null;
+  stashPut(batch);
+}
 
 function cardNode(card) {
   const now = new Date();
@@ -146,12 +206,17 @@ function cardNode(card) {
   });
   box.append(tags);
   if (card.kind === "question") return questionNode(card, box);
+  if (local.keeps[card.id] && keepsDue(local.keeps, Date.now()).includes(card.id)) {
+    box.prepend(el("p", "back-again", "Back for another look. You kept this one."));
+  }
+  if (card.kind === "story") return storyNode(card, box);
   const media = mediaNode(card);
   if (media) box.prepend(media);           // the picture sits on top, above the tags
   const line = lessonLine(card, now);
   if (line) box.append(el("p", "lesson-line", line));
   box.append(el("h2", "headline", card.title || card.headline || ""));
   box.append(el("p", "hook", card.hook || ""));
+  if (card.kind === "learn") learnBits(card, box);
   const source = el("p", "source", card.source ? "From " + card.source : "");
   if (card.published) {
     const d = new Date(card.published);
@@ -159,7 +224,7 @@ function cardNode(card) {
   }
   box.append(source);
   if (card.link) {
-    const open = el("a", "open", openWords(card));
+    const open = el("a", "open", card.kind === "learn" ? "Down the rabbit hole" : openWords(card));
     open.href = card.link;
     open.target = "_blank";
     open.rel = "noopener noreferrer";
@@ -177,7 +242,7 @@ function cardNode(card) {
                       was === "knew" ? "on" : "");
   isNew.addEventListener("click", () => setReaction(card, "new", isNew, knew));
   knew.addEventListener("click", () => setReaction(card, "knew", knew, isNew));
-  react.append(isNew, knew);
+  react.append(isNew, knew, keepButton(card));
   box.append(react);
   if (card.spec_text) {
     const spec = el("p", "spec", (card.code ? card.code + ": " : "") + card.spec_text);
@@ -185,6 +250,191 @@ function cardNode(card) {
     box.append(spec);
   }
   box.append(commentsNode(card));
+  return box;
+}
+
+// ---------------------------------------------------------------- 2026-12-16: Learn cards
+function learnBits(card, box) {
+  [["Why you should care", "why"], ["The idea", "core"], ["Real life", "example"]].forEach(([label, key]) => {
+    if (!card[key]) return;
+    const part = el("div", "learn-part");
+    part.append(el("h3", "", label), el("p", "", card[key]));
+    box.append(part);
+  });
+  if (card.try || card.practice) {
+    const part = el("div", "learn-part try");
+    if (card.try) part.append(el("h3", "", "Try this"), el("p", "", card.try));
+    if (card.practice) part.append(el("h3", "", "Practise it"), el("p", "", card.practice));
+    const row = el("div", "row");
+    const tried = (local.tried[card.id] || []);
+    const note = el("p", "hint left", tried.length ? triedWords(tried) : "");
+    const ok = button("Tried it, it worked", "Counts as a win. It'll come back less often.");
+    const flop = button("Tried it, it flopped", "That's fine. Failure is real, and it still taught you something.", "ghost");
+    const mark = (how) => {
+      local.tried[card.id] = [...(local.tried[card.id] || []), how].slice(-10);
+      react(card, how === "ok" ? "tried_ok" : "tried_flop");
+      if (how === "ok" && local.keeps[card.id]) local.keeps[card.id].step = (local.keeps[card.id].step || 0) + 1;
+      save();
+      note.textContent = triedWords(local.tried[card.id]);
+      toast(how === "ok" ? "Nice. That's one in the bank." : "Fair. Not everything works every time. Try it once more another day.");
+    };
+    ok.addEventListener("click", () => mark("ok"));
+    flop.addEventListener("click", () => mark("flop"));
+    row.append(ok, flop);
+    part.append(row, note);
+    box.append(part);
+  }
+  if (card.keyword) {
+    const k = el("p", "spec", "Key idea: " + card.keyword);
+    box.append(k);
+  }
+}
+function triedWords(list) {
+  const ok = list.filter((x) => x === "ok").length, flop = list.length - ok;
+  return "Tried " + list.length + (list.length === 1 ? " time" : " times") + ": " + ok + " worked, " + flop + " flopped.";
+}
+
+function keepButton(card) {
+  const kept = Boolean(local.keeps[card.id]);
+  const b = button(kept ? "Kept" : "Keep", "Keep it: it comes back to you after 1, 3, 7, 21 and 60 days, and it's in your Library.",
+                   kept ? "on" : "");
+  b.addEventListener("click", () => {
+    if (local.keeps[card.id]) {
+      delete local.keeps[card.id];
+      react(card, "unkeep");
+      b.textContent = "Keep";
+      b.classList.remove("on");
+      toast("Taken out of Kept.");
+    } else {
+      local.keeps[card.id] = { at: Date.now(), step: 0, due: keepNext(0, Date.now()) };
+      react(card, "keep");
+      b.textContent = "Kept";
+      b.classList.add("on");
+      floatUp(b, "Kept");
+      toast("Kept. It'll come back tomorrow, then less and less.");
+    }
+    save();
+  });
+  return b;
+}
+
+// ---------------------------------------------------------------- 2026-12-16: French stories
+// "like a classic duolingo story": speech bubbles, tap (or hover) any word
+// for its meaning, save the good ones.
+let wordPop = null;
+function closeWordPop() { if (wordPop) { wordPop.remove(); wordPop = null; } }
+document.addEventListener("click", (e) => { if (wordPop && !e.target.closest(".word, .word-pop")) closeWordPop(); });
+
+function showWord(span, word, meaning, card, line) {
+  closeWordPop();
+  const pop = el("div", "word-pop");
+  pop.append(el("strong", "", word), el("span", "", meaning || "No meaning saved for this one."));
+  if (meaning) {
+    const key = word.toLowerCase().replace(/\u2019/g, "'");
+    const has = Boolean(local.vocab[key]);
+    const save1 = button(has ? "Saved" : "Save word", "Adds it to My French words in your Library", has ? "on" : "primary");
+    save1.addEventListener("click", (e) => {
+      e.stopPropagation();
+      saveWord(key, meaning, card, line);
+      save1.textContent = "Saved";
+      save1.className = "on";
+    });
+    pop.append(save1);
+  }
+  document.body.append(pop);
+  const r = span.getBoundingClientRect();
+  const w = Math.min(260, window.innerWidth - 20);
+  pop.style.width = w + "px";
+  pop.style.left = Math.max(10, Math.min(window.innerWidth - w - 10, r.left + r.width / 2 - w / 2)) + "px";
+  pop.style.top = (r.bottom + 8 + pop.offsetHeight > window.innerHeight ? r.top - pop.offsetHeight - 8 : r.bottom + 8) + "px";
+  wordPop = pop;
+}
+
+function saveWord(fr, en, card, line) {
+  if (local.vocab[fr]) return;
+  local.vocab[fr] = { en, card: card ? card.id : "", line: line || "", at: isoNow(new Date()) };
+  save();
+  sendEdit({ do: "vocab", fr, en, card: card ? card.id : "", line: line || "" }).then((ok) => {
+    if (!ok) { local.vocabQueue = [...(local.vocabQueue || []), fr]; save(); }
+  });
+  toast("Saved to My French words.");
+}
+
+function frLine(text, card, glossary) {
+  const p = el("p", "fr");
+  frPieces(text).forEach((piece) => {
+    if (!piece.word) { p.append(document.createTextNode(piece.text)); return; }
+    const meaning = glossFor(piece.text, glossary);
+    const w = el("span", "word" + (meaning ? "" : " plain"), piece.text);
+    if (meaning) {
+      w.tabIndex = 0;
+      w.title = meaning;
+      w.addEventListener("click", (e) => { e.stopPropagation(); showWord(w, piece.text, meaning, card, text); });
+      w.addEventListener("keydown", (e) => { if (e.key === "Enter") showWord(w, piece.text, meaning, card, text); });
+    }
+    p.append(w);
+  });
+  return p;
+}
+
+function storyNode(card, box) {
+  box.append(el("h2", "headline", card.title || "Une histoire"));
+  if (card.title_en) box.append(el("p", "source", card.title_en + (card.unit ? ". " + card.unit : "")));
+  box.append(el("p", "hint left", "Tap any word for what it means. Tap EN to see a line in English."));
+  const cast = {};
+  (card.lines || []).forEach((ln) => {
+    const who = ln.who || "";
+    if (who && !(who in cast)) cast[who] = Object.keys(cast).length % 3;
+    const row = el("div", "bubble-row" + (who ? " c" + cast[who] : " narrate"));
+    if (who) row.append(el("span", "face", who.slice(0, 1).toUpperCase()));
+    const bubble = el("div", "bubble");
+    if (who) bubble.append(el("span", "speaker", who));
+    bubble.append(frLine(ln.fr, card, card.glossary));
+    const en = el("p", "en", ln.en || "");
+    en.hidden = true;
+    const eye = button("EN", "Show this line in English", "ghost eye");
+    eye.addEventListener("click", () => { en.hidden = !en.hidden; eye.classList.toggle("on", !en.hidden); });
+    bubble.append(en);
+    row.append(bubble, eye);
+    box.append(row);
+  });
+  if ((card.phrases || []).length) {
+    const part = el("div", "learn-part");
+    part.append(el("h3", "", "Steal these for speaking and writing"));
+    card.phrases.forEach((ph) => {
+      const r = el("div", "phrase");
+      r.append(el("strong", "", ph.fr), el("span", "", " " + ph.en + (ph.why ? ". " + ph.why : "")));
+      const key = String(ph.fr || "").toLowerCase();
+      const sv = button(local.vocab[key] ? "Saved" : "Save", "Adds it to My French words", local.vocab[key] ? "on" : "ghost");
+      sv.addEventListener("click", () => { saveWord(key, ph.en, card, ph.fr); sv.textContent = "Saved"; sv.className = "on"; });
+      r.append(sv);
+      part.append(r);
+    });
+    box.append(part);
+  }
+  if (card.question) {
+    const part = el("div", "learn-part");
+    part.append(el("h3", "", "Quick check"), el("p", "", card.question));
+    const ans = el("p", "answer", card.answer || "");
+    ans.hidden = !local.revealed[card.id];
+    const show = button(ans.hidden ? "Show answer" : "Hide answer", "Have a go first", "ghost");
+    show.addEventListener("click", () => {
+      local.revealed[card.id] = !local.revealed[card.id];
+      ans.hidden = !local.revealed[card.id];
+      show.textContent = ans.hidden ? "Show answer" : "Hide answer";
+      save();
+    });
+    part.append(show, ans);
+    box.append(part);
+  }
+  const react1 = el("div", "row react");
+  const was = local.reacted[card.id];
+  const isNew = button("Learnt something", "New words for you. Counts towards your new-to-me total.", was === "new" ? "on" : "");
+  const knew = button("Too easy", "Knew all of it", was === "knew" ? "on" : "");
+  isNew.addEventListener("click", () => setReaction(card, "new", isNew, knew));
+  knew.addEventListener("click", () => setReaction(card, "knew", knew, isNew));
+  react1.append(isNew, knew, keepButton(card));
+  box.append(react1);
   return box;
 }
 
@@ -408,10 +658,37 @@ function slot(child) {
 
 function endNode() {
   const box = el("article", "card end");
-  box.append(el("h2", "headline", "You're all caught up"));
-  box.append(el("p", "hook", endWords(state, Date.now())));
+  box.append(el("h2", "headline", local.rerun ? "That's every saved card, round again" : "You're all caught up"));
+  box.append(el("p", "hook", online() ? endWords(state, Date.now())
+    : "You're offline, so new ones can't come in yet. Everything you've seen is still saved here."));
+  const row = el("div", "row");
+  if (local.done.length) {
+    const again = button(local.rerun ? "Start the round again" : "Re-scroll saved cards",
+                         "Goes back through cards you've seen, oldest first, without the ones you knew", "primary");
+    again.addEventListener("click", () => {
+      local.rerun = true;
+      if (!rerunQueue(batchesList(), local.done, local.reacted, local.rerunDone).length) local.rerunDone = [];
+      save();
+      redrawFeed();
+    });
+    row.append(again);
+  }
+  const more = button("Make " + MORE_DEFAULT + " more", "Asks your laptop for new cards. If you're offline it asks as soon as you're back online.");
+  more.addEventListener("click", () => makeMore(MORE_DEFAULT));
+  row.append(more);
+  const lib = button("Library", "Everything you've seen, by subject", "ghost");
+  lib.addEventListener("click", () => openLibrary());
+  row.append(lib);
+  box.append(row);
   box.dataset.end = "1";
   return box;
+}
+
+function redrawFeed() {
+  page = [];
+  $("feed").replaceChildren();
+  draw();
+  $("feed").scrollTo({ top: 0 });
 }
 
 function surpriseNode(why) {
@@ -429,7 +706,7 @@ function surpriseNode(why) {
   const note = el("p", "hint", "");
   go.addEventListener("click", async () => {
     const trail = (s.trail || []).map((id) => {
-      const card = queueFrom(batchesList(), []).find((c) => c.id === id) || {};
+      const card = cardsById().get(id) || {};
       return { id, headline: card.title || card.headline || "", link: card.link || "",
                how: local.reacted[id] || "" };
     });
@@ -460,7 +737,17 @@ function ensureObserver() {
   return observer;
 }
 
-function cardById(id) { return queueFrom(batchesList(), []).find((c) => c.id === id); }
+function cardById(id) { return cardsById().get(id); }
+
+// What the feed offers next: kept cards that are due, then new cards (or,
+// re-scrolling, the ones she's seen before).
+function nextCards() {
+  const due = keepsDue(local.keeps, Date.now()).map(cardById).filter(Boolean);
+  const main = local.rerun
+    ? rerunQueue(batchesList(), local.done, local.reacted, local.rerunDone)
+    : mixQueue(queueFrom(batchesList(), local.done));
+  return [...due, ...main];
+}
 
 // The page: the cards she's allowed this session, then one last slot (the
 // end card, or "what surprised you?" once the cap's reached).
@@ -498,7 +785,7 @@ function draw() {
   const trailer = feed.querySelector(".slot.trailer");
   if (trailer) trailer.remove();
   if (room > 0) {
-    queueFrom(batchesList(), local.done).forEach((card) => {
+    nextCards().forEach((card) => {
       if (room <= 0 || page.includes(card.id)) return;
       const sl = slot(cardNode(card));
       feed.append(sl);
@@ -535,10 +822,26 @@ function seen(entries) {
     if (entry.target.dataset.end) {
       // really out of cards (every batch the laptop listed is here): ask
       const loaded = (state.batches || []).every((b) => local.batches[b]);
-      if (loaded && !queueFrom(batchesList(), local.done).length) askForMore(true);
+      if (loaded && !queueFrom(batchesList(), local.done).length && !local.rerun) askForMore(true);
       return;
     }
-    if (!id || local.done.includes(id)) return;
+    if (!id) return;
+    const kept = local.keeps[id];
+    if (kept && kept.due <= Date.now()) {          // a kept card came back: next time is further off
+      kept.step = (kept.step || 0) + 1;
+      kept.due = keepNext(kept.step, Date.now());
+      save();
+    }
+    if (local.done.includes(id)) {
+      if (local.rerun && !local.rerunDone.includes(id)) {
+        local.rerunDone.push(id);
+        const s2 = sessionNow();
+        s2.cards += 1;
+        s2.lastAt = Date.now();
+        save();
+      }
+      return;
+    }
     const s = sessionNow();
     if (!visibleSince) visibleSince = Date.now();
     s.cards += 1;
@@ -547,7 +850,7 @@ function seen(entries) {
     local.done.push(id);
     save();
     const left = queueFrom(batchesList(), local.done).length;
-    if (needMore(left, state.newest, local.askedFor)) askForMore(false);
+    if (needMore(left, state.newest, local.askedFor) || wantStock(left, state.newest, local.askedFor, local.askedAt, Date.now())) askForMore(false);
     if (sessionOver(s, settings(), Date.now(), cap())) setTimeout(draw, 400);
   });
 }
@@ -556,12 +859,145 @@ setInterval(() => { if (cloud && sessionOver(local.session, settings(), Date.now
 async function askForMore(fromEnd) {
   if (!cloud || !state.laptop_at) return;          // nothing heard from the laptop yet
   const newest = state.newest || "none";
-  if (local.askedFor === newest) return;
+  const left = queueFrom(batchesList(), local.done).length;
+  if (!wantStock(left, newest, local.askedFor, local.askedAt, Date.now())) return;
   local.askedFor = newest;
+  local.askedAt = Date.now();
   save();
   await flushReactions(true);
-  if (!(await sendEdit({ do: "more" }))) { local.askedFor = ""; save(); }
+  if (!(await sendEdit({ do: "more", count: MORE_DEFAULT, have: left }))) { local.askedFor = ""; save(); }
   else if (fromEnd) toast("Asked your laptop for more.");
+}
+
+// "i can force-create and itll create x amount of new ones": straight to
+// the laptop, or held until this device is back online.
+async function makeMore(n) {
+  const count = moreCount(n);
+  if (cloud && online() && await sendEdit({ do: "more", count, force: true, have: queueFrom(batchesList(), local.done).length })) {
+    local.askedAt = Date.now();
+    save();
+    toast("Asked for " + count + " more. They land here and stay saved for offline.");
+  } else {
+    local.moreQueued = Math.min(150, (Number(local.moreQueued) || 0) + count);
+    save();
+    toast("You're offline. I'll ask for " + local.moreQueued + " as soon as you're back online.");
+  }
+  drawStock();
+}
+async function sendQueued() {
+  if (!cloud || !online()) return;
+  if (local.moreQueued > 0 && await sendEdit({ do: "more", count: moreCount(local.moreQueued), force: true })) {
+    toast("Back online. Asked your laptop for " + local.moreQueued + " more.");
+    local.moreQueued = 0;
+    save();
+  }
+  const words = [...(local.vocabQueue || [])];
+  local.vocabQueue = [];
+  for (const fr of words) {
+    const v = local.vocab[fr];
+    if (v && !(await sendEdit({ do: "vocab", fr, en: v.en, card: v.card, line: v.line }))) local.vocabQueue.push(fr);
+  }
+  save();
+}
+window.addEventListener("online", () => { sendQueued(); flushReactions(true); toast("Back online."); drawStock(); });
+window.addEventListener("offline", () => { toast("Offline. Your saved cards still work."); drawStock(); });
+
+function drawStock() {
+  const node = $("stock");
+  if (!node) return;
+  $("new-cards").hidden = !local.rerun;
+  const all = queueFrom(batchesList(), []).length;
+  const unseen = queueFrom(batchesList(), local.done).length;
+  node.textContent = stockWords(unseen, all, state, online()) +
+    (local.moreQueued ? " " + local.moreQueued + " asked for, sent when you're online." : "");
+}
+
+// ---------------------------------------------------------------- 2026-12-16: packs
+// Cards written for her and saved with the website (packs/), so they work
+// the first time she opens it, even offline once they've loaded.
+async function loadPacks() {
+  if (!online()) return;
+  try {
+    const res = await fetch("packs/index.json", { cache: "no-cache" });
+    if (!res.ok) return;
+    const list = await res.json();
+    for (const p of list.packs || []) {
+      if (!p || !p.id || !p.file || local.batches[p.id]) continue;
+      const got = await fetch("packs/" + p.file);
+      if (!got.ok) continue;
+      const data = await got.json();
+      batchIn({ id: p.id, cards: data.cards || [] });
+    }
+    save();
+    draw();
+    drawStock();
+  } catch (e) { /* offline or not there yet: nothing lost */ }
+}
+
+// ---------------------------------------------------------------- 2026-12-16: the Library
+// "storage by subject automatically, itll just show the history"
+function openLibrary(shelfName) {
+  closeWordPop();
+  $("menu").hidden = true;
+  const lib = $("library");
+  const body = $("library-body");
+  body.replaceChildren();
+  lib.hidden = false;
+  $("library-title").textContent = shelfName || "Library";
+  $("library-back").hidden = !shelfName;
+  if (!shelfName) {
+    const list = el("div", "shelves");
+    const kept = Object.keys(local.keeps).map(cardById).filter(Boolean);
+    const words = Object.keys(local.vocab);
+    const add = (name, count, sub, go) => {
+      const b = button("", "Open " + name, "shelf");
+      b.append(el("strong", "", name), el("span", "muted small", count + (sub ? " " + sub : "")));
+      b.addEventListener("click", go);
+      list.append(b);
+    };
+    add("Kept", kept.length, kept.length === 1 ? "card" : "cards", () => openLibrary("Kept"));
+    add("My French words", words.length, words.length === 1 ? "word" : "words", () => openLibrary("My French words"));
+    shelvesFrom(batchesList(), local.done).forEach((sh) => {
+      add(sh.name, sh.seen.length, "seen" + (sh.later ? ", " + sh.later + " to come" : ""), () => openLibrary(sh.name));
+    });
+    body.append(list);
+    return;
+  }
+  if (shelfName === "My French words") {
+    const words = Object.entries(local.vocab).sort((a, b) => String(b[1].at).localeCompare(String(a[1].at)));
+    if (!words.length) body.append(el("p", "muted", "Tap a word in a French story and save it. It shows up here."));
+    words.forEach(([fr, v]) => {
+      const r = el("div", "vocab-row");
+      r.append(el("strong", "", fr), el("span", "", v.en));
+      if (v.line && v.line.toLowerCase() !== fr) r.append(el("em", "muted small", v.line));
+      const out = button("Remove", "Take it out of My French words", "ghost");
+      out.addEventListener("click", () => {
+        delete local.vocab[fr];
+        save();
+        sendEdit({ do: "vocab", fr, remove: true });
+        r.remove();
+      });
+      r.append(out);
+      body.append(r);
+    });
+    return;
+  }
+  const cards = shelfName === "Kept"
+    ? Object.entries(local.keeps).sort((a, b) => b[1].at - a[1].at).map(([id]) => cardById(id)).filter(Boolean)
+    : (shelvesFrom(batchesList(), local.done).find((s) => s.name === shelfName) || { seen: [] }).seen;
+  if (!cards.length) body.append(el("p", "muted", shelfName === "Kept" ? "Tap Keep on a card you want back later." : "Nothing here yet."));
+  cards.forEach((c) => {
+    const item = button("", "Open this card", "lib-item");
+    item.append(el("span", "tag kind", (c.kind === "learn" ? "Learn" : c.kind === "story" ? "Story" : c.kind === "question" ? "Question" : "Card")),
+                el("strong", "", c.title || c.headline || c.question || ""));
+    item.addEventListener("click", () => {
+      body.replaceChildren(cardNode(c));
+      $("library-back").hidden = false;
+      $("library-back").onclick = () => openLibrary(shelfName);
+    });
+    body.append(item);
+  });
+  $("library-back").onclick = () => openLibrary();
 }
 
 function drawCounter() {
@@ -575,9 +1011,10 @@ async function getBatch(id) {
     const snap = await getDoc(doc(cloud.db, cloud.base + "scroll/b_" + id));
     if (snap.exists()) {
       const data = snap.data();
-      local.batches[id] = { id, cards: data.cards || [] };
+      batchIn({ id, cards: data.cards || [] });
       save();
       draw();
+      drawStock();
     }
   } catch (e) { /* offline: the saved copy carries on */ }
 }
@@ -591,13 +1028,30 @@ function attach(db, base) {
     fillSettings();
     (state.batches || []).forEach(getBatch);
     draw();
+    drawStock();
   }, () => toast("Can't reach the cloud. Showing what's saved here.")));
+  // 2026-12-16: Kept cards and saved French words, the same on every device
+  stops.push(onSnapshot(doc(db, base + "scroll/library"), (snap) => {
+    if (!snap.exists()) return;
+    const data = snap.data();
+    (data.vocab || []).forEach((v) => { if (v && v.fr && !local.vocab[v.fr]) local.vocab[v.fr] = { en: v.en, card: v.card, line: v.line, at: v.at }; });
+    (data.keeps || []).forEach((k) => {
+      if (k && k.card && !local.keeps[k.card]) {
+        const at = Date.parse(k.at) || Date.now();
+        local.keeps[k.card] = { at, step: 0, due: keepNext(0, at) };
+      }
+    });
+    Object.entries(data.tried || {}).forEach(([id, list]) => {
+      if (!local.tried[id] || local.tried[id].length < list.length) local.tried[id] = list;
+    });
+    save();
+  }, () => {}));
   stops.push(onSnapshot(doc(db, base + "scroll/replies"), (snap) => {
     threads = snap.exists() ? (snap.data().threads || {}) : {};
     local.sent = local.sent.filter((m) => !(threads[m.card] || []).some((r) => r.who === "anaya" && r.text === m.text));
     save();
     drawnIds.forEach((id) => {
-      const card = queueFrom(batchesList(), []).find((c) => c.id === id);
+      const card = cardById(id);
       if (card) redrawCard(card);
     });
   }, () => {}));
@@ -626,7 +1080,16 @@ function start() {
       .catch(() => { $("signin-error").textContent = "That email or password isn't right."; });
   });
   $("signout").addEventListener("click", () => signOut(auth));
-  $("menu-button").addEventListener("click", () => { $("menu").hidden = !$("menu").hidden; });
+  $("menu-button").addEventListener("click", () => { $("menu").hidden = !$("menu").hidden; drawStock(); });
+  $("make-more").addEventListener("click", () => { makeMore($("more-count").value); $("menu").hidden = true; });
+  $("open-library").addEventListener("click", () => openLibrary());
+  $("library-close").addEventListener("click", () => { $("library").hidden = true; });
+  $("new-cards").addEventListener("click", () => {
+    local.rerun = false;
+    save();
+    $("menu").hidden = true;
+    redrawFeed();
+  });
   $("save-settings").addEventListener("click", async () => {
     const cards = Math.max(5, Math.min(200, Number($("cap-cards").value) || 30));
     const minutes = Math.max(5, Math.min(240, Number($("cap-minutes").value) || 20));
@@ -656,6 +1119,7 @@ function start() {
   });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   draw();                                   // the saved batch, straight away
+  loadStash().then(() => { draw(); drawStock(); loadPacks(); });   // 2026-12-16: then everything saved
   onAuthStateChanged(auth, (user) => {
     stops.forEach((s) => s());
     stops = [];
@@ -669,6 +1133,7 @@ function start() {
     stops = attach(db, base);
     beat();
     flushReactions(true);
+    sendQueued();
     $("feed").focus();
   });
 }
@@ -685,7 +1150,7 @@ if (String(firebaseConfig.apiKey).includes("PASTE")) {
 setInterval(() => {
   document.querySelectorAll(".tag.test").forEach((t) => {
     const card = t.closest(".card");
-    const data = card && queueFrom(batchesList(), []).find((c) => c.id === card.dataset.id);
+    const data = card && cardById(card.dataset.id);
     if (data) t.textContent = testWords(data.test_date, new Date()) || t.textContent;
   });
 }, 600000);
