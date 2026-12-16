@@ -21,7 +21,8 @@ import { isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, ne
          counterWords, endWords, CAT_NAMES, REACT_FLUSH_AT, testWords, ytId, durWords, embedUrl, safeThumb,
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
          shelvesFrom, stockWords, MORE_DEFAULT,
-         SESSION_MINS, sessionMins, sessionPlan, sessionSubjects, timeLeftWords, planWords } from "./scroll-logic.js";
+         SESSION_MINS, sessionMins, sessionPlan, sessionSubjects, timeLeftWords, planWords,
+         onlySubject, feedSubjects } from "./scroll-logic.js";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -48,7 +49,10 @@ export const local = Object.assign({ done: [], reacted: {}, liked: {}, pending: 
                               keeps: {}, vocab: {}, tried: {}, rerun: false, rerunDone: [], askedAt: 0,
                               moreQueued: 0,
                               learn: null,     // 2026-12-16: a Learn session, while one runs
-                              learnLast: { mins: 10, subject: "" } }, load());
+                              learnLast: { mins: 10, subject: "" },
+                              feedSubject: "",     // 2026-12-16: scroll one subject only
+                              seed: "" }, load());
+if (!local.seed) local.seed = Math.random().toString(36).slice(2, 10);   // this phone's shuffle
 function save() {
   try {
     local.done = local.done.slice(-3000);
@@ -198,6 +202,7 @@ function cardsById() {
 function batchIn(batch) {
   local.batches[batch.id] = batch;
   cardIndex = null;
+  if (!$("home").hidden) setTimeout(drawHome, 0);   // home page counts stay right
   stashPut(batch);
 }
 
@@ -251,14 +256,14 @@ function cardNode(card) {
                       was === "knew" ? "on" : "");
   isNew.addEventListener("click", () => setReaction(card, "new", isNew, knew));
   knew.addEventListener("click", () => setReaction(card, "knew", knew, isNew));
-  react.append(isNew, knew, keepButton(card));
+  react.append(isNew, knew);            // 2026-12-16: Save sits on the side rail now
   box.append(react);
   if (card.spec_text) {
     const spec = el("p", "spec", (card.code ? card.code + ": " : "") + card.spec_text);
     spec.title = "The spec point this card is about";
     box.append(spec);
   }
-  box.append(commentsNode(card));
+  // 2026-12-16: comments open from the side rail, like YouTube
   return box;
 }
 
@@ -442,7 +447,7 @@ function storyNode(card, box) {
   const knew = button("Too easy", "Knew all of it", was === "knew" ? "on" : "");
   isNew.addEventListener("click", () => setReaction(card, "new", isNew, knew));
   knew.addEventListener("click", () => setReaction(card, "knew", knew, isNew));
-  react1.append(isNew, knew, keepButton(card));
+  react1.append(isNew, knew);
   box.append(react1);
   return box;
 }
@@ -651,6 +656,7 @@ function toolsRow(card, c, extra) {
 }
 
 function redrawCard(card) {
+  if (sheetCard && sheetCard.id === card.id && !$("comments-sheet").hidden) openComments(card);
   const old = document.querySelector('.card[data-id="' + CSS.escape(card.id) + '"]');
   if (!old) return;
   const fresh = cardNode(card);
@@ -662,12 +668,158 @@ function redrawCard(card) {
 function slot(child) {
   const s = el("section", "slot");
   s.append(child);
+  const card = child.dataset && child.dataset.id ? cardById(child.dataset.id) : null;
+  if (card) { s.append(railNode(card)); child.classList.add("has-rail"); }
   return s;
+}
+
+// ---------------------------------------------------------------- 2026-12-16: the side rail
+// "emulate the actual comments and likes thing of youtube, on the right hand
+// side, including save and a star for rating"
+function railButton(icon, label, title, cls) {
+  const b = el("button", "rail-btn" + (cls ? " " + cls : ""));
+  b.type = "button";
+  b.title = title;
+  b.setAttribute("aria-label", title);
+  const i = el("span", "rail-icon", icon);
+  i.setAttribute("aria-hidden", "true");
+  b.append(i, el("span", "rail-label", label));
+  b.setLabel = (t) => { b.querySelector(".rail-label").textContent = t; };
+  return b;
+}
+
+function commentList(card) {
+  const mine = local.sent.filter((x) => x.card === card.id);
+  const merged = { ...threads };
+  if (mine.length) {
+    merged[card.id] = [...(threads[card.id] || [])];
+    mine.forEach((m) => {
+      if (!merged[card.id].some((r) => r.who === "anaya" && r.text === m.text)) {
+        merged[card.id].push({ id: m.id, parent: m.comment, who: "anaya", text: m.text, at: m.at, queued: true });
+      }
+    });
+  }
+  return commentsFor(card, merged);
+}
+
+function countWords(n) { return n >= 1000 ? (n / 1000).toFixed(1).replace(".0", "") + "K" : String(n); }
+
+function railNode(card) {
+  const rail = el("div", "rail");
+  const likeKey = card.id + "|";
+  const liked = () => Boolean(local.liked[likeKey]);
+  const like = railButton("\u2665", liked() ? "Liked" : "Like", "Like this card", liked() ? "on" : "");
+  like.addEventListener("click", () => {
+    local.liked[likeKey] = !liked();
+    like.classList.toggle("on", liked());
+    like.setLabel(liked() ? "Liked" : "Like");
+    react(card, liked() ? "like" : "unlike");
+    if (liked()) floatUp(like, "\u2665");
+    save();
+  });
+  const n = commentList(card).length;
+  const talk = railButton("\u{1F4AC}", n ? countWords(n) : "Comment", "Comments: Green, Blue and Gray, and yours");
+  talk.addEventListener("click", () => openComments(card));
+  const kept = () => Boolean(local.keeps[card.id]);
+  const keep = railButton("\u{1F516}", kept() ? "Saved" : "Save",
+                          "Save it: it comes back after 1, 3, 7, 21 and 60 days, and it's in your Library", kept() ? "on" : "");
+  keep.addEventListener("click", () => {
+    if (kept()) {
+      delete local.keeps[card.id];
+      react(card, "unkeep");
+      toast("Taken out of Saved.");
+    } else {
+      local.keeps[card.id] = { at: Date.now(), step: 0, due: keepNext(0, Date.now()) };
+      react(card, "keep");
+      floatUp(keep, "Saved");
+      toast("Saved. It'll come back tomorrow, then less and less.");
+    }
+    keep.classList.toggle("on", kept());
+    keep.setLabel(kept() ? "Saved" : "Save");
+    save();
+  });
+  local.rated = local.rated || {};
+  const stars = () => local.rated[card.id] || 0;
+  const rate = railButton("\u2605", stars() ? stars() + "/5" : "Rate", "Rate this card out of 5", stars() ? "on" : "");
+  rate.addEventListener("click", () => openStars(card, rate));
+  const share = railButton("\u2197", "Share", "Share the link");
+  share.addEventListener("click", async () => {
+    const url = card.link || location.href;
+    try {
+      if (navigator.share) await navigator.share({ title: card.title || card.headline || "Wanderwhy", url });
+      else { await navigator.clipboard.writeText(url); toast("Link copied."); }
+    } catch (e) { /* she closed the share sheet */ }
+  });
+  rail.append(like, talk, keep, rate, share);
+  return rail;
+}
+
+let starPop = null;
+function openStars(card, btn) {
+  if (starPop) { starPop.remove(); starPop = null; return; }
+  const pop = el("div", "star-pop");
+  pop.setAttribute("role", "group");
+  pop.setAttribute("aria-label", "Rate out of 5");
+  for (let n = 1; n <= 5; n++) {
+    const b = button("\u2605", n + " out of 5", (local.rated[card.id] || 0) >= n ? "on" : "");
+    b.addEventListener("click", () => {
+      local.rated[card.id] = n;
+      react(card, "rate" + n);
+      save();
+      btn.classList.add("on");
+      btn.setLabel(n + "/5");
+      floatUp(btn, n + "\u2605");
+      pop.remove();
+      starPop = null;
+    });
+    pop.append(b);
+  }
+  btn.parentElement.append(pop);
+  starPop = pop;
+}
+
+let sheetCard = null;
+function openComments(card) {
+  closeWordPop();
+  sheetCard = card;
+  const sheet = $("comments-sheet");
+  const list = $("comments-list");
+  list.replaceChildren();
+  const got = commentsNode(card);
+  if (!got.childNodes.length) list.append(el("p", "muted", "No comments yet. Say something and one of the voices will answer."));
+  else list.append(got);
+  $("comments-title").textContent = "Comments" + (commentList(card).length ? " \u00b7 " + commentList(card).length : "");
+  sheet.hidden = false;
+}
+function closeComments() { $("comments-sheet").hidden = true; sheetCard = null; }
+async function addComment(e) {
+  e.preventDefault();
+  const input = $("comment-input");
+  const text = input.value.trim();
+  if (!text || !sheetCard) return;
+  const card = sheetCard;
+  const item = { id: "me-" + Date.now(), card: card.id, comment: "", text, at: isoNow(new Date()) };
+  if (await sendEdit({ do: "reply", card: card.id, comment: "", text })) {
+    local.sent.push(item);
+    local.sent = local.sent.slice(-60);
+    save();
+    input.value = "";
+    openComments(card);
+    toast("Sent. They answer when your laptop next looks.");
+  } else {
+    toast("Couldn't send that. Are you online?");
+  }
 }
 
 function endNode() {
   const box = el("article", "card end");
-  box.append(el("h2", "headline", local.rerun ? "That's every saved card, round again" : "You're all caught up"));
+  box.append(el("h2", "headline", local.rerun ? "That's every saved card, round again"
+    : local.feedSubject ? "That's all the " + local.feedSubject + " cards saved" : "You're all caught up"));
+  if (local.feedSubject) {
+    const all = button("Scroll everything", "Back to cards from every subject", "primary");
+    all.addEventListener("click", () => { local.feedSubject = ""; save(); drawSubjectPill(); redrawFeed(); });
+    box.append(all);
+  }
   box.append(el("p", "hook", online() ? endWords(state, Date.now())
     : "You're offline, so new ones can't come in yet. Everything you've seen is still saved here."));
   const row = el("div", "row");
@@ -756,8 +908,8 @@ function nextCards() {
   const due = keepsDue(local.keeps, Date.now()).map(cardById).filter(Boolean);
   const main = local.rerun
     ? rerunQueue(batchesList(), local.done, local.reacted, local.rerunDone)
-    : mixQueue(queueFrom(batchesList(), local.done));
-  return [...due, ...main];
+    : mixQueue(queueFrom(batchesList(), local.done), local.seed);
+  return onlySubject([...due, ...main], local.feedSubject);
 }
 
 // The page: the cards she's allowed this session, then one last slot (the
@@ -871,6 +1023,44 @@ function seen(entries) {
 setInterval(() => { if (cloud && sessionOver(local.session, settings(), Date.now(), cap()) === "time") draw(); }, 30000);
 
 
+
+// ---------------------------------------------------------------- 2026-12-16: Scroll home
+// "the menu should have like a scroll homepage before i can start scrolling"
+// and "i should be able to pick scroll on a specific subject".
+let homePick = "";
+function openHome() {
+  closeWordPop();
+  $("menu").hidden = true;
+  $("library").hidden = true;
+  $("learn-pick").hidden = true;
+  homePick = local.feedSubject || "";
+  drawHome();
+  $("home").hidden = false;
+}
+
+function drawHome() {
+  const all = queueFrom(batchesList(), []).length;
+  const unseen = queueFrom(batchesList(), local.done).length;
+  $("home-stock").textContent = stockWords(unseen, all, state, online());
+  const box = $("home-subjects");
+  box.replaceChildren();
+  const subjects = feedSubjects(batchesList(), local.done);
+  if (homePick && !subjects.some((x) => x.name === homePick)) homePick = "";
+  [{ name: "", n: unseen }, ...subjects].forEach((x) => {
+    const b = button((x.name || "Everything") + " · " + x.n, x.name ? "Only " + x.name + " cards" : "Cards from every subject", "chip");
+    b.classList.toggle("on", x.name === homePick);
+    b.addEventListener("click", () => { homePick = x.name; drawHome(); });
+    box.append(b);
+  });
+  $("home-go").textContent = homePick ? "Scroll " + homePick : "Start scrolling";
+}
+
+function drawSubjectPill() {
+  const pill = $("feed-subject");
+  pill.hidden = !local.feedSubject || Boolean(local.learn);
+  pill.textContent = (local.feedSubject || "") + " ✕";
+}
+
 // ---------------------------------------------------------------- 2026-12-16: Learn sessions
 // "pick x amount of mins i have and itll just basically teach me and in
 // between itll find those shorts of harry potter". The plan comes from
@@ -915,7 +1105,7 @@ function drawLearnPick() {
   learnPick.mins = sessionMins($("learn-mins").value || learnPick.mins);
   learnPick.subject = $("learn-subject").value;
   $("learn-chips").querySelectorAll("button").forEach((b) => b.classList.toggle("on", Number(b.dataset.mins) === learnPick.mins));
-  const plan = sessionPlan(batchesList(), { mins: learnPick.mins, subject: learnPick.subject, done: local.done,
+  const plan = sessionPlan(batchesList(), { mins: learnPick.mins, subject: learnPick.subject, done: local.done, seed: local.seed,
                                             keeps: local.keeps, reacted: local.reacted, now: Date.now() });
   $("learn-plan").textContent = planWords(plan, learnPick.mins);
   $("learn-start").disabled = !plan.taught;
@@ -923,7 +1113,7 @@ function drawLearnPick() {
 }
 
 function startLearn(mins, subject) {
-  const plan = sessionPlan(batchesList(), { mins, subject, done: local.done, keeps: local.keeps,
+  const plan = sessionPlan(batchesList(), { mins, subject, done: local.done, keeps: local.keeps, seed: local.seed,
                                             reacted: local.reacted, now: Date.now() });
   if (!plan.taught) { toast("Nothing saved to learn on that yet."); return; }
   const now = Date.now();
@@ -1042,6 +1232,7 @@ function drawLearn() {
 
 function drawLearnBar() {
   const L = local.learn;
+  drawSubjectPill();
   const bar = $("learn-bar");
   bar.hidden = !L;
   if (!L) return;
@@ -1285,6 +1476,22 @@ function start() {
   $("make-more").addEventListener("click", () => { makeMore($("more-count").value); $("menu").hidden = true; });
   $("open-library").addEventListener("click", () => openLibrary());
   $("open-learn").addEventListener("click", () => openLearnPick());
+  $("open-home").addEventListener("click", () => openHome());
+  $("comments-close").addEventListener("click", closeComments);
+  $("comment-form").addEventListener("submit", addComment);
+  $("home-go").addEventListener("click", () => {
+    local.feedSubject = homePick;
+    local.rerun = false;
+    save();
+    $("home").hidden = true;
+    drawSubjectPill();
+    redrawFeed();
+    $("feed").focus();
+  });
+  $("home-learn").addEventListener("click", () => { $("home").hidden = true; openLearnPick(); });
+  $("home-library").addEventListener("click", () => { $("home").hidden = true; openLibrary(); });
+  $("home-more").addEventListener("click", () => makeMore(MORE_DEFAULT));
+  $("feed-subject").addEventListener("click", () => { local.feedSubject = ""; save(); drawSubjectPill(); redrawFeed(); toast("Back to every subject."); });
   $("learn-close").addEventListener("click", () => { $("learn-pick").hidden = true; });
   $("learn-mins").addEventListener("input", () => drawLearnPick());
   $("learn-subject").addEventListener("change", () => drawLearnPick());
@@ -1350,6 +1557,8 @@ function start() {
     flushReactions(true);
     sendQueued();
     $("feed").focus();
+    if (!local.learn) openHome();             // 2026-12-16: start on the home page
+    drawSubjectPill();
   });
 }
 
