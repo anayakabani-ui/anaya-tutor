@@ -449,10 +449,13 @@ export function sessionSubjects(batches) {
 // FUN_EVERY teaching cards. Runs until the minutes are filled.
 // Returns {cards, secs, fun}. A "breather" stands in when no fun is saved.
 export function sessionPlan(batches, opts) {
-  const o = Object.assign({ mins: 10, subject: "", done: [], keeps: {}, reacted: {}, now: Date.now(), seed: "" }, opts || {});
+  const o = Object.assign({ mins: 10, subject: "", done: [], keeps: {}, reacted: {}, now: Date.now(), seed: "",
+                            offline: false, skip: [] }, opts || {});
   const budget = sessionMins(o.mins) * 60;
   const done = new Set(o.done || []);
-  const all = allCards(batches);
+  const skip = new Set(o.skip || []);   // saved for a planned session already
+  // 2026-12-17: offline, only cards that work with no signal (no videos, no article links)
+  const all = allCards(batches).filter((c) => !skip.has(c.id) && (!o.offline || !["fun", "lesson", "wow", "whimsy"].includes(c.kind)));
   const fits = (c) => !o.subject || subjectOf(c) === o.subject;
   const fresh = (kinds) => all.filter((c) => kinds.includes(c.kind) && !done.has(c.id) && fits(c));
   const due = new Set(keepsDue(o.keeps || {}, o.now));
@@ -514,4 +517,36 @@ export function planWords(plan, mins) {
   return "About " + plan.taught + " card" + (plan.taught === 1 ? "" : "s") + " to learn"
     + (plan.fun ? ", " + plan.fun + " fun break" + (plan.fun === 1 ? "" : "s") : "")
     + "." + (short ? " That's everything saved for now, so it may finish early." : "");
+}
+
+
+// ---------------------------------------------------------------- 2026-12-17: planned sessions
+// "learning sessions available offline and I can plan in advance"
+export function plansSorted(plans) {
+  return [...(plans || [])].sort((a, b) => a.at - b.at);
+}
+// "Today 5:00 pm", "Tomorrow 1:00 pm", "Sat 20 Dec, 4:30 pm"
+export function whenWords(ms, nowMs) {
+  const d = new Date(ms), n = new Date(nowMs);
+  const day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((day(d) - day(n)) / 86400000);
+  let h = d.getHours(); const m = d.getMinutes(); const pm = h >= 12; h = h % 12 || 12;
+  const t = h + ":" + String(m).padStart(2, "0") + (pm ? " pm" : " am");
+  if (diff === 0) return "Today " + t;
+  if (diff === 1) return "Tomorrow " + t;
+  if (diff === -1) return "Yesterday " + t;
+  return d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }) + ", " + t;
+}
+// due: from 15 minutes before its time until 6 hours after
+export function planState(plan, nowMs) {
+  if (nowMs < plan.at - 15 * 60000) return "later";
+  if (nowMs <= plan.at + 6 * 3600000) return "now";
+  return "missed";
+}
+// a short summary of a note or highlight for lists
+export function noteLine(n) {
+  const bits = [];
+  if (n.text) bits.push("\u201c" + n.text + "\u201d");
+  if (n.note) bits.push(n.note);
+  return bits.join(": ");
 }
