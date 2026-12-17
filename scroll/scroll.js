@@ -55,7 +55,8 @@ export const local = Object.assign({ done: [], reacted: {}, liked: {}, pending: 
                               readLater: {},   // 2026-12-17: rabbit holes / articles saved for when there's wifi
                               notYet: {},
                               notes: [],       // 2026-12-17: highlights and her own notes
-                              plans: [] }, load());     // 2026-12-17: Learn sessions planned ahead     // 2026-12-17: "haven't covered this yet", id -> when it comes back
+                              plans: [],
+                              mpower: true }, load());   // 2026-12-17: mPower button on/off     // 2026-12-17: Learn sessions planned ahead     // 2026-12-17: "haven't covered this yet", id -> when it comes back
 if (!local.seed) local.seed = Math.random().toString(36).slice(2, 10);   // this phone's shuffle
 function save() {
   try {
@@ -1788,6 +1789,17 @@ function start() {
   $("open-library").addEventListener("click", () => openLibrary());
   $("open-learn").addEventListener("click", () => openLearnPick());
   $("open-home").addEventListener("click", () => openHome());
+  const drawMpower = () => {
+    $("mpower-on").checked = local.mpower !== false;
+    $("to-mpower").hidden = $("home-mpower").hidden = local.mpower === false;
+  };
+  $("mpower-on").addEventListener("change", () => {
+    local.mpower = $("mpower-on").checked;
+    save();
+    drawMpower();
+    toast(local.mpower ? "mPower is on. It's on the home page and in this menu." : "mPower is hidden on this phone.");
+  });
+  drawMpower();
   window.addEventListener("offline", () => { if (!local.learn) { toast("Offline. Showing cards that work without wifi."); redrawFeed(); } });
   window.addEventListener("online", () => { if (!local.learn) redrawFeed(); });
   $("comments-close").addEventListener("click", closeComments);
