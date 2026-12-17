@@ -276,3 +276,12 @@ button.big { padding: 14px 18px; font-size: 1.05rem; }
 .row.also { align-items: center; gap: 6px; margin-top: 10px; }
 .row.also .chip { padding: 4px 12px; font-size: 0.85rem; }
 a.small-open { padding: 6px 14px; font-size: 0.85rem; margin-left: auto; }
+
+/* 2026-12-17: highlights, notes, planned sessions */
+.card, .card p, .card .fr { -webkit-user-select: text; user-select: text; }
+.hl-pop { flex-wrap: wrap; }
+.hl-pop em { font-size: 0.9rem; }
+.hl-pop textarea { font: inherit; width: 100%; border-radius: var(--r-control); padding: 8px; }
+.plan-it input { flex: 1; font: inherit; padding: 8px 10px; border-radius: var(--r-control); }
+.plan-row.ready { outline: 2px solid var(--accent); }
+#home-plans .vocab-row { margin-bottom: 6px; }
