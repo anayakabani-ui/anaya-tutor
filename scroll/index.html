@@ -64,6 +64,7 @@
       <div class="lib-body">
         <h1 class="home-title">What do you feel like?</h1>
         <p id="home-stock" class="muted small"></p>
+        <div id="home-plans"></div>
         <h3>Scroll</h3>
         <div id="home-subjects" class="row chips"></div>
         <button id="home-go" class="primary big" title="Start the feed">Start scrolling</button>
@@ -86,7 +87,13 @@
         <select id="learn-subject" aria-label="Subject"></select>
         <p id="learn-plan" class="muted"></p>
         <p class="muted small">Learn cards, French stories and quick questions, with a Harry Potter short after every three.</p>
-        <button id="learn-start" class="primary" title="Start the timer and the cards">Start</button>
+        <button id="learn-start" class="primary" title="Start the timer and the cards">Start now</button>
+        <h3>Or plan it for later</h3>
+        <div class="row plan-it">
+          <input id="learn-when" type="datetime-local" aria-label="When">
+          <button id="learn-plan-it" title="Saves the session and its cards on this phone, so it works offline">Plan it</button>
+        </div>
+        <div id="learn-plans" class="lib-body"></div>
       </div>
     </section>
     <section id="library" class="library" hidden aria-label="Library">
