@@ -21,7 +21,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=reflex%20arc",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-01"
+   "id": "p20261216-01",
+   "also": [
+    "Physics"
+   ]
   },
   {
    "kind": "learn",
@@ -61,7 +64,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=myelin%20sheath",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-03"
+   "id": "p20261216-03",
+   "also": [
+    "Physics"
+   ]
   },
   {
    "kind": "learn",
@@ -81,7 +87,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Gros%20Michel%20banana",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-04"
+   "id": "p20261216-04",
+   "also": [
+    "Business"
+   ]
   },
   {
    "kind": "learn",
@@ -101,7 +110,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=cell%20cycle%20checkpoint",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-05"
+   "id": "p20261216-05",
+   "also": [
+    "Maths"
+   ]
   },
   {
    "kind": "learn",
@@ -121,7 +133,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=isotope%20abundance",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-06"
+   "id": "p20261216-06",
+   "also": [
+    "Maths"
+   ]
   },
   {
    "kind": "learn",
@@ -141,7 +156,11 @@
    "link": "https://en.wikipedia.org/w/index.php?search=graphene%20Scotch%20tape",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-07"
+   "id": "p20261216-07",
+   "also": [
+    "Physics",
+    "Design Technology"
+   ]
   },
   {
    "kind": "learn",
@@ -161,7 +180,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=allotropes%20of%20carbon",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-08"
+   "id": "p20261216-08",
+   "also": [
+    "Physics"
+   ]
   },
   {
    "kind": "learn",
@@ -201,7 +223,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=drift%20velocity",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-10"
+   "id": "p20261216-10",
+   "also": [
+    "Maths"
+   ]
   },
   {
    "kind": "learn",
@@ -221,7 +246,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=bird%20on%20a%20power%20line%20potential%20difference",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-11"
+   "id": "p20261216-11",
+   "also": [
+    "Biology"
+   ]
   },
   {
    "kind": "learn",
@@ -261,7 +289,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Joule%20heating",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-13"
+   "id": "p20261216-13",
+   "also": [
+    "Design Technology"
+   ]
   },
   {
    "kind": "learn",
@@ -281,7 +312,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=triboelectric%20effect",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-14"
+   "id": "p20261216-14",
+   "also": [
+    "Chemistry"
+   ]
   },
   {
    "kind": "learn",
@@ -301,7 +335,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=scales%20of%20production",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-15"
+   "id": "p20261216-15",
+   "also": [
+    "Business"
+   ]
   },
   {
    "kind": "learn",
@@ -321,7 +358,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=oak%20tannin%20iron%20stain",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-16"
+   "id": "p20261216-16",
+   "also": [
+    "Chemistry"
+   ]
   },
   {
    "kind": "learn",
@@ -341,7 +381,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Dyson%20prototype",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-17"
+   "id": "p20261216-17",
+   "also": [
+    "Business"
+   ]
   },
   {
    "kind": "learn",
@@ -361,7 +404,11 @@
    "link": "https://en.wikipedia.org/w/index.php?search=planned%20obsolescence",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-18"
+   "id": "p20261216-18",
+   "also": [
+    "Business",
+    "Geography"
+   ]
   },
   {
    "kind": "learn",
@@ -381,7 +428,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=third%20angle%20orthographic%20projection",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-19"
+   "id": "p20261216-19",
+   "also": [
+    "Maths"
+   ]
   },
   {
    "kind": "learn",
@@ -401,7 +451,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=cash%20flow%20vs%20profit",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-20"
+   "id": "p20261216-20",
+   "also": [
+    "Maths"
+   ]
   },
   {
    "kind": "learn",
@@ -421,7 +474,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=compound%20interest%20debt",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-21"
+   "id": "p20261216-21",
+   "also": [
+    "Maths"
+   ]
   },
   {
    "kind": "learn",
@@ -441,7 +497,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=New%20Coke",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-22"
+   "id": "p20261216-22",
+   "also": [
+    "Design Technology"
+   ]
   },
   {
    "kind": "learn",
@@ -461,7 +520,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=added%20value",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-23"
+   "id": "p20261216-23",
+   "also": [
+    "Geography"
+   ]
   },
   {
    "kind": "learn",
@@ -501,7 +563,11 @@
    "link": "https://en.wikipedia.org/w/index.php?search=triangle%20rigidity%20truss",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-25"
+   "id": "p20261216-25",
+   "also": [
+    "Design Technology",
+    "Physics"
+   ]
   },
   {
    "kind": "learn",
@@ -521,7 +587,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Thales%27s%20theorem",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-26"
+   "id": "p20261216-26",
+   "also": [
+    "Design Technology"
+   ]
   },
   {
    "kind": "learn",
@@ -541,7 +610,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=tolerance%20engineering",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-27"
+   "id": "p20261216-27",
+   "also": [
+    "Physics"
+   ]
   },
   {
    "kind": "learn",
@@ -561,7 +633,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=mean%20median%20outliers",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-28"
+   "id": "p20261216-28",
+   "also": [
+    "Biology"
+   ]
   },
   {
    "kind": "learn",
@@ -581,7 +656,11 @@
    "link": "https://en.wikipedia.org/w/index.php?search=significant%20figures%20precision",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-29"
+   "id": "p20261216-29",
+   "also": [
+    "Physics",
+    "Chemistry"
+   ]
   },
   {
    "kind": "learn",
@@ -601,7 +680,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=oxbow%20lake%20formation",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-30"
+   "id": "p20261216-30",
+   "also": [
+    "Physics"
+   ]
   },
   {
    "kind": "learn",
@@ -621,7 +703,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=soft%20engineering%20flood%20management",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-31"
+   "id": "p20261216-31",
+   "also": [
+    "Business"
+   ]
   },
   {
    "kind": "learn",
@@ -681,7 +766,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=planning%20fallacy",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-34"
+   "id": "p20261216-34",
+   "also": [
+    "Business"
+   ]
   },
   {
    "kind": "learn",
@@ -701,7 +789,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Abraham%20Wald%20survivorship%20bias",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-35"
+   "id": "p20261216-35",
+   "also": [
+    "Maths"
+   ]
   },
   {
    "kind": "learn",
@@ -781,7 +872,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Avogadro%20constant",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-39"
+   "id": "p20261216-39",
+   "also": [
+    "Maths"
+   ]
   },
   {
    "kind": "learn",
@@ -801,7 +895,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Lavoisier%20conservation%20of%20mass",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-40"
+   "id": "p20261216-40",
+   "also": [
+    "Biology"
+   ]
   },
   {
    "kind": "learn",
@@ -821,7 +918,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=periodic%20trends%20reactivity",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-41"
+   "id": "p20261216-41",
+   "also": [
+    "Physics"
+   ]
   },
   {
    "kind": "learn",
@@ -841,7 +941,11 @@
    "link": "https://en.wikipedia.org/w/index.php?search=square-cube%20law",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-42"
+   "id": "p20261216-42",
+   "also": [
+    "Biology",
+    "Physics"
+   ]
   },
   {
    "kind": "learn",
@@ -861,7 +965,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=break-even%20analysis",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-43"
+   "id": "p20261216-43",
+   "also": [
+    "Maths"
+   ]
   },
   {
    "kind": "learn",
@@ -881,7 +988,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=LED%20efficiency",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-44"
+   "id": "p20261216-44",
+   "also": [
+    "Physics"
+   ]
   },
   {
    "kind": "learn",
@@ -901,7 +1011,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Dieter%20Rams%20ten%20principles",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-45"
+   "id": "p20261216-45",
+   "also": [
+    "Business"
+   ]
   },
   {
    "kind": "learn",
@@ -921,7 +1034,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=longshore%20drift%20groynes",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-46"
+   "id": "p20261216-46",
+   "also": [
+    "Business"
+   ]
   },
   {
    "kind": "story",
