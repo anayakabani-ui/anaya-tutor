@@ -262,3 +262,17 @@ button.big { padding: 14px 18px; font-size: 1.05rem; }
 .sheet-body { overflow-y: auto; flex: 1; max-width: 620px; width: 100%; margin: 0 auto; }
 .sheet-up .reply-box { max-width: 620px; width: 100%; margin: 8px auto 0; }
 .rail-btn.on, .rail-btn.on:hover { background: none; box-shadow: none; color: var(--accent); }
+
+/* 2026-12-17: rail in the middle, solid icons like YouTube Shorts */
+.rail { top: 50%; bottom: auto; transform: translateY(-50%); gap: 14px; }
+.rail-icon { width: 48px; height: 48px; background: var(--card); color: var(--text);
+             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14); }
+.rail-icon svg { width: 26px; height: 26px; fill: currentColor; display: block; }
+.rail-btn.on .rail-icon { background: var(--card); color: var(--accent); }
+.rail-btn.like.on .rail-icon { color: #E53935; }
+.rail-btn.rate.on .rail-icon { color: #F5B301; }
+.rail-label { text-shadow: 0 1px 2px var(--bg); }
+.star-pop { top: 50%; bottom: auto; transform: translateY(-50%); }
+.row.also { align-items: center; gap: 6px; margin-top: 10px; }
+.row.also .chip { padding: 4px 12px; font-size: 0.85rem; }
+a.small-open { padding: 6px 14px; font-size: 0.85rem; margin-left: auto; }
