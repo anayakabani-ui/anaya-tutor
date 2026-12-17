@@ -22,7 +22,7 @@ import { isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, ne
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
          shelvesFrom, shelfOf, stockWords, MORE_DEFAULT,
          SESSION_MINS, sessionMins, sessionPlan, sessionSubjects, timeLeftWords, planWords,
-         onlySubject, feedSubjects } from "./scroll-logic.js";
+         onlySubject, feedSubjects, plansSorted, whenWords, planState, noteLine } from "./scroll-logic.js";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -53,7 +53,9 @@ export const local = Object.assign({ done: [], reacted: {}, liked: {}, pending: 
                               feedSubject: "",     // 2026-12-16: scroll one subject only
                               seed: "",
                               readLater: {},   // 2026-12-17: rabbit holes / articles saved for when there's wifi
-                              notYet: {} }, load());     // 2026-12-17: "haven't covered this yet", id -> when it comes back
+                              notYet: {},
+                              notes: [],       // 2026-12-17: highlights and her own notes
+                              plans: [] }, load());     // 2026-12-17: Learn sessions planned ahead     // 2026-12-17: "haven't covered this yet", id -> when it comes back
 if (!local.seed) local.seed = Math.random().toString(36).slice(2, 10);   // this phone's shuffle
 function save() {
   try {
@@ -742,6 +744,7 @@ const ICONS = {     // 2026-12-17: solid icons, like YouTube Shorts
   save: "M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z",
   rate: "M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z",
   share: "M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z",
+  note: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z",
 };
 function railButton(icon, label, title, cls) {
   const b = el("button", "rail-btn" + (cls ? " " + cls : ""));
@@ -824,7 +827,9 @@ function railNode(card) {
       else { await navigator.clipboard.writeText(url); toast("Link copied."); }
     } catch (e) { /* she closed the share sheet */ }
   });
-  rail.append(like, talk, keep, rate, share);
+  const noteB = railButton("note", (local.notes || []).some((x) => x.card === card.id) ? "Noted" : "Note", "Add a note to this card. Or highlight any text to save it.");
+  noteB.addEventListener("click", () => noteBox(card, "", noteB.getBoundingClientRect()));
+  rail.append(like, talk, keep, rate, noteB, share);
   return rail;
 }
 
@@ -1136,6 +1141,7 @@ function drawHome() {
     box.append(b);
   });
   $("home-go").textContent = homePick ? "Scroll " + homePick : "Start scrolling";
+  drawPlansHome();
 }
 
 function drawSubjectPill() {
@@ -1143,6 +1149,136 @@ function drawSubjectPill() {
   pill.hidden = !local.feedSubject || Boolean(local.learn);
   pill.textContent = (local.feedSubject || "") + " ✕";
 }
+
+
+// ---------------------------------------------------------------- 2026-12-17: planned sessions
+function planSession() {
+  const when = $("learn-when").value ? new Date($("learn-when").value).getTime() : NaN;
+  if (!Number.isFinite(when)) { toast("Pick a day and time first."); return; }
+  const plan = planFor(learnPick.mins, learnPick.subject, plannedIds());
+  if (!plan.taught) { toast("Nothing saved to learn on that yet. Try Make more."); return; }
+  const p = { id: "plan-" + Date.now(), at: when, mins: learnPick.mins, subject: learnPick.subject,
+              ids: plan.cards.filter((c) => c.kind !== "breather").map((c) => c.id), made: Date.now() };
+  local.plans = plansSorted([...(local.plans || []), p]);
+  save();
+  if (plan.secs < learnPick.mins * 60 * 0.8) makeMore(30);     // not enough saved: ask for more now, while there's time
+  toast("Planned for " + whenWords(when, Date.now()) + ". Its cards are saved on this phone, so it works offline.");
+  drawLearnPick();
+  drawPlansHome();
+}
+
+function drawPlans(box) {
+  if (!box) return;
+  box.replaceChildren();
+  const plans = plansSorted(local.plans);
+  if (!plans.length) return;
+  box.append(el("h3", "", "Planned"));
+  plans.forEach((p) => {
+    const st = planState(p, Date.now());
+    const r = el("div", "vocab-row plan-row" + (st === "now" ? " ready" : ""));
+    r.append(el("strong", "", whenWords(p.at, Date.now())),
+             el("span", "", p.mins + " min" + (p.subject ? ", " + p.subject : ", any subject")),
+             el("span", "muted small", st === "now" ? "Ready now" : st === "missed" ? "Missed, start it anyway?" : ""));
+    const go = button("Start", "Start this session now", st === "later" ? "ghost" : "primary");
+    go.addEventListener("click", () => { $("home").hidden = true; $("learn-pick").hidden = true; local.learn = null; startLearn(p.mins, p.subject, p); drawPlansHome(); });
+    const out = button("Remove", "Cancel this plan", "ghost");
+    out.addEventListener("click", () => { local.plans = local.plans.filter((x) => x.id !== p.id); save(); drawPlans(box); drawPlansHome(); });
+    r.append(go, out);
+    box.append(r);
+  });
+}
+function drawPlansHome() { drawPlans($("home-plans")); }
+
+// ---------------------------------------------------------------- 2026-12-17: highlights and notes
+// "add any notes ... highlight and save that"
+let hlPop = null;
+function closeHl() { if (hlPop) { hlPop.remove(); hlPop = null; } }
+
+function cardOf(node) {
+  const box = node && (node.nodeType === 1 ? node : node.parentElement);
+  const c = box && box.closest(".card[data-id]");
+  return c ? cardById(c.dataset.id) : null;
+}
+
+function addNote(card, text, note, extra) {
+  local.notes = [...(local.notes || []), Object.assign({ id: "n" + Date.now(), card: card ? card.id : "",
+    title: card ? (card.title || card.headline || card.question || "") : "", subject: card ? shelfOf(card) : "",
+    text: (text || "").slice(0, 500), note: (note || "").slice(0, 1000), at: isoNow(new Date()) }, extra || {})].slice(-500);
+  save();
+  sendEdit({ do: "note", card: card ? card.id : "", text: (text || "").slice(0, 500), note: (note || "").slice(0, 1000) });
+}
+
+function noteBox(card, text, anchor) {
+  closeHl();
+  const pop = el("div", "word-pop hl-pop");
+  if (text) pop.append(el("em", "", "\u201c" + text + "\u201d"));
+  const area = el("textarea");
+  area.placeholder = text ? "Your note (optional)" : "Write a note on this card...";
+  area.rows = 3;
+  const go = button("Save note", "Saved to Library > My notes", "primary");
+  go.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!text && !area.value.trim()) { toast("Write something first."); return; }
+    addNote(card, text, area.value.trim());
+    closeHl();
+    toast("Saved to My notes.");
+  });
+  pop.append(area, go);
+  placePop(pop, anchor);
+  area.focus();
+}
+
+function placePop(pop, r) {
+  document.body.append(pop);
+  const w = Math.min(280, window.innerWidth - 20);
+  pop.style.width = w + "px";
+  pop.style.left = Math.max(10, Math.min(window.innerWidth - w - 10, r.left + r.width / 2 - w / 2)) + "px";
+  // below the selection, so the phone's own copy menu above it stays usable
+  pop.style.top = Math.min(window.innerHeight - pop.offsetHeight - 10, r.bottom + 12) + "px";
+  hlPop = pop;
+}
+
+function onSelection() {
+  const sel = document.getSelection();
+  if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+  const text = sel.toString().replace(/\s+/g, " ").trim();
+  if (text.length < 2) return;
+  const card = cardOf(sel.anchorNode);
+  if (!card || (hlPop && hlPop.contains(sel.anchorNode))) return;
+  const r = sel.getRangeAt(0).getBoundingClientRect();
+  closeHl();
+  closeWordPop();
+  const pop = el("div", "word-pop hl-pop");
+  const an = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
+  const frEl = an && an.closest(".fr");
+  if (card.kind === "story" && frEl && text.length <= 60) {
+    // a French phrase: straight into My French words, with the line's English
+    const enEl = frEl.parentElement.querySelector(".en");
+    const en = enEl ? enEl.textContent : "";
+    const b = button("Save phrase", "Adds it to My French words", "primary");
+    b.addEventListener("mousedown", (e) => e.preventDefault());
+    b.addEventListener("click", () => {
+      saveWord(text.toLowerCase().replace(/\u2019/g, "'"), en ? "in: " + en : "(a phrase you saved)", card, frEl.textContent);
+      addNote(card, text, "", { fr: true });
+      closeHl();
+    });
+    pop.append(b);
+  } else {
+    const b = button("Save highlight", "Saved to Library > My notes", "primary");
+    b.addEventListener("mousedown", (e) => e.preventDefault());
+    b.addEventListener("click", () => { addNote(card, text, ""); closeHl(); toast("Saved to My notes."); });
+    pop.append(b);
+  }
+  const n = button("+ Note", "Save it with a note of your own");
+  n.addEventListener("mousedown", (e) => e.preventDefault());
+  n.addEventListener("click", () => noteBox(card, text, r));
+  pop.append(n);
+  pop.style.flexDirection = "row";
+  placePop(pop, r);
+}
+let selTimer = 0;
+document.addEventListener("selectionchange", () => { clearTimeout(selTimer); selTimer = setTimeout(onSelection, 450); });
+document.addEventListener("pointerdown", (e) => { if (hlPop && !hlPop.contains(e.target)) setTimeout(() => { const s2 = document.getSelection(); if (!s2 || s2.isCollapsed) closeHl(); }, 50); });
 
 // ---------------------------------------------------------------- 2026-12-16: Learn sessions
 // "pick x amount of mins i have and itll just basically teach me and in
@@ -1189,15 +1325,43 @@ function drawLearnPick() {
   learnPick.subject = $("learn-subject").value;
   $("learn-chips").querySelectorAll("button").forEach((b) => b.classList.toggle("on", Number(b.dataset.mins) === learnPick.mins));
   const plan = sessionPlan(batchesList(), { mins: learnPick.mins, subject: learnPick.subject, done: local.done, seed: local.seed,
+                                            offline: !online(), skip: plannedIds(),
                                             keeps: local.keeps, reacted: local.reacted, now: Date.now() });
   $("learn-plan").textContent = planWords(plan, learnPick.mins);
   $("learn-start").disabled = !plan.taught;
+  $("learn-plan-it").disabled = !plan.taught;
+  if (!online()) $("learn-plan").textContent += " You're offline, so no videos this time, just quick breaks.";
+  drawPlans($("learn-plans"));
   return plan;
 }
 
-function startLearn(mins, subject) {
-  const plan = sessionPlan(batchesList(), { mins, subject, done: local.done, keeps: local.keeps, seed: local.seed,
-                                            reacted: local.reacted, now: Date.now() });
+function planFor(mins, subject, skip) {
+  return sessionPlan(batchesList(), { mins, subject, done: local.done, keeps: local.keeps, seed: local.seed,
+                                      reacted: local.reacted, now: Date.now(), offline: !online(), skip: skip || [] });
+}
+function plannedIds() { return (local.plans || []).flatMap((p) => p.ids || []); }
+
+function startLearn(mins, subject, planned) {
+  let plan = planFor(mins, subject, plannedIds());
+  if (planned) {
+    // the cards picked when she planned it, minus any she's seen since or
+    // that need wifi she hasn't got; topped up with fresh ones
+    const done = new Set(local.done);
+    const kept = (planned.ids || []).map(cardById)
+      .filter((c) => c && !done.has(c.id) && (online() || !needsNet(c)));
+    if (kept.length) {
+      const rest = planFor(mins, subject, [...plannedIds(), ...kept.map((c) => c.id)]);
+      const cards = [];
+      let taught = 0;
+      [...kept, ...rest.cards.filter((c) => c.kind !== "breather" && c.kind !== "fun")].forEach((c) => {
+        if (taught >= Math.max(kept.length, rest.taught)) return;
+        cards.push(c); taught += 1;
+        if (taught % 3 === 0) cards.push({ id: "breather-" + taught, kind: "breather" });
+      });
+      plan = { cards, taught };
+    }
+    local.plans = (local.plans || []).filter((p) => p.id !== planned.id);
+  }
   if (!plan.taught) { toast("Nothing saved to learn on that yet."); return; }
   const now = Date.now();
   local.learnLast = { mins: sessionMins(mins), subject: subject || "" };
@@ -1433,6 +1597,8 @@ function openLibrary(shelfName) {
     };
     add("Kept", kept.length, kept.length === 1 ? "card" : "cards", () => openLibrary("Kept"));
     add("My French words", words.length, words.length === 1 ? "word" : "words", () => openLibrary("My French words"));
+    const nn = (local.notes || []).length;
+    add("My notes", nn, nn === 1 ? "note" : "notes", () => openLibrary("My notes"));
     const rl = Object.keys(local.readLater || {}).length;
     add("Read later", rl, rl === 1 ? "link" : "links", () => openLibrary("Read later"));
     shelvesFrom(batchesList(), local.done).forEach((sh) => {
@@ -1458,6 +1624,27 @@ function openLibrary(shelfName) {
       r.append(out);
       body.append(r);
     });
+    return;
+  }
+  if (shelfName === "My notes") {
+    const items = [...(local.notes || [])].reverse();
+    if (!items.length) body.append(el("p", "muted", "Highlight any text on a card, or tap Note on the side, and it lands here."));
+    items.forEach((n) => {
+      const r = el("div", "vocab-row");
+      r.append(el("span", "tag kind", n.subject || "Note"), el("span", "", noteLine(n)));
+      if (n.title) r.append(el("em", "muted small", n.title));
+      const c = n.card ? cardById(n.card) : null;
+      if (c) {
+        const open = button("Card", "Open the card this came from", "ghost");
+        open.addEventListener("click", () => { body.replaceChildren(cardNode(c)); $("library-back").onclick = () => openLibrary("My notes"); });
+        r.append(open);
+      }
+      const out = button("Remove", "Delete this note", "ghost");
+      out.addEventListener("click", () => { local.notes = local.notes.filter((x) => x.id !== n.id); save(); r.remove(); });
+      r.append(out);
+      body.append(r);
+    });
+    $("library-back").onclick = () => openLibrary();
     return;
   }
   if (shelfName === "Read later") {
@@ -1544,6 +1731,13 @@ function attach(db, base) {
     if (!snap.exists()) return;
     const data = snap.data();
     (data.vocab || []).forEach((v) => { if (v && v.fr && !local.vocab[v.fr]) local.vocab[v.fr] = { en: v.en, card: v.card, line: v.line, at: v.at }; });
+    if (!(local.notes || []).length && (data.notes || []).length) {   // 2026-12-17: a new phone gets her notes back
+      local.notes = data.notes.slice().reverse().map((n, i) => {
+        const c = cardById(n.card);
+        return { id: "n-cloud-" + i, card: n.card, text: n.text, note: n.note, at: n.at,
+                 title: c ? (c.title || c.headline || "") : "", subject: c ? shelfOf(c) : "" };
+      });
+    }
     (data.keeps || []).forEach((k) => {
       if (k && k.card && !local.keeps[k.card]) {
         const at = Date.parse(k.at) || Date.now();
@@ -1614,6 +1808,7 @@ function start() {
   $("learn-close").addEventListener("click", () => { $("learn-pick").hidden = true; });
   $("learn-mins").addEventListener("input", () => drawLearnPick());
   $("learn-subject").addEventListener("change", () => drawLearnPick());
+  $("learn-plan-it").addEventListener("click", planSession);
   $("learn-start").addEventListener("click", () => { const p = drawLearnPick(); if (p.taught) { local.learn = null; startLearn(learnPick.mins, learnPick.subject); } });
   $("learn-end").addEventListener("click", () => {
     if (!local.learn) return;
