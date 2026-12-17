@@ -20,7 +20,7 @@ import { isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, ne
          freshSession, sessionOver, overWords, checkAnswer, commentsFor, foldWords, minutesBetween,
          counterWords, endWords, CAT_NAMES, REACT_FLUSH_AT, testWords, ytId, durWords, embedUrl, safeThumb,
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
-         shelvesFrom, stockWords, MORE_DEFAULT,
+         shelvesFrom, shelfOf, stockWords, MORE_DEFAULT,
          SESSION_MINS, sessionMins, sessionPlan, sessionSubjects, timeLeftWords, planWords,
          onlySubject, feedSubjects } from "./scroll-logic.js";
 
@@ -51,7 +51,9 @@ export const local = Object.assign({ done: [], reacted: {}, liked: {}, pending: 
                               learn: null,     // 2026-12-16: a Learn session, while one runs
                               learnLast: { mins: 10, subject: "" },
                               feedSubject: "",     // 2026-12-16: scroll one subject only
-                              seed: "" }, load());
+                              seed: "",
+                              readLater: {},   // 2026-12-17: rabbit holes / articles saved for when there's wifi
+                              notYet: {} }, load());     // 2026-12-17: "haven't covered this yet", id -> when it comes back
 if (!local.seed) local.seed = Math.random().toString(36).slice(2, 10);   // this phone's shuffle
 function save() {
   try {
@@ -103,7 +105,8 @@ async function stashPut(batch) {
   } catch (e) { /* full: the cards on screen still work */ }
 }
 async function loadStash() {
-  (await stashAll()).forEach((b) => { if (b && b.id && !local.batches[b.id]) local.batches[b.id] = { id: b.id, cards: b.cards || [] }; });
+  (await stashAll()).forEach((b) => { if (b && b.id && !local.batches[b.id]) local.batches[b.id] = { id: b.id, v: b.v || 1, cards: b.cards || [] }; });
+  cardIndex = null;    // 2026-12-17: stale index meant saved pack cards had no side buttons
 }
 function online() { return navigator.onLine !== false; }
 
@@ -246,7 +249,9 @@ function cardNode(card) {
       // the laptop lets a Scroll video through without counting it as YouTube time
       open.addEventListener("click", () => sendEdit({ do: "watch", card: card.id, title: card.title || "" }));
     }
-    box.append(open);
+    const linkRow = el("div", "row");
+    linkRow.append(open, laterButton(card));
+    box.append(linkRow);
   }
   if (card.kind === "fun") return box;      // a fun break: just the video
   const react = el("div", "row react");
@@ -257,6 +262,7 @@ function cardNode(card) {
   isNew.addEventListener("click", () => setReaction(card, "new", isNew, knew));
   knew.addEventListener("click", () => setReaction(card, "knew", knew, isNew));
   react.append(isNew, knew);            // 2026-12-16: Save sits on the side rail now
+  if (card.spec_text || (card.subject && card.kind === "learn")) react.append(notYetButton(card));
   box.append(react);
   if (card.spec_text) {
     const spec = el("p", "spec", (card.code ? card.code + ": " : "") + card.spec_text);
@@ -302,6 +308,59 @@ function learnBits(card, box) {
     const k = el("p", "spec", "Key idea: " + card.keyword);
     box.append(k);
   }
+  alsoRow(card, box);
+}
+
+// "link it to biology, see like this linked across subjects"
+function alsoRow(card, box) {
+  const also = (card.also || []).filter((x) => x && x !== card.subject);
+  if (!also.length) return;
+  const row = el("div", "row also");
+  row.append(el("span", "muted small", "Also links to"));
+  also.forEach((sub) => {
+    const b = button(sub, "See " + sub + " in your Library, this card included", "chip");
+    b.addEventListener("click", () => openLibrary(sub));
+    row.append(b);
+  });
+  box.append(row);
+}
+
+// "save the link part so I can go down the rabbit hole later when I have wifi"
+function laterButton(card) {
+  const on = () => Boolean(local.readLater[card.id]);
+  const b = button(on() ? "Saved for later" : "Save for later", "Keeps the link in Library > Read later, for when you've got wifi", on() ? "on" : "ghost");
+  b.addEventListener("click", () => {
+    if (on()) { delete local.readLater[card.id]; toast("Taken out of Read later."); }
+    else {
+      local.readLater[card.id] = { at: Date.now(), title: card.title || card.headline || "", link: card.link,
+                                   subject: card.subject || (card.kind === "story" ? "French" : ""), also: card.also || [],
+                                   what: card.kind === "learn" ? "Rabbit hole: " + (card.rabbit || card.keyword || "") : (card.source || "Article") };
+      react(card, "later");
+      floatUp(b, "Saved");
+      toast(online() ? "Saved to Read later." : "Saved. Open it from Library > Read later when you've got wifi.");
+    }
+    b.textContent = on() ? "Saved for later" : "Save for later";
+    b.className = on() ? "on" : "ghost";
+    save();
+  });
+  return b;
+}
+
+// "I haven't covered this in maths yet. Should be able to say learn it again"
+const NOT_YET_DAYS = 14;
+function notYetButton(card) {
+  const b = button("Not covered yet", "Hides it for now. It comes back in " + NOT_YET_DAYS + " days, and your laptop leaves this topic alone till then.", "ghost");
+  b.addEventListener("click", () => {
+    local.notYet[card.id] = Date.now() + NOT_YET_DAYS * 86400000;
+    if (!local.done.includes(card.id)) local.done.push(card.id);
+    react(card, "notyet");
+    save();
+    toast("Got it. It'll come back in two weeks, once you've had the lesson.");
+    const sl = b.closest(".slot");
+    const feed = $("feed");
+    if (sl && sl.nextElementSibling) feed.scrollTo({ top: sl.nextElementSibling.offsetTop, behavior: "smooth" });
+  });
+  return b;
 }
 function triedWords(list) {
   const ok = list.filter((x) => x === "ok").length, flop = list.length - ok;
@@ -544,6 +603,7 @@ function questionNode(card, box) {
   box.append(form, out);
   if (was) show(was);
   if (card.spec_text) box.append(el("p", "spec", (card.code ? card.code + ": " : "") + card.spec_text));
+  if (card.spec_text || card.subject) { const r = el("div", "row react"); r.append(notYetButton(card)); box.append(r); }
   return box;
 }
 
@@ -676,12 +736,26 @@ function slot(child) {
 // ---------------------------------------------------------------- 2026-12-16: the side rail
 // "emulate the actual comments and likes thing of youtube, on the right hand
 // side, including save and a star for rating"
+const ICONS = {     // 2026-12-17: solid icons, like YouTube Shorts
+  like: "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z",
+  talk: "M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z",
+  save: "M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z",
+  rate: "M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z",
+  share: "M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z",
+};
 function railButton(icon, label, title, cls) {
   const b = el("button", "rail-btn" + (cls ? " " + cls : ""));
   b.type = "button";
   b.title = title;
   b.setAttribute("aria-label", title);
-  const i = el("span", "rail-icon", icon);
+  const i = el("span", "rail-icon");
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  const path = document.createElementNS(NS, "path");
+  path.setAttribute("d", ICONS[icon]);
+  svg.append(path);
+  i.append(svg);
   i.setAttribute("aria-hidden", "true");
   b.append(i, el("span", "rail-label", label));
   b.setLabel = (t) => { b.querySelector(".rail-label").textContent = t; };
@@ -708,7 +782,7 @@ function railNode(card) {
   const rail = el("div", "rail");
   const likeKey = card.id + "|";
   const liked = () => Boolean(local.liked[likeKey]);
-  const like = railButton("\u2665", liked() ? "Liked" : "Like", "Like this card", liked() ? "on" : "");
+  const like = railButton("like", liked() ? "Liked" : "Like", "Like this card", "like" + (liked() ? " on" : ""));
   like.addEventListener("click", () => {
     local.liked[likeKey] = !liked();
     like.classList.toggle("on", liked());
@@ -718,10 +792,10 @@ function railNode(card) {
     save();
   });
   const n = commentList(card).length;
-  const talk = railButton("\u{1F4AC}", n ? countWords(n) : "Comment", "Comments: Green, Blue and Gray, and yours");
+  const talk = railButton("talk", n ? countWords(n) : "Comment", "Comments: Green, Blue and Gray, and yours");
   talk.addEventListener("click", () => openComments(card));
   const kept = () => Boolean(local.keeps[card.id]);
-  const keep = railButton("\u{1F516}", kept() ? "Saved" : "Save",
+  const keep = railButton("save", kept() ? "Saved" : "Save",
                           "Save it: it comes back after 1, 3, 7, 21 and 60 days, and it's in your Library", kept() ? "on" : "");
   keep.addEventListener("click", () => {
     if (kept()) {
@@ -740,9 +814,9 @@ function railNode(card) {
   });
   local.rated = local.rated || {};
   const stars = () => local.rated[card.id] || 0;
-  const rate = railButton("\u2605", stars() ? stars() + "/5" : "Rate", "Rate this card out of 5", stars() ? "on" : "");
+  const rate = railButton("rate", stars() ? stars() + "/5" : "Rate", "Rate this card out of 5", "rate" + (stars() ? " on" : ""));
   rate.addEventListener("click", () => openStars(card, rate));
-  const share = railButton("\u2197", "Share", "Share the link");
+  const share = railButton("share", "Share", "Share the link");
   share.addEventListener("click", async () => {
     const url = card.link || location.href;
     try {
@@ -902,6 +976,12 @@ function ensureObserver() {
 
 function cardById(id) { return cardsById().get(id); }
 
+// 2026-12-17: a card that's really just a link (article or video) is no use
+// with no signal. It waits in the queue until she's back online.
+function needsNet(card) {
+  return ["wow", "lesson", "whimsy", "fun"].includes(card.kind) && card.src_kind !== "wiki";
+}
+
 // What the feed offers next: kept cards that are due, then new cards (or,
 // re-scrolling, the ones she's seen before).
 function nextCards() {
@@ -909,7 +989,9 @@ function nextCards() {
   const main = local.rerun
     ? rerunQueue(batchesList(), local.done, local.reacted, local.rerunDone)
     : mixQueue(queueFrom(batchesList(), local.done), local.seed);
-  return onlySubject([...due, ...main], local.feedSubject);
+  const back = Object.entries(local.notYet || {}).filter(([, t]) => t <= Date.now()).map(([id]) => cardById(id)).filter(Boolean);
+  const all = onlySubject([...due, ...back, ...main], local.feedSubject);
+  return online() ? all : all.filter((c) => !needsNet(c));   // offline: no "read the article" cards
 }
 
 // The page: the cards she's allowed this session, then one last slot (the
@@ -997,6 +1079,7 @@ function seen(entries) {
       kept.due = keepNext(kept.step, Date.now());
       save();
     }
+    if (local.notYet && local.notYet[id] && local.notYet[id] <= Date.now()) { delete local.notYet[id]; save(); }
     if (local.learn) { learnSeen(id); return; }
     if (local.done.includes(id)) {
       if (local.rerun && !local.rerunDone.includes(id)) {
@@ -1314,11 +1397,12 @@ async function loadPacks() {
     if (!res.ok) return;
     const list = await res.json();
     for (const p of list.packs || []) {
-      if (!p || !p.id || !p.file || local.batches[p.id]) continue;
-      const got = await fetch("packs/" + p.file);
+      const have = local.batches[p.id];
+      if (!p || !p.id || !p.file || (have && (have.v || 1) >= (p.v || 1))) continue;   // 2026-12-17: newer pack versions replace old
+      const got = await fetch("packs/" + p.file, { cache: "no-cache" });
       if (!got.ok) continue;
       const data = await got.json();
-      batchIn({ id: p.id, cards: data.cards || [] });
+      batchIn({ id: p.id, v: p.v || 1, cards: data.cards || [] });
     }
     save();
     draw();
@@ -1349,6 +1433,8 @@ function openLibrary(shelfName) {
     };
     add("Kept", kept.length, kept.length === 1 ? "card" : "cards", () => openLibrary("Kept"));
     add("My French words", words.length, words.length === 1 ? "word" : "words", () => openLibrary("My French words"));
+    const rl = Object.keys(local.readLater || {}).length;
+    add("Read later", rl, rl === 1 ? "link" : "links", () => openLibrary("Read later"));
     shelvesFrom(batchesList(), local.done).forEach((sh) => {
       add(sh.name, sh.seen.length, "seen" + (sh.later ? ", " + sh.later + " to come" : ""), () => openLibrary(sh.name));
     });
@@ -1374,10 +1460,41 @@ function openLibrary(shelfName) {
     });
     return;
   }
+  if (shelfName === "Read later") {
+    const items = Object.entries(local.readLater || {}).sort((a, b) => b[1].at - a[1].at);
+    if (!items.length) body.append(el("p", "muted", "Tap Save for later next to a rabbit hole or article. It waits here till you've got wifi."));
+    if (items.length && !online()) body.append(el("p", "muted small", "You're offline. These open once you're back on wifi."));
+    items.forEach(([id, v]) => {
+      const r = el("div", "vocab-row");
+      const tags = [v.subject, ...(v.also || [])].filter(Boolean).join(", ");
+      r.append(el("strong", "", v.title), el("span", "muted small", v.what + (tags ? " \u00b7 " + tags : "")));
+      const go = el("a", "open small-open", "Open");
+      go.href = v.link; go.target = "_blank"; go.rel = "noopener noreferrer";
+      go.addEventListener("click", (e) => { if (!online()) { e.preventDefault(); toast("No wifi yet. It'll be here when you're back."); } });
+      const out = button("Done", "Take it off the list", "ghost");
+      out.addEventListener("click", () => { delete local.readLater[id]; save(); r.remove(); });
+      r.append(go, out);
+      body.append(r);
+    });
+    $("library-back").onclick = () => openLibrary();
+    return;
+  }
+  const linked = shelfName === "Kept" ? [] : queueFrom(batchesList(), []).filter((c) =>
+    (c.also || []).includes(shelfName) && shelfOf(c) !== shelfName);
   const cards = shelfName === "Kept"
     ? Object.entries(local.keeps).sort((a, b) => b[1].at - a[1].at).map(([id]) => cardById(id)).filter(Boolean)
     : (shelvesFrom(batchesList(), local.done).find((s) => s.name === shelfName) || { seen: [] }).seen;
-  if (!cards.length) body.append(el("p", "muted", shelfName === "Kept" ? "Tap Keep on a card you want back later." : "Nothing here yet."));
+  if (!cards.length && !linked.length) body.append(el("p", "muted", shelfName === "Kept" ? "Tap Save on a card you want back later." : "Nothing here yet."));
+  linked.forEach((c) => {
+    const item = button("", "Open this card", "lib-item");
+    item.append(el("span", "tag kind", "From " + shelfOf(c)), el("strong", "", c.title || c.headline || ""));
+    item.addEventListener("click", () => {
+      body.replaceChildren(cardNode(c));
+      $("library-back").hidden = false;
+      $("library-back").onclick = () => openLibrary(shelfName);
+    });
+    body.append(item);
+  });
   cards.forEach((c) => {
     const item = button("", "Open this card", "lib-item");
     item.append(el("span", "tag kind", (c.kind === "learn" ? "Learn" : c.kind === "story" ? "Story" : c.kind === "question" ? "Question" : "Card")),
@@ -1477,6 +1594,8 @@ function start() {
   $("open-library").addEventListener("click", () => openLibrary());
   $("open-learn").addEventListener("click", () => openLearnPick());
   $("open-home").addEventListener("click", () => openHome());
+  window.addEventListener("offline", () => { if (!local.learn) { toast("Offline. Showing cards that work without wifi."); redrawFeed(); } });
+  window.addEventListener("online", () => { if (!local.learn) redrawFeed(); });
   $("comments-close").addEventListener("click", closeComments);
   $("comment-form").addEventListener("submit", addComment);
   $("home-go").addEventListener("click", () => {
