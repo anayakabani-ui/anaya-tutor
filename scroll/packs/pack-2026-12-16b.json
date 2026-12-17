@@ -22,7 +22,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Avogadro%20constant",
    "src_kind": "wiki",
    "source": "Classroom: Moles and concentration",
-   "id": "p20261216b-01"
+   "id": "p20261216b-01",
+   "also": [
+    "Maths"
+   ]
   },
   {
    "kind": "learn",
@@ -43,7 +46,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Conservation%20of%20mass",
    "src_kind": "wiki",
    "source": "Classroom: Conservation of mass",
-   "id": "p20261216b-02"
+   "id": "p20261216b-02",
+   "also": [
+    "Biology"
+   ]
   },
   {
    "kind": "learn",
@@ -64,7 +70,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Fluorine%20history",
    "src_kind": "wiki",
    "source": "Classroom: Group 7 trends",
-   "id": "p20261216b-03"
+   "id": "p20261216b-03",
+   "also": [
+    "Physics"
+   ]
   },
   {
    "kind": "learn",
@@ -85,7 +94,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Work%20%28physics%29",
    "src_kind": "wiki",
    "source": "Classroom: SP8/9 Forces doing work",
-   "id": "p20261216b-04"
+   "id": "p20261216b-04",
+   "also": [
+    "Maths"
+   ]
   },
   {
    "kind": "learn",
@@ -106,7 +118,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Auxin",
    "src_kind": "wiki",
    "source": "Classroom: Growth in plants",
-   "id": "p20261216b-05"
+   "id": "p20261216b-05",
+   "also": [
+    "Chemistry"
+   ]
   },
   {
    "kind": "learn",
@@ -127,7 +142,11 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Square-cube%20law",
    "src_kind": "wiki",
    "source": "Classroom: 28 Similarity and congruence",
-   "id": "p20261216b-06"
+   "id": "p20261216b-06",
+   "also": [
+    "Biology",
+    "Physics"
+   ]
   },
   {
    "kind": "learn",
@@ -148,7 +167,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Inscribed%20angle%20theorem",
    "src_kind": "wiki",
    "source": "Classroom: 27 Circle theorems",
-   "id": "p20261216b-07"
+   "id": "p20261216b-07",
+   "also": [
+    "Design Technology"
+   ]
   },
   {
    "kind": "learn",
@@ -169,7 +191,11 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Histogram",
    "src_kind": "wiki",
    "source": "Classroom: 25 Box plots and histograms",
-   "id": "p20261216b-08"
+   "id": "p20261216b-08",
+   "also": [
+    "Geography",
+    "Business"
+   ]
   },
   {
    "kind": "learn",
@@ -190,7 +216,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Break-even%20%28economics%29",
    "src_kind": "wiki",
    "source": "Classroom: Revenue, costs and break-even",
-   "id": "p20261216b-09"
+   "id": "p20261216b-09",
+   "also": [
+    "Maths"
+   ]
   },
   {
    "kind": "learn",
@@ -211,7 +240,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Perceptual%20map",
    "src_kind": "wiki",
    "source": "Classroom: Market mapping",
-   "id": "p20261216b-10"
+   "id": "p20261216b-10",
+   "also": [
+    "Maths"
+   ]
   },
   {
    "kind": "learn",
@@ -232,7 +264,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Wave-cut%20platform",
    "src_kind": "wiki",
    "source": "Classroom: Unit 2 Coasts: waves",
-   "id": "p20261216b-11"
+   "id": "p20261216b-11",
+   "also": [
+    "Physics"
+   ]
   },
   {
    "kind": "learn",
@@ -253,7 +288,10 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Soldering",
    "src_kind": "wiki",
    "source": "Classroom: Illumination project: soldering",
-   "id": "p20261216b-12"
+   "id": "p20261216b-12",
+   "also": [
+    "Physics"
+   ]
   },
   {
    "kind": "story",
