@@ -1,0 +1,66 @@
+// School at home phone page, plain logic (2026-12-18). No DOM, no Firebase,
+// so it can be tested with node.
+
+export function leftNow(live, atMs, nowMs) {
+  // seconds left in the current phase, counting down from the laptop's push
+  if (!live || live.left === null || live.left === undefined) return null;
+  if (live.paused) return Math.max(0, Math.round(live.left));
+  const gone = Math.max(0, (nowMs - (atMs == null ? nowMs : atMs)) / 1000);
+  return Math.max(0, Math.round(live.left - gone));
+}
+
+export function clockText(secs) {
+  if (secs === null || secs === undefined) return "";
+  secs = Math.max(0, Math.round(secs));
+  const h = Math.floor(secs / 3600), m = Math.floor((secs % 3600) / 60), s = secs % 60;
+  if (h) return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  return m + ":" + String(s).padStart(2, "0");
+}
+
+export function phaseWords(live) {
+  if (!live || !live.phase) return "";
+  if (live.paused) return "Paused" + (live.pause_why ? " (" + live.pause_why + ")" : "");
+  return { change: "Beat the bell! Get to the " + (live.room || "next room"),
+           lesson: "Lesson on", break: "Break", done: "School's done for today" }[live.phase] || "";
+}
+
+export function resultBadge(row) {
+  if (!row) return { text: "", cls: "" };
+  if (row.status === "skipped") return { text: "Skipped", cls: "bad" };
+  const r = row.result || "";
+  if (r === "done") return { text: "Done" + (row.grade ? " · " + row.grade : ""), cls: "good" };
+  if (r === "partly") return { text: "Partly" + (row.grade ? " · " + row.grade : ""), cls: "mid" };
+  if (r === "not done") return { text: "Not done" + (row.grade ? " · " + row.grade : ""), cls: "bad" };
+  if (row.status) return { text: row.status, cls: "mid" };
+  return { text: "", cls: "" };
+}
+
+export function goalLine(row) {
+  // what this lesson's goal box will say at the bell
+  if (!row) return "";
+  if (row.goal) return row.goal;
+  if (row.carry && row.mini) return "First finish: " + row.carry + ". Then: " + row.mini;
+  return row.carry || row.mini || "";
+}
+
+export function staleWords(updated, nowMs) {
+  // "2026-12-18 10:00:00" (laptop local time) -> "3 min ago"
+  if (!updated) return "Your laptop hasn't sent anything yet.";
+  const t = Date.parse(String(updated).replace(" ", "T"));
+  if (isNaN(t)) return "";
+  const mins = Math.round((nowMs - t) / 60000);
+  if (mins < 1) return "Laptop: just now";
+  if (mins < 60) return "Laptop: " + mins + " min ago";
+  const hrs = Math.round(mins / 60);
+  if (hrs < 48) return "Laptop: " + hrs + " h ago (is it on?)";
+  return "Laptop: " + Math.round(hrs / 24) + " days ago (is it on?)";
+}
+
+export function dayTotals(day) {
+  const lessons = (day.slots || []).filter((s) => s.kind === "lesson");
+  return { lessons: lessons.length, done: lessons.filter((s) => s.result === "done").length };
+}
+
+export function subjectsWithoutBig(subjects) {
+  return (subjects || []).filter((s) => !String(s.big || "").trim()).map((s) => s.name);
+}
