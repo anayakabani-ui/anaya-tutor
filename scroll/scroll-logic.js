@@ -93,15 +93,24 @@ export function openWords(card) {
 
 // Every card from the batches she has, newest batch last, minus the ones
 // she's already been through. Batches come as {id, cards}.
+export function titleKey(card) {
+  return String(card.title || card.headline || card.question || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
 export function queueFrom(batches, doneIds) {
   const done = new Set(doneIds || []);
   const seenLinks = new Set();
+  const seenTitles = new Set();
   const out = [];
   [...(batches || [])].sort((a, b) => String(a.id).localeCompare(String(b.id))).forEach((batch) => {
     (batch.cards || []).forEach((card) => {
-      if (!card || !card.id || done.has(card.id)) return;
+      if (!card || !card.id) return;
+      if (done.has(card.id)) { const t0 = titleKey(card); if (t0) seenTitles.add(t0); return; }
       if (card.kind === "fun") return;          // 2026-12-16: fun breaks only show in Learn sessions
       if (card.link && seenLinks.has(card.link)) return;
+      // 2026-12-18: "some things get repeated twice": same title = same card
+      const t = titleKey(card);
+      if (t && seenTitles.has(t)) return;
+      if (t) seenTitles.add(t);
       if (card.link) seenLinks.add(card.link);
       out.push(card);
     });
@@ -224,7 +233,7 @@ export function endWords(state, nowMs) {
 // amount of new ones when im online, storing it locally so i can always
 // scroll useful knowledge)". Plus Learn cards, French stories, the Library.
 
-export const STOCK_WANT = 60;             // fewer unseen than this on the phone: ask for more
+export const STOCK_WANT = 150;            // fewer unseen than this on the phone: ask for more (2026-12-18: was 60, so the laptop can be off for days)
 export const ASK_AGAIN_MIN = 180;         // asked and nothing came: ask again after 3 hours
 export const MORE_MIN = 10, MORE_MAX = 150, MORE_DEFAULT = 30;
 export const STASH_BATCHES = 80;          // batches kept on the phone (about 2,400 cards)
@@ -302,8 +311,22 @@ export function mixQueue(queue, seed) {
 // Which batches the phone keeps: every pack, and the newest laptop ones.
 export function stashTrim(ids, max) {
   const packs = ids.filter((id) => String(id).startsWith("p"));
+  const fixed = packs.filter((id) => !String(id).startsWith("pr"));   // 2026-12-18: robot packs don't crowd out laptop ones
   const rest = ids.filter((id) => !String(id).startsWith("p")).sort();
-  return [...packs, ...rest.slice(-Math.max(1, (max || STASH_BATCHES) - packs.length))];
+  return [...packs, ...rest.slice(-Math.max(1, (max || STASH_BATCHES) - fixed.length))];
+}
+
+// 2026-12-18: where the GitHub robot's cards are. On GitHub Pages
+// (owner.github.io/repo/scroll/) the repo's raw files come first.
+export function robotBases(hostname, pathname) {
+  const out = [];
+  const m = /^([a-z0-9-]+)\.github\.io$/i.exec(String(hostname || ""));
+  const repo = String(pathname || "").split("/").filter(Boolean)[0];
+  if (m && repo && repo !== "scroll") {
+    out.push("https://raw.githubusercontent.com/" + m[1] + "/" + repo + "/main/scroll/robot/out/");
+  }
+  out.push("robot/out/");
+  return out;
 }
 
 // Out of new cards (offline, say): go round the ones she's seen again,
