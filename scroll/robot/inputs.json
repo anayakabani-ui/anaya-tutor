@@ -1,0 +1,475 @@
+{
+ "made": "2026-12-19T02:13:54+04:00",
+ "classroom": {
+  "Chemistry": [
+   [
+    "2026-12-16",
+    "Moles and concentrations of solutions"
+   ],
+   [
+    "2026-12-13",
+    "Conservation of mass"
+   ],
+   [
+    "2026-12-10",
+    "Empirical formula"
+   ],
+   [
+    "2026-12-07",
+    "Group 7 halogens: trends and displacement"
+   ],
+   [
+    "2026-12-04",
+    "Group 1 alkali metals: reactivity trend"
+   ],
+   [
+    "2026-12-01",
+    "Group 0 noble gases"
+   ]
+  ],
+  "Physics": [
+   [
+    "2026-12-16",
+    "SP10 Electricity and circuits"
+   ],
+   [
+    "2026-12-13",
+    "SP11 Static electricity"
+   ],
+   [
+    "2026-12-10",
+    "SP8/9 Forces doing work, energy and power"
+   ]
+  ],
+  "Biology": [
+   [
+    "2026-12-16",
+    "Topic 2 Growth and mitosis"
+   ],
+   [
+    "2026-12-13",
+    "Growth in plants: auxin and tropisms"
+   ]
+  ],
+  "Design Technology": [
+   [
+    "2026-12-16",
+    "Industry and enterprise"
+   ],
+   [
+    "2026-12-13",
+    "Sustainability and the environment"
+   ],
+   [
+    "2026-12-10",
+    "Production techniques and scales of production"
+   ],
+   [
+    "2026-12-07",
+    "Illumination project: LED lamp and soldering"
+   ],
+   [
+    "2026-12-04",
+    "Iconic designers"
+   ]
+  ],
+  "Business": [
+   [
+    "2026-12-16",
+    "1.3 Business aims and objectives"
+   ],
+   [
+    "2026-12-13",
+    "Revenue, costs, profit and break-even"
+   ],
+   [
+    "2026-12-10",
+    "Cash flow forecasts"
+   ],
+   [
+    "2026-12-07",
+    "Sources of finance"
+   ],
+   [
+    "2026-12-04",
+    "Market mapping"
+   ],
+   [
+    "2026-12-01",
+    "Competition"
+   ]
+  ],
+  "Maths": [
+   [
+    "2026-12-16",
+    "28 Similarity and congruence: area and volume scale factors, proofs"
+   ],
+   [
+    "2026-12-13",
+    "27 Circle theorems"
+   ],
+   [
+    "2026-12-10",
+    "26 Algebraic proof"
+   ],
+   [
+    "2026-12-07",
+    "25 Box plots, cumulative frequency and histograms"
+   ],
+   [
+    "2026-12-04",
+    "24 Upper and lower bounds"
+   ]
+  ],
+  "Geography": [
+   [
+    "2026-12-16",
+    "Unit 2 Coasts: waves and erosion"
+   ],
+   [
+    "2026-12-13",
+    "Rivers: processes and landforms"
+   ],
+   [
+    "2026-12-10",
+    "Bangladesh flooding case study"
+   ],
+   [
+    "2026-12-07",
+    "Geography coursework"
+   ]
+  ]
+ },
+ "spec": {
+  "Biology": [
+   "1.1 Explain how the sub-cellular structures of eukaryotic and prokaryotic cells are related to their functions, including: a) animal cells, nucleus, cell membrane, mitochondria and ribosomes b) plant...",
+   "1.2 Describe how specialised cells are adapted to their function, including: a) sperm cells, acrosome, haploid nucleus, mitochondria and tail b) egg cells, nutrients in the cytoplasm, haploid nucleus...",
+   "1.3 Explain how changes in microscope technology, including electron microscopy, have enabled us to see cell structures with more clarity and detail than in the past and increased our understanding...",
+   "1.4 Demonstrate an understanding of number, size and scale, including the use of estimations and explain when they should be used 1.5",
+   "1.6 Core Practical: Investigate biological specimens using microscopes, including magnification calculations and labeled scientific drawings from observations 1.7",
+   "1.7 Explain the mechanism of enzyme action including the active site and enzyme specificity 1.8",
+   "1.8 Explain how enzymes can be denatured due to changes in the shape of the active site 1.9",
+   "1.9 Explain the effects of temperature, substrate concentration and pH on enzyme activity 1.1 0",
+   "1.11 Demonstrate an understanding of rate calculations for enzyme activity 1.1 2",
+   "1.12 Explain the importance of enzymes as biological catalysts in the synthesis of carbohydrates, proteins and lipids and their breakdown into sugars, amino acids and fatty acids and glycerol 1.1 3...",
+   "1.15 Explain how substances are transported into and out of cells, including by diffusion, osmosis and active transport 1.1 6",
+   "1.16 Core Practical: Investigate osmosis in potatoes 1.1 7",
+   "1.17 Calculate percentage gain and loss of mass in osmosis RAG BIOLOGY SPEC CHECKSHEET (Triple Science): Topic 6, Plant structures and their functions NEXT STEPS RAG",
+   "6.1 Describe photosynthetic organisms as the main producers of food and therefore biomass",
+   "6.2 Describe photosynthesis in plants and algae as an endothermic reaction that uses light energy to react carbon dioxide and water to produce glucose and oxygen",
+   "6.3 Explain the effect of temperature, light intensity and carbon dioxide concentration as limiting factors on the rate of photosynthesis",
+   "6.4 Explain the interactions of temperature, light intensity and carbon dioxide concentration in limiting the rate of photosynthesis",
+   "6.5 Core Practical: Investigate the effect of light intensity on the rate of photosynthesis",
+   "6.6 Explain how the rate of photosynthesis is directly proportional to light intensity and inversely proportional to the distance from a light source, including the use of the inverse square law...",
+   "6.7 Explain how the structure of the root hair cells is adapted to absorb water and mineral ions",
+   "6.8 Explain how the structures of the xylem and phloem are adapted to their function in the plant, including: a) lignified dead cells in xylem transporting water and minerals through the plant b)...",
+   "6.9 Describe how water and mineral ions are transported through the plant by transpiration, including the structure and function of the stomata",
+   "6.10 Describe how sucrose is transported around the plant by translocation 6.11B Explain how the structure of a leaf is adapted for photosynthesis and gas exchange",
+   "6.12 Explain the effect of environmental factors on the rate of water uptake by a plant, to include light intensity, air movement and temperature",
+   "6.13 Demonstrate an understanding of rate calculations for transpiration 6.14B Explain how plants are adapted to survive in extreme environments including the effect of leaf size and shape, the...",
+   "4.0 Osmosis Aim Immerse plant tissue in a range of concentrations of salt or sugar solution, find the change in mass of the plant tissue to investigate the movement of water by osmosis into or",
+   "1.5 Demonstrate an understanding of the relationship between quantitative units in relation to cells, including: a) milli (10−3) b) micro (10−6) c) nano (10−9) d) pico (10−12) e) calculations with...",
+   "1.10 Core Practical: Investigate the effect of pH on enzyme activity 1.1 1"
+  ],
+  "Business": [
+   "1.1 Enterprise and entrepreneurship Business: Spec Notes 1.1 and",
+   "1.2 Page 1 Business Spec Notes: Topics 1.1 and",
+   "1.3 Putting a business idea into practice Topic",
+   "1.4 Making the business effective Topic",
+   "1.5 Understanding external influences on business Assessment overview The paper is divided into three sections: Section A: 35 marks Section B: 30 marks Section C: 25 marks. The paper will consist of...",
+   "2.1 Growing the business Topic",
+   "2.2 Making marketing decisions Topic",
+   "2.3 Making operational decisions Topic",
+   "2.4 Making financial decisions Topic",
+   "2.5 Making human resource decisions Assessment overview The paper is divided into three sections: Section A: 35 marks Section B: 30 marks Section C: 25 marks. The paper will consist of calculations...",
+   "1.1.1 The dynamic nature of business Term Definition Source Dynamic Always changing. Businesses must constantly adapt to respond to consumers' wants and needs. Spec + slides Changes in technology New...",
+   "1.1.3 The role of business enterprise Term Definition Source Business enterprise Starting and running a business, using initiative and taking risks. Spec Goods Physical items you can touch, such as...",
+   "1.2.1 Customer needs Term Definition Source Price Customers want a price that suits their income and feels like value for money. A higher price often signals higher quality. Spec + slides Quality By...",
+   "1.2.3 Market segmentation How businesses use market segmentation to target customers: identifying market segments: location, demographics, lifestyle, income, age market mapping to identify a gap in...",
+   "1.2.4 The competitive environment Understanding the competitive environment: strengths and weaknesses of competitors based on: price, quality, location, product range and customer service the impact...",
+   "1.3.2 Business revenues, costs and profits The concept and calculation of: revenue fixed and variable costs total costs profit and loss interest break even level of output margin of safety....",
+   "1.3.3 Cash and cash-flow The importance of cash to a business: to pay suppliers, overheads and employees to prevent business failure (insolvency) the difference between cash and profit. Calculation...",
+   "1.3.4 Sources of business finance Sources of finance for a start-up or established small business: short-term sources: overdraft and trade credit long-term sources: personal savings, venture capital...",
+   "1.4.1 The options for start-up and small businesses The concept of limited liability: limited and unlimited liability the implications for the business owner(s) of limited and unlimited liability....",
+   "1.4.2 Business location Factors influencing business location: proximity to: market, labour, materials and competitors nature of the business activity the impact of the internet on location...",
+   "1.4.3 The marketing mix What the marketing mix is and the importance of each element: price, product, promotion, place. How the elements of the marketing mix work together: balancing the marketing...",
+   "1.4.4 Business plans The role and importance of a business plan: to identify: the business idea; business aims and objectives; target market (market research); forecast revenue, cost and profit...",
+   "1.5.1 Business stakeholders Who business stakeholders are and their different objectives: shareholders (owners), employees, customers, managers, suppliers, local community, pressure groups, the...",
+   "1.5.2 Technology and business Different types of technology used by business: e-commerce social media digital communication payment systems. How technology influences business activity in terms of...",
+   "1.5.3 Legislation and business The purpose of legislation: principles of consumer law: quality and consumer rights principles of employment law: recruitment, pay, discrimination and health and...",
+   "1.5.4 The economy and business The impact of the economic climate on businesses: unemployment, changing levels of consumer income, inflation, changes in interest rates, government taxation, changes...",
+   "1.5.5 External influences The importance of external influences on business: possible responses by the business to changes in: technology, legislation, the economic climate",
+   "2.1.1 Business growth Methods of business growth and their impact: internal (organic) growth: new products (innovation, research and development), new markets (through changing the marketing mix or...",
+   "2.1.2 Changes in business aims and objectives Why business aims and objectives change as businesses evolve: in response to: market conditions, technology, performance, legislation, internal reasons....",
+   "2.1.3 Business and globalisation The impact of globalisation on businesses: imports: competition from overseas, buying from overseas exports: selling to overseas markets changing business locations...",
+   "2.1.4 Ethics, the environment and business The impact of ethical and environmental considerations on businesses: how ethical considerations influence business activity: possible trade-offs between...",
+   "2.2.1 Product The design mix: function, aesthetics, cost. The product life cycle: the phases of the product life cycle extension strategies. The importance to a business of differentiating a product/...",
+   "2.2.2 Price Price pricing strategies influences on pricing strategies: technology, competition, market segments, product life cycle",
+   "2.2.3 Promotion Promotion: appropriate promotion strategies for different market segments: advertising, sponsorship, product trials, special offers, branding the use of technology in promotion...",
+   "2.2.4 Place Place: methods of distribution: retailers and e-tailers (e-commerce)",
+   "2.2.5 Using the marketing mix to make business decisions How each element of the marketing mix can influence other elements. Using the marketing mix to build competitive advantage. How an integrated...",
+   "2.3.2 Working with suppliers Managing stock: interpretation of bar gate stock graphs the use of just in time (JIT) stock control. The role of procurement: relationships with suppliers: quality...",
+   "2.3.3 Managing quality The concept of quality and its importance in: the production of goods and the provision of services: quality control and quality assurance allowing a business to control costs...",
+   "2.3.4 The sales process The sales process: product knowledge, speed and efficiency of service, customer engagement, responses to customer feedback, post-sales service. The importance to businesses of...",
+   "2.4.1 Business calculations The concept and calculation of: gross profit net profit Calculation and interpretation of: gross profit margin net profit margin average rate of return"
+  ],
+  "Chemistry": [
+   "2.1 Solids, liquids and gases Solid Random Close together Vibrate Fixed positions Very high Name Particle diagram Particle arrangement Particle movement Particle energy",
+   "2.2 Changing state e b c d s m 2.3, Par ticle change Referring to the table above, explain what happens when: a) a solid becomes a liquid. b) a gas becomes a liquid. 2.4, Predic ting",
+   "1.1 How has Dalton’s model of the atom changed Dalton said: 1) atoms cannot be into something simpler; 2) atoms of a given element are ; 3) atoms of different elements are from one another;",
+   "1.3 Charge & mass of sub-atomic particles Particle Relative mass Relative charge",
+   "1.4 Numbers of protons and electrons Explain why the overall charge of an atom is always zero. ",
+   "1.5 Size of the nucleus Compared to the size of the atom overall, the nucleus is",
+   "1.6 Mass of the atom Most of the mass of the atom is in the . This is because",
+   "1.7 Mass number An atom’s mass number tells us the total number of and",
+   "1.9 Isotopes Isotopes of an element always contain the same number of, but a different number of in their nuclei This means that the number is always the same, but different isotopes have different",
+   "1.10 Calculate the PEN numbers in atoms* Atom Protons Electrons Neutrons",
+   "1.11 Elements with relative atomic masses (Ar) that aren’t whole numbers Explain why chlorine and copper have Ar values that are not whole numbers",
+   "1.12 Calculate relative atomic mass values* (HT only) ((% isotope 1 x mass isotope 1)+(% isotope 2 x mass isotope 2)+[…] ) 100 Calculate the relative atomic mass of oxygen. Give your answer to 5",
+   "1.13 Mendeleev & the organisation of elements Mendeleev organised the elements into by using their: a) properties, b) properties and c) atomic",
+   "1.14 Mendeleev & his table Mendeleev was unique amongst scientists of his time as he the existence of elements. He also accurately predicted some of their",
+   "1.15 Mendeleev & the organisation of the elements Although he ordered most elements by atomic weight, the (unknown at the time) existence of meant that some elements switched positions, for example...",
+   "1.16 Atomic number The elements are ordered in the modern periodic table by atomic number. This atomic number is to that particular element",
+   "1.19 Electronic configuration * Can be shown in diagram form, for example: Or electron notation, for example: 2.8.8.2",
+   "1.20 Electron configuration & periodic table position Elements in the same row have the same number of . Elements in the same column have the same number of in their . Topic 1a & b",
+   "S1 Draw an atom and label it to describe the arrangement and properties of its subatomic particles. 3 Complete the table about subatomic particles using the information in the box below. neutron +1...",
+   "E1 Name each particle (a, b and c) on the diagram below. Explain your answer. 2 An experiment was carried out to investigate the properties of the three main subatomic particles, protons, neutrons and",
+   "1.8 Atomic number Atoms of an element always contain the same number of . The number of in any element is to that element"
+  ],
+  "Design Technology": [
+   "1.1 The impact of new and emerging technologies To apply a breadth of technical knowledge and understanding of the characteristics, advantages and disadvantages of the following in relation to new...",
+   "1.1.1 Industry: a unemployment b workforce skill set c demographic movement d science and technology parks",
+   "1.1.2 Enterprise: a privately-owned business b crowd funding c government funding for new business start-ups d not-for-profit organisations",
+   "1.1.3 Sustainability: a transportation costs b pollution c demand on natural resources d waste generated",
+   "1.1.4 People: a workforce b consumers c children d people with disabilities e wage levels f highly-skilled workforce g apprenticeships. CORE",
+   "1.1.5 Culture: a population movement within the EU b social segregation/clustering within ethnic minorities",
+   "1.1.6 Society: a changes in working hours and shift patterns b Internet of Things (IoT) c remote working d use of video conference meetings",
+   "1.1.7 Environment: a pollution b waste disposal c materials separation d transportation of goods around the world e packaging of goods",
+   "1.1.8 Production techniques and systems: a standardised design and components b just-in-time (JIT) c lean manufacturing d batch e continuous f one off g mass. CORE",
+   "1.2 How the critical evaluation of new and emerging technologies informs design decisions; considering contemporary and potential future scenarios from different perspectives, such as ethics and the...",
+   "1.2.1 How to critically evaluate new and emerging technologies that inform design decisions: a budget constraints b timescale c who the product is for d the materials used e manufacturing capabilities",
+   "1.2.2 How critical evaluations can be used to inform design decisions, including the consideration of contemporary and potential future scenarios: a natural disasters b medical advances c travel d...",
+   "1.2.3 Ethical perspectives when evaluating new and emerging technologies: a where it was made b who was it made by c who will it benefit d fair trade products",
+   "1.2.4 Environmental perspectives when evaluating new and emerging technologies: a use of materials b carbon footprint c energy usage and consumption during manufacture and transportation d life cycle...",
+   "1.3 How energy is generated and stored in order to choose and use appropriate sources to make products and power systems The processes, applications, characteristics, advantages and disadvantages of...",
+   "1.3.1 Sources, generation and storage of energy: a fossil fuels, oil, gas, coal b biofuels, biodiesel and biomass c tidal d wind e solar f hydroelectric",
+   "1.3.2 Powering systems: a batteries and cells b solar cells c mains electricity d wind power",
+   "1.3.3 Factors to consider when choosing appropriate energy sources to make products and power systems: a portability of the power source b environmental impact c power output d circuit/system...",
+   "1.4 Developments in modern and smart materials, composite materials and technical textiles To apply technical knowledge and understanding of the characteristics, applications, advantages and...",
+   "1.4.1 Modern and smart materials: a shape-memory alloys (SMAs) b nanomaterials c reactive glass d piezoelectric materials e temperature-responsive polymers f conductive inks",
+   "1.4.2 Composites: a concrete b plywood c fibre/carbon/glass d reinforced polymers e robotic materials. CORE",
+   "1.4.3 Technical textiles: a agro-textiles b construction textiles c geo-textiles d domestic textiles e environmentally friendly textiles f protective textiles g sports textiles",
+   "1.5 The functions of mechanical devices used to produce different sorts of movements, including the changing of magnitude and the direction of forces The performance, principles, applications and the...",
+   "1.5.1 Types of movement: a linear b reciprocation c rotary d oscillation",
+   "1.5.2 Classification of levers: a class 1, 2 and 3 b calculations related to mechanical advantage (MA), velocity ratio (VR), load, effort and efficiency",
+   "1.5.3 Linkages: a bell crank b reverse motion linkages",
+   "1.5.4 Cams: a pear shaped b eccentric (circular) c drop (snail)",
+   "1.5.5 Followers: a roller b knife c flat followers",
+   "1.5.6 Pulleys and belts: a V-belt b velocity ratio (VR) c input and output speeds. CORE",
+   "1.5.8 Gear types: a simple and compound gear train b idler gear c revolutions per minute (RPM) calculations d bevel gears e rack and pinion",
+   "1.6 How electronic systems provide functionality to products and processes, including sensors and control devices to respond to a variety of inputs, and devices to produce a range of outputs...",
+   "1.6.1 Sensors, including: a the role of sensors in electronic systems b light-dependent resistors (LDRs) c thermistor",
+   "1.6.2 Control devices and components, including: a the role of switches in electronic systems b transistors c resistors",
+   "1.6.3 Outputs, including: a the role of outputs in electronic systems b buzzers c light-emitting diodes (LEDs)",
+   "1.7 The use of programmable components to embed functionality into products in order to enhance and customise their operation The performance and functionality of using programmable components",
+   "1.7.1 How to make use of flowcharts",
+   "1.7.2 How to switch outputs on/off in relation to inputs and decisions",
+   "1.7.3 How to process and respond to analogue inputs",
+   "1.8 The categorisation of the types, properties and structure of ferrous and non-ferrous metals To apply knowledge and understanding of working properties, characteristics, applications, advantages...",
+   "1.8.1 Ferrous metals, including: a mild steel b stainless steel c cast iron"
+  ],
+  "Geography": [
+   "1.1 The main hydrological characteristics and processes which operate in rivers and drainage basins",
+   "1.1.1 Characteristics of rivers and drainage basins: the long profile, width, depth, speed of flow/velocity, discharge, wetted perimeter, channel, watershed, tributary, confluence, source, mouth",
+   "1.1.3 How the drainage basin operates within the water cycle",
+   "1.1.4 Processes which operate in a drainage basin: precipitation, interception, infiltration, percolation, overland flow, channel flow, throughflow, groundwater flow, transpiration, evaporation...",
+   "1.1.5 Processes which operate within a river: erosion; hydraulic action, abrasion, attrition, solution transportation; traction, suspension, saltation, solution deposition",
+   "1.2 The main landforms associated with these processes",
+   "1.2.1 The characteristics and formation of landforms: waterfalls, rapids, gorges, V-shaped valleys, meanders, oxbow lakes, levées, floodplains, deltas, interlocking spurs, potholes",
+   "1.3 Rivers present opportunities and hazards for people",
+   "1.3.1 The opportunities and hazards of living near a river",
+   "1.3.2 The human and natural causes of river flooding",
+   "1.3.3 The impacts of river flooding",
+   "1.3.4 An evaluation of the strategies and techniques used to manage river flooding; including sustainable",
+   "1.3.5 The human causes of river pollution",
+   "1.3.6 The impacts of river pollution",
+   "1.3.7 An evaluation of the strategies and techniques used to manage river pollution; including sustainable",
+   "1.3.8 One detailed specific example to include: the causes and impacts of a flood for a named river the strategies and techniques used to manage the flooding of the river; including sustainable",
+   "1.3.9 One detailed specific example to include: the causes and impacts of pollution in a named river the strategies and techniques used to manage pollution levels in the river; including sustainable....",
+   "2.1 Physical processes that shape the coast",
+   "2.1.1 Coastal erosion: hydraulic action, corrosion, corrasion, attrition; transportation; deposition; longshore drift",
+   "2.1.2 Types of waves: constructive and destructive and wave refraction",
+   "2.2 The main landforms associated with these processes",
+   "2.2.1 The characteristics and formation of landforms: headlands, bays, cliffs, wave-cut platforms, caves, arches, stacks, stumps, beaches, spits, bars, sand dunes",
+   "2.2.2 The formation and characteristics of discordant and concordant coastlines",
+   "2.3 Coasts present opportunities and hazards for people",
+   "2.3.1 The opportunities of living near the coast",
+   "2.3.2 The hazards of living near the coast",
+   "2.3.3 An evaluation of hard and soft engineering strategies and techniques used to manage coastal erosion and flooding; including sustainable",
+   "2.3.4 The distribution and impacts of tropical storms: cyclones, hurricanes, and typhoons",
+   "2.3.5 An evaluation of the strategies and techniques used to manage the impacts of tropical storms: preparation, planning, protection, prediction",
+   "2.3.6 The global distribution, importance of, threats to, and strategies and techniques used to protect and manage coral reefs and mangroves; including sustainable",
+   "2.3.7 One detailed specific example of a named country or coastal area to include: the causes and impacts of coastal erosion the strategies and techniques used to protect the coast from tropical...",
+   "2.3.8 One detailed specific example of a named country or coastal area to include: why the coral reef is important threats to the coral reef the strategies and techniques used to protect and manage...",
+   "3.1 Characteristics of the Antarctic ecosystem",
+   "3.1.1 The location of the Antarctic ecosystem",
+   "3.1.2 The characteristics of the Antarctic climate: high pressure, the influence of latitude, angle of the sun, temperature, precipitation",
+   "3.1.3 The features of the Antarctic ecosystem",
+   "3.1.4 The interrelationships between abiotic and biotic factors in the Antarctic ecosystem and how flora and fauna adapt to survive",
+   "3.2 Threats to the Antarctic ecosystem and how they can be managed",
+   "3.2.1 The threats posed to Antarctica, for example, resource exploitation, climate change, fishing, tourism",
+   "3.2.2 The impacts of the destruction of the Antarctic ecosystem"
+  ],
+  "Maths": [
+   "M1 Algebra & Equation Solving",
+   "M1.C1 Simplify expressions by collecting like terms, including terms",
+   "M1.C2 Multiply two or more single algebraic terms Simplify x2 × x. Simplify a2 × ab3. Simplify (2x)2. Simplify (2xy4)2",
+   "M1.C3 Multiply/expand one bracket.",
+   "M1.C4 Multiply out and simplify more than one bracket where",
+   "M1.C5 Use substitution to check a given solution to any linear",
+   "M1.C6 Solve equations with x on one or both sides where the",
+   "M1.I1 Find the value of a variable in simple formulae, given the",
+   "M1.I2 Formulate expressions and linear equations, to solve",
+   "M1.I3 Solve three-part equations and check solution by",
+   "M1.I4 Solve four-part equations and check solutions by",
+   "M2 Percentages",
+   "M2.C1 Express one value as a percentage of another value. Calculate 5 as a percentage of 12. 214a",
+   "M2.C2 Convert between fractions, decimals and percentages. Convert 64% into a fraction in its simplest form.",
+   "M2.C4 Calculate a simple percentage increase and percentage",
+   "M2.C5 Calculate a price inclusive of V.A.T or any other tax or",
+   "M2.I1 Calculate a percentage increase/decrease using a percentage",
+   "M2.I2 Know the term ‘inflation’, give a basic definition, and answer",
+   "M2.I3 Find a percentage change (percentage increase and decrease)",
+   "M2.I4 Understand the terms ‘deposit’ and ‘instalment’ and use in",
+   "M2.I5 Corresponding value and percentage problems. 35% of a school population are boys. If there are 140 boys in the",
+   "M2.I6 Perform reverse percentage calculations A pair of trainers is in a 20% sale for £40. Find the original price. 222 (a-c)",
+   "M3 Expanding and Factorising",
+   "M3.C1 Multiply a bracket by a single term, simplifying the",
+   "M3.C2 Factorise simple linear expressions into one bracket Factorise 8x + 10, 12x + 6x2, 8a2b2 + 6ab2 253",
+   "M3.C3 Multiply and simplify simple products of two brackets of the",
+   "M3.C4 Verify that two expressions are equivalent by using",
+   "M3.C5 Factorise simple quadratic trinomials into two brackets. Factorise 𝑥2 + 5𝑥 + 4, Factorise 𝑥2 + 6𝑥 + 8 362a",
+   "M3.I1 Square brackets where the coefficient of x is 1. Multiply out and simplify 299e",
+   "M3.I2 Factorise more complex trinomials including combinations of",
+   "M3.I3 Recognise and factorise simple cases of the difference of two",
+   "M3.I4 Expand brackets where the coefficient of x is not 1. Expand and simplify 299",
+   "M3.I5 Find the sum of any pair of squared brackets Multiply out and simplify 299r",
+   "M4 Quadratic Equations",
+   "M4.C1 Check a solution to a quadratic equation by substitution.",
+   "M4.C2 Solve simple factorised equations Solve 2x(x + 4) = 0. Solve",
+   "M4.C3 Solve more difficult factorised equations Solve (2x + 3)(3x, 1) = 0",
+   "M4.C4 Solve simple quadratic equations by factorising into one",
+   "M4.C5 Solve simple quadratic equations by factorising into two",
+   "M4.I1 Solve quadratic equations where one side is not equal to zero Solve 367c"
+  ],
+  "Physics": [
+   "P2.2 Explain that a vector quantity has both magnitude (size) and a specific direction",
+   "P2.3 Explain the difference between vector and scalar quantities",
+   "P2.4 Recall vector and scalar quantities including: a) displacement / distance b) velocity / speed c) acceleration d) force e) weight / mass f) momentum g) energy",
+   "P2.5 Recall that velocity is speed in a stated direction",
+   "P2.6 Recall and use the equations: a) (average) speed (metre per second, m/s) = distance (metre, m) ÷ time (s) b) distance travelled (metre, m) = average speed (metre per second, m/s) × time (s)",
+   "P2.7 Analyse distance/time graphs including determination of speed from the gradient",
+   "P2.12 Recall some typical speeds encountered in everyday experience for wind and sound, and for walking, running, cycling and other transportation systems A",
+   "P2.11 Describe a range of laboratory methods for determining the speeds of objects such as the use of light gates",
+   "P2.8 Recall and use the equation: acceleration (metre per second squared, m/s 2 ) = change in velocity (metre per second, m/s) / time taken (second, s) a = ( v, u )/ t",
+   "P2.13 Recall that the acceleration, g, in free fall is 10 m/s 2 and be able to estimate the magnitudes of everyday accelerations",
+   "P2.10 Analyse velocity/time graphs to: a) compare acceleration from gradients qualitatively b) calculate the acceleration from the gradient (for uniform acceleration only) c) determine the distance...",
+   "CP2 Forces and Motion RAG",
+   "P2.14 Recall Newton’s First Law and use it in the following situations: a) where the resultant force on a body is zero, i.e. the body is moving at a constant velocity or is at rest",
+   "P2.20 Explain that an object moving in a circular orbit at constant speed has a changing velocity (qualitative only)",
+   "P2.21 Explain that for motion in a circle there must be a resultant force known as a centripetal force that acts towards the centre of the circle",
+   "P2.16 Define weight, recall and use the equation: W = m × g",
+   "P2.17 Describe how weight is measured",
+   "P2.18 Describe the relationship between the weight of a body and the gravitational field strength",
+   "P2.15 Recall and use Newton's Second Law as F = m × a",
+   "P2.22 Explain that inertial mass is a measure of how difficult it is to change the velocity of an object (including from rest) and know that it is defined as the ratio of force over",
+   "P2.19 Core Practical: Investigate the relationship between force, mass and acceleration by varying the masses added to trolleys",
+   "P2.23 Recall and apply Newton's Third Law",
+   "P2.24 Define momentum, recall and use the equation: p = m × v",
+   "P2.25 Describe examples of momentum in collisions",
+   "P2.27 Explain methods of measuring human reaction times and recall typical results",
+   "P2.28 Recall that the stopping distance of a vehicle is made up of the sum of the thinking distance and the braking distance",
+   "P2.29 Explain that the stopping distance of a vehicle is affected by a range of factors",
+   "P2.30 Describe the factors affecting a driver’s reaction time including drugs and distractions",
+   "P2.31 Explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road Edexcel Physics Checklist Topic RAG",
+   "SP3 Contents Checklist, SP1 and",
+   "P3.4 Explain what is meant by conservation of energy",
+   "P3.6 Explain that where there are energy transfers in a closed system there is no net change to the total energy in that system",
+   "P3.5 Analyse the changes involved in the way energy is stored when a system changes, including: a) an object projected upwards or up a slope b) a moving object hitting an obstacle c) an object",
+   "P3.3 Draw and interpret diagrams to represent energy transfers",
+   "P3.8 Explain, using examples, how in all system changes energy is dissipated so that it is stored in less useful ways",
+   "P3.12 Explain how efficiency can be increased",
+   "P3.11 Recall and use the equation: efficiency = (useful energy transferred by the device) / (total energy supplied to the device)",
+   "P3.7 Explain that mechanical processes become wasteful when they cause a rise in temperature so dissipating energy in heating the surroundings",
+   "P3.9 Explain ways of reducing unwanted energy transfer, including through lubrication, thermal insulation",
+   "P3.10 Describe the effects of the thickness and thermal conductivity of the walls of a building on its rate of cooling qualitatively"
+  ]
+ },
+ "known": [
+  "How Rivers Build Their Own Beaches",
+  "Why Plant Stems Are Like Tiny Water Pipes",
+  "Metal finishes that protect the planet",
+  "How start‑ups pick their money sources",
+  "Why old ideas tend to survive",
+  "The decoy that tricks your choices",
+  "Cell parts and their jobs",
+  "Sketch to sell your idea",
+  "Why businesses exist beyond profit",
+  "Scaling shapes: how size changes area",
+  "The mere exposure effect in friendships",
+  "Your hand moves before you feel the burn",
+  "The man whose personality left with his frontal lobe",
+  "Why nerve signals have their own fast lane",
+  "Every Cavendish banana is basically the same plant",
+  "Cancer is mitosis that forgot how to stop",
+  "Why chlorine's mass is 35.5, not a whole number",
+  "The Nobel Prize that started with sticky tape",
+  "Diamond and pencil lead are the same stuff",
+  "Why salt needs a furnace to melt",
+  "Electrons in a wire are slower than a snail",
+  "Why birds can sit on power lines",
+  "Your house is wired in parallel for a reason",
+  "Thin wires get hot, and that's how a toaster works",
+  "The shock off a car door is static",
+  "One wedding dress, a tray of buns, a million cars",
+  "Why you never use steel screws in oak",
+  "Dyson made over 5,000 prototypes",
+  "Products designed to die on purpose",
+  "Why technical drawings show three flat views",
+  "A firm can make a profit and still go bust",
+  "The real price of a loan",
+  "New Coke won the taste test and still flopped",
+  "Why bottled water costs more than tap water",
+  "Entrepreneurs aren't fearless, they size the risk",
+  "Why bridges are full of triangles",
+  "Find the centre of any circle with a book corner",
+  "2.5 metres might really be 2.45",
+  "The average person has fewer than two legs",
+  "Why a calculator answer can be too precise",
+  "Rivers move sideways over time",
+  "Concrete walls can make floods worse downstream",
+  "Work expands to fill the time you give it",
+  "Testing yourself beats re-reading, by a lot",
+  "Why your plans always take longer than you think",
+  "The bullet holes that were in the wrong place",
+  "Nobody's watching you as much as you think",
+  "Unfinished things nag at you, so use it",
+  "Ask 'and then what?' before you decide",
+  "A tablespoon of water holds an impossible number of molecules",
+  "Burning wood doesn't destroy anything",
+  "Group 1 and Group 7 get reactive in opposite directions",
+  "Why giant ants could never exist",
+  "The magic number where a business stops losing money",
+  "Why your lamp project uses an LED, not a bulb",
+  "Less, but better",
+  "Sea walls can steal another town's beach",
+  "Carrying a box across a room does zero work",
+  "Plants bend towards light by growing a lopsided bum",
+  "The angle at the centre is always double",
+  "Histograms lie if you read the height",
+  "A market map shows the gap nobody is filling",
+  "Some waves build beaches and some steal them",
+  "A good solder joint looks like a tiny volcano"
+ ],
+ "french_unit": 7
+}
