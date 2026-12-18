@@ -78,6 +78,7 @@ function lessonRow(row, isNow) {
   if (row.of) tags.append(el("span", "tag", "Mini goal " + row.n + " of " + row.of));
   if (row.src === "me") tags.append(el("span", "tag", "Yours"));
   if (row.src === "ai") tags.append(el("span", "tag", "Planned by your tutor"));
+  if (row.src === "claude") tags.append(el("span", "tag", "From your plan"));
   const badge = resultBadge(row);
   if (badge.text) tags.append(el("span", "tag " + badge.cls, badge.text));
   box.append(tags);
