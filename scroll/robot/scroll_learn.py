@@ -1,0 +1,510 @@
+"""Wanderwhy Scroll: Learn cards and French stories (2026-12-16).
+
+Salman: "create useful bits of knowledge i can learn and absorb for each
+subject! esp sciences, d&t, business, math and heck even french like cool
+phrases i can hover on words to tell me the definition like a classic
+duolingo story and store cool vocab".
+
+Learn cards follow the WanderWhy curator rules from Salman's Copilot chat:
+not trivia, not motivation, ideas that change how you think or act. Every
+card answers "why should I care?" and has to pass the 30-day test
+(remember it, tell a friend, use it, changes a decision). Cards that don't
+pass are dropped here, in code, not trusted to the AI.
+
+Nothing here touches Qt or the internet. scroll_feed.ScrollBuilder calls
+learn_targets / learn_prompt / take_learn and story_* with its own ask_llm.
+"""
+
+import json
+import os
+import re
+import urllib.parse
+from datetime import datetime, timedelta
+
+LEARN_SUBJECTS = ("Biology", "Chemistry", "Physics", "Design Technology", "Business", "Maths", "Geography")
+LEARN_SCHOOL = 6                 # school Learn cards a batch, one per subject in turn
+LEARN_LIFE = 2                   # mental models / psychology / communication a batch
+LEARN_CHUNK = 4                  # Learn cards written per AI call
+STORY_SLOTS = 1                  # French stories a batch
+STORY_WORDS = 8                  # unit words worked into one story
+MIN_SCORE = 6                    # memorable / usable / thinking upgrade, out of 10
+GLOSS_COVER = 0.85               # share of a story's French words that must have a meaning
+
+# Ideas that become part of how you think. One is used at a time, never twice
+# until the whole list has gone round.
+LIFE_SEEDS = (
+    "sunk cost fallacy", "opportunity cost", "Hanlon's razor", "Parkinson's law", "inversion (thinking backwards)",
+    "survivorship bias", "confirmation bias", "the spacing effect", "the testing effect (active recall)",
+    "the two-minute rule for starting tasks", "implementation intentions (if-then plans)", "anchoring",
+    "loss aversion", "compound interest", "Goodhart's law", "second-order thinking", "the Zeigarnik effect",
+    "the foot-in-the-door technique", "reciprocity", "asking 'would you be open-minded to...'",
+    "the Pareto principle (80/20)", "first principles thinking", "Occam's razor", "circle of competence",
+    "the planning fallacy", "the IKEA effect", "the spotlight effect", "regression to the mean",
+    "base rates", "the availability heuristic", "the curse of knowledge", "the Feynman technique",
+    "interleaving practice", "the generation effect", "Chesterton's fence", "Hofstadter's law",
+    "the Lindy effect", "network effects", "social proof", "the default effect", "the framing effect",
+    "the endowment effect", "the peak-end rule", "the halo effect", "the Matthew effect",
+    "the Streisand effect", "the cobra effect (perverse incentives)", "tragedy of the commons",
+    "comparative advantage", "assets vs liabilities", "cash flow vs profit", "economies of scale",
+    "the 5 whys", "the pre-mortem", "the Eisenhower matrix", "the Ben Franklin effect",
+    "naming your emotions to calm them down", "mirroring in conversation", "the decoy effect",
+    "the mere exposure effect", "pre-commitment (Ulysses contracts)", "the bandwagon effect",
+)
+
+STYLE = ("Plain, friendly, spoken English for a 15 year old in the UK. Short sentences. Contractions. "
+         "No hype words, no emojis, never a dash as punctuation, never 'Did you know'. "
+         "Never write a link or a website name.")
+
+CURATOR = """You are the Head Curator of WanderWhy. WanderWhy is NOT a trivia app, NOT a facts app, NOT a motivational quotes app.
+The goal: ideas a person still remembers weeks later because the idea changed how they think, act, decide, communicate, learn, or see the world.
+Every card must pass at least ONE of these: changes behaviour; installs a useful mental model; reveals a hidden incentive; corrects a common misconception; makes a surprising connection between two things; explains why something matters in real life; sparks an irresistible rabbit hole; gives a small high-leverage action to try.
+Avoid: random trivia, celebrity facts, generic textbook summaries, motivational fluff, obvious facts, Wikipedia-style explanations, facts that don't matter.
+The Dinner Test: would someone mention it at dinner, text a friend, use it, or think about it tomorrow? If not, don't write it.
+Then the 30-day check, answer each honestly with yes / probably / no: remember it in 30 days? tell a friend? use it? change a decision?"""
+
+
+def _clean(text, limit=400):
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    text = text.replace("—", ", ").replace("–", "-").replace(" - ", ", ")
+    return text[:limit].strip()
+
+
+def _state(conn, key, default):
+    try:
+        row = conn.execute("SELECT value FROM app_state WHERE key = ?", (key,)).fetchone()
+        return json.loads(row[0]) if row else default
+    except Exception:
+        return default
+
+
+def _set_state(conn, key, value):
+    conn.execute("INSERT OR REPLACE INTO app_state (key, value) VALUES (?, ?)", (key, json.dumps(value)))
+
+
+def _norm_subject(name):
+    low = str(name or "").lower()
+    if "design" in low or low in ("dt", "d&t", "d and t"):
+        return "Design Technology"
+    if low.startswith("math"):
+        return "Maths"
+    for s in LEARN_SUBJECTS + ("French",):
+        if low == s.lower():
+            return s
+    return ""
+
+
+def _boring(said):
+    said = (said or "").strip()
+    return len(said) < 4 or bool(re.fullmatch(
+        r"(?i)(not sure|nothing|idk|no|none|n/?a|coursework|project( work)?|went through the test|"
+        r"did a practice test|.*finished.*)\.?", said))
+
+
+# ------------------------------------------------------------------ Learn targets
+CLASSROOM_FILE = "classroom_topics.json"   # 2026-12-16: lessons read off Google Classroom
+CLASSROOM_DAYS = 60                         # Classroom lessons older than this are left out
+
+
+def read_classroom(folder, conn=None, now=None):
+    """Classroom lessons per subject, newest first: {subject: [(day, title)]}.
+    From classroom_topics.json in the tutor folder (Claude fills it from the
+    school Classroom) plus any rows in the classroom_work table."""
+    now = now or datetime.now()
+    since = (now.date() - timedelta(days=CLASSROOM_DAYS)).isoformat()
+    got = {}
+
+    def add(subject, day, title):
+        s = _norm_subject(subject)
+        title = _clean(title, 160)
+        day = str(day or "")[:10]
+        if s and title and not _boring(title) and (not day or day >= since):
+            if title.lower() not in [t.lower() for _, t in got.get(s, [])]:
+                got.setdefault(s, []).append((day or since, title))
+
+    try:
+        with open(os.path.join(folder or "", CLASSROOM_FILE), encoding="utf-8") as f:
+            data = json.load(f)
+        for subject, lessons in (data.get("subjects") or {}).items():
+            for x in lessons or []:
+                if isinstance(x, dict):
+                    add(subject, x.get("date"), x.get("title"))
+                elif isinstance(x, str):
+                    add(subject, "", x)
+    except Exception:
+        pass
+    if conn is not None:
+        try:
+            for subject, course, title, updated in conn.execute(
+                    "SELECT subject, course, title, updated FROM classroom_work"):
+                add(subject or course, updated, title)
+        except Exception:
+            pass
+    for s in got:
+        got[s].sort(key=lambda x: x[0], reverse=True)
+    return got
+
+
+def learn_targets(conn, now, rng, exams=(), school=LEARN_SCHOOL, life=LEARN_LIFE, classroom=None):
+    """Who the Learn cards are about: a school subject each (in turn, so
+    every subject gets its go), then a couple of life ideas.
+    Each target: {"subject", "topic", "spec", "why_now"}.
+    Topic: the newest lesson not used yet, from the tutor's lesson log or
+    Google Classroom (classroom = read_classroom(...)), else a test, else a
+    spec point."""
+    out = []
+    turn = int(_state(conn, "scroll_learn_turn", 0) or 0)
+    since = (now.date() - timedelta(days=21)).isoformat()
+    reviews = {}
+    try:
+        for day, subject, said in conn.execute(
+                "SELECT day, subject, said FROM review_log WHERE day >= ? ORDER BY day DESC, id DESC", (since,)):
+            s = _norm_subject(subject)
+            if s and not _boring(said):
+                reviews.setdefault(s, []).append((day, _clean(said, 160)))
+    except Exception:
+        pass
+    tests = {}
+    for e in exams or []:
+        s = _norm_subject(e.get("subject"))
+        if s:
+            tests.setdefault(s, e)
+    used = set(_state(conn, "scroll_learn_topics", []))
+    for k in range(min(school, len(LEARN_SUBJECTS))):
+        subject = LEARN_SUBJECTS[(turn + k) % len(LEARN_SUBJECTS)]
+        target = {"subject": subject, "topic": "", "spec": "", "why_now": ""}
+        lessons = [(day, said, "in a lesson on %s" % day) for day, said in reviews.get(subject, [])]
+        lessons += [(day, title, "Classroom lesson, %s" % day) for day, title in (classroom or {}).get(subject, [])]
+        lessons.sort(key=lambda x: x[0], reverse=True)
+        for day, said, why in lessons:
+            if (subject + "|" + said).lower() not in used:
+                target.update(topic=said, why_now=why)
+                break
+        if not target["topic"] and subject in tests:
+            e = tests[subject]
+            target["why_now"] = "test on %s" % str(e.get("exam_date") or "")[:10]
+            target["topic"] = _clean(e.get("topics") or e.get("notes") or "", 160)
+        # a spec point always comes along so the card stays on the course
+        try:
+            rows = conn.execute(
+                "SELECT code, text FROM spec_points WHERE subject = ? AND (rest_until = '' OR rest_until <= ?) "
+                "ORDER BY used, RANDOM() LIMIT 6", (subject, now.strftime("%Y-%m-%dT%H:%M:%S"))).fetchall()
+        except Exception:
+            rows = []
+        if not rows:                     # all resting: any of them will do
+            try:
+                rows = conn.execute("SELECT code, text FROM spec_points WHERE subject = ? ORDER BY used, RANDOM() "
+                                    "LIMIT 6", (subject,)).fetchall()
+            except Exception:
+                rows = []
+        rows = [r for r in rows if (subject + "|" + r[1]).lower() not in used] or rows
+        if rows:
+            code, text = rows[rng.randrange(len(rows))] if len(rows) > 1 else rows[0]
+            target["spec"] = _clean("%s %s" % (code, text), 220)
+            if not target["topic"]:
+                target["topic"] = _clean(text, 160)
+        if target["topic"]:
+            out.append(target)
+    _set_state(conn, "scroll_learn_turn", (turn + school) % len(LEARN_SUBJECTS))
+    seeds_used = _state(conn, "scroll_learn_seeds", [])
+    left = [s for s in LIFE_SEEDS if s not in seeds_used] or list(LIFE_SEEDS)
+    rng.shuffle(left)
+    for seed in left[:life]:
+        out.append({"subject": "", "topic": seed, "spec": "", "why_now": ""})
+    return out
+
+
+def learn_prompt(targets, avoid=()):
+    lines = []
+    for i, t in enumerate(targets, 1):
+        if t["subject"]:
+            bit = "%d. SCHOOL, %s: %s" % (i, t["subject"], t["topic"])
+            if t["spec"]:
+                bit += " | course point: " + t["spec"]
+            if t["why_now"]:
+                bit += " | (%s)" % t["why_now"]
+        else:
+            bit = "%d. LIFE: %s" % (i, t["topic"])
+        lines.append(bit)
+    return (CURATOR + "\n\n" + STYLE + "\n\n"
+            "Write one card for each item below, for a Year 10 student (UK GCSE).\n"
+            "SCHOOL items: connect what they're learning to why it matters in the real world (the graphene and "
+            "Scotch tape kind of moment). Stay true to the course point, and teach the idea properly, so it helps "
+            "in the exam too. LIFE items: a mental model, psychology idea or tactic, explained through a situation "
+            "a teenager actually meets (school, friends, family, money, gaming, sport).\n"
+            "Only well-established facts. If you're not sure of a number, name or date, leave it out.\n"
+            "Always explain the actual reason something is true. Don't skip the step that makes it click "
+            "(e.g. not just 'triangles are rigid' but 'the side lengths fix the angles, so the shape can't change').\n"
+            + ("Do NOT repeat any of these ideas she's already had, even reworded: " + "; ".join(list(avoid)[:80]) + "\n"
+               if avoid else "") + "\n"
+            + "\n".join(lines) + "\n\n"
+            "For each card give:\n"
+            '- "title": curiosity-inducing, under 9 words\n'
+            '- "hook": 1-2 sentences that create instant interest\n'
+            '- "why": why you should care, in everyday life\n'
+            '- "core": the idea itself, short and clear (2-4 sentences)\n'
+            '- "joins": THE MOST IMPORTANT PART. The chain of reasoning that links the idea to the hook and the '
+            'real-life example, step by step with "so" and "because" (2-3 sentences). The click moment. E.g. '
+            '"Three fixed side lengths only fit together one way, so the angles are locked. Angles can\'t change, '
+            'so the shape can\'t change, so a triangle is rigid."\n'
+            '- "example": one memorable real-life example\n'
+            '- "try": one small thing to try within 24 hours, or "" if nothing fits\n'
+            '- "practice": a short real situation to practise it in (one or two sentences), or ""\n'
+            '- "rabbit": 2 to 5 plain words to search next for the rabbit hole\n'
+            '- "keyword": the one key term this card teaches\n'
+            '- "also": up to 2 OTHER subjects from this list that the idea genuinely links to, else []: '
+            'Biology, Chemistry, Physics, Design Technology, Business, Maths, Geography\n'
+            '- "memorable", "actionable", "upgrade": scores 1-10, be strict\n'
+            '- "check": the 30-day check, {"remember":"yes|probably|no","tell":"...","use":"...","decide":"..."}\n'
+            'Reply with JSON only: {"learn":[{"n":1,"title":"...","hook":"...","why":"...","core":"...",'
+            '"joins":"...","example":"...","try":"...","practice":"...","rabbit":"...","keyword":"...","memorable":8,'
+            '"actionable":7,"upgrade":8,"check":{"remember":"yes","tell":"probably","use":"yes","decide":"probably"}}]}')
+
+
+def _score(v):
+    try:
+        return max(0, min(10, int(v)))
+    except (TypeError, ValueError):
+        return 0
+
+
+def passes_check(entry):
+    """The validation prompt from the Copilot chat, applied in code: all
+    four at least "probably", and no weak scores."""
+    check = entry.get("check") if isinstance(entry.get("check"), dict) else {}
+    for key in ("remember", "tell", "use", "decide"):
+        if str(check.get(key) or "").strip().lower() not in ("yes", "probably"):
+            return False
+    best = max(_score(entry.get("actionable")), _score(entry.get("upgrade")))
+    return _score(entry.get("memorable")) >= MIN_SCORE and best >= MIN_SCORE
+
+
+BANNED = re.compile(r"(?i)\bdid you know\b|https?://|www\.|\.com\b|you can achieve anything|believe in yourself")
+
+
+def rabbit_link(words):
+    words = _clean(words, 60)
+    if not words:
+        return ""
+    return "https://en.wikipedia.org/w/index.php?search=" + urllib.parse.quote(words)
+
+
+def title_key(text):
+    return re.sub(r"[^a-z0-9]+", " ", str(text or "").lower()).strip()
+
+
+def known_titles(conn, pwa_folder=None, limit=150):
+    """2026-12-18: titles of Learn cards she's already got (laptop-made and
+    packs), so new ones don't repeat an idea."""
+    out = []
+    try:
+        out += [r[0] for r in conn.execute("SELECT headline FROM scroll_cards WHERE kind = 'learn' "
+                                           "ORDER BY made_at DESC LIMIT ?", (limit,))]
+    except Exception:
+        pass
+    try:
+        folder = os.path.join(pwa_folder or "", "scroll", "packs")
+        for name in sorted(os.listdir(folder)):
+            if name.startswith("pack-") and name.endswith(".json"):
+                with open(os.path.join(folder, name), encoding="utf-8") as f:
+                    out += [c.get("title", "") for c in json.load(f).get("cards", []) if c.get("kind") == "learn"]
+    except Exception:
+        pass
+    return [t for t in out if t]
+
+
+def take_learn(targets, got, is_clean=None):
+    """The AI's answer -> Learn cards. Anything that fails a check is
+    dropped, never patched up."""
+    is_clean = is_clean or (lambda *t: True)
+    out = []
+    for entry in (got or {}).get("learn") or []:
+        if not isinstance(entry, dict):
+            continue
+        try:
+            t = targets[int(entry.get("n")) - 1]
+        except (TypeError, ValueError, IndexError):
+            continue
+        card = {k: _clean(entry.get(k), lim) for k, lim in (
+            ("title", 90), ("hook", 260), ("why", 360), ("core", 520), ("joins", 480), ("example", 360), ("try", 240),
+            ("practice", 280), ("rabbit", 60), ("keyword", 50))}
+        if not all(card[k] for k in ("title", "hook", "why", "core", "joins")):   # 2026-12-18: joins is a must
+            continue
+        texts = [card[k] for k in card]
+        if any(BANNED.search(x) for x in texts) or not is_clean(*texts):
+            continue
+        if not passes_check(entry):
+            continue
+        card.update({
+            "kind": "learn", "cat": "learn", "subject": t["subject"], "life": not t["subject"],
+            "topic": t["topic"], "spec_text": t["spec"], "headline": card["title"],
+            "link": rabbit_link(card["rabbit"] or card["keyword"] or card["title"]),
+            "src_kind": "wiki", "source": ("Classroom: " + t["topic"]) if t["why_now"].startswith("Classroom") else "",
+            "also": [x for x in (_norm_subject(a) for a in (entry.get("also") or [])[:5] if isinstance(a, str))
+                     if x and x != t["subject"]][:2],
+            "scores": {"memorable": _score(entry.get("memorable")), "actionable": _score(entry.get("actionable")),
+                       "upgrade": _score(entry.get("upgrade"))},
+        })
+        out.append(card)
+    return out
+
+
+def note_learn_used(conn, cards):
+    used = _state(conn, "scroll_learn_topics", [])
+    seeds = _state(conn, "scroll_learn_seeds", [])
+    for c in cards:
+        if c.get("subject"):
+            used.append((c["subject"] + "|" + c.get("topic", "")).lower())
+        elif c.get("topic"):
+            seeds.append(c["topic"])
+    _set_state(conn, "scroll_learn_topics", used[-300:])
+    _set_state(conn, "scroll_learn_seeds", seeds[-len(LIFE_SEEDS) + 1:] if len(seeds) >= len(LIFE_SEEDS) else seeds)
+
+
+# ------------------------------------------------------------------ French stories
+def read_vocab(pwa_folder):
+    """The French tab's word list (tutor-pwa/french-vocab.js) as a list of
+    units, or []."""
+    path = os.path.join(pwa_folder, "french-vocab.js")
+    try:
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+    except OSError:
+        return []
+    start, end = text.find("["), text.rfind("]")
+    if start < 0 or end < start:
+        return []
+    try:
+        units = json.loads(text[start:end + 1])
+    except ValueError:
+        return []
+    return [u for u in units if isinstance(u, dict) and u.get("words")]
+
+
+def story_unit(conn, units, now, rng):
+    """The unit the story practises: the one her latest French lesson was
+    about, else one she hasn't had a story for lately."""
+    if not units:
+        return None
+    since = (now.date() - timedelta(days=21)).isoformat()
+    said = ""
+    try:
+        for (text,) in conn.execute("SELECT said FROM review_log WHERE subject LIKE 'French%' AND day >= ? "
+                                    "ORDER BY day DESC, id DESC LIMIT 4", (since,)):
+            if not _boring(text):
+                said += " " + text
+    except Exception:
+        pass
+    words = set(re.findall(r"[a-z]{4,}", said.lower()))
+    stems = {w[:5] for w in words} - {"vocab", "lesso", "about", "learn", "stuff", "words"}
+    recent = _state(conn, "scroll_story_units", [])
+    best, best_hits = None, 0
+    for u in units:
+        blob = (u.get("title", "") + " " + " ".join(w.get("en", "") for w in u["words"])).lower()
+        hits = sum(1 for s in stems if s and s in blob)
+        if hits > best_hits and u.get("n") not in recent[-1:]:
+            best, best_hits = u, hits
+    if best is None:
+        pool = [u for u in units if u.get("n") not in recent] or units
+        best = pool[rng.randrange(len(pool))]
+    return best
+
+
+def saved_words(conn, limit=3):
+    try:
+        return [{"fr": fr, "en": en} for fr, en in conn.execute(
+            "SELECT fr, en FROM scroll_vocab WHERE removed = 0 ORDER BY RANDOM() LIMIT ?", (limit,))]
+    except Exception:
+        return []
+
+
+def story_prompt(unit, picks, extra):
+    words = "; ".join("%s (%s)" % (w["fr"], w["en"]) for w in picks + extra)
+    return ("Write a short, funny French story for a Year 10 student learning iGCSE French, like a Duolingo story: "
+            "two or three characters talking, 8 to 12 short lines, mostly simple present tense, a twist at the end.\n"
+            "Topic: %s\nUse these words naturally: %s\n\n"
+            "For every line give the French and an English translation. Then a glossary of EVERY French word "
+            "that appears in the story (lower case, as it appears, including little words like le, de, est, "
+            "and verb forms), each with a short English meaning. Pick 2 or 3 cool phrases worth stealing for "
+            "speaking or writing, and one quick comprehension question in English with its answer.\n"
+            "Narration lines use the speaker \"\". No emojis, no dashes as punctuation.\n"
+            'Reply with JSON only: {"story":{"title":"...","title_en":"...","cast":["Lucas","Mamie"],'
+            '"lines":[{"who":"Lucas","fr":"...","en":"..."}],"glossary":{"mot":"meaning"},'
+            '"phrases":[{"fr":"...","en":"...","why":"..."}],"question":"...","answer":"..."}}'
+            % (unit.get("title", ""), words))
+
+
+TOKEN = re.compile(r"[a-zA-ZÀ-ſœŒ]+(?:['’][a-zA-ZÀ-ſœ]+)?")
+ELIDE = re.compile(r"^(l|d|j|qu|n|s|c|m|t|jusqu|lorsqu|puisqu)['’]", re.I)
+
+
+def fr_tokens(text):
+    out = []
+    for m in TOKEN.finditer(text or ""):
+        w = m.group(0).lower().replace("’", "'")
+        out.append(w)
+    return out
+
+
+def gloss_for(word, glossary):
+    """Same rule the website uses: the word, or the word without its l' / d'."""
+    w = word.lower().replace("’", "'")
+    if w in glossary:
+        return glossary[w]
+    bare = ELIDE.sub("", w)
+    if bare in glossary:
+        return glossary[bare]
+    head = ELIDE.match(w)
+    if head and head.group(0) in glossary:
+        return glossary[head.group(0)]
+    return ""
+
+
+def take_story(got, unit, picks, is_clean=None):
+    is_clean = is_clean or (lambda *t: True)
+    s = (got or {}).get("story")
+    if not isinstance(s, dict):
+        return None
+    lines = []
+    for ln in s.get("lines") or []:
+        if not isinstance(ln, dict):
+            continue
+        fr, en = _clean(ln.get("fr"), 200), _clean(ln.get("en"), 220)
+        if fr and en:
+            lines.append({"who": _clean(ln.get("who"), 24), "fr": fr, "en": en})
+    if not 5 <= len(lines) <= 16:
+        return None
+    glossary = {}
+    for k, v in (s.get("glossary") or {}).items():
+        k2, v2 = _clean(k, 40).lower().replace("’", "'"), _clean(v, 80)
+        if k2 and v2:
+            glossary[k2] = v2
+    for w in picks:                      # the unit's own meanings win
+        for form in re.split(r"\s*/\s*", w["fr"].lower()):
+            if form and " " not in form:
+                glossary[form] = w["en"]
+    tokens = [t for ln in lines for t in fr_tokens(ln["fr"])]
+    if not tokens:
+        return None
+    covered = sum(1 for t in tokens if gloss_for(t, glossary))
+    if covered / float(len(tokens)) < GLOSS_COVER:
+        return None
+    texts = [ln["fr"] + " " + ln["en"] for ln in lines]
+    if not is_clean(*texts):
+        return None
+    phrases = []
+    for p in s.get("phrases") or []:
+        if isinstance(p, dict) and p.get("fr") and p.get("en"):
+            phrases.append({"fr": _clean(p["fr"], 120), "en": _clean(p["en"], 140), "why": _clean(p.get("why"), 160)})
+    return {
+        "kind": "story", "cat": "story", "subject": "French", "title": _clean(s.get("title"), 80) or "Une histoire",
+        "title_en": _clean(s.get("title_en"), 80), "headline": _clean(s.get("title"), 80),
+        "lines": lines, "glossary": glossary, "phrases": phrases[:3],
+        "question": _clean(s.get("question"), 200), "answer": _clean(s.get("answer"), 200),
+        "unit": unit.get("title", ""), "unit_n": unit.get("n"), "words": [w["fr"] for w in picks],
+        "link": "", "comments": [],
+    }
+
+
+def note_story_used(conn, unit):
+    recent = _state(conn, "scroll_story_units", [])
+    _set_state(conn, "scroll_story_units", (recent + [unit.get("n")])[-6:])
