@@ -24,7 +24,8 @@
    "id": "p20261216-01",
    "also": [
     "Physics"
-   ]
+   ],
+   "joins": "The signal only travels to your spinal cord and straight back out, which is a much shorter trip than going up to your brain. Shorter trip, so faster reaction, so your hand is already moving before your brain even knows it hurts."
   },
   {
    "kind": "learn",
@@ -44,7 +45,8 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Phineas%20Gage",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-02"
+   "id": "p20261216-02",
+   "joins": "Each part of the brain does a different job, so damage to one part only breaks that one job. Gage's damage was in the frontal lobe, which handles self-control, so his self-control went while his memory and balance were fine."
   },
   {
    "kind": "learn",
@@ -67,7 +69,8 @@
    "id": "p20261216-03",
    "also": [
     "Physics"
-   ]
+   ],
+   "joins": "Myelin doesn't let the signal leak out along the axon, so it only has to jump from gap to gap. Fewer stops means it gets there faster, so anything urgent, like pain from a Lego brick, travels on myelinated nerves."
   },
   {
    "kind": "learn",
@@ -90,7 +93,8 @@
    "id": "p20261216-04",
    "also": [
     "Business"
-   ]
+   ],
+   "joins": "A Cavendish banana has no seeds, so every new plant is grown from a piece of an old one. That piece is made by mitosis, which copies DNA exactly, so every Cavendish in the world is a clone of the same plant."
   },
   {
    "kind": "learn",
@@ -113,7 +117,8 @@
    "id": "p20261216-05",
    "also": [
     "Maths"
-   ]
+   ],
+   "joins": "Mitosis is meant to be switched on and off by checkpoints. If a mutation breaks the off switch, the cell keeps dividing, and so do all its copies. That pile of cells that won't stop is a tumour."
   },
   {
    "kind": "learn",
@@ -136,7 +141,8 @@
    "id": "p20261216-06",
    "also": [
     "Maths"
-   ]
+   ],
+   "joins": "Relative atomic mass is an average of every atom in a real sample, not the mass of one atom. Three in every four chlorine atoms weigh 35 and one weighs 37, so the average lands at 35.5."
   },
   {
    "kind": "learn",
@@ -160,7 +166,8 @@
    "also": [
     "Physics",
     "Design Technology"
-   ]
+   ],
+   "joins": "Every carbon is locked to three others in a flat sheet, so it's very hard to pull apart, which makes it strong. Each carbon has one electron left over that can move, so it conducts. Tape could peel off one layer because the forces between layers are weak."
   },
   {
    "kind": "learn",
@@ -183,7 +190,8 @@
    "id": "p20261216-08",
    "also": [
     "Physics"
-   ]
+   ],
+   "joins": "Same atom, but how many bonds each carbon makes changes everything. Four bonds lock diamond in all directions and use up every electron, so it's hard and doesn't conduct. Three bonds leave layers that slide and a spare electron, so graphite is soft and conducts."
   },
   {
    "kind": "learn",
@@ -203,7 +211,8 @@
    "link": "https://en.wikipedia.org/w/index.php?search=ionic%20lattice%20melting%20point",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-09"
+   "id": "p20261216-09",
+   "joins": "Melting means pulling particles apart. In salt every ion is held by strong attractions in every direction, so you need a huge amount of heat to break them, which means a very high melting point."
   },
   {
    "kind": "learn",
@@ -226,7 +235,8 @@
    "id": "p20261216-10",
    "also": [
     "Maths"
-   ]
+   ],
+   "joins": "The wire is already packed with electrons. Flip the switch and every one gets pushed at the same time, so the bulb lights straight away even though each electron only shuffles along slowly."
   },
   {
    "kind": "learn",
@@ -249,7 +259,8 @@
    "id": "p20261216-11",
    "also": [
     "Biology"
-   ]
+   ],
+   "joins": "Current only flows when there's a difference in voltage between two points. Both feet touch the same wire at the same voltage, so there's no difference across the bird, so no current goes through it."
   },
   {
    "kind": "learn",
@@ -269,7 +280,8 @@
    "link": "https://en.wikipedia.org/w/index.php?search=series%20and%20parallel%20circuits",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-12"
+   "id": "p20261216-12",
+   "joins": "In parallel each device has its own loop back to the supply. A break in one loop doesn't touch the others, so one thing switching off can't switch everything off. Each one also gets the full voltage, so it works properly."
   },
   {
    "kind": "learn",
@@ -292,7 +304,8 @@
    "id": "p20261216-13",
    "also": [
     "Design Technology"
-   ]
+   ],
+   "joins": "Electrons bump into the metal as they flow, and each bump turns some energy into heat. A thin wire has more resistance, so more bumping, so more heat, which is how a toaster element glows."
   },
   {
    "kind": "learn",
@@ -315,7 +328,8 @@
    "id": "p20261216-14",
    "also": [
     "Chemistry"
-   ]
+   ],
+   "joins": "Your body picks up extra electrons rubbing against the car seat. They can't leave through rubber shoes or insulating seats, so the charge builds up. Touching the metal door gives them a way out all at once, so you get a spark."
   },
   {
    "kind": "learn",
@@ -338,7 +352,8 @@
    "id": "p20261216-15",
    "also": [
     "Business"
-   ]
+   ],
+   "joins": "The more of something you make, the more it's worth spending on machines and set-up. So a one-off dress is made by hand, buns are made in batches, and cars get a whole production line. How many you need decides the method."
   },
   {
    "kind": "learn",
@@ -361,7 +376,8 @@
    "id": "p20261216-16",
    "also": [
     "Chemistry"
-   ]
+   ],
+   "joins": "Oak has acids called tannins in it. Add iron from the screw and moisture from the air, and they react. That reaction eats the screw and leaves black stains, so you use fixings with no iron to react."
   },
   {
    "kind": "learn",
@@ -384,7 +400,8 @@
    "id": "p20261216-17",
    "also": [
     "Business"
-   ]
+   ],
+   "joins": "Each prototype shows one more thing that doesn't work. Fixing that and testing again means the next one is a bit better. After 5,000 rounds of that, the faults are gone, which is how the final product got so good."
   },
   {
    "kind": "learn",
@@ -408,7 +425,8 @@
    "also": [
     "Business",
     "Geography"
-   ]
+   ],
+   "joins": "If a product is easy to fix, people fix it instead of buying a new one, so the company sells less. Gluing it shut or making parts hard to get pushes people to replace it, which is why right to repair laws exist."
   },
   {
    "kind": "learn",
@@ -431,7 +449,8 @@
    "id": "p20261216-19",
    "also": [
     "Maths"
-   ]
+   ],
+   "joins": "One picture of a 3D object hides some of its sides. Three flat views each show one face exactly, with true measurements, so anyone can make it without guessing, whatever language they speak."
   },
   {
    "kind": "learn",
@@ -454,7 +473,8 @@
    "id": "p20261216-20",
    "also": [
     "Maths"
-   ]
+   ],
+   "joins": "Profit counts sales when they're made. Cash counts money when it actually arrives. If bills are due before customers pay, the bank account runs out first, and a business that can't pay its bills goes bust, even if it's profitable on paper."
   },
   {
    "kind": "learn",
@@ -477,7 +497,8 @@
    "id": "p20261216-21",
    "also": [
     "Maths"
-   ]
+   ],
+   "joins": "Interest gets added to the debt, then the next lot of interest is worked out on that bigger amount. So the cost grows faster the longer you take to repay, which is why a loan is only worth it if it earns back more than it costs."
   },
   {
    "kind": "learn",
@@ -500,7 +521,8 @@
    "id": "p20261216-22",
    "also": [
     "Design Technology"
-   ]
+   ],
+   "joins": "The taste test asked people about one sip, not about the drink they'd grown up with. What customers actually valued was the original and what it meant to them, so the research measured the wrong thing."
   },
   {
    "kind": "learn",
@@ -523,7 +545,8 @@
    "id": "p20261216-23",
    "also": [
     "Geography"
-   ]
+   ],
+   "joins": "People don't just pay for what something is made of. They pay for convenience, branding and how it feels. So the extra things wrapped around cheap water are what let the price climb way above its cost."
   },
   {
    "kind": "learn",
@@ -543,7 +566,8 @@
    "link": "https://en.wikipedia.org/w/index.php?search=minimum%20viable%20product",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-24"
+   "id": "p20261216-24",
+   "joins": "Risk is a chance of losing, not a feeling. A small cheap test shows whether people will actually buy before you've spent much. Less money at stake means less to lose, so a smart entrepreneur shrinks the risk first, then goes big."
   },
   {
    "kind": "learn",
@@ -552,10 +576,10 @@
    "life": false,
    "title": "Why bridges are full of triangles",
    "hook": "Push the corner of a square frame and it squashes. A triangle won't budge.",
-   "why": "That's congruence in real life: three fixed sides mean one fixed shape.",
-   "core": "If two triangles have the same three sides (SSS) they're congruent. So a triangle made of rigid bars can only ever be one shape. The tests are SSS, SAS, ASA and RHS.",
-   "example": "Electricity pylons, roof trusses and bike frames all use triangles for this reason.",
-   "try": "",
+   "why": "It's why bridges, cranes and roofs stay up, and it's congruence (SSS) doing real work.",
+   "core": "A square's sides can stay the same length while its corner angles change, so it folds into a diamond. A triangle can't do that: once the three side lengths are fixed, the three angles are fixed too, because only one triangle can be made from those lengths. That's the SSS rule. No angle can change, so the shape can't change, so it's rigid.",
+   "example": "Pylons, roof trusses and bike frames are built from triangles. Builders even nail one diagonal across a square frame to split it into two triangles and stop it wobbling.",
+   "try": "Make a square and a triangle out of straws and pins. Push the corners. Only the square moves.",
    "practice": "Prove two triangles are congruent using RHS: what three facts do you need? (Right angle, hypotenuse, one other side)",
    "rabbit": "triangle rigidity truss",
    "keyword": "congruent triangles",
@@ -567,7 +591,8 @@
    "also": [
     "Design Technology",
     "Physics"
-   ]
+   ],
+   "joins": "Three fixed side lengths only fit together one way (SSS), so the angles are locked. Angles can't change, so the shape can't change, so a triangle stays rigid. A square's angles can change, so it squashes."
   },
   {
    "kind": "learn",
@@ -590,7 +615,8 @@
    "id": "p20261216-26",
    "also": [
     "Design Technology"
-   ]
+   ],
+   "joins": "The angle in a semicircle is always 90 degrees. So if a 90 degree corner touches the edge, the two points where its sides cross the circle must be the ends of a diameter. Do it twice and the two diameters cross at the centre."
   },
   {
    "kind": "learn",
@@ -613,7 +639,8 @@
    "id": "p20261216-27",
    "also": [
     "Physics"
-   ]
+   ],
+   "joins": "Rounding throws away detail, so a measurement could have been anything that rounds to it. 2.5 to the nearest 0.1 could be as low as 2.45, so a calculation using it could be off by that much too."
   },
   {
    "kind": "learn",
@@ -636,7 +663,8 @@
    "id": "p20261216-28",
    "also": [
     "Biology"
-   ]
+   ],
+   "joins": "The mean adds everyone up and shares it out. A few people with fewer than two legs pull the total down, and nobody has more than two to balance it out, so the mean ends up just under 2. The median ignores those few and stays at 2."
   },
   {
    "kind": "learn",
@@ -660,7 +688,8 @@
    "also": [
     "Physics",
     "Chemistry"
-   ]
+   ],
+   "joins": "An answer can't be more exact than the numbers you put in. If you measured to 1 decimal place, the extra digits on the calculator are made up, so you round to match your least accurate measurement."
   },
   {
    "kind": "learn",
@@ -683,7 +712,8 @@
    "id": "p20261216-30",
    "also": [
     "Physics"
-   ]
+   ],
+   "joins": "Faster water has more energy, so it erodes the outside of a bend while slower water drops sand on the inside. One side wears away and the other builds up, so the whole bend shifts sideways a bit every year."
   },
   {
    "kind": "learn",
@@ -706,7 +736,8 @@
    "id": "p20261216-31",
    "also": [
     "Business"
-   ]
+   ],
+   "joins": "A wall stops water spreading out here, so more water rushes downstream instead. The flood doesn't vanish, it moves, so the town further down can end up worse off."
   },
   {
    "kind": "learn",
@@ -726,7 +757,8 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Parkinson%27s%20law",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-32"
+   "id": "p20261216-32",
+   "joins": "With a far-off deadline there's no pressure to decide or finish, so you fiddle and put off starting. A short deadline forces those decisions, so the same work gets done in less time."
   },
   {
    "kind": "learn",
@@ -746,7 +778,8 @@
    "link": "https://en.wikipedia.org/w/index.php?search=testing%20effect",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-33"
+   "id": "p20261216-33",
+   "joins": "Every time you pull something out of memory, the route to it gets stronger. Re-reading only puts it in front of your eyes, it doesn't make you pull it out. So testing builds the route and re-reading mostly doesn't."
   },
   {
    "kind": "learn",
@@ -769,7 +802,8 @@
    "id": "p20261216-34",
    "also": [
     "Business"
-   ]
+   ],
+   "joins": "When you plan, you imagine it going smoothly, but real life adds interruptions you didn't picture. So the plan is always the best case, which means the real thing almost always takes longer."
   },
   {
    "kind": "learn",
@@ -792,7 +826,8 @@
    "id": "p20261216-35",
    "also": [
     "Maths"
-   ]
+   ],
+   "joins": "The only planes they could study were the ones that made it home. Holes in those planes were in places a plane could survive being hit. So the places with no holes were where a hit brought a plane down, and those needed the armour."
   },
   {
    "kind": "learn",
@@ -812,7 +847,8 @@
    "link": "https://en.wikipedia.org/w/index.php?search=spotlight%20effect",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-36"
+   "id": "p20261216-36",
+   "joins": "You see every moment of your own life, so your slip-up feels huge to you. Everyone else is busy being the centre of their own day, so they barely notice it, and forget it fast."
   },
   {
    "kind": "learn",
@@ -832,7 +868,8 @@
    "link": "https://en.wikipedia.org/w/index.php?search=Zeigarnik%20effect",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-37"
+   "id": "p20261216-37",
+   "joins": "Your brain keeps unfinished tasks on standby so you don't forget them, which is why they nag. Starting a task for two minutes makes it unfinished, so your brain wants to go back to it, and that pull makes it easier to carry on."
   },
   {
    "kind": "learn",
@@ -852,7 +889,8 @@
    "link": "https://en.wikipedia.org/w/index.php?search=second-order%20thinking",
    "src_kind": "wiki",
    "source": "",
-   "id": "p20261216-38"
+   "id": "p20261216-38",
+   "joins": "Every choice sets off a next step. If you only look at the first step you miss the ones that cost you later. Asking 'and then what?' makes you see the second step before you commit."
   },
   {
    "kind": "learn",
@@ -875,7 +913,8 @@
    "id": "p20261216-39",
    "also": [
     "Maths"
-   ]
+   ],
+   "joins": "Molecules are unbelievably tiny, so even a spoonful contains an enormous number of them. A mole is just a fixed number of them, so weighing a substance tells you how many molecules are there without counting them."
   },
   {
    "kind": "learn",
@@ -898,7 +937,8 @@
    "id": "p20261216-40",
    "also": [
     "Biology"
-   ]
+   ],
+   "joins": "Atoms can't be destroyed, only rearranged. Burning turns the wood's atoms into gases like carbon dioxide and water vapour that float away, so the wood seems to vanish but every atom is still out there."
   },
   {
    "kind": "learn",
@@ -921,7 +961,8 @@
    "id": "p20261216-41",
    "also": [
     "Physics"
-   ]
+   ],
+   "joins": "Group 1 wants to lose an electron. Further down, the electron is further from the nucleus, so it's held more weakly and easier to lose, so reactivity goes up. Group 7 wants to gain one, and further down it's harder to pull one in, so reactivity goes down."
   },
   {
    "kind": "learn",
@@ -945,7 +986,8 @@
    "also": [
     "Biology",
     "Physics"
-   ]
+   ],
+   "joins": "Double an ant's size and its weight goes up 8 times, but its leg strength only goes up 4 times, because strength depends on area and weight depends on volume. Keep growing it and its legs can't hold its own weight."
   },
   {
    "kind": "learn",
@@ -968,7 +1010,8 @@
    "id": "p20261216-43",
    "also": [
     "Maths"
-   ]
+   ],
+   "joins": "Each cake sold covers its own cost and gives a bit extra towards fixed costs. Once enough cakes have paid off all the fixed costs, every cake after that is pure profit. The point where that happens is break-even."
   },
   {
    "kind": "learn",
@@ -991,7 +1034,8 @@
    "id": "p20261216-44",
    "also": [
     "Physics"
-   ]
+   ],
+   "joins": "A bulb makes light by getting white hot, so most of the energy turns into heat. An LED makes light directly from the current, so far less is wasted. That's why it uses less power and stays cool in your lamp."
   },
   {
    "kind": "learn",
@@ -1014,7 +1058,8 @@
    "id": "p20261216-45",
    "also": [
     "Business"
-   ]
+   ],
+   "joins": "Every extra feature makes something harder to use and more likely to break. Cutting anything that doesn't earn its place leaves only what matters, so the product is simpler, works better and lasts."
   },
   {
    "kind": "learn",
@@ -1037,7 +1082,8 @@
    "id": "p20261216-46",
    "also": [
     "Business"
-   ]
+   ],
+   "joins": "Sand travels along the coast with longshore drift. A sea wall or groyne stops that sand moving, so the town behind it keeps its beach. But the towns further along stop getting new sand, so their beach gets washed away."
   },
   {
    "kind": "story",
