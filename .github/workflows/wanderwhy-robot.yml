@@ -1,0 +1,32 @@
+# Wanderwhy robot: makes new Learn cards when the laptop is off.
+# This file goes in the repository at .github/workflows/wanderwhy-robot.yml
+name: Wanderwhy robot
+on:
+  schedule:
+    - cron: "17 3,11,19 * * *"     # 7:17 am, 3:17 pm, 11:17 pm Muscat time
+  workflow_dispatch: {}            # a "Run workflow" button to try it
+permissions:
+  contents: write
+concurrency: wanderwhy-robot
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Make cards
+        run: python scroll/robot/robot.py .
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - name: Save them
+        run: |
+          git config user.name "wanderwhy-robot"
+          git config user.email "wanderwhy-robot@users.noreply.github.com"
+          git add scroll/robot/out
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Wanderwhy robot: new cards"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1
