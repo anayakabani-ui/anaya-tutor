@@ -20,9 +20,9 @@ import { isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, ne
          freshSession, sessionOver, overWords, checkAnswer, commentsFor, foldWords, minutesBetween,
          counterWords, endWords, CAT_NAMES, REACT_FLUSH_AT, testWords, ytId, durWords, embedUrl, safeThumb,
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
-         shelvesFrom, shelfOf, stockWords, MORE_DEFAULT,
+         shelvesFrom, shelfOf, stockWords, MORE_DEFAULT, STOCK_WANT,
          SESSION_MINS, sessionMins, sessionPlan, sessionSubjects, timeLeftWords, planWords,
-         onlySubject, feedSubjects, plansSorted, whenWords, planState, noteLine } from "./scroll-logic.js";
+         onlySubject, feedSubjects, plansSorted, whenWords, planState, noteLine, robotBases } from "./scroll-logic.js";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -278,9 +278,9 @@ function cardNode(card) {
 
 // ---------------------------------------------------------------- 2026-12-16: Learn cards
 function learnBits(card, box) {
-  [["Why you should care", "why"], ["The idea", "core"], ["Real life", "example"]].forEach(([label, key]) => {
+  [["Why you should care", "why"], ["The idea", "core"], ["How it all links up", "joins"], ["Real life", "example"]].forEach(([label, key]) => {
     if (!card[key]) return;
-    const part = el("div", "learn-part");
+    const part = el("div", "learn-part" + (key === "joins" ? " joins" : ""));   // 2026-12-18: the step that ties it together
     part.append(el("h3", "", label), el("p", "", card[key]));
     box.append(part);
   });
@@ -1505,7 +1505,8 @@ async function askForMore(fromEnd) {
   local.askedAt = Date.now();
   save();
   await flushReactions(true);
-  if (!(await sendEdit({ do: "more", count: MORE_DEFAULT, have: left }))) { local.askedFor = ""; save(); }
+  const count = Math.min(150, Math.max(MORE_DEFAULT, STOCK_WANT - left));   // 2026-12-18: fill right up
+  if (!(await sendEdit({ do: "more", count, force: true, have: left }))) { local.askedFor = ""; save(); }
   else if (fromEnd) toast("Asked your laptop for more.");
 }
 
@@ -1569,10 +1570,33 @@ async function loadPacks() {
       const data = await got.json();
       batchIn({ id: p.id, v: p.v || 1, cards: data.cards || [] });
     }
-    save();
-    draw();
-    drawStock();
   } catch (e) { /* offline or not there yet: nothing lost */ }
+  await loadRobotPacks();   // 2026-12-18
+  save();
+  draw();
+  drawStock();
+}
+
+// 2026-12-18: cards the GitHub robot makes while the laptop is off. Straight
+// from the repo (fresh within minutes), else from this site once it's rebuilt.
+async function loadRobotPacks() {
+  const bases = robotBases(location.hostname, location.pathname);
+  for (const base of bases) {
+    try {
+      const res = await fetch(base + "index.json", { cache: "no-cache" });
+      if (!res.ok) continue;
+      const list = await res.json();
+      for (const p of list.packs || []) {
+        if (!p || !p.id || !p.file || local.batches[p.id] || (local.robotGot || []).includes(p.id)) continue;
+        const got = await fetch(base + p.file, { cache: "no-cache" });
+        if (!got.ok) continue;
+        const data = await got.json();
+        batchIn({ id: p.id, v: p.v || 1, cards: data.cards || [] });
+        local.robotGot = [...(local.robotGot || []), p.id].slice(-200);
+      }
+      return;
+    } catch (e) { /* try the next place */ }
+  }
 }
 
 // ---------------------------------------------------------------- 2026-12-16: the Library
