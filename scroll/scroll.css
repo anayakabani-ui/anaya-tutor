@@ -290,3 +290,6 @@ a.button-link { display: block; text-align: left; padding: 12px 16px; border-rad
                 box-shadow: var(--shadow); color: var(--text); font-weight: 600; text-decoration: none; }
 .toggle-row { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
 a[hidden] { display: none !important; }
+
+/* 2026-12-18: "the final ultimate link" stands out */
+.learn-part.joins { border-left: 4px solid var(--accent); padding-left: 12px; }
