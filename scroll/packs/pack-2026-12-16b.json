@@ -6,78 +6,6 @@
   {
    "kind": "learn",
    "cat": "learn",
-   "subject": "Chemistry",
-   "life": false,
-   "topic": "Moles and concentration",
-   "title": "A mole is just a chemist's dozen",
-   "hook": "Bakers count eggs in dozens. Chemists count atoms in moles, because atoms are way too small to count one by one.",
-   "why": "Every mole question in the exam is the same three steps once you see it.",
-   "core": "One mole is 6.02 x 10^23 particles. The trick: one mole of anything weighs its relative formula mass in grams. So moles = mass / Mr. For solutions, moles = concentration x volume (in dm3).",
-   "example": "12 g of carbon is one mole. 18 g of water is one mole. Same number of particles, different weights, like a dozen eggs vs a dozen bowling balls.",
-   "try": "Next mole question, write 'moles = mass / Mr' in the margin before anything else.",
-   "practice": "How many moles in 8 g of oxygen gas, O2? (Mr = 32). Answer: 0.25 mol.",
-   "rabbit": "Avogadro constant",
-   "keyword": "Avogadro's number",
-   "headline": "A mole is just a chemist's dozen",
-   "link": "https://en.wikipedia.org/w/index.php?search=Avogadro%20constant",
-   "src_kind": "wiki",
-   "source": "Classroom: Moles and concentration",
-   "id": "p20261216b-01",
-   "also": [
-    "Maths"
-   ]
-  },
-  {
-   "kind": "learn",
-   "cat": "learn",
-   "subject": "Chemistry",
-   "life": false,
-   "topic": "Conservation of mass",
-   "title": "Burning a log doesn't make it lighter",
-   "hook": "A burnt log looks like it lost weight. It didn't. The missing mass flew off as carbon dioxide and water vapour.",
-   "why": "Explains every 'why did the mass change?' question, which are free marks if you spot the gas.",
-   "core": "Atoms are never made or destroyed in a reaction, only rearranged. If mass seems to go down, a gas escaped. If it goes up, something joined from the air, like oxygen.",
-   "example": "Magnesium ribbon gets HEAVIER when it burns, because it grabs oxygen to make magnesium oxide.",
-   "try": "Look at any 'mass changed' question and ask: did a gas leave or join?",
-   "practice": "Marble chips in acid in an open flask lose mass. Why? Answer: carbon dioxide gas escapes.",
-   "rabbit": "Conservation of mass",
-   "keyword": "",
-   "headline": "Burning a log doesn't make it lighter",
-   "link": "https://en.wikipedia.org/w/index.php?search=Conservation%20of%20mass",
-   "src_kind": "wiki",
-   "source": "Classroom: Conservation of mass",
-   "id": "p20261216b-02",
-   "also": [
-    "Biology"
-   ]
-  },
-  {
-   "kind": "learn",
-   "cat": "learn",
-   "subject": "Chemistry",
-   "life": false,
-   "topic": "Group 7 trends",
-   "title": "Fluorine is so reactive it attacks glass",
-   "hook": "Fluorine is the most reactive element on the table. Chemists who first tried to isolate it got badly hurt.",
-   "why": "Group 7 trend questions come up every year and follow one rule.",
-   "core": "Halogens need to GAIN one electron. Smaller atoms (higher up) pull that electron in harder, so reactivity goes DOWN the group. Melting point goes UP the group as you go down, because the molecules get bigger.",
-   "example": "Chlorine pushes bromine out of potassium bromide solution. A more reactive halogen displaces a less reactive one.",
-   "try": "Say the trend out loud as a story: tiny fluorine, desperate for an electron.",
-   "practice": "Will iodine displace chlorine from sodium chloride? Answer: no, iodine is less reactive.",
-   "rabbit": "Fluorine history",
-   "keyword": "Halogen displacement",
-   "headline": "Fluorine is so reactive it attacks glass",
-   "link": "https://en.wikipedia.org/w/index.php?search=Fluorine%20history",
-   "src_kind": "wiki",
-   "source": "Classroom: Group 7 trends",
-   "id": "p20261216b-03",
-   "also": [
-    "Physics"
-   ]
-  },
-  {
-   "kind": "learn",
-   "cat": "learn",
    "subject": "Physics",
    "life": false,
    "topic": "SP8/9 Forces doing work",
@@ -97,7 +25,8 @@
    "id": "p20261216b-04",
    "also": [
     "Maths"
-   ]
+   ],
+   "joins": "Work only counts when the force and the movement go the same way. Holding a box pushes it up, but carrying it moves it sideways, so the force isn't doing anything to move it. No movement in the direction of the force means no work."
   },
   {
    "kind": "learn",
@@ -121,32 +50,8 @@
    "id": "p20261216b-05",
    "also": [
     "Chemistry"
-   ]
-  },
-  {
-   "kind": "learn",
-   "cat": "learn",
-   "subject": "Maths",
-   "life": false,
-   "topic": "28 Similarity and congruence",
-   "title": "Double the size, eight times the paint tin",
-   "hook": "Make a model twice as tall and it needs four times the paint and eight times the clay. That catches out architects, not just students.",
-   "why": "Area and volume scale factor questions are near-guaranteed marks once you know the rule.",
-   "core": "If lengths scale by k, areas scale by k squared and volumes by k cubed. Go backwards with square roots and cube roots.",
-   "example": "This is why giant insects can't exist: double the size and their weight goes up 8 times but leg strength only 4 times.",
-   "try": "Write L : A : V = k : k^2 : k^3 at the top of every similarity question.",
-   "practice": "Two similar cones, heights 3 cm and 6 cm. Small volume is 10 cm3. Big volume? Answer: 80 cm3.",
-   "rabbit": "Square-cube law",
-   "keyword": "",
-   "headline": "Double the size, eight times the paint tin",
-   "link": "https://en.wikipedia.org/w/index.php?search=Square-cube%20law",
-   "src_kind": "wiki",
-   "source": "Classroom: 28 Similarity and congruence",
-   "id": "p20261216b-06",
-   "also": [
-    "Biology",
-    "Physics"
-   ]
+   ],
+   "joins": "Light pushes auxin over to the shady side, so cells there stretch more. One side grows longer than the other, so the stem curves round towards the light."
   },
   {
    "kind": "learn",
@@ -158,7 +63,7 @@
    "hook": "There are only about eight circle theorems, and most exam questions use two of them at once.",
    "why": "Circle theorem questions want the REASON written, not just the number. That's where marks go.",
    "core": "Angle at the centre is twice the angle at the circumference from the same arc. Angle in a semicircle is 90. Opposite angles in a cyclic quadrilateral add to 180.",
-   "example": "Carpenters find a circle's centre with a set square because the angle in a semicircle is always 90.",
+   "example": "Most exam circle questions are two of these rules stacked together, and the reason line is what gets the mark.",
    "try": "Learn the exact wording of each reason, because the mark scheme checks it.",
    "practice": "Angle at circumference is 35. Angle at centre on the same arc? Answer: 70, angle at centre is twice angle at circumference.",
    "rabbit": "Inscribed angle theorem",
@@ -170,7 +75,8 @@
    "id": "p20261216b-07",
    "also": [
     "Design Technology"
-   ]
+   ],
+   "joins": "The two lines from the ends of an arc to the centre make an isosceles triangle with each line to a point on the edge. Working the angles through those triangles always gives the centre angle as exactly twice the edge one. That's why the rule never fails."
   },
   {
    "kind": "learn",
@@ -195,31 +101,8 @@
    "also": [
     "Geography",
     "Business"
-   ]
-  },
-  {
-   "kind": "learn",
-   "cat": "learn",
-   "subject": "Business",
-   "life": false,
-   "topic": "Revenue, costs and break-even",
-   "title": "Every cupcake past the break-even line is profit",
-   "hook": "A bake sale that sells 40 cupcakes might only start making money on number 31.",
-   "why": "Break-even calculations are a standard exam question and how real people decide if an idea is worth it.",
-   "core": "Break-even output = fixed costs / (selling price - variable cost per unit). That bracket is the contribution each sale makes.",
-   "example": "Stall costs 30 to rent. Cupcakes sell for 2 and cost 1 to make. Break-even = 30 / 1 = 30 cupcakes.",
-   "try": "Next time you see a side hustle idea, work out its break-even in your head.",
-   "practice": "Fixed costs 500, price 15, variable cost 5. Break-even? Answer: 50 units.",
-   "rabbit": "Break-even (economics)",
-   "keyword": "",
-   "headline": "Every cupcake past the break-even line is profit",
-   "link": "https://en.wikipedia.org/w/index.php?search=Break-even%20%28economics%29",
-   "src_kind": "wiki",
-   "source": "Classroom: Revenue, costs and break-even",
-   "id": "p20261216b-09",
-   "also": [
-    "Maths"
-   ]
+   ],
+   "joins": "Bars can be different widths. A wide, short bar can hold more people than a narrow, tall one, so height on its own lies. Area = width x height = frequency, so you read the area."
   },
   {
    "kind": "learn",
@@ -243,7 +126,8 @@
    "id": "p20261216b-10",
    "also": [
     "Maths"
-   ]
+   ],
+   "joins": "Competitors usually cluster where they know customers are. An empty space could be an opportunity, or it could be empty because no one wants it. So a gap only means something once you've checked there's real demand."
   },
   {
    "kind": "learn",
@@ -267,7 +151,8 @@
    "id": "p20261216b-11",
    "also": [
     "Physics"
-   ]
+   ],
+   "joins": "Strong swash pushes sand up the beach while weak backwash leaves it there, so the beach builds. Strong backwash drags sand down faster than the swash brings it, so the beach shrinks."
   },
   {
    "kind": "learn",
@@ -291,7 +176,8 @@
    "id": "p20261216b-12",
    "also": [
     "Physics"
-   ]
+   ],
+   "joins": "Solder only sticks to metal that's hot enough. Heat both the pad and the leg so the solder flows onto both, and it sets in a cone that grips them together. If either is too cold, it sits on top as a dull blob, so the circuit isn't really joined."
   },
   {
    "kind": "story",
