@@ -119,17 +119,26 @@ def packs_titles():
     return titles
 
 
+def status(text):
+    """2026-12-18: say what happened in out/status.json, so the workflow's
+    "git add scroll/robot/out" always has something to add (it failed when
+    out/ didn't exist yet) and the reason can be read on GitHub."""
+    print(text)
+    os.makedirs(OUT, exist_ok=True)
+    save(os.path.join(OUT, "status.json"), {"said": text})
+
+
 def run(now=None, key=None, post=None, rng=None, force=False):
     now = now or dt.datetime.now(dt.timezone.utc)
     rng = rng or random.Random()
     key = key if key is not None else os.environ.get("GROQ_API_KEY", "")
     force = force or os.environ.get("FORCE") == "1"
     if not key:
-        print("No GROQ_API_KEY secret yet. Nothing to do.")
+        status("No GROQ_API_KEY secret yet. Nothing to do.")
         return None
     inputs = load(os.path.join(HERE, "inputs.json"), {})
     if not inputs:
-        print("No inputs.json from the laptop yet.")
+        status("No inputs.json from the laptop yet.")
         return None
     made = inputs.get("made", "")
     try:
@@ -137,7 +146,7 @@ def run(now=None, key=None, post=None, rng=None, force=False):
     except ValueError:
         age_h = 999
     if age_h < LAPTOP_BUSY_HOURS and not force:
-        print("Laptop made cards %.1f hours ago. Leaving it to the laptop." % age_h)
+        status("Laptop made cards in the last %d hours. Leaving it to the laptop." % LAPTOP_BUSY_HOURS)
         return None
     os.makedirs(OUT, exist_ok=True)
     state = load(os.path.join(OUT, "state.json"), {})
@@ -172,7 +181,7 @@ def run(now=None, key=None, post=None, rng=None, force=False):
             cards.insert(min(len(cards), 3), story)
             state["units"] = (recent + [unit.get("n")])[-6:]
     if not cards:
-        print("No cards passed the checks this time.")
+        status("No cards passed the checks this time.")
         save(os.path.join(OUT, "state.json"), state)
         return None
     stamp = now.strftime("%Y%m%d%H%M")
@@ -194,7 +203,7 @@ def run(now=None, key=None, post=None, rng=None, force=False):
     state["used"] = state.get("used", [])[-300:]
     state["seeds"] = state.get("seeds", [])[-(len(sl.LIFE_SEEDS) - 1):]
     save(os.path.join(OUT, "state.json"), state)
-    print("Made %d cards: %s" % (len(cards), name))
+    status("Made %d cards: %s" % (len(cards), name))
     return name
 
 
