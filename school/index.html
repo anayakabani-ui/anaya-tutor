@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121A21" media="(prefers-color-scheme: dark)">
+  <meta name="author" content="Salman Kabani">
+  <title>School at home</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="school.css">
+</head>
+<body>
+  <main id="signin" class="sheet" hidden>
+    <h1>School at home</h1>
+    <p class="muted">Sign in with your tutor's email and password.</p>
+    <form id="signin-form">
+      <label>Email <input id="email" type="email" autocomplete="username" required></label>
+      <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="primary">Sign in</button>
+      <p id="signin-error" class="error" role="alert"></p>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <header>
+      <span class="title">School at home</span>
+      <span id="stale" class="muted small"></span>
+    </header>
+
+    <section id="tab-today" class="tab">
+      <div id="now" class="card now">
+        <p id="now-phase" class="muted"></p>
+        <h1 id="now-subject"></h1>
+        <p id="now-clock" class="clock"></p>
+        <p id="now-goal" class="goal"></p>
+        <div class="row">
+          <button id="start" class="primary" hidden>Start school now</button>
+          <button id="pause" hidden>Pause</button>
+        </div>
+      </div>
+      <p id="need-big" class="nudge" hidden></p>
+      <h2 id="today-title">Today</h2>
+      <div id="today-list"></div>
+    </section>
+
+    <section id="tab-week" class="tab" hidden>
+      <h2>Your week</h2>
+      <p class="muted small">Tap a goal to change it. Anything you don't finish moves to that subject's next lesson.</p>
+      <div id="week-list"></div>
+    </section>
+
+    <section id="tab-goals" class="tab" hidden>
+      <h2>Big goals</h2>
+      <p class="muted small">What you want done in each subject by the end of the week. Your tutor splits it into one mini goal per lesson.</p>
+      <div id="goals-list"></div>
+    </section>
+
+    <section id="tab-report" class="tab" hidden>
+      <h2>Report card</h2>
+      <div id="report"></div>
+      <button id="signout" class="ghost">Sign out</button>
+    </section>
+
+    <nav id="tabs">
+      <button data-tab="today" class="on">Today</button>
+      <button data-tab="week">Week</button>
+      <button data-tab="goals">Goals</button>
+      <button data-tab="report">Report</button>
+    </nav>
+  </div>
+
+  <div id="edit" class="sheet-up" hidden>
+    <div class="card">
+      <p id="edit-what" class="muted small"></p>
+      <label>This lesson's goal
+        <textarea id="edit-text" rows="3" maxlength="240"></textarea></label>
+      <div class="row">
+        <button id="edit-save" class="primary">Save</button>
+        <button id="edit-reset">Use the planned one</button>
+        <button id="edit-cancel" class="ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="school.js"></script>
+</body>
+</html>
