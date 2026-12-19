@@ -87,7 +87,9 @@ def _norm_subject(name):
         return "Design Technology"
     if low.startswith("math"):
         return "Maths"
-    for s in LEARN_SUBJECTS + ("French",):
+    if low.startswith("english"):        # 2026-12-19: English lit / language
+        return "English"
+    for s in LEARN_SUBJECTS + ("French", "English"):
         if low == s.lower():
             return s
     return ""
@@ -211,6 +213,106 @@ def learn_targets(conn, now, rng, exams=(), school=LEARN_SCHOOL, life=LEARN_LIFE
     for seed in left[:life]:
         out.append({"subject": "", "topic": seed, "spec": "", "why_now": ""})
     return out
+
+
+# 2026-12-19: "generate cards per subject/language". Topics when the course
+# sheets and Classroom don't have any for that subject yet.
+MAKE_SUBJECTS = LEARN_SUBJECTS + ("French", "English")
+SUBJECT_SEEDS = {
+    "English": (
+        "Of Mice and Men: loneliness and why every character is isolated",
+        "Of Mice and Men: the American Dream and why it never comes true",
+        "Of Mice and Men: Steinbeck's foreshadowing (Candy's dog, the dead mouse, the puppy)",
+        "Of Mice and Men: power and who has it on the ranch (Curley, Crooks, Curley's wife)",
+        "Of Mice and Men: the circular structure, starting and ending at the pool",
+        "micro vs macro themes: how one small detail carries a big idea",
+        "writing about context: 1930s Great Depression and itinerant workers",
+        "analysing language: zooming in on a single word choice",
+        "structure in fiction: how the order of events builds tension",
+        "persuasive writing: rhetorical questions, rule of three, direct address",
+        "descriptive writing: show don't tell with the senses",
+        "unseen poetry: how to find the tone and the turn",
+        "writing a thesis statement that answers the question",
+        "using short, embedded quotations in an essay",
+        "comparing two texts: linking ideas instead of listing them",
+    ),
+    "French": (
+        "the passé composé with avoir vs être (the DR MRS VANDERTRAMP verbs)",
+        "the imperfect tense: habits and descriptions in the past",
+        "passé composé vs imparfait: one-off events vs background",
+        "the near future: aller + infinitive",
+        "giving opinions with reasons: je pense que, parce que, car",
+        "negatives: ne...pas, ne...jamais, ne...plus, ne...rien",
+        "adjective agreement and position (BANGS adjectives go before)",
+        "reflexive verbs in daily routine: je me lève, je me couche",
+        "the conditional for polite requests and wishes: je voudrais, j'aimerais",
+        "time phrases that boost a GCSE answer: d'abord, ensuite, après, finalement",
+        "si clauses: si j'avais de l'argent, j'irais...",
+        "using on instead of nous in everyday French",
+    ),
+}
+
+
+def subject_name(name):
+    """A subject the phone may ask cards for, or ""."""
+    got = _norm_subject(name)
+    return got if got in MAKE_SUBJECTS else ""
+
+
+def subject_targets(conn, now, rng, subject, n, classroom=None):
+    """2026-12-19: n Learn targets all on one subject, for "make cards for
+    Maths". Newest unused lessons first (her lesson log, then Classroom),
+    then course points she hasn't had, then a fixed list for subjects with
+    no course points yet (English, French)."""
+    subject = _norm_subject(subject) or subject
+    used = set(_state(conn, "scroll_learn_topics", []))
+    since = (now.date() - timedelta(days=60)).isoformat()
+    topics = []
+    try:
+        for day, subj, said in conn.execute(
+                "SELECT day, subject, said FROM review_log WHERE day >= ? ORDER BY day DESC, id DESC", (since,)):
+            if _norm_subject(subj) == subject and not _boring(said):
+                topics.append((_clean(said, 160), "in a lesson on %s" % day))
+    except Exception:
+        pass
+    for day, title in (classroom or {}).get(subject, []):
+        topics.append((title, "Classroom lesson, %s" % day))
+    specs = []
+    try:
+        specs = [(code, text) for code, text in conn.execute(
+            "SELECT code, text FROM spec_points WHERE subject = ? AND (rest_until = '' OR rest_until <= ?) "
+            "ORDER BY used, RANDOM() LIMIT 60", (subject, now.strftime("%Y-%m-%dT%H:%M:%S")))]
+    except Exception:
+        pass
+    seeds = list(SUBJECT_SEEDS.get(subject, ()))
+    rng.shuffle(seeds)
+    out, seen = [], set()
+
+    def add(topic, why, spec=""):
+        key = (subject + "|" + topic).lower()
+        if not topic or key in used or key in seen:
+            return
+        seen.add(key)
+        out.append({"subject": subject, "topic": _clean(topic, 160), "spec": spec, "why_now": why})
+
+    spec_left = list(specs)
+    for topic, why in topics:
+        spec = ""
+        if spec_left:
+            code, text = spec_left.pop(0)
+            spec = _clean("%s %s" % (code, text), 220)
+        add(topic, why, spec)
+    for code, text in spec_left:
+        add(_clean(text, 160), "", _clean("%s %s" % (code, text), 220))
+    for seed in seeds:
+        add(seed, "")
+    if len(out) < n:                     # everything's been used: go round again
+        used = set()
+        for seed in seeds:
+            add(seed, "")
+        for code, text in specs:
+            add(_clean(text, 160), "", _clean("%s %s" % (code, text), 220))
+    return out[:n]
 
 
 def learn_prompt(targets, avoid=()):
