@@ -1,5 +1,5 @@
 {
- "made": "2026-12-19T04:44:58+04:00",
+ "made": "2026-12-19T04:49:35+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -248,7 +248,6 @@
    "1.3.1 Sources, generation and storage of energy: a fossil fuels, oil, gas, coal b biofuels, biodiesel and biomass c tidal d wind e solar f hydroelectric",
    "1.3.2 Powering systems: a batteries and cells b solar cells c mains electricity d wind power",
    "1.3.3 Factors to consider when choosing appropriate energy sources to make products and power systems: a portability of the power source b environmental impact c power output d circuit/system...",
-   "1.4 Developments in modern and smart materials, composite materials and technical textiles To apply technical knowledge and understanding of the characteristics, applications, advantages and...",
    "1.4.1 Modern and smart materials: a shape-memory alloys (SMAs) b nanomaterials c reactive glass d piezoelectric materials e temperature-responsive polymers f conductive inks",
    "1.4.2 Composites: a concrete b plywood c fibre/carbon/glass d reinforced polymers e robotic materials. CORE",
    "1.4.3 Technical textiles: a agro-textiles b construction textiles c geo-textiles d domestic textiles e environmentally friendly textiles f protective textiles g sports textiles",
@@ -271,7 +270,8 @@
    "1.8.1 Ferrous metals, including: a mild steel b stainless steel c cast iron",
    "1.8.3 Properties, including: a ductility b malleability c hardness",
    "1.9 The categorisation of the types, properties and structure of papers and boards To apply knowledge and understanding of working properties, characteristics, applications, advantages and...",
-   "1.9.1 Paper, including: a copier paper b cartridge paper c tracing paper"
+   "1.9.1 Paper, including: a copier paper b cartridge paper c tracing paper",
+   "1.9.2 Board, including: a folding boxboard b corrugated board c solid white board"
   ],
   "Geography": [
    "1.1 The main hydrological characteristics and processes which operate in rivers and drainage basins",
@@ -317,7 +317,6 @@
   ],
   "Maths": [
    "M1 Algebra & Equation Solving",
-   "M1.C1 Simplify expressions by collecting like terms, including terms",
    "M1.C2 Multiply two or more single algebraic terms Simplify x2 × x. Simplify a2 × ab3. Simplify (2x)2. Simplify (2xy4)2",
    "M1.C3 Multiply/expand one bracket.",
    "M1.C4 Multiply out and simplify more than one bracket where",
@@ -330,7 +329,6 @@
    "M2 Percentages",
    "M2.C1 Express one value as a percentage of another value. Calculate 5 as a percentage of 12. 214a",
    "M2.C2 Convert between fractions, decimals and percentages. Convert 64% into a fraction in its simplest form.",
-   "M2.C4 Calculate a simple percentage increase and percentage",
    "M2.C5 Calculate a price inclusive of V.A.T or any other tax or",
    "M2.I1 Calculate a percentage increase/decrease using a percentage",
    "M2.I2 Know the term ‘inflation’, give a basic definition, and answer",
@@ -355,12 +353,13 @@
    "M4.C3 Solve more difficult factorised equations Solve (2x + 3)(3x, 1) = 0",
    "M4.C4 Solve simple quadratic equations by factorising into one",
    "M4.C5 Solve simple quadratic equations by factorising into two",
-   "M4.I1 Solve quadratic equations where one side is not equal to zero Solve 367c"
+   "M4.I1 Solve quadratic equations where one side is not equal to zero Solve 367c",
+   "M4.I2 Recognise and solve a quadratic equation involving simple",
+   "M4.I3 Solve a quadratic equation using the quadratic formula"
   ],
   "Physics": [
    "P2.3 Explain the difference between vector and scalar quantities",
    "P2.4 Recall vector and scalar quantities including: a) displacement / distance b) velocity / speed c) acceleration d) force e) weight / mass f) momentum g) energy",
-   "P2.7 Analyse distance/time graphs including determination of speed from the gradient",
    "P2.12 Recall some typical speeds encountered in everyday experience for wind and sound, and for walking, running, cycling and other transportation systems A",
    "P2.11 Describe a range of laboratory methods for determining the speeds of objects such as the use of light gates",
    "P2.8 Recall and use the equation: acceleration (metre per second squared, m/s 2 ) = change in velocity (metre per second, m/s) / time taken (second, s) a = ( v, u )/ t",
@@ -372,7 +371,6 @@
    "P2.21 Explain that for motion in a circle there must be a resultant force known as a centripetal force that acts towards the centre of the circle",
    "P2.16 Define weight, recall and use the equation: W = m × g",
    "P2.17 Describe how weight is measured",
-   "P2.18 Describe the relationship between the weight of a body and the gravitational field strength",
    "P2.15 Recall and use Newton's Second Law as F = m × a",
    "P2.22 Explain that inertial mass is a measure of how difficult it is to change the velocity of an object (including from rest) and know that it is defined as the ratio of force over",
    "P2.19 Core Practical: Investigate the relationship between force, mass and acceleration by varying the masses added to trolleys",
@@ -397,10 +395,18 @@
    "P3.2 Recall and use the equation to calculate the amounts of energy associated with a moving object: kinetic energy (J) = ½ × mass (kg) × (speed) 2 (m/s) 2 ) KE = ½ ×",
    "P3.14 Explain patterns and trends in the use of energy resources",
    "SP2 Motion and Forces page 2 Checklist -",
-   "Y11 Physics page 5 PMT Summary Notes, Motion and Forces (SP1, SP2) page 8 PMT Definitions, Motion and Forces page 14 PMT Mind Maps, Motion and Forces page 16 PMT Summary Notes"
+   "Y11 Physics page 5 PMT Summary Notes, Motion and Forces (SP1, SP2) page 8 PMT Definitions, Motion and Forces page 14 PMT Mind Maps, Motion and Forces page 16 PMT Summary Notes",
+   "4.0 Vectors & Scalars A Vector has magnitude and direction A Scalar has just magnitude, Generally, scalar cannot be negative, but vectors can be, as a certain direction is positive Examples, Speed is",
+   "P3.1 Recall and use the equation to calculate the change in gravitational PE when an object is raised above the ground: ∆ GPE = m × g × ∆ h"
   ]
  },
  "known": [
+  "Why Mass Feels Heavy",
+  "Mapping Gaps in a Market",
+  "Industry Types Flow Like Rivers",
+  "Enzymes: Lock and Key in Action",
+  "The Reciprocity Ripple",
+  "Parkinson’s Law: Work Expands",
   "What a Knot Means for Wood",
   "Why Pricing Changes With Tech",
   "The Secret Behind Circle Theorems",
