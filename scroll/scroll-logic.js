@@ -152,7 +152,8 @@ export function sessionOver(session, settings, nowMs, cap) {
   const minutes = Math.max(1, Number((settings || {}).cap_minutes) || 20);
   // 2026-12-19: only time actually spent on cards counts, never the home
   // screen or time away (it used to be the clock since the first card)
-  if ((Number(session.active) || 0) >= minutes * 60000) return "time";
+  const extra = Number(session.extra) || 0;           // 2026-12-19: more time she asked for
+  if ((Number(session.active) || 0) >= (minutes + extra) * 60000) return "time";
   return "";
 }
 
@@ -166,10 +167,24 @@ export function addActive(session, nowMs) {
   return session;
 }
 
-export function overWords(why, cap, settings) {
+export function overWords(why, cap, settings, session) {
   if (why === "cards") return "That's " + cap + " cards for now.";
-  if (why === "time") return "That's " + ((settings || {}).cap_minutes || 20) + " minutes for now.";
+  if (why === "time") return "You've been scrolling for " + onMinutes(session, settings) + " minutes.";
   return "";
+}
+
+// 2026-12-19: minutes on cards so far (no hard stop any more, just a check in)
+export function onMinutes(session, settings) {
+  const got = Math.round((Number((session || {}).active) || 0) / 60000);
+  if (got > 0) return got;
+  return Number((settings || {}).cap_minutes) || 20;
+}
+
+// 2026-12-19: "it'll just ask me eg 1+1= what": a quick sum before more time
+export function checkSum(rng) {
+  const r = rng || Math.random;
+  const a = 2 + Math.floor(r() * 12), b = 2 + Math.floor(r() * 12);
+  return { q: a + " + " + b + " = ?", answer: a + b };
 }
 
 // A quick question: anything over 2 letters is an answer. Spelling is never
