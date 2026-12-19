@@ -206,6 +206,11 @@ def learn_targets(conn, now, rng, exams=(), school=LEARN_SCHOOL, life=LEARN_LIFE
                 target["topic"] = _clean(text, 160)
         if target["topic"]:
             out.append(target)
+    # 2026-12-19: one French Learn card every batch too, so French never runs dry
+    try:
+        out += subject_targets(conn, now, rng, "French", 1, classroom)
+    except Exception:
+        pass
     _set_state(conn, "scroll_learn_turn", (turn + school) % len(LEARN_SUBJECTS))
     seeds_used = _state(conn, "scroll_learn_seeds", [])
     left = [s for s in LIFE_SEEDS if s not in seeds_used] or list(LIFE_SEEDS)
