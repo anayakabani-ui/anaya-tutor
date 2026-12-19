@@ -293,3 +293,8 @@ a[hidden] { display: none !important; }
 
 /* 2026-12-18: "the final ultimate link" stands out */
 .learn-part.joins { border-left: 4px solid var(--accent); padding-left: 12px; }
+
+/* 2026-12-19: time check instead of a hard stop */
+.timecheck .row.chips { margin: 12px 0; gap: 8px; }
+.timecheck .time-ask input { font-size: 1.3rem; width: 7em; padding: 8px; margin: 6px 8px 6px 0; }
+.timecheck .small-q { font-size: 1.6rem; margin: 10px 0 4px; }
