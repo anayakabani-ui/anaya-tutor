@@ -22,7 +22,7 @@ import { isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, ne
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
          shelvesFrom, shelfOf, stockWords, MORE_DEFAULT, STOCK_WANT,
          SESSION_MINS, sessionMins, sessionPlan, sessionSubjects, timeLeftWords, planWords,
-         onlySubject, feedSubjects, plansSorted, whenWords, planState, noteLine, robotBases, addActive } from "./scroll-logic.js";
+         onlySubject, feedSubjects, plansSorted, whenWords, planState, noteLine, robotBases, addActive, onMinutes, checkSum } from "./scroll-logic.js";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -934,12 +934,64 @@ function redrawFeed() {
   $("feed").scrollTo({ top: 0 });
 }
 
+// 2026-12-19: no hard time limit. Says how long she's been on and lets her
+// add more, after a quick sum to make sure she means it.
+function timeCheckNode() {
+  const s = sessionNow();
+  const box = el("article", "card surprise timecheck");
+  box.dataset.surprise = "1";
+  const tags = el("div", "tags");
+  tags.append(el("span", "tag kind", "Time check"));
+  box.append(tags);
+  box.append(el("h2", "headline", "You've been scrolling for " + onMinutes(s, settings()) + " minutes"));
+  box.append(el("p", "hook", "Want more time? Pick how much, then answer a quick sum to make sure you mean it."));
+  const row = el("div", "row chips");
+  const ask = el("div", "time-ask");
+  [5, 10, 20].forEach((n) => {
+    const b = button("+" + n + " min", "Keep going for " + n + " more minutes", "chip");
+    b.addEventListener("click", () => askSum(n));
+    row.append(b);
+  });
+  const stop = button("I'm done", "Finish here and say what surprised you", "ghost");
+  stop.addEventListener("click", () => box.replaceWith(surpriseNode("time")));
+  box.append(row, ask, stop);
+  function askSum(n) {
+    const sum = checkSum();
+    ask.replaceChildren();
+    const q = el("p", "headline small-q", sum.q);
+    const input = el("input");
+    input.type = "number";
+    input.inputMode = "numeric";
+    input.placeholder = "Answer";
+    input.setAttribute("aria-label", sum.q);
+    const go = button("Keep going", "Check the answer and add " + n + " minutes", "primary");
+    const hint = el("p", "hint", "");
+    const check = () => {
+      if (Number(input.value) === sum.answer) {
+        const s2 = sessionNow();
+        s2.extra = (Number(s2.extra) || 0) + n;
+        save();
+        toast(n + " more minutes. Enjoy.");
+        redrawFeed();
+      } else {
+        hint.textContent = "Not quite. Try this one.";
+        setTimeout(() => askSum(n), 700);
+      }
+    };
+    go.addEventListener("click", check);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") check(); });
+    ask.append(q, input, go, hint);
+    input.focus();
+  }
+  return box;
+}
+
 function surpriseNode(why) {
   const s = sessionNow();
   const box = el("article", "card surprise");
   box.dataset.surprise = "1";
   const tags = el("div", "tags");
-  tags.append(el("span", "tag kind", overWords(why, cap(), settings()) || "Wrapping up"));
+  tags.append(el("span", "tag kind", overWords(why, cap(), settings(), s) || "Wrapping up"));
   box.append(tags);
   box.append(el("h2", "headline", "What surprised you?"));
   const text = el("textarea");
@@ -1048,7 +1100,7 @@ function draw() {
   }
   const left = page.filter((id) => !done.has(id)).length;
   const capped = why || s.cards + left >= cap();
-  const last = slot(capped ? surpriseNode(why || "cards") : endNode());
+  const last = slot(why === "time" ? timeCheckNode() : capped ? surpriseNode(why || "cards") : endNode());
   last.classList.add("trailer");
   feed.append(last);
   ensureObserver().observe(last.firstChild);
@@ -1111,7 +1163,9 @@ function seen(entries) {
     if (sessionOver(s, settings(), Date.now(), cap())) setTimeout(draw, 400);
   });
 }
-setInterval(() => { if (cloud && sessionOver(local.session, settings(), Date.now(), cap()) === "time") draw(); }, 30000);
+setInterval(() => {   // 2026-12-19: leave the time check alone while it's up (she may be typing)
+  if (cloud && !$("feed").querySelector(".card.surprise") && sessionOver(local.session, settings(), Date.now(), cap()) === "time") draw();
+}, 30000);
 
 
 
