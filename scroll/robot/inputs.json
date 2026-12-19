@@ -1,5 +1,5 @@
 {
- "made": "2026-12-19T05:01:43+04:00",
+ "made": "2026-12-19T17:10:57+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -147,7 +147,6 @@
    "1.3 Explain how changes in microscope technology, including electron microscopy, have enabled us to see cell structures with more clarity and detail than in the past and increased our understanding...",
    "1.4 Demonstrate an understanding of number, size and scale, including the use of estimations and explain when they should be used 1.5",
    "1.6 Core Practical: Investigate biological specimens using microscopes, including magnification calculations and labeled scientific drawings from observations 1.7",
-   "1.7 Explain the mechanism of enzyme action including the active site and enzyme specificity 1.8",
    "1.8 Explain how enzymes can be denatured due to changes in the shape of the active site 1.9",
    "1.9 Explain the effects of temperature, substrate concentration and pH on enzyme activity 1.1 0",
    "1.11 Demonstrate an understanding of rate calculations for enzyme activity 1.1 2",
@@ -206,10 +205,10 @@
    "2.2.5 Using the marketing mix to make business decisions How each element of the marketing mix can influence other elements. Using the marketing mix to build competitive advantage. How an integrated...",
    "2.3.2 Working with suppliers Managing stock: interpretation of bar gate stock graphs the use of just in time (JIT) stock control. The role of procurement: relationships with suppliers: quality...",
    "2.3.3 Managing quality The concept of quality and its importance in: the production of goods and the provision of services: quality control and quality assurance allowing a business to control costs...",
-   "2.3.4 The sales process The sales process: product knowledge, speed and efficiency of service, customer engagement, responses to customer feedback, post-sales service. The importance to businesses of...",
    "2.4.1 Business calculations The concept and calculation of: gross profit net profit Calculation and interpretation of: gross profit margin net profit margin average rate of return",
    "2.5.1 Organisational structures Different organisational structures and when each are appropriate: hierarchical and flat centralised and decentralised. The importance of effective communication: the...",
-   "2.5.2 Effective recruitment Different job roles and responsibilities: key job roles and their responsibilities: directors, senior managers, supervisors/team leaders, operational and support staff...."
+   "2.5.2 Effective recruitment Different job roles and responsibilities: key job roles and their responsibilities: directors, senior managers, supervisors/team leaders, operational and support staff....",
+   "2.5.3 Effective training and development How businesses train and develop employees: different ways of training and developing employees: formal and informal training, self-learning, ongoing training..."
   ],
   "Chemistry": [
    "2.1 Solids, liquids and gases Solid Random Close together Vibrate Fixed positions Very high Name Particle diagram Particle arrangement Particle movement Particle energy",
@@ -232,7 +231,6 @@
   ],
   "Design Technology": [
    "1.1 The impact of new and emerging technologies To apply a breadth of technical knowledge and understanding of the characteristics, advantages and disadvantages of the following in relation to new...",
-   "1.1.1 Industry: a unemployment b workforce skill set c demographic movement d science and technology parks",
    "1.1.2 Enterprise: a privately-owned business b crowd funding c government funding for new business start-ups d not-for-profit organisations",
    "1.1.3 Sustainability: a transportation costs b pollution c demand on natural resources d waste generated",
    "1.1.4 People: a workforce b consumers c children d people with disabilities e wage levels f highly-skilled workforce g apprenticeships. CORE",
@@ -270,7 +268,8 @@
    "1.9.2 Board, including: a folding boxboard b corrugated board c solid white board",
    "1.10 The categorisation of the types, properties and structure of thermoforming and thermosetting polymers To apply knowledge and understanding of working properties, characteristics, applications...",
    "1.10.2 Thermosetting polymers, including: a polyester resin b urea formaldehyde",
-   "1.10.3 Properties, including: a insulator of heat b insulator of electricity c toughness"
+   "1.10.3 Properties, including: a insulator of heat b insulator of electricity c toughness",
+   "1.11 The categorisation of the types, properties and structure of natural, synthetic, blended and mixed fibres, and woven, non-woven and knitted textiles To apply knowledge and understanding of..."
   ],
   "Geography": [
    "1.1 The main hydrological characteristics and processes which operate in rivers and drainage basins",
@@ -291,7 +290,6 @@
    "1.3.8 One detailed specific example to include: the causes and impacts of a flood for a named river the strategies and techniques used to manage the flooding of the river; including sustainable",
    "1.3.9 One detailed specific example to include: the causes and impacts of pollution in a named river the strategies and techniques used to manage pollution levels in the river; including sustainable....",
    "2.1 Physical processes that shape the coast",
-   "2.1.1 Coastal erosion: hydraulic action, corrosion, corrasion, attrition; transportation; deposition; longshore drift",
    "2.1.2 Types of waves: constructive and destructive and wave refraction",
    "2.2 The main landforms associated with these processes",
    "2.2.1 The characteristics and formation of landforms: headlands, bays, cliffs, wave-cut platforms, caves, arches, stacks, stumps, beaches, spits, bars, sand dunes",
@@ -303,7 +301,6 @@
    "2.3.4 The distribution and impacts of tropical storms: cyclones, hurricanes, and typhoons",
    "2.3.5 An evaluation of the strategies and techniques used to manage the impacts of tropical storms: preparation, planning, protection, prediction",
    "2.3.6 The global distribution, importance of, threats to, and strategies and techniques used to protect and manage coral reefs and mangroves; including sustainable",
-   "2.3.7 One detailed specific example of a named country or coastal area to include: the causes and impacts of coastal erosion the strategies and techniques used to protect the coast from tropical...",
    "2.3.8 One detailed specific example of a named country or coastal area to include: why the coral reef is important threats to the coral reef the strategies and techniques used to protect and manage...",
    "3.1 Characteristics of the Antarctic ecosystem",
    "3.1.1 The location of the Antarctic ecosystem",
@@ -312,12 +309,13 @@
    "3.1.4 The interrelationships between abiotic and biotic factors in the Antarctic ecosystem and how flora and fauna adapt to survive",
    "3.2 Threats to the Antarctic ecosystem and how they can be managed",
    "3.2.1 The threats posed to Antarctica, for example, resource exploitation, climate change, fishing, tourism",
-   "3.2.2 The impacts of the destruction of the Antarctic ecosystem"
+   "3.2.2 The impacts of the destruction of the Antarctic ecosystem",
+   "3.3 Characteristics of the tropical rainforest ecosystem",
+   "3.3.1 The global distribution of tropical rainforests"
   ],
   "Maths": [
    "M1.C2 Multiply two or more single algebraic terms Simplify x2 × x. Simplify a2 × ab3. Simplify (2x)2. Simplify (2xy4)2",
    "M1.C4 Multiply out and simplify more than one bracket where",
-   "M1.C5 Use substitution to check a given solution to any linear",
    "M1.C6 Solve equations with x on one or both sides where the",
    "M1.I1 Find the value of a variable in simple formulae, given the",
    "M1.I2 Formulate expressions and linear equations, to solve",
@@ -354,10 +352,10 @@
    "M4.I3 Solve a quadratic equation using the quadratic formula",
    "M4.I4 Solve quadratic equations with non-unitary coefficients of x2",
    "M4.I5 Derive/formulate and solve quadratic equations from applied",
-   "M5 Pythagoras’ Theorem"
+   "M5 Pythagoras’ Theorem",
+   "M5.C1 Know the first 15 square numbers and their corresponding"
   ],
   "Physics": [
-   "P2.3 Explain the difference between vector and scalar quantities",
    "P2.12 Recall some typical speeds encountered in everyday experience for wind and sound, and for walking, running, cycling and other transportation systems A",
    "P2.8 Recall and use the equation: acceleration (metre per second squared, m/s 2 ) = change in velocity (metre per second, m/s) / time taken (second, s) a = ( v, u )/ t",
    "P2.13 Recall that the acceleration, g, in free fall is 10 m/s 2 and be able to estimate the magnitudes of everyday accelerations",
@@ -375,7 +373,6 @@
    "P2.24 Define momentum, recall and use the equation: p = m × v",
    "P2.25 Describe examples of momentum in collisions",
    "P2.27 Explain methods of measuring human reaction times and recall typical results",
-   "P2.28 Recall that the stopping distance of a vehicle is made up of the sum of the thinking distance and the braking distance",
    "P2.29 Explain that the stopping distance of a vehicle is affected by a range of factors",
    "P2.30 Describe the factors affecting a driver’s reaction time including drugs and distractions",
    "P2.31 Explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road Edexcel Physics Checklist Topic RAG",
@@ -384,7 +381,6 @@
    "P3.6 Explain that where there are energy transfers in a closed system there is no net change to the total energy in that system",
    "P3.5 Analyse the changes involved in the way energy is stored when a system changes, including: a) an object projected upwards or up a slope b) a moving object hitting an obstacle c) an object",
    "P3.8 Explain, using examples, how in all system changes energy is dissipated so that it is stored in less useful ways",
-   "P3.11 Recall and use the equation: efficiency = (useful energy transferred by the device) / (total energy supplied to the device)",
    "P3.9 Explain ways of reducing unwanted energy transfer, including through lubrication, thermal insulation",
    "P3.2 Recall and use the equation to calculate the amounts of energy associated with a moving object: kinetic energy (J) = ½ × mass (kg) × (speed) 2 (m/s) 2 ) KE = ½ ×",
    "P3.14 Explain patterns and trends in the use of energy resources",
@@ -395,6 +391,14 @@
   ]
  },
  "known": [
+  "Heat Waves and Local Floods",
+  "Light, Bubbles, and Plant Speed",
+  "Why Halogens Lose Electrons First",
+  "Energy’s Quiet Leak",
+  "How a Pleat Gives Clothes Shape",
+  "Why a Business Must Scan Its Environment",
+  "The Confirmation Bias Trap",
+  "Anchoring: The First Number Wins",
   "Why Plants Stop Growing Fast",
   "Measuring Speed with Light Gates",
   "Why Clear Roles Boost a Business",
@@ -496,5 +500,5 @@
   "Some waves build beaches and some steal them",
   "A good solder joint looks like a tiny volcano"
  ],
- "french_unit": 2
+ "french_unit": 7
 }
