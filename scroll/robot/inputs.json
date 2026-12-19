@@ -1,5 +1,5 @@
 {
- "made": "2026-12-19T02:13:54+04:00",
+ "made": "2026-12-19T04:35:40+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -232,7 +232,6 @@
    "1.16 Atomic number The elements are ordered in the modern periodic table by atomic number. This atomic number is to that particular element",
    "1.19 Electronic configuration * Can be shown in diagram form, for example: Or electron notation, for example: 2.8.8.2",
    "1.20 Electron configuration & periodic table position Elements in the same row have the same number of . Elements in the same column have the same number of in their . Topic 1a & b",
-   "S1 Draw an atom and label it to describe the arrangement and properties of its subatomic particles. 3 Complete the table about subatomic particles using the information in the box below. neutron +1...",
    "E1 Name each particle (a, b and c) on the diagram below. Explain your answer. 2 An experiment was carried out to investigate the properties of the three main subatomic particles, protons, neutrons and",
    "1.8 Atomic number Atoms of an element always contain the same number of . The number of in any element is to that element"
   ],
@@ -244,7 +243,6 @@
    "1.1.4 People: a workforce b consumers c children d people with disabilities e wage levels f highly-skilled workforce g apprenticeships. CORE",
    "1.1.5 Culture: a population movement within the EU b social segregation/clustering within ethnic minorities",
    "1.1.6 Society: a changes in working hours and shift patterns b Internet of Things (IoT) c remote working d use of video conference meetings",
-   "1.1.7 Environment: a pollution b waste disposal c materials separation d transportation of goods around the world e packaging of goods",
    "1.1.8 Production techniques and systems: a standardised design and components b just-in-time (JIT) c lean manufacturing d batch e continuous f one off g mass. CORE",
    "1.2 How the critical evaluation of new and emerging technologies informs design decisions; considering contemporary and potential future scenarios from different perspectives, such as ethics and the...",
    "1.2.1 How to critically evaluate new and emerging technologies that inform design decisions: a budget constraints b timescale c who the product is for d the materials used e manufacturing capabilities",
@@ -263,7 +261,6 @@
    "1.5.1 Types of movement: a linear b reciprocation c rotary d oscillation",
    "1.5.2 Classification of levers: a class 1, 2 and 3 b calculations related to mechanical advantage (MA), velocity ratio (VR), load, effort and efficiency",
    "1.5.3 Linkages: a bell crank b reverse motion linkages",
-   "1.5.4 Cams: a pear shaped b eccentric (circular) c drop (snail)",
    "1.5.5 Followers: a roller b knife c flat followers",
    "1.5.6 Pulleys and belts: a V-belt b velocity ratio (VR) c input and output speeds. CORE",
    "1.5.8 Gear types: a simple and compound gear train b idler gear c revolutions per minute (RPM) calculations d bevel gears e rack and pinion",
@@ -276,7 +273,9 @@
    "1.7.2 How to switch outputs on/off in relation to inputs and decisions",
    "1.7.3 How to process and respond to analogue inputs",
    "1.8 The categorisation of the types, properties and structure of ferrous and non-ferrous metals To apply knowledge and understanding of working properties, characteristics, applications, advantages...",
-   "1.8.1 Ferrous metals, including: a mild steel b stainless steel c cast iron"
+   "1.8.1 Ferrous metals, including: a mild steel b stainless steel c cast iron",
+   "1.8.3 Properties, including: a ductility b malleability c hardness",
+   "1.9 The categorisation of the types, properties and structure of papers and boards To apply knowledge and understanding of working properties, characteristics, applications, advantages and..."
   ],
   "Geography": [
    "1.1 The main hydrological characteristics and processes which operate in rivers and drainage basins",
@@ -363,7 +362,6 @@
    "M4.I1 Solve quadratic equations where one side is not equal to zero Solve 367c"
   ],
   "Physics": [
-   "P2.2 Explain that a vector quantity has both magnitude (size) and a specific direction",
    "P2.3 Explain the difference between vector and scalar quantities",
    "P2.4 Recall vector and scalar quantities including: a) displacement / distance b) velocity / speed c) acceleration d) force e) weight / mass f) momentum g) energy",
    "P2.5 Recall that velocity is speed in a stated direction",
@@ -402,10 +400,16 @@
    "P3.11 Recall and use the equation: efficiency = (useful energy transferred by the device) / (total energy supplied to the device)",
    "P3.7 Explain that mechanical processes become wasteful when they cause a rise in temperature so dissipating energy in heating the surroundings",
    "P3.9 Explain ways of reducing unwanted energy transfer, including through lubrication, thermal insulation",
-   "P3.10 Describe the effects of the thickness and thermal conductivity of the walls of a building on its rate of cooling qualitatively"
+   "P3.10 Describe the effects of the thickness and thermal conductivity of the walls of a building on its rate of cooling qualitatively",
+   "P3.2 Recall and use the equation to calculate the amounts of energy associated with a moving object: kinetic energy (J) = ½ × mass (kg) × (speed) 2 (m/s) 2 ) KE = ½ ×"
   ]
  },
  "known": [
+  "Why Circle Theorems Matter",
+  "Why Atomic Number Rules the Table",
+  "Why a Light Switch Is a Tiny Gatekeeper",
+  "The Bandwagon Effect in School Choices",
+  "When Easy Memories Skew Your Decisions",
   "How Rivers Build Their Own Beaches",
   "Why Plant Stems Are Like Tiny Water Pipes",
   "Metal finishes that protect the planet",
