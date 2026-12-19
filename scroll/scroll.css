@@ -298,3 +298,4 @@ a[hidden] { display: none !important; }
 .timecheck .row.chips { margin: 12px 0; gap: 8px; }
 .timecheck .time-ask input { font-size: 1.3rem; width: 7em; padding: 8px; margin: 6px 8px 6px 0; }
 .timecheck .small-q { font-size: 1.6rem; margin: 10px 0 4px; }
+.make-subject { padding: 8px 10px; border-radius: 999px; border: 1px solid var(--line, #d0d7de); background: var(--card, #fff); font: inherit; }
