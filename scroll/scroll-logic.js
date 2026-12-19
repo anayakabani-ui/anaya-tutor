@@ -96,6 +96,15 @@ export function openWords(card) {
 export function titleKey(card) {
   return String(card.title || card.headline || card.question || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
+// 2026-12-19: "how is English French?" Cards already on the phone that link a
+// course for learning English, or a French link card from the old way, stay hidden.
+const LANGUAGE_COURSE = /\b(learning english|6 minute english|six minute english|learn english|english vocabulary|esl\b|ielts|toefl|english lesson)/i;
+export function badSource(card) {
+  if (!card || card.kind === "learn" || card.kind === "story" || card.kind === "question") return false;
+  if (LANGUAGE_COURSE.test([card.title, card.headline, card.source].join(" "))) return true;
+  return card.subject === "French" && (card.kind === "lesson" || card.kind === "wow");
+}
+
 export function queueFrom(batches, doneIds) {
   const done = new Set(doneIds || []);
   const seenLinks = new Set();
@@ -106,6 +115,7 @@ export function queueFrom(batches, doneIds) {
       if (!card || !card.id) return;
       if (done.has(card.id)) { const t0 = titleKey(card); if (t0) seenTitles.add(t0); return; }
       if (card.kind === "fun") return;          // 2026-12-16: fun breaks only show in Learn sessions
+      if (badSource(card)) return;               // 2026-12-19: English courses on French cards
       if (card.link && seenLinks.has(card.link)) return;
       // 2026-12-18: "some things get repeated twice": same title = same card
       const t = titleKey(card);
