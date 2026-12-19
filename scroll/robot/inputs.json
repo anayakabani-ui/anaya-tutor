@@ -1,5 +1,5 @@
 {
- "made": "2026-12-19T04:35:40+04:00",
+ "made": "2026-12-19T04:40:15+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -158,7 +158,6 @@
    "6.1 Describe photosynthetic organisms as the main producers of food and therefore biomass",
    "6.2 Describe photosynthesis in plants and algae as an endothermic reaction that uses light energy to react carbon dioxide and water to produce glucose and oxygen",
    "6.3 Explain the effect of temperature, light intensity and carbon dioxide concentration as limiting factors on the rate of photosynthesis",
-   "6.4 Explain the interactions of temperature, light intensity and carbon dioxide concentration in limiting the rate of photosynthesis",
    "6.5 Core Practical: Investigate the effect of light intensity on the rate of photosynthesis",
    "6.6 Explain how the rate of photosynthesis is directly proportional to light intensity and inversely proportional to the distance from a light source, including the use of the inverse square law...",
    "6.7 Explain how the structure of the root hair cells is adapted to absorb water and mineral ions",
@@ -215,7 +214,6 @@
   ],
   "Chemistry": [
    "2.1 Solids, liquids and gases Solid Random Close together Vibrate Fixed positions Very high Name Particle diagram Particle arrangement Particle movement Particle energy",
-   "2.2 Changing state e b c d s m 2.3, Par ticle change Referring to the table above, explain what happens when: a) a solid becomes a liquid. b) a gas becomes a liquid. 2.4, Predic ting",
    "1.1 How has Dalton’s model of the atom changed Dalton said: 1) atoms cannot be into something simpler; 2) atoms of a given element are ; 3) atoms of different elements are from one another;",
    "1.3 Charge & mass of sub-atomic particles Particle Relative mass Relative charge",
    "1.4 Numbers of protons and electrons Explain why the overall charge of an atom is always zero. ",
@@ -365,7 +363,6 @@
    "P2.3 Explain the difference between vector and scalar quantities",
    "P2.4 Recall vector and scalar quantities including: a) displacement / distance b) velocity / speed c) acceleration d) force e) weight / mass f) momentum g) energy",
    "P2.5 Recall that velocity is speed in a stated direction",
-   "P2.6 Recall and use the equations: a) (average) speed (metre per second, m/s) = distance (metre, m) ÷ time (s) b) distance travelled (metre, m) = average speed (metre per second, m/s) × time (s)",
    "P2.7 Analyse distance/time graphs including determination of speed from the gradient",
    "P2.12 Recall some typical speeds encountered in everyday experience for wind and sound, and for walking, running, cycling and other transportation systems A",
    "P2.11 Describe a range of laboratory methods for determining the speeds of objects such as the use of light gates",
@@ -401,10 +398,16 @@
    "P3.7 Explain that mechanical processes become wasteful when they cause a rise in temperature so dissipating energy in heating the surroundings",
    "P3.9 Explain ways of reducing unwanted energy transfer, including through lubrication, thermal insulation",
    "P3.10 Describe the effects of the thickness and thermal conductivity of the walls of a building on its rate of cooling qualitatively",
-   "P3.2 Recall and use the equation to calculate the amounts of energy associated with a moving object: kinetic energy (J) = ½ × mass (kg) × (speed) 2 (m/s) 2 ) KE = ½ ×"
+   "P3.2 Recall and use the equation to calculate the amounts of energy associated with a moving object: kinetic energy (J) = ½ × mass (kg) × (speed) 2 (m/s) 2 ) KE = ½ ×",
+   "P3.14 Explain patterns and trends in the use of energy resources"
   ]
  },
  "known": [
+  "Learning on the Job Saves Money",
+  "Light Intensity and Plant Speed",
+  "Where an Atom’s Weight Really Lives",
+  "Why Your Best Score Won’t Keep Getting Better",
+  "The Simpler Choice Wins",
   "Why Circle Theorems Matter",
   "Why Atomic Number Rules the Table",
   "Why a Light Switch Is a Tiny Gatekeeper",
@@ -475,5 +478,5 @@
   "Some waves build beaches and some steal them",
   "A good solder joint looks like a tiny volcano"
  ],
- "french_unit": 7
+ "french_unit": 2
 }
