@@ -22,7 +22,7 @@ import { isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, ne
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
          shelvesFrom, shelfOf, stockWords, MORE_DEFAULT, STOCK_WANT,
          SESSION_MINS, sessionMins, sessionPlan, sessionSubjects, timeLeftWords, planWords,
-         onlySubject, feedSubjects, plansSorted, whenWords, planState, noteLine, robotBases, addActive, onMinutes, checkSum } from "./scroll-logic.js";
+         onlySubject, feedSubjects, plansSorted, whenWords, planState, noteLine, robotBases, addActive, onMinutes, checkSum, MAKE_SUBJECTS, planNeed } from "./scroll-logic.js";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -1198,7 +1198,15 @@ function drawHome() {
     box.append(b);
   });
   $("home-go").textContent = homePick ? "Scroll " + homePick : "Start scrolling";
+  fillMakeSubjects($("home-more-subject"), homePick);
+  drawHomeMore();
   drawPlansHome();
+}
+
+function drawHomeMore() {
+  const v = $("home-more-subject").value;
+  $("home-more").textContent = "Make " + MORE_DEFAULT + " more" + (v ? " " + v : "");
+  $("home-more").title = v ? "Asks your laptop for " + MORE_DEFAULT + " new " + v + " cards" : "Asks your laptop for " + MORE_DEFAULT + " new cards";
 }
 
 function drawSubjectPill() {
@@ -1213,13 +1221,16 @@ function planSession() {
   const when = $("learn-when").value ? new Date($("learn-when").value).getTime() : NaN;
   if (!Number.isFinite(when)) { toast("Pick a day and time first."); return; }
   const plan = planFor(learnPick.mins, learnPick.subject, plannedIds());
-  if (!plan.taught) { toast("Nothing saved to learn on that yet. Try Make more."); return; }
   const p = { id: "plan-" + Date.now(), at: when, mins: learnPick.mins, subject: learnPick.subject,
-              ids: plan.cards.filter((c) => c.kind !== "breather").map((c) => c.id), made: Date.now() };
+              ids: plan.cards.filter((c) => c.kind !== "breather" && c.kind !== "fun").map((c) => c.id), made: Date.now() };
   local.plans = plansSorted([...(local.plans || []), p]);
   save();
-  if (plan.secs < learnPick.mins * 60 * 0.8) makeMore(30);     // not enough saved: ask for more now, while there's time
-  toast("Planned for " + whenWords(when, Date.now()) + ". Its cards are saved on this phone, so it works offline.");
+  // 2026-12-19: planning makes the cards for it, on its subject, while there's time
+  const need = planNeed(learnPick.mins, plan.taught);
+  if (need) makeMore(need, MAKE_SUBJECTS.includes(learnPick.subject) ? learnPick.subject : "", true);
+  toast("Planned for " + whenWords(when, Date.now()) + ". " + (need
+    ? "Making " + need + " " + (learnPick.subject || "") + " cards for it now. They save on this phone, so it works offline."
+    : "Its cards are saved on this phone, so it works offline."));
   drawLearnPick();
   drawPlansHome();
 }
@@ -1568,18 +1579,38 @@ async function askForMore(fromEnd) {
 
 // "i can force-create and itll create x amount of new ones": straight to
 // the laptop, or held until this device is back online.
-async function makeMore(n) {
+async function makeMore(n, subject, quiet) {
   const count = moreCount(n);
-  if (cloud && online() && await sendEdit({ do: "more", count, force: true, have: queueFrom(batchesList(), local.done).length })) {
+  const what = subject ? count + " " + subject + " cards" : count + " more";
+  const edit = { do: "more", count, force: true, have: queueFrom(batchesList(), local.done).length };
+  if (subject) edit.subject = subject;               // 2026-12-19: just one subject or language
+  if (cloud && online() && await sendEdit(edit)) {
     local.askedAt = Date.now();
     save();
-    toast("Asked for " + count + " more. They land here and stay saved for offline.");
+    if (!quiet) toast("Asked for " + what + ". They land here a few at a time and stay saved for offline.");
+  } else if (subject) {
+    local.moreQueuedFor = local.moreQueuedFor || {};
+    local.moreQueuedFor[subject] = Math.min(150, (Number(local.moreQueuedFor[subject]) || 0) + count);
+    save();
+    if (!quiet) toast("You're offline. I'll ask for " + what + " as soon as you're back online.");
   } else {
     local.moreQueued = Math.min(150, (Number(local.moreQueued) || 0) + count);
     save();
-    toast("You're offline. I'll ask for " + local.moreQueued + " as soon as you're back online.");
+    if (!quiet) toast("You're offline. I'll ask for " + local.moreQueued + " as soon as you're back online.");
   }
   drawStock();
+}
+
+function fillMakeSubjects(sel, pick) {
+  if (!sel) return;
+  const keep = pick !== undefined ? pick : sel.value;
+  sel.replaceChildren();
+  [["", "Everything"], ...MAKE_SUBJECTS.map((x) => [x, x])].forEach(([v, t]) => {
+    const o = el("option", "", t);
+    o.value = v;
+    sel.append(o);
+  });
+  sel.value = MAKE_SUBJECTS.includes(keep) ? keep : "";
 }
 async function sendQueued() {
   if (!cloud || !online()) return;
@@ -1587,6 +1618,12 @@ async function sendQueued() {
     toast("Back online. Asked your laptop for " + local.moreQueued + " more.");
     local.moreQueued = 0;
     save();
+  }
+  for (const [subject, n] of Object.entries(local.moreQueuedFor || {})) {   // 2026-12-19
+    if (n > 0 && await sendEdit({ do: "more", count: moreCount(n), force: true, subject })) {
+      delete local.moreQueuedFor[subject];
+      save();
+    }
   }
   const words = [...(local.vocabQueue || [])];
   local.vocabQueue = [];
@@ -1865,7 +1902,8 @@ function start() {
   });
   $("signout").addEventListener("click", () => signOut(auth));
   $("menu-button").addEventListener("click", () => { $("menu").hidden = !$("menu").hidden; drawStock(); });
-  $("make-more").addEventListener("click", () => { makeMore($("more-count").value); $("menu").hidden = true; });
+  fillMakeSubjects($("more-subject"), "");
+  $("make-more").addEventListener("click", () => { makeMore($("more-count").value, $("more-subject").value); $("menu").hidden = true; });
   $("open-library").addEventListener("click", () => openLibrary());
   $("open-learn").addEventListener("click", () => openLearnPick());
   $("open-home").addEventListener("click", () => openHome());
@@ -1895,7 +1933,8 @@ function start() {
   });
   $("home-learn").addEventListener("click", () => { $("home").hidden = true; openLearnPick(); });
   $("home-library").addEventListener("click", () => { $("home").hidden = true; openLibrary(); });
-  $("home-more").addEventListener("click", () => makeMore(MORE_DEFAULT));
+  $("home-more").addEventListener("click", () => makeMore(MORE_DEFAULT, $("home-more-subject").value));
+  $("home-more-subject").addEventListener("change", () => drawHomeMore());
   $("feed-subject").addEventListener("click", () => { local.feedSubject = ""; save(); drawSubjectPill(); redrawFeed(); toast("Back to every subject."); });
   $("learn-close").addEventListener("click", () => { $("learn-pick").hidden = true; });
   $("learn-mins").addEventListener("input", () => drawLearnPick());
