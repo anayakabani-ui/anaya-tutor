@@ -220,7 +220,7 @@ function cardNode(card) {
   cardTags(card, now).forEach((t, i) => {
     const tag = el("span", "tag" + (i === 0 ? " kind" : "") + (t.startsWith("test") ? " test" : ""), t);
     tag.title = i === 0 ? "What kind of card this is" : t.startsWith("test") ? "Your test, from the tutor"
-      : t === card.code ? "Spec point " + card.code + ": " + (card.spec_text || "") : "Subject";
+      : t === card.code ? (card.kind === "question" ? "Course point " + card.code : "Spec point " + card.code + ": " + (card.spec_text || "")) : "Subject";
     tags.append(tag);
   });
   box.append(tags);
@@ -597,6 +597,8 @@ function questionNode(card, box) {
     model.append(el("strong", "", got.close ? "Spot on. The book says:" : "Here's the book's answer:"));
     model.append(el("span", "", card.answer || ""));
     out.append(model);
+    // 2026-12-19: the course point can give the answer away, so it shows only after
+    if (card.spec_text && !out.querySelector(".spec")) out.append(el("p", "spec", (card.code ? card.code + ": " : "") + card.spec_text));
     return true;
   };
   form.addEventListener("submit", (e) => {
@@ -605,7 +607,7 @@ function questionNode(card, box) {
   });
   box.append(form, out);
   if (was) show(was);
-  if (card.spec_text) box.append(el("p", "spec", (card.code ? card.code + ": " : "") + card.spec_text));
+  if (card.code) box.append(el("p", "spec", "From " + card.code));   // which module, never the wording
   if (card.spec_text || card.subject) { const r = el("div", "row react"); r.append(notYetButton(card)); box.append(r); }
   return box;
 }
@@ -914,8 +916,9 @@ function endNode() {
     });
     row.append(again);
   }
-  const more = button("Make " + MORE_DEFAULT + " more", "Asks your laptop for new cards. If you're offline it asks as soon as you're back online.");
-  more.addEventListener("click", () => makeMore(MORE_DEFAULT));
+  const subj = MAKE_SUBJECTS.includes(local.feedSubject) ? local.feedSubject : "";   // 2026-12-19
+  const more = button("Make " + MORE_DEFAULT + " more" + (subj ? " " + subj : ""), "Asks your laptop for new cards. If you're offline it asks as soon as you're back online.");
+  more.addEventListener("click", () => makeMore(MORE_DEFAULT, subj));
   row.append(more);
   const lib = button("Library", "Everything you've seen, by subject", "ghost");
   lib.addEventListener("click", () => openLibrary());
@@ -1190,6 +1193,8 @@ function drawHome() {
   const box = $("home-subjects");
   box.replaceChildren();
   const subjects = feedSubjects(batchesList(), local.done);
+  // 2026-12-19: French stays on the list even with nothing new (seen stories go round again, or make more)
+  if (!subjects.some((x) => x.name === "French")) subjects.push({ name: "French", n: 0 });
   if (homePick && !subjects.some((x) => x.name === homePick)) homePick = "";
   [{ name: "", n: unseen }, ...subjects].forEach((x) => {
     const b = button((x.name || "Everything") + " · " + x.n, x.name ? "Only " + x.name + " cards" : "Cards from every subject", "chip");
