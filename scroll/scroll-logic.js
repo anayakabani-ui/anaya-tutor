@@ -138,7 +138,7 @@ export function capFor(settings, now, schoolNights, nightCap, nightFrom) {
 // minute break.
 export function freshSession(session, nowMs) {
   const gap = SESSION_GAP_MIN * 60000;
-  const fresh = () => ({ started: nowMs, cards: 0, lastAt: nowMs, trail: [], closed: false });
+  const fresh = () => ({ started: nowMs, cards: 0, lastAt: nowMs, active: 0, trail: [], closed: false });
   if (!session) return fresh();
   if (session.closed) return nowMs - (session.closedAt || 0) > gap ? fresh() : session;
   if (!session.lastAt || nowMs - session.lastAt > gap) return fresh();
@@ -150,8 +150,20 @@ export function sessionOver(session, settings, nowMs, cap) {
   if (!session) return "";
   if (session.cards >= cap) return "cards";
   const minutes = Math.max(1, Number((settings || {}).cap_minutes) || 20);
-  if (nowMs - session.started >= minutes * 60000) return "time";
+  // 2026-12-19: only time actually spent on cards counts, never the home
+  // screen or time away (it used to be the clock since the first card)
+  if ((Number(session.active) || 0) >= minutes * 60000) return "time";
   return "";
+}
+
+// 2026-12-19: time on cards. The gap since the last card counts, but never
+// more than ACTIVE_STEP_MS, so a long pause or the home screen adds little.
+export const ACTIVE_STEP_MS = 3 * 60000;
+export function addActive(session, nowMs) {
+  if (!session) return session;
+  const gap = Math.max(0, nowMs - (Number(session.lastAt) || nowMs));
+  session.active = (Number(session.active) || 0) + Math.min(gap, ACTIVE_STEP_MS);
+  return session;
 }
 
 export function overWords(why, cap, settings) {
