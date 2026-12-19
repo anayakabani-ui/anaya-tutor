@@ -22,7 +22,7 @@ import { isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, ne
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
          shelvesFrom, shelfOf, stockWords, MORE_DEFAULT, STOCK_WANT,
          SESSION_MINS, sessionMins, sessionPlan, sessionSubjects, timeLeftWords, planWords,
-         onlySubject, feedSubjects, plansSorted, whenWords, planState, noteLine, robotBases } from "./scroll-logic.js";
+         onlySubject, feedSubjects, plansSorted, whenWords, planState, noteLine, robotBases, addActive } from "./scroll-logic.js";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -1092,6 +1092,7 @@ function seen(entries) {
         local.rerunDone.push(id);
         const s2 = sessionNow();
         s2.cards += 1;
+        addActive(s2, Date.now());
         s2.lastAt = Date.now();
         save();
       }
@@ -1100,6 +1101,7 @@ function seen(entries) {
     const s = sessionNow();
     if (!visibleSince) visibleSince = Date.now();
     s.cards += 1;
+    addActive(s, Date.now());
     s.lastAt = Date.now();
     s.trail = [...(s.trail || []), id].slice(-60);
     local.done.push(id);
