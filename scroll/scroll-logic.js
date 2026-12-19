@@ -263,6 +263,18 @@ export function endWords(state, nowMs) {
 export const STOCK_WANT = 150;            // fewer unseen than this on the phone: ask for more (2026-12-18: was 60, so the laptop can be off for days)
 export const ASK_AGAIN_MIN = 180;         // asked and nothing came: ask again after 3 hours
 export const MORE_MIN = 10, MORE_MAX = 150, MORE_DEFAULT = 30;
+// 2026-12-19: subjects and languages she can ask cards for
+export const MAKE_SUBJECTS = ["Biology", "Chemistry", "Physics", "Maths", "Design Technology", "Business",
+                              "Geography", "French", "English"];
+
+// 2026-12-19: a planned session makes its own cards: how many to ask for.
+// About one card a minute plus a bit spare, minus what's already saved.
+export function planNeed(mins, taught) {
+  const want = Math.ceil((Number(mins) || 10) * 1.2);
+  const short = want - (Number(taught) || 0);
+  if (short <= 0) return 0;
+  return Math.min(MORE_MAX, Math.max(MORE_MIN, Math.ceil(short / 10) * 10));
+}
 export const STASH_BATCHES = 80;          // batches kept on the phone (about 2,400 cards)
 export const KEEP_STEPS = [1, 3, 7, 21, 60];   // days before a kept card comes back
 
