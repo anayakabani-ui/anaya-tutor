@@ -1,5 +1,5 @@
 {
- "made": "2026-12-20T09:43:01+04:00",
+ "made": "2026-12-20T23:34:02+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -184,7 +184,6 @@
    "1.2.3 Market segmentation How businesses use market segmentation to target customers: identifying market segments: location, demographics, lifestyle, income, age market mapping to identify a gap in...",
    "1.2.4 The competitive environment Understanding the competitive environment: strengths and weaknesses of competitors based on: price, quality, location, product range and customer service the impact...",
    "1.3.2 Business revenues, costs and profits The concept and calculation of: revenue fixed and variable costs total costs profit and loss interest break even level of output margin of safety....",
-   "1.3.3 Cash and cash-flow The importance of cash to a business: to pay suppliers, overheads and employees to prevent business failure (insolvency) the difference between cash and profit. Calculation...",
    "1.3.4 Sources of business finance Sources of finance for a start-up or established small business: short-term sources: overdraft and trade credit long-term sources: personal savings, venture capital...",
    "1.4.1 The options for start-up and small businesses The concept of limited liability: limited and unlimited liability the implications for the business owner(s) of limited and unlimited liability....",
    "1.4.2 Business location Factors influencing business location: proximity to: market, labour, materials and competitors nature of the business activity the impact of the internet on location...",
@@ -208,7 +207,8 @@
    "2.5.1 Organisational structures Different organisational structures and when each are appropriate: hierarchical and flat centralised and decentralised. The importance of effective communication: the...",
    "2.5.2 Effective recruitment Different job roles and responsibilities: key job roles and their responsibilities: directors, senior managers, supervisors/team leaders, operational and support staff....",
    "2.5.3 Effective training and development How businesses train and develop employees: different ways of training and developing employees: formal and informal training, self-learning, ongoing training...",
-   "1.1.2 Risk and reward Term Definition Source Risk Something that may stop the business reaching its goals, for example not making a profit. Slides Business failure When a business stops trading, or..."
+   "1.1.2 Risk and reward Term Definition Source Risk Something that may stop the business reaching its goals, for example not making a profit. Slides Business failure When a business stops trading, or...",
+   "1.3.1 Business aims and objectives What business aims and business objectives are. Business aims and objectives when starting up: financial aims and objectives: survival, profit, sales, market share..."
   ],
   "Chemistry": [
    "2.1 Solids, liquids and gases Solid Random Close together Vibrate Fixed positions Very high Name Particle diagram Particle arrangement Particle movement Particle energy",
@@ -245,7 +245,6 @@
    "1.4.2 Composites: a concrete b plywood c fibre/carbon/glass d reinforced polymers e robotic materials. CORE",
    "1.4.3 Technical textiles: a agro-textiles b construction textiles c geo-textiles d domestic textiles e environmentally friendly textiles f protective textiles g sports textiles",
    "1.5 The functions of mechanical devices used to produce different sorts of movements, including the changing of magnitude and the direction of forces The performance, principles, applications and the...",
-   "1.5.1 Types of movement: a linear b reciprocation c rotary d oscillation",
    "1.5.2 Classification of levers: a class 1, 2 and 3 b calculations related to mechanical advantage (MA), velocity ratio (VR), load, effort and efficiency",
    "1.5.3 Linkages: a bell crank b reverse motion linkages",
    "1.5.5 Followers: a roller b knife c flat followers",
@@ -268,7 +267,8 @@
    "1.10.2 Thermosetting polymers, including: a polyester resin b urea formaldehyde",
    "1.10.3 Properties, including: a insulator of heat b insulator of electricity c toughness",
    "1.11 The categorisation of the types, properties and structure of natural, synthetic, blended and mixed fibres, and woven, non-woven and knitted textiles To apply knowledge and understanding of...",
-   "1.11.1 Natural, including: a animal, wool b vegetable, cotton"
+   "1.11.1 Natural, including: a animal, wool b vegetable, cotton",
+   "1.11.2 Synthetic, including: a polyester b acrylic"
   ],
   "Geography": [
    "1.1 The main hydrological characteristics and processes which operate in rivers and drainage basins",
@@ -306,16 +306,15 @@
    "3.1.2 The characteristics of the Antarctic climate: high pressure, the influence of latitude, angle of the sun, temperature, precipitation",
    "3.1.3 The features of the Antarctic ecosystem",
    "3.1.4 The interrelationships between abiotic and biotic factors in the Antarctic ecosystem and how flora and fauna adapt to survive",
-   "3.2 Threats to the Antarctic ecosystem and how they can be managed",
    "3.2.1 The threats posed to Antarctica, for example, resource exploitation, climate change, fishing, tourism",
    "3.2.2 The impacts of the destruction of the Antarctic ecosystem",
    "3.3 Characteristics of the tropical rainforest ecosystem",
-   "3.3.1 The global distribution of tropical rainforests"
+   "3.3.1 The global distribution of tropical rainforests",
+   "3.3.2 The characteristics of the equatorial climate: overhead sun, low pressure, convectional rainfall, temperature, latitude"
   ],
   "Maths": [
    "M1.C2 Multiply two or more single algebraic terms Simplify x2 × x. Simplify a2 × ab3. Simplify (2x)2. Simplify (2xy4)2",
    "M1.C4 Multiply out and simplify more than one bracket where",
-   "M1.I1 Find the value of a variable in simple formulae, given the",
    "M1.I2 Formulate expressions and linear equations, to solve",
    "M1.I3 Solve three-part equations and check solution by",
    "M1.I4 Solve four-part equations and check solutions by",
@@ -341,7 +340,6 @@
    "M4 Quadratic Equations",
    "M4.C1 Check a solution to a quadratic equation by substitution.",
    "M4.C2 Solve simple factorised equations Solve 2x(x + 4) = 0. Solve",
-   "M4.C3 Solve more difficult factorised equations Solve (2x + 3)(3x, 1) = 0",
    "M4.C4 Solve simple quadratic equations by factorising into one",
    "M4.C5 Solve simple quadratic equations by factorising into two",
    "M4.I1 Solve quadratic equations where one side is not equal to zero Solve 367c",
@@ -352,10 +350,11 @@
    "M5 Pythagoras’ Theorem",
    "M5.C1 Know the first 15 square numbers and their corresponding",
    "M5.C2 Label the sides (a, b and c) of any right-angled triangle in any",
-   "M5.C3 Finding the length of the hypotenuse when lengths a and b are"
+   "M5.C3 Finding the length of the hypotenuse when lengths a and b are",
+   "M5.I1 Find the length of a or b when the length of the hypotenuse is",
+   "M5.I2 Use Pythagoras’ Theorem to justify whether or not a"
   ],
   "Physics": [
-   "P2.12 Recall some typical speeds encountered in everyday experience for wind and sound, and for walking, running, cycling and other transportation systems A",
    "P2.13 Recall that the acceleration, g, in free fall is 10 m/s 2 and be able to estimate the magnitudes of everyday accelerations",
    "P2.10 Analyse velocity/time graphs to: a) compare acceleration from gradients qualitatively b) calculate the acceleration from the gradient (for uniform acceleration only) c) determine the distance...",
    "CP2 Forces and Motion RAG",
@@ -377,7 +376,6 @@
    "SP3 Contents Checklist, SP1 and",
    "P3.4 Explain what is meant by conservation of energy",
    "P3.6 Explain that where there are energy transfers in a closed system there is no net change to the total energy in that system",
-   "P3.5 Analyse the changes involved in the way energy is stored when a system changes, including: a) an object projected upwards or up a slope b) a moving object hitting an obstacle c) an object",
    "P3.8 Explain, using examples, how in all system changes energy is dissipated so that it is stored in less useful ways",
    "P3.9 Explain ways of reducing unwanted energy transfer, including through lubrication, thermal insulation",
    "P3.2 Recall and use the equation to calculate the amounts of energy associated with a moving object: kinetic energy (J) = ½ × mass (kg) × (speed) 2 (m/s) 2 ) KE = ½ ×",
@@ -389,6 +387,31 @@
   ]
  },
  "known": [
+  "Who hires who and why",
+  "Globalisation in a nutshell",
+  "Why water moves in plants",
+  "Why Alkali Metals React Faster Down the Group",
+  "Name That Feeling, Calm the Brain",
+  "Why One User Makes a Whole App Boom",
+  "One‑off or background? Choose the right past tense",
+  "Imparfait: painting the past scene",
+  "DR MRS VANDERTRAMP: the moving verbs",
+  "Future Plans with Aller",
+  "Polite Requests with Je voudrais",
+  "Why \"on\" Beats \"nous\"",
+  "Reflexive Routines Made Easy",
+  "Negatives That Change Meaning",
+  "Household chores in French",
+  "Reflexive verbs for daily routines",
+  "Why French drops *nous* with *on*",
+  "The near‑future with *aller*",
+  "Give Opinions That Stick",
+  "Time Connectors for Strong Answers",
+  "Why Some Adjectives Jump Ahead",
+  "The Four Negatives That Save You From Mistakes",
+  "If‑Then French: Making Realistic Wishes",
+  "Choosing Between Passé Composé and Imparfait",
+  "Polite Power of Je voudrais",
   "Reading Data at a Glance",
   "Stomata: Plant Breathing Gates",
   "Why Energy Use Looks Like a Wave",
@@ -514,5 +537,5 @@
   "Some waves build beaches and some steal them",
   "A good solder joint looks like a tiny volcano"
  ],
- "french_unit": 7
+ "french_unit": 2
 }
