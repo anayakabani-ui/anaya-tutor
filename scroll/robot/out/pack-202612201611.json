@@ -1,0 +1,240 @@
+{
+ "id": "pr202612201611",
+ "made": "2026-12-20T16:11:09+00:00",
+ "by": "Wanderwhy robot, while the laptop was off",
+ "cards": [
+  {
+   "title": "When Enzymes Throw a Party",
+   "hook": "Your body’s chemistry changes with the weather, just like a bike chain.",
+   "why": "Knowing how temperature, pH and substrate affect enzymes helps you optimise workouts, cooking and even how to store medicines.",
+   "core": "Enzymes work fastest at an optimal temperature and pH. Too cold they move slowly, too hot they denature. More substrate speeds the reaction until the enzyme is saturated.",
+   "joins": "Temperature speeds up molecular collisions, so reactions go faster up to a point, but heat can unwind the enzyme’s shape, so it stops working. pH changes the charge on the active site, so the substrate may no longer fit. Adding substrate fills more active sites, so the rate rises until every site is busy, then extra substrate does nothing.",
+   "example": "Your dad’s car engine runs best at ninety degrees Celsius; if it’s too cold it stalls, similar to an enzyme.",
+   "try": "Put a pinch of yeast in warm water and in ice water, then watch which mixture bubbles faster.",
+   "practice": "When you bake, notice how the temperature of the dough changes how quickly it rises.",
+   "rabbit": "enzyme kinetics",
+   "keyword": "optimal temperature",
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Biology",
+   "life": false,
+   "topic": "Topic 2 Growth and mitosis",
+   "spec_text": "1.9 Explain the effects of temperature, substrate concentration and pH on enzyme activity 1.1 0",
+   "headline": "When Enzymes Throw a Party",
+   "link": "https://en.wikipedia.org/w/index.php?search=enzyme%20kinetics",
+   "src_kind": "wiki",
+   "source": "Classroom: Topic 2 Growth and mitosis",
+   "also": [
+    "Chemistry"
+   ],
+   "scores": {
+    "memorable": 8,
+    "actionable": 7,
+    "upgrade": 8
+   },
+   "id": "pr202612201611-01",
+   "by": "robot",
+   "comments": []
+  },
+  {
+   "title": "Moles: The Chemistry Counting Tool",
+   "hook": "Imagine trying to bake a cake without knowing how many eggs you actually need.",
+   "why": "Understanding moles lets you mix chemicals safely, from cleaning supplies to medicines.",
+   "core": "A mole is 6.02×10^23 particles. Molarity equals moles of solute per litre of solution. Knowing the molar mass lets you convert grams to moles.",
+   "joins": "You weigh a solid, divide its mass by its molar mass to get moles, so you know how many molecules you have. Then you dissolve it in a known volume, so the concentration tells you how many molecules are in each litre. This lets you predict how much will react with another solution.",
+   "example": "When you add a packet of sports drink powder to water, the label tells you the grams per litre so you get the right electrolyte balance.",
+   "try": "Measure five grams of table salt, dissolve in two hundred fifty millilitres water, then calculate the molarity.",
+   "practice": "In chemistry class, use the molarity you just calculated to predict how much acid will neutralise a base.",
+   "rabbit": "Avogadro's number",
+   "keyword": "molarity",
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Chemistry",
+   "life": false,
+   "topic": "Moles and concentrations of solutions",
+   "spec_text": "1.14 Mendeleev & his table Mendeleev was unique amongst scientists of his time as he the existence of elements. He also accurately predicted some of their",
+   "headline": "Moles: The Chemistry Counting Tool",
+   "link": "https://en.wikipedia.org/w/index.php?search=Avogadro%27s%20number",
+   "src_kind": "wiki",
+   "source": "Classroom: Moles and concentrations of solutions",
+   "also": [
+    "Physics"
+   ],
+   "scores": {
+    "memorable": 7,
+    "actionable": 8,
+    "upgrade": 7
+   },
+   "id": "pr202612201611-02",
+   "by": "robot",
+   "comments": []
+  },
+  {
+   "title": "Why Heavier Trolleys Slow Down",
+   "hook": "Ever pushed a loaded shopping trolley and felt it resist more than an empty one?",
+   "why": "Knowing how mass and force affect acceleration helps you drive safer, bike smarter and understand sports performance.",
+   "core": "Newton’s second law: F equals m times a. For a given force, a larger mass gives a smaller acceleration. Conversely, to get the same acceleration with more mass you need more force.",
+   "joins": "If you push with the same effort, the trolley’s mass determines how quickly it speeds up, so a heavier trolley accelerates slower. Adding extra force, like a stronger push, compensates for the extra mass, so the acceleration can stay the same.",
+   "example": "A cyclist adds a heavy backpack; they must pedal harder to keep the same speed uphill.",
+   "try": "Grab two water bottles, one full and one half full. Push each with the same gentle shove and feel which speeds up faster.",
+   "practice": "When you’re in PE, notice how a rugby ball with more air feels harder to accelerate.",
+   "rabbit": "Newton's second law examples",
+   "keyword": "acceleration",
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Physics",
+   "life": false,
+   "topic": "SP10 Electricity and circuits",
+   "spec_text": "P2.19 Core Practical: Investigate the relationship between force, mass and acceleration by varying the masses added to trolleys",
+   "headline": "Why Heavier Trolleys Slow Down",
+   "link": "https://en.wikipedia.org/w/index.php?search=Newton%27s%20second%20law%20examples",
+   "src_kind": "wiki",
+   "source": "Classroom: SP10 Electricity and circuits",
+   "also": [
+    "Design Technology"
+   ],
+   "scores": {
+    "memorable": 8,
+    "actionable": 9,
+    "upgrade": 7
+   },
+   "id": "pr202612201611-03",
+   "by": "robot",
+   "comments": []
+  },
+  {
+   "title": "Light Sensitive Resistors in Everyday Gadgets",
+   "hook": "Your phone’s screen gets dimmer when you walk into a dark room without you even pressing a button.",
+   "why": "Understanding how LDRs and thermistors work lets you design smarter devices, from automatic lights to climate controlled rooms.",
+   "core": "An LDR changes its resistance with light intensity: more light means lower resistance. A thermistor changes resistance with temperature: some get lower resistance when hot, others higher. These changes can be read by a microcontroller to trigger actions.",
+   "joins": "When light hits the LDR, electrons flow more easily, so the circuit sees a lower voltage drop, which the microcontroller reads as bright. It can then dim an LED. Similarly, a thermistor’s resistance shifts with temperature, so the controller can turn a fan on when it gets hot. The sensor translates a physical condition into an electrical signal, so the device can react automatically.",
+   "example": "Street lamps with LDRs turn on at dusk and off at dawn, saving energy.",
+   "try": "Take a cheap flashlight, cover its lens gradually and notice the brightness drops; that’s an LDR effect in reverse.",
+   "practice": "In a DT project, connect an LDR to a simple LED circuit and watch the LED fade as you cover the sensor.",
+   "rabbit": "photocell applications",
+   "keyword": "resistance",
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Design Technology",
+   "life": false,
+   "topic": "Industry and enterprise",
+   "spec_text": "1.6.1 Sensors, including: a the role of sensors in electronic systems b light-dependent resistors (LDRs) c thermistor",
+   "headline": "Light Sensitive Resistors in Everyday Gadgets",
+   "link": "https://en.wikipedia.org/w/index.php?search=photocell%20applications",
+   "src_kind": "wiki",
+   "source": "Classroom: Industry and enterprise",
+   "also": [
+    "Physics"
+   ],
+   "scores": {
+    "memorable": 7,
+    "actionable": 8,
+    "upgrade": 7
+   },
+   "id": "pr202612201611-04",
+   "by": "robot",
+   "comments": []
+  },
+  {
+   "title": "When Bosses Meet Teams",
+   "hook": "A company can be a ladder or a circle. The shape changes how ideas travel.",
+   "why": "If you see how the structure works, you can spot where messages get lost and where decisions are fast.",
+   "core": "Hierarchical organisations have many layers of authority, flat ones have few. Centralised control puts decisions in one place, decentralised spreads them across units. Both affect speed and clarity of communication.",
+   "joins": "In a hierarchy each level must pass information up or down, so messages travel through many steps, because each step can add delay or distortion. In a flat structure there are fewer steps, so ideas move quickly, because fewer people filter them. Centralised decision makers hold the final say, so power is concentrated, because only a few can change direction. Decentralised groups each decide locally, so they can adapt fast, because each unit reacts to its own situation.",
+   "example": "A pizza chain that lets each shop set its own menu can add local flavours faster than a chain that requires approval from headquarters.",
+   "try": "Ask a teacher how many people approve a new school rule before it is applied.",
+   "practice": "When a group project decides who writes the report, notice if the decision comes from the group or a single leader.",
+   "rabbit": "organizational design",
+   "keyword": "structure",
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Business",
+   "life": false,
+   "topic": "1.3 Business aims and objectives",
+   "spec_text": "2.5.1 Organisational structures Different organisational structures and when each are appropriate: hierarchical and flat centralised and decentralised. The importance of effective communication: the...",
+   "headline": "When Bosses Meet Teams",
+   "link": "https://en.wikipedia.org/w/index.php?search=organizational%20design",
+   "src_kind": "wiki",
+   "source": "Classroom: 1.3 Business aims and objectives",
+   "also": [
+    "Geography"
+   ],
+   "scores": {
+    "memorable": 8,
+    "actionable": 7,
+    "upgrade": 8
+   },
+   "id": "pr202612201611-05",
+   "by": "robot",
+   "comments": []
+  },
+  {
+   "title": "Buying in Bulk Saves Money",
+   "hook": "A bakery makes 100 loaves a day but buys flour for 1 000 loaves. The price per kilo drops sharply.",
+   "why": "Knowing why big firms get lower prices helps you negotiate better and spot good deals.",
+   "core": "Economies of scale occur when increasing output lowers the average cost. Fixed costs are spread over more units, and suppliers give discounts for larger orders because they save handling time.",
+   "joins": "If a factory spreads rent, machinery and staff costs over many products, each product bears a smaller share, because the total fixed cost stays the same while the count rises. Suppliers also lower unit price when you order a lot, because they fill a bigger shipment at once, reducing their own transport cost. Both effects push the average cost down, so the business can price lower or earn more profit.",
+   "example": "A video‑game retailer orders 500 copies of a new title and gets a 15 % discount, while a friend buying a single disc pays full price.",
+   "try": "Look at the price per gram on a large bag of rice versus a small one at the shop.",
+   "practice": "When your family buys a pack of toiletries, compare the cost per item with a single pack.",
+   "rabbit": "average cost curve",
+   "keyword": "economies of scale",
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "life": true,
+   "topic": "economies of scale",
+   "spec_text": "",
+   "headline": "Buying in Bulk Saves Money",
+   "link": "https://en.wikipedia.org/w/index.php?search=average%20cost%20curve",
+   "src_kind": "wiki",
+   "source": "",
+   "also": [
+    "Business",
+    "Geography"
+   ],
+   "scores": {
+    "memorable": 7,
+    "actionable": 7,
+    "upgrade": 8
+   },
+   "id": "pr202612201611-06",
+   "by": "robot",
+   "comments": []
+  },
+  {
+   "title": "Thinking Two Steps Ahead",
+   "hook": "Choosing a cheap game now can cost you more later if it breaks quickly.",
+   "why": "Seeing the second ripple of a decision lets you avoid hidden costs and plan better.",
+   "core": "Second order thinking means looking at the consequences of the first consequence. You ask, ‘If I do X, what will happen, and then what will that cause?’",
+   "joins": "When you pick an option, the immediate result is easy to see, because it is the direct effect. But that result creates a new situation that triggers another effect, because people or systems respond to the first change. By forecasting that second effect you can compare options on a deeper level, so you avoid choices that look good now but create problems later.",
+   "example": "A student buys a cheap phone with a weak battery. The phone dies after a week, so they spend more time looking for a charger, and eventually have to buy a new phone, costing more than a better first purchase would have.",
+   "try": "Before buying a new video game, write down one benefit and one possible side‑effect that might follow.",
+   "practice": "When your friend suggests skipping a homework assignment, think of the next step, a lower grade, then a possible need to retake the test.",
+   "rabbit": "feedback loops",
+   "keyword": "second order thinking",
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "life": true,
+   "topic": "second-order thinking",
+   "spec_text": "",
+   "headline": "Thinking Two Steps Ahead",
+   "link": "https://en.wikipedia.org/w/index.php?search=feedback%20loops",
+   "src_kind": "wiki",
+   "source": "",
+   "also": [
+    "Business",
+    "Design Technology"
+   ],
+   "scores": {
+    "memorable": 8,
+    "actionable": 8,
+    "upgrade": 9
+   },
+   "id": "pr202612201611-07",
+   "by": "robot",
+   "comments": []
+  }
+ ]
+}
