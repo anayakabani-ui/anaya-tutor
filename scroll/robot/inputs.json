@@ -1,5 +1,5 @@
 {
- "made": "2026-12-21T11:38:30+04:00",
+ "made": "2026-12-21T23:44:46+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -244,7 +244,6 @@
    "1.4.3 Technical textiles: a agro-textiles b construction textiles c geo-textiles d domestic textiles e environmentally friendly textiles f protective textiles g sports textiles",
    "1.5 The functions of mechanical devices used to produce different sorts of movements, including the changing of magnitude and the direction of forces The performance, principles, applications and the...",
    "1.5.2 Classification of levers: a class 1, 2 and 3 b calculations related to mechanical advantage (MA), velocity ratio (VR), load, effort and efficiency",
-   "1.5.3 Linkages: a bell crank b reverse motion linkages",
    "1.5.5 Followers: a roller b knife c flat followers",
    "1.5.6 Pulleys and belts: a V-belt b velocity ratio (VR) c input and output speeds. CORE",
    "1.5.8 Gear types: a simple and compound gear train b idler gear c revolutions per minute (RPM) calculations d bevel gears e rack and pinion",
@@ -261,12 +260,13 @@
    "1.9 The categorisation of the types, properties and structure of papers and boards To apply knowledge and understanding of working properties, characteristics, applications, advantages and...",
    "1.9.1 Paper, including: a copier paper b cartridge paper c tracing paper",
    "1.9.2 Board, including: a folding boxboard b corrugated board c solid white board",
-   "1.10 The categorisation of the types, properties and structure of thermoforming and thermosetting polymers To apply knowledge and understanding of working properties, characteristics, applications...",
    "1.10.2 Thermosetting polymers, including: a polyester resin b urea formaldehyde",
    "1.10.3 Properties, including: a insulator of heat b insulator of electricity c toughness",
    "1.11 The categorisation of the types, properties and structure of natural, synthetic, blended and mixed fibres, and woven, non-woven and knitted textiles To apply knowledge and understanding of...",
    "1.11.1 Natural, including: a animal, wool b vegetable, cotton",
-   "1.11.2 Synthetic, including: a polyester b acrylic"
+   "1.11.2 Synthetic, including: a polyester b acrylic",
+   "1.11.3 Woven, including: a plain, calico b twill, denim",
+   "1.11.5 Knitted, including: a weft-knitted fabrics b warp-knitted fabrics"
   ],
   "Geography": [
    "1.1 The main hydrological characteristics and processes which operate in rivers and drainage basins",
@@ -370,7 +370,6 @@
    "P2.27 Explain methods of measuring human reaction times and recall typical results",
    "P2.29 Explain that the stopping distance of a vehicle is affected by a range of factors",
    "P2.30 Describe the factors affecting a driver’s reaction time including drugs and distractions",
-   "P2.31 Explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road Edexcel Physics Checklist Topic RAG",
    "SP3 Contents Checklist, SP1 and",
    "P3.4 Explain what is meant by conservation of energy",
    "P3.8 Explain, using examples, how in all system changes energy is dissipated so that it is stored in less useful ways",
@@ -384,6 +383,13 @@
   ]
  },
  "known": [
+  "Everyday Acceleration Guessing",
+  "Elasticity vs Resilience vs Durability",
+  "Profit Margins Made Simple",
+  "Drawing Sine, Cosine, Tangent",
+  "What Numbers Really Tell About a Country",
+  "When Everyone’s Doing It",
+  "Recall Beats Rereading",
   "From Hand Saw to 3‑D Printer",
   "Slice the Market Like a Pizza",
   "When Enzymes Lose Their Shape",
@@ -539,5 +545,5 @@
   "Some waves build beaches and some steal them",
   "A good solder joint looks like a tiny volcano"
  ],
- "french_unit": 2
+ "french_unit": 7
 }
