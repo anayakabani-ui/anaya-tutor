@@ -1,5 +1,5 @@
 {
- "made": "2026-12-20T23:34:02+04:00",
+ "made": "2026-12-21T11:38:30+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -161,9 +161,7 @@
    "6.6 Explain how the rate of photosynthesis is directly proportional to light intensity and inversely proportional to the distance from a light source, including the use of the inverse square law...",
    "6.7 Explain how the structure of the root hair cells is adapted to absorb water and mineral ions",
    "6.8 Explain how the structures of the xylem and phloem are adapted to their function in the plant, including: a) lignified dead cells in xylem transporting water and minerals through the plant b)...",
-   "6.9 Describe how water and mineral ions are transported through the plant by transpiration, including the structure and function of the stomata",
    "6.12 Explain the effect of environmental factors on the rate of water uptake by a plant, to include light intensity, air movement and temperature",
-   "6.13 Demonstrate an understanding of rate calculations for transpiration 6.14B Explain how plants are adapted to survive in extreme environments including the effect of leaf size and shape, the...",
    "4.0 Osmosis Aim Immerse plant tissue in a range of concentrations of salt or sugar solution, find the change in mass of the plant tissue to investigate the movement of water by osmosis into or",
    "1.5 Demonstrate an understanding of the relationship between quantitative units in relation to cells, including: a) milli (10−3) b) micro (10−6) c) nano (10−9) d) pico (10−12) e) calculations with...",
    "1.10 Core Practical: Investigate the effect of pH on enzyme activity 1.1 1"
@@ -176,7 +174,6 @@
    "1.5 Understanding external influences on business Assessment overview The paper is divided into three sections: Section A: 35 marks Section B: 30 marks Section C: 25 marks. The paper will consist of...",
    "2.1 Growing the business Topic",
    "2.2 Making marketing decisions Topic",
-   "2.3 Making operational decisions Topic",
    "2.4 Making financial decisions Topic",
    "2.5 Making human resource decisions Assessment overview The paper is divided into three sections: Section A: 35 marks Section B: 30 marks Section C: 25 marks. The paper will consist of calculations...",
    "1.1.3 The role of business enterprise Term Definition Source Business enterprise Starting and running a business, using initiative and taking risks. Spec Goods Physical items you can touch, such as...",
@@ -208,7 +205,8 @@
    "2.5.2 Effective recruitment Different job roles and responsibilities: key job roles and their responsibilities: directors, senior managers, supervisors/team leaders, operational and support staff....",
    "2.5.3 Effective training and development How businesses train and develop employees: different ways of training and developing employees: formal and informal training, self-learning, ongoing training...",
    "1.1.2 Risk and reward Term Definition Source Risk Something that may stop the business reaching its goals, for example not making a profit. Slides Business failure When a business stops trading, or...",
-   "1.3.1 Business aims and objectives What business aims and business objectives are. Business aims and objectives when starting up: financial aims and objectives: survival, profit, sales, market share..."
+   "1.3.1 Business aims and objectives What business aims and business objectives are. Business aims and objectives when starting up: financial aims and objectives: survival, profit, sales, market share...",
+   "2.3.1 Business operations The purpose of business operations: to produce goods to provide services. Production processes: different types: job, batch, flow the impact of different types of production..."
   ],
   "Chemistry": [
    "2.1 Solids, liquids and gases Solid Random Close together Vibrate Fixed positions Very high Name Particle diagram Particle arrangement Particle movement Particle energy",
@@ -301,7 +299,6 @@
    "2.3.5 An evaluation of the strategies and techniques used to manage the impacts of tropical storms: preparation, planning, protection, prediction",
    "2.3.6 The global distribution, importance of, threats to, and strategies and techniques used to protect and manage coral reefs and mangroves; including sustainable",
    "2.3.8 One detailed specific example of a named country or coastal area to include: why the coral reef is important threats to the coral reef the strategies and techniques used to protect and manage...",
-   "3.1 Characteristics of the Antarctic ecosystem",
    "3.1.1 The location of the Antarctic ecosystem",
    "3.1.2 The characteristics of the Antarctic climate: high pressure, the influence of latitude, angle of the sun, temperature, precipitation",
    "3.1.3 The features of the Antarctic ecosystem",
@@ -310,7 +307,8 @@
    "3.2.2 The impacts of the destruction of the Antarctic ecosystem",
    "3.3 Characteristics of the tropical rainforest ecosystem",
    "3.3.1 The global distribution of tropical rainforests",
-   "3.3.2 The characteristics of the equatorial climate: overhead sun, low pressure, convectional rainfall, temperature, latitude"
+   "3.3.2 The characteristics of the equatorial climate: overhead sun, low pressure, convectional rainfall, temperature, latitude",
+   "3.3.3 The characteristics and structure of the tropical rainforest ecosystem"
   ],
   "Maths": [
    "M1.C2 Multiply two or more single algebraic terms Simplify x2 × x. Simplify a2 × ab3. Simplify (2x)2. Simplify (2xy4)2",
@@ -329,7 +327,6 @@
    "M3 Expanding and Factorising",
    "M3.C1 Multiply a bracket by a single term, simplifying the",
    "M3.C2 Factorise simple linear expressions into one bracket Factorise 8x + 10, 12x + 6x2, 8a2b2 + 6ab2 253",
-   "M3.C3 Multiply and simplify simple products of two brackets of the",
    "M3.C4 Verify that two expressions are equivalent by using",
    "M3.C5 Factorise simple quadratic trinomials into two brackets. Factorise 𝑥2 + 5𝑥 + 4, Factorise 𝑥2 + 6𝑥 + 8 362a",
    "M3.I1 Square brackets where the coefficient of x is 1. Multiply out and simplify 299e",
@@ -338,7 +335,6 @@
    "M3.I4 Expand brackets where the coefficient of x is not 1. Expand and simplify 299",
    "M3.I5 Find the sum of any pair of squared brackets Multiply out and simplify 299r",
    "M4 Quadratic Equations",
-   "M4.C1 Check a solution to a quadratic equation by substitution.",
    "M4.C2 Solve simple factorised equations Solve 2x(x + 4) = 0. Solve",
    "M4.C4 Solve simple quadratic equations by factorising into one",
    "M4.C5 Solve simple quadratic equations by factorising into two",
@@ -352,7 +348,9 @@
    "M5.C2 Label the sides (a, b and c) of any right-angled triangle in any",
    "M5.C3 Finding the length of the hypotenuse when lengths a and b are",
    "M5.I1 Find the length of a or b when the length of the hypotenuse is",
-   "M5.I2 Use Pythagoras’ Theorem to justify whether or not a"
+   "M5.I2 Use Pythagoras’ Theorem to justify whether or not a",
+   "M5.I3 Solve applied problems using Pythagoras’ Theorem Find height that a ladder reaches up wall, trees, buildings etc.",
+   "M5.I4 Calculate the base, slant height or perpendicular height of an"
   ],
   "Physics": [
    "P2.13 Recall that the acceleration, g, in free fall is 10 m/s 2 and be able to estimate the magnitudes of everyday accelerations",
@@ -375,7 +373,6 @@
    "P2.31 Explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road Edexcel Physics Checklist Topic RAG",
    "SP3 Contents Checklist, SP1 and",
    "P3.4 Explain what is meant by conservation of energy",
-   "P3.6 Explain that where there are energy transfers in a closed system there is no net change to the total energy in that system",
    "P3.8 Explain, using examples, how in all system changes energy is dissipated so that it is stored in less useful ways",
    "P3.9 Explain ways of reducing unwanted energy transfer, including through lubrication, thermal insulation",
    "P3.2 Recall and use the equation to calculate the amounts of energy associated with a moving object: kinetic energy (J) = ½ × mass (kg) × (speed) 2 (m/s) 2 ) KE = ½ ×",
@@ -387,6 +384,11 @@
   ]
  },
  "known": [
+  "From Hand Saw to 3‑D Printer",
+  "Slice the Market Like a Pizza",
+  "When Enzymes Lose Their Shape",
+  "How Bigger Means Cheaper",
+  "When Targets Break The System",
   "Who hires who and why",
   "Globalisation in a nutshell",
   "Why water moves in plants",
