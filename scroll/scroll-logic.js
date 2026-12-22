@@ -382,8 +382,29 @@ export function spreadCards(cards, seed) {
 }
 
 // Only one subject's cards ("" = everything). Same names as the Library.
+// subject: one name, a list of names (2026-12-22), or nothing for everything
 export function onlySubject(cards, subject) {
-  return subject ? (cards || []).filter((c) => shelfOf(c) === subject) : (cards || []);
+  const picks = [].concat(subject || []).filter(Boolean);
+  return picks.length ? (cards || []).filter((c) => picks.includes(shelfOf(c))) : (cards || []);
+}
+
+// 2026-12-22: "would also like to be able to scroll several topics". One from
+// each in turn, so ten Maths in a row don't come before the first French.
+export function takeTurns(cards, picks) {
+  const names = [].concat(picks || []).filter(Boolean);
+  if (names.length < 2) return cards || [];
+  const piles = names.map((n) => (cards || []).filter((c) => shelfOf(c) === n));
+  const out = [];
+  for (let i = 0; piles.some((p) => i < p.length); i++) piles.forEach((p) => { if (i < p.length) out.push(p[i]); });
+  return out;
+}
+export function picksWords(picks, most) {
+  const short = (picks || []).map((x) => (x === "Design Technology" ? "Design Tech" : x));
+  return short.length > (most || 2) ? short.length + " subjects" : short.join(" + ");
+}
+// How many each when a number's shared out. Never under the least the laptop makes.
+export function shareOut(n, picks) {
+  return Math.max(MORE_MIN, Math.ceil(moreCount(n) / Math.max(1, (picks || []).length)));
 }
 
 // The subjects she can scroll, with how many new cards each has saved.
