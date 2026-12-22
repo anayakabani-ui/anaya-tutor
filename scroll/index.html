@@ -51,6 +51,16 @@
       <button id="open-library" title="Everything you've seen, by subject, plus Kept cards and your French words">Library</button>
       <button id="new-cards" class="ghost" title="Back to new cards after re-scrolling saved ones">New cards only</button>
       <button id="end-now" class="ghost" title="Write down one thing that surprised you. It doesn't stop the feed.">What surprised me</button>
+      <details class="break-box">
+        <summary>School break</summary>
+        <p class="break-said muted small"></p>
+        <div class="break-row">
+          <label>First day <input class="break-from" type="date"></label>
+          <label>Last day <input class="break-to" type="date"></label>
+        </div>
+        <button type="button" class="break-save primary" title="No school-night checks between these dates">Save break</button>
+        <button type="button" class="break-off ghost" title="Turn school-night checks back on" hidden>Take it off</button>
+      </details>
       <a id="to-mpower" href="../mpower/" title="Open mPower">mPower</a>
       <label class="toggle-row" title="Show or hide the mPower button on this phone"><input id="mpower-on" type="checkbox"> mPower on this phone</label>
       <a id="to-tutor" href="../index.html" title="Back to your tutor website">Tutor website</a>
@@ -58,6 +68,30 @@
     </div>
     <div id="making-feed" class="making" role="status" hidden><span></span><div class="bar" aria-hidden="true"><i></i></div></div>
     <main id="feed" tabindex="0" aria-label="Your feed. Swipe or scroll up for the next card."></main>
+    <section id="night" class="library night" hidden aria-label="School night check">
+      <div class="lib-body">
+        <h2 id="night-title">It's a school night</h2>
+        <p id="night-text"></p>
+        <form id="night-form">
+          <p id="night-q" class="night-q"></p>
+          <input id="night-answer" type="number" inputmode="numeric" autocomplete="off" aria-label="Your answer">
+          <p id="night-hint" class="hint" role="status"></p>
+          <button type="submit" class="primary big" title="Check it">Check</button>
+          <p id="night-left" class="muted small"></p>
+        </form>
+        <button type="button" id="night-done" class="ghost" title="Back to the home page">I'm done for tonight</button>
+        <details class="break-box">
+          <summary>School break</summary>
+          <p class="break-said muted small"></p>
+          <div class="break-row">
+            <label>First day <input class="break-from" type="date"></label>
+            <label>Last day <input class="break-to" type="date"></label>
+          </div>
+          <button type="button" class="break-save primary" title="No school-night checks between these dates">Save break</button>
+          <button type="button" class="break-off ghost" title="Turn school-night checks back on" hidden>Take it off</button>
+        </details>
+      </div>
+    </section>
     <section id="home" class="library home" hidden aria-label="Scroll home">
       <div class="lib-body">
         <h1 class="home-title">What do you feel like?</h1>
