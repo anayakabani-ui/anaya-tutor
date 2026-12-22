@@ -16,13 +16,13 @@ import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig } from "../firebase-config.js";
 import { SCROLL_NAME } from "./scroll-config.js";
-import { cardBody, takeTurns, picksWords, shareOut, isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, needMore, capFor,
-         freshSession, sessionOver, overWords, checkAnswer, commentsFor, foldWords, minutesBetween,
+import { cardBody, takeTurns, picksWords, shareOut, isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, needMore,
+         freshSession, minutesSoFar, checkAnswer, commentsFor, foldWords, minutesBetween,
          counterWords, endWords, CAT_NAMES, REACT_FLUSH_AT, testWords, ytId, durWords, embedUrl, safeThumb,
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
          shelvesFrom, shelfOf, stockWords, MORE_DEFAULT, STOCK_WANT,
          SESSION_MINS, sessionMins, sessionPlan, sessionSubjects, timeLeftWords, planWords,
-         onlySubject, feedSubjects, plansSorted, whenWords, planState, noteLine, robotBases, addActive, onMinutes, checkSum, MAKE_SUBJECTS, planNeed,
+         onlySubject, feedSubjects, plansSorted, whenWords, planState, noteLine, robotBases, addActive, MAKE_SUBJECTS, planNeed,
          linksOf, hardRead, weave, makingWords, MORE_MIN, MORE_MAX } from "./scroll-logic.js";
 
 const $ = (id) => document.getElementById(id);
@@ -182,9 +182,6 @@ function react(card, what, comment) {
 }
 
 // ---------------------------------------------------------------- the session
-function settings() { return Object.assign({ cap_cards: 30, cap_minutes: 20 }, state.settings || {}, local.settings || {}); }
-function cap() { return capFor(settings(), new Date(), state.school_nights, state.night_cap, state.night_from); }
-
 function sessionNow() {
   const was = local.session;
   local.session = freshSession(local.session, Date.now());
@@ -194,7 +191,7 @@ function sessionNow() {
 
 function logTime(force) {
   const s = local.session;
-  if (!visibleSince || !s || s.closed) return;
+  if (!visibleSince || !s) return;
   const minutes = minutesBetween(visibleSince, Date.now());
   if (!force && minutes < 0.5) return;
   const from = new Date(visibleSince), to = new Date();
@@ -1155,64 +1152,12 @@ function redrawFeed() {
   $("feed").scrollTo({ top: 0 });
 }
 
-// 2026-12-19: no hard time limit. Says how long she's been on and lets her
-// add more, after a quick sum to make sure she means it.
-function timeCheckNode() {
-  const s = sessionNow();
-  const box = el("article", "card surprise timecheck");
-  box.dataset.surprise = "1";
-  const tags = el("div", "tags");
-  tags.append(el("span", "tag kind", "Time check"));
-  box.append(tags);
-  box.append(el("h2", "headline", "You've been scrolling for " + onMinutes(s, settings()) + " minutes"));
-  box.append(el("p", "hook", "Want more time? Pick how much, then answer a quick sum to make sure you mean it."));
-  const row = el("div", "row chips");
-  const ask = el("div", "time-ask");
-  [5, 10, 20].forEach((n) => {
-    const b = button("+" + n + " min", "Keep going for " + n + " more minutes", "chip");
-    b.addEventListener("click", () => askSum(n));
-    row.append(b);
-  });
-  const stop = button("I'm done", "Finish here and say what surprised you", "ghost");
-  stop.addEventListener("click", () => box.replaceWith(surpriseNode("time")));
-  box.append(row, ask, stop);
-  function askSum(n) {
-    const sum = checkSum();
-    ask.replaceChildren();
-    const q = el("p", "headline small-q", sum.q);
-    const input = el("input");
-    input.type = "number";
-    input.inputMode = "numeric";
-    input.placeholder = "Answer";
-    input.setAttribute("aria-label", sum.q);
-    const go = button("Keep going", "Check the answer and add " + n + " minutes", "primary");
-    const hint = el("p", "hint", "");
-    const check = () => {
-      if (Number(input.value) === sum.answer) {
-        const s2 = sessionNow();
-        s2.extra = (Number(s2.extra) || 0) + n;
-        save();
-        toast(n + " more minutes. Enjoy.");
-        redrawFeed();
-      } else {
-        hint.textContent = "Not quite. Try this one.";
-        setTimeout(() => askSum(n), 700);
-      }
-    };
-    go.addEventListener("click", check);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") check(); });
-    ask.append(q, input, go, hint);
-    input.focus();
-  }
-  return box;
-}
-
-function surpriseNode(why) {
+function surpriseNode() {
   const s = sessionNow();
   const box = el("article", "card surprise");
   box.dataset.surprise = "1";
   const tags = el("div", "tags");
-  tags.append(el("span", "tag kind", overWords(why, cap(), settings(), s) || "Wrapping up"));
+  tags.append(el("span", "tag kind", "Wonder log"));
   box.append(tags);
   box.append(el("h2", "headline", "What surprised you?"));
   const text = el("textarea");
@@ -1232,10 +1177,9 @@ function surpriseNode(why) {
                                 started: isoNow(new Date(s.started)), ended: isoNow(new Date()), cards: s.cards });
     if (!ok) { go.disabled = false; toast("Couldn't save. Are you online?"); return; }
     logTime(true);
-    s.closed = true;
-    s.closedAt = Date.now();
+    s.trail = [];                       // the next one starts from here
     save();
-    note.textContent = "Saved. Come back in a while for more.";
+    note.textContent = "Saved to your Wonder log. Keep scrolling if you like.";
     go.hidden = true;
     text.readOnly = true;
     flushReactions(true);
@@ -1246,7 +1190,7 @@ function surpriseNode(why) {
 
 let observer = null;
 let page = [];               // card ids on the page, in order, never shuffled under her
-let pageSession = 0;         // which session the page was built for
+let pageSession = "";        // "feed", or which Learn session the page was built for
 
 function ensureObserver() {
   if (!observer) observer = new IntersectionObserver(seen, { root: $("feed"), threshold: 0.6 });
@@ -1275,40 +1219,22 @@ function nextCards() {
   return online() ? all : all.filter((c) => !needsNet(c));   // offline: no "read the article" cards
 }
 
-// The page: the cards she's allowed this session, then one last slot (the
-// end card, or "what surprised you?" once the cap's reached).
+// The page: the next AHEAD cards, then the end card. 2026-12-22: "remove session
+// limits". Nothing stops the feed any more, more cards go on as she nears the end.
+const AHEAD = 30, REFILL_AT = 10, TELL_MIN = 20;
+function ahead() {
+  const been = new Set(local.rerun ? local.rerunDone : local.done);
+  return page.filter((id) => !been.has(id)).length;
+}
 function draw() {
   if (local.learn) { drawLearn(); return; }   // 2026-12-16: a Learn session has the feed
   const feed = $("feed");
-  const s = sessionNow();
-  if (pageSession !== s.started) {           // a new session: start clean
-    pageSession = s.started;
+  if (pageSession !== "feed") {              // coming from a Learn session: start clean
+    pageSession = "feed";
     page = [];
     feed.replaceChildren();
   }
-  if (s.closed) {
-    feed.replaceChildren();
-    page = [];
-    const box = el("article", "card end");
-    box.dataset.end = "1";
-    box.append(el("h2", "headline", "That's your session"));
-    box.append(el("p", "hook", "Saved to your Wonder log. A new session opens after a 30 minute break."));
-    feed.append(slot(box));
-    return;
-  }
-  const why = sessionOver(s, settings(), Date.now(), cap());
-  const done = new Set(local.done);
-  if (why === "time") {                      // time's up: no more new cards past this one
-    const here = currentId();
-    let past = false;
-    [...feed.querySelectorAll(".slot")].forEach((sl) => {
-      const c = sl.querySelector(".card[data-id]");
-      if (past && c && !done.has(c.dataset.id)) { sl.remove(); page = page.filter((id) => id !== c.dataset.id); }
-      if (c && c.dataset.id === here) past = true;
-    });
-  }
-  const unseen = page.filter((id) => !done.has(id)).length;
-  let room = why ? 0 : Math.max(0, cap() - s.cards - unseen);
+  let room = Math.max(0, AHEAD - ahead());
   const trailer = feed.querySelector(".slot.trailer");
   if (trailer) trailer.remove();
   if (room > 0) {
@@ -1321,9 +1247,7 @@ function draw() {
       room -= 1;
     });
   }
-  const left = page.filter((id) => !done.has(id)).length;
-  const capped = why || s.cards + left >= cap();
-  const last = slot(why === "time" ? timeCheckNode() : capped ? surpriseNode(why || "cards") : endNode());
+  const last = slot(endNode());
   last.classList.add("trailer");
   feed.append(last);
   ensureObserver().observe(last.firstChild);
@@ -1370,6 +1294,7 @@ function seen(entries) {
         addActive(s2, Date.now());
         s2.lastAt = Date.now();
         save();
+        if (ahead() < REFILL_AT) setTimeout(draw, 400);
       }
       return;
     }
@@ -1383,12 +1308,11 @@ function seen(entries) {
     save();
     const left = queueFrom(batchesList(), local.done).length;
     if (needMore(left, state.newest, local.askedFor) || wantStock(left, state.newest, local.askedFor, local.askedAt, Date.now())) askForMore(false);
-    if (sessionOver(s, settings(), Date.now(), cap())) setTimeout(draw, 400);
+    const mins = minutesSoFar(s);
+    if (mins - (s.told || 0) >= TELL_MIN) { s.told = mins; save(); toast("That's " + mins + " minutes so far."); }
+    if (ahead() < REFILL_AT) setTimeout(draw, 400);
   });
 }
-setInterval(() => {   // 2026-12-19: leave the time check alone while it's up (she may be typing)
-  if (cloud && !$("feed").querySelector(".card.surprise") && sessionOver(local.session, settings(), Date.now(), cap()) === "time") draw();
-}, 30000);
 
 
 
@@ -2221,7 +2145,6 @@ function attach(db, base) {
     if (state.name) document.querySelectorAll(".app-name").forEach((n) => { n.textContent = state.name; });
     drawCounter();
     drawMaking();
-    fillSettings();
     (state.batches || []).forEach(getBatch);
     draw();
     drawStock();
@@ -2259,12 +2182,6 @@ function attach(db, base) {
     });
   }, () => {}));
   return stops;
-}
-
-function fillSettings() {
-  const s = settings();
-  $("cap-cards").value = s.cap_cards;
-  $("cap-minutes").value = s.cap_minutes;
 }
 
 function start() {
@@ -2352,26 +2269,16 @@ function start() {
     $("menu").hidden = true;
     redrawFeed();
   });
-  $("save-settings").addEventListener("click", async () => {
-    const cards = Math.max(5, Math.min(200, Number($("cap-cards").value) || 30));
-    const minutes = Math.max(5, Math.min(240, Number($("cap-minutes").value) || 20));
-    local.settings = { cap_cards: cards, cap_minutes: minutes };
-    save();
-    await sendEdit({ do: "settings", cap_cards: cards, cap_minutes: minutes });
-    $("menu").hidden = true;
-    draw();
-    toast("Saved. " + cards + " cards or " + minutes + " minutes a session.");
-  });
+  // "What surprised you?" is only there if she asks for it. It never stops the feed.
   $("end-now").addEventListener("click", () => {
-    const s = sessionNow();
     $("menu").hidden = true;
-    if (!s.cards) { toast("Nothing to save yet. Have a scroll first."); return; }
-    s.started = Date.now() - 24 * 3600000;   // over by time: the surprise card comes up
-    save();
-    pageSession = s.started;                 // same session, just over
-    draw();
-    const last = $("feed").querySelector(".surprise");
-    if (last) last.parentElement.scrollIntoView({ behavior: "smooth" });
+    if (!sessionNow().cards) { toast("Nothing to save yet. Have a scroll first."); return; }
+    const feed = $("feed");
+    feed.querySelectorAll(".card.surprise").forEach((n) => n.parentElement.remove());
+    const sl = slot(surpriseNode());
+    const here = feed.querySelector('.card[data-id="' + currentId() + '"]');
+    if (here) here.parentElement.after(sl); else feed.prepend(sl);
+    sl.scrollIntoView({ behavior: "smooth" });
   });
   document.addEventListener("keydown", (e) => {
     const feed = $("feed");
