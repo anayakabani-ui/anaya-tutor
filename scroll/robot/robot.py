@@ -191,6 +191,8 @@ def run(now=None, key=None, post=None, rng=None, force=False):
         rng.shuffle(words)
         picks = words[:sl.STORY_WORDS]
         story = sl.take_story(parse_json(ask(sl.story_prompt(unit, picks, []), key, post)), unit, picks, clean)
+        if story:                              # 2026-12-22: stories get checked too
+            story = (sl.take_facts([story], parse_json(ask(sl.fact_prompt([story]), key, post, "high")), clean) or [None])[0]
         if story and sl.title_key(story.get("title")) not in have:
             cards.insert(min(len(cards), 3), story)
             state["units"] = (recent + [unit.get("n")])[-6:]
