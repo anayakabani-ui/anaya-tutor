@@ -470,11 +470,18 @@ def fact_prompt(cards):
         if c.get("verse"):
             b.append("the real lines of the poem: " + " / ".join(c["verse"]))
         if c.get("lines"):
-            b.append("the chat (a joke or a mix-up is fine only if someone puts it right, else drop it. Also drop it if a message doesn't "
+            b.append(("the French story (made up, that's fine. But the French must be right: the right word for the thing, "
+                      "accents, agreements, and English that matches. Anything told as a fact must be true. Drop it if a line doesn't "
+                      "follow from the one before):\n" if c.get("kind") == "story" else
+                     "the chat (a joke or a mix-up is fine only if someone puts it right, else drop it. Also drop it if a message doesn't "
                      "answer the one before it, if a line comes from nowhere, if they "
-                     "say he or she about someone who's in the chat instead of talking to them, or if you couldn't explain the fact from the chat alone):\n" + "\n".join(
-                "  %s: %s%s" % (ln.get("who", ""), ln.get("text", ""), " = " + ln["en"] if ln.get("en") else "")
-                for ln in c["lines"]))
+                     "say he or she about someone who's in the chat instead of talking to them, or if you couldn't explain the fact from the chat alone. If they "
+                     "mention Harry Potter, it must be true in the books):\n") + "\n".join(
+                "  line%d %s: %s%s" % (n, ln.get("who", ""), ln.get("text") or ln.get("fr", ""), " = " + ln["en"] if ln.get("en") else "")
+                for n, ln in enumerate(c["lines"], 1)))
+            b.append("(to fix a line give \"line3\", and \"line3_en\" for its English)")
+        for p in c.get("phrases") or []:
+            b.append("phrase taught: %s = %s (%s)" % (p.get("fr", ""), p.get("en", ""), p.get("why", "")))
         for i_r, r in enumerate(c.get("reveal") or [], 1):
             b.append("(reveal%d answers: %s)" % (i_r, r.get("h", "")))
         b += ["%s: %s" % kv for kv in _fact_parts(c).items()]
@@ -524,8 +531,19 @@ def take_facts(cards, got, is_clean=None):
             continue
         parts, new, ok = _fact_parts(c), dict(c), True
         new["reveal"] = [dict(r) for r in c.get("reveal") or []]
+        if c.get("lines"):
+            new["lines"] = [dict(ln) for ln in c["lines"]]
         done = 0
         for k, v in fix.items():
+            m = re.match(r"line(\d+)(_en)?$", str(k))
+            if m and isinstance(v, str) and 1 <= int(m.group(1)) <= len(new.get("lines") or []):
+                ln, v = new["lines"][int(m.group(1)) - 1], _clean(v, 260)
+                if not v or BANNED.search(v) or not is_clean(v):
+                    ok = False
+                    break
+                ln["en" if m.group(2) else "text" if "text" in ln else "fr"] = v
+                done += 1
+                continue
             if k not in parts or not isinstance(v, str):
                 continue
             v = _clean(v, limits.get(k, 420))
@@ -545,6 +563,10 @@ def take_facts(cards, got, is_clean=None):
             new.pop("reveal")
         if "headline" in c:
             new["headline"] = new["title"]
+        if new.get("phrases"):               # a phrase whose line was put right goes
+            said_now = " ".join(ln.get("fr", "") for ln in new["lines"]).lower()
+            new["phrases"] = [p for p in new["phrases"]
+                              if p["fr"].lower().strip(" .!?") in said_now or new["lines"] == c["lines"]]
         out.append(new)
     return out
 
@@ -794,7 +816,10 @@ def story_prompt(unit, picks, extra):
     words = "; ".join("%s (%s)" % (w["fr"], w["en"]) for w in picks + extra)
     return ("Write a short, funny French story for a Year 10 student learning iGCSE French, like a Duolingo story: "
             "two or three characters talking, 8 to 12 short lines, mostly simple present tense, a twist at the end.\n"
-            "Every line has to follow from the one before. Don't squeeze a word in where nobody would say it.\n"
+            "Every line answers or follows from the one before, so a stranger could follow it. If someone asks something, the next "
+            "line answers it. People who are there get talked TO (tu, vous), not about. Don't squeeze a word in where nobody would "
+            "say it: leave the word out instead. Use the right word for the thing (a bathroom sink is le lavabo, a kitchen one is "
+            "l'évier). Anything told as a fact has to be true. Mamie is blunt, but nobody writes the word telegram.\n"
             "Use these characters, they come back every time:\n"
             + "\n".join("- %s: %s" % row for row in CAST) + "\n" + CAST_NOTES + "\n" +
             "Topic: %s\nUse these words naturally: %s\n\n"
