@@ -51,6 +51,38 @@ LIFE_SEEDS = (
     "the mere exposure effect", "pre-commitment (Ulysses contracts)", "the bandwagon effect",
 )
 
+# 2026-12-22: everyday whys ("why do they use persons vs people"), one a batch.
+CURIOUS_SEEDS = (
+    "why we say people most of the time but persons on lift signs and in law",
+    "why your voice sounds wrong on a recording", "why we yawn when someone else yawns",
+    "why the keyboard isn't in alphabetical order", "why cold water sounds different from hot water when you pour it",
+    "why onions make you cry", "why time feels faster as you get older", "why songs get stuck in your head",
+    "why we call it a pair of trousers when it's one thing", "why toast seems to land butter side down",
+    "why the sea is salty but rivers aren't", "why we say 'the' internet", "why your fingers wrinkle in the bath",
+    "why pizza boxes are square", "why the snooze button is about nine minutes", "why cats knead blankets",
+    "why English spelling is so odd (knight, though, enough)", "why traffic jams happen with no crash",
+    "why you can't tickle yourself", "why pigeons bob their heads", "why the other queue always seems faster",
+    "why rain smells the way it does", "why we knock on wood", "why pencils are often yellow",
+    "why aeroplane windows are round", "why mirrors swap left and right but not up and down",
+    "why bubbles are always round", "why a week has seven days", "why February is so short",
+    "why some words sound like what they mean (fizz, thud)", "why we shake hands", "why ice is slippery",
+    "why a flat battery sometimes comes back for a minute", "why manhole covers are round",
+    "why you feel your phone buzz when it didn't", "why bread goes hard but biscuits go soft",
+    "why the moon looks huge near the horizon", "why we say 'um'", "why hot showers give you ideas",
+    "why the price ends in 99", "why colours of the same dye look different under shop lights",
+)
+
+# 2026-12-22: the same people in every text convo and every French story, so
+# there's someone to be invested in.
+CAST = (
+    ("Zayd", "sends facts nobody asked for, usually at the worst moment. Completely sincere about it."),
+    ("Noor", "dry and unbothered. Asks why she's being told this, then ends up making the best point."),
+    ("Lucas", "French, sixteen, very dramatic. Always has a new business idea and it always fails."),
+    ("Mamie", "Lucas's gran. Texts like a telegram. Convinced someone keeps stealing her chair."),
+)
+CAST_NOTES = ("Running jokes: Mamie's missing chair. Gérard, the pigeon on the balcony, who Mamie suspects. "
+              "Lucas's failed businesses. Zayd saying \"fun fact\" and Noor saying \"is it though\". Use one or two, lightly.")
+
 STYLE = ("Plain, friendly, spoken English for a 15 year old in the UK. Short sentences. Contractions. "
          "No hype words, no emojis, never a dash as punctuation, never 'Did you know'. "
          "Never write a link or a website name.")
@@ -207,16 +239,21 @@ def learn_targets(conn, now, rng, exams=(), school=LEARN_SCHOOL, life=LEARN_LIFE
         if target["topic"]:
             out.append(target)
     # 2026-12-19: one French Learn card every batch too, so French never runs dry
-    try:
-        out += subject_targets(conn, now, rng, "French", 1, classroom)
-    except Exception:
-        pass
+    # (2026-12-22: and one English)
+    for subject in ("French", "English"):
+        try:
+            out += subject_targets(conn, now, rng, subject, 1, classroom)
+        except Exception:
+            pass
     _set_state(conn, "scroll_learn_turn", (turn + school) % len(LEARN_SUBJECTS))
     seeds_used = _state(conn, "scroll_learn_seeds", [])
     left = [s for s in LIFE_SEEDS if s not in seeds_used] or list(LIFE_SEEDS)
     rng.shuffle(left)
     for seed in left[:life]:
         out.append({"subject": "", "topic": seed, "spec": "", "why_now": ""})
+    had = _state(conn, "scroll_curious_used", [])
+    curious = [s for s in CURIOUS_SEEDS if s not in had] or list(CURIOUS_SEEDS)
+    out.append({"subject": "", "topic": curious[rng.randrange(len(curious))], "spec": "", "why_now": "", "curious": True})
     return out
 
 
@@ -240,6 +277,24 @@ SUBJECT_SEEDS = {
         "writing a thesis statement that answers the question",
         "using short, embedded quotations in an essay",
         "comparing two texts: linking ideas instead of listing them",
+        # 2026-12-22: "structures, words, plots"
+        "Of Mice and Men: what each chapter's setting does (pool, bunkhouse, Crooks's room, barn, pool)",
+        "Of Mice and Men: George and Lennie's friendship and what each gets from it",
+        "Of Mice and Men: why the shooting of Candy's dog matters for the ending",
+        "Of Mice and Men: hands as a pattern (Lennie's paws, Curley's glove, Candy's stump)",
+        "Of Mice and Men: Slim as the moral voice of the ranch",
+        "Of Mice and Men: why Curley's wife never gets a name",
+        "Of Mice and Men: animal imagery and what it says about Lennie",
+        "Of Mice and Men: light and dark in the settings",
+        "essay structure: point, evidence, zoom in, link back to the question",
+        "sharper words than 'shows': implies, exposes, undercuts, hints at",
+        "connotation vs denotation: thin, slim, scrawny",
+        "cyclical structure and why writers end where they began",
+        "sentence length as a tool: short for shock, long for overwhelm",
+        "pathetic fallacy, and how to write about it without just naming it",
+        "tone words that go beyond happy and sad: wistful, bitter, detached",
+        "dramatic irony: when the reader knows more than the character",
+        "enjambment and caesura: what line breaks do to a poem",
     ),
     "French": (
         "the passé composé with avoir vs être (the DR MRS VANDERTRAMP verbs)",
@@ -264,11 +319,12 @@ def subject_name(name):
     return got if got in MAKE_SUBJECTS else ""
 
 
-def subject_targets(conn, now, rng, subject, n, classroom=None):
+def subject_targets(conn, now, rng, subject, n, classroom=None, skip=()):
     """2026-12-19: n Learn targets all on one subject, for "make cards for
     Maths". Newest unused lessons first (her lesson log, then Classroom),
     then course points she hasn't had, then a fixed list for subjects with
-    no course points yet (English, French)."""
+    no course points yet (English, French). skip: topics already tried in
+    this build, so a card that failed the checks isn't tried twice."""
     subject = _norm_subject(subject) or subject
     used = set(_state(conn, "scroll_learn_topics", []))
     since = (now.date() - timedelta(days=60)).isoformat()
@@ -291,7 +347,7 @@ def subject_targets(conn, now, rng, subject, n, classroom=None):
         pass
     seeds = list(SUBJECT_SEEDS.get(subject, ()))
     rng.shuffle(seeds)
-    out, seen = [], set()
+    out, seen = [], {(subject + "|" + t).lower() for t in skip}
 
     def add(topic, why, spec=""):
         key = (subject + "|" + topic).lower()
@@ -317,10 +373,14 @@ def subject_targets(conn, now, rng, subject, n, classroom=None):
             add(seed, "")
         for code, text in specs:
             add(_clean(text, 160), "", _clean("%s %s" % (code, text), 220))
+    k = 0
+    while len(out) < n and k < 200:      # no topics left at all: the AI picks one she hasn't had
+        k += 1
+        add("your pick no. %d: a GCSE %s idea that isn't on the had-already list" % (k, subject), "")
     return out[:n]
 
 
-def learn_prompt(targets, avoid=()):
+def learn_prompt(targets, avoid=(), gripes=()):
     lines = []
     for i, t in enumerate(targets, 1):
         if t["subject"]:
@@ -329,6 +389,8 @@ def learn_prompt(targets, avoid=()):
                 bit += " | course point: " + t["spec"]
             if t["why_now"]:
                 bit += " | (%s)" % t["why_now"]
+        elif t.get("curious"):
+            bit = "%d. CURIOUS: %s" % (i, t["topic"])
         else:
             bit = "%d. LIFE: %s" % (i, t["topic"])
         lines.append(bit)
@@ -337,12 +399,15 @@ def learn_prompt(targets, avoid=()):
             "SCHOOL items: connect what they're learning to why it matters in the real world (the graphene and "
             "Scotch tape kind of moment). Stay true to the course point, and teach the idea properly, so it helps "
             "in the exam too. LIFE items: a mental model, psychology idea or tactic, explained through a situation "
-            "a teenager actually meets (school, friends, family, money, gaming, sport).\n"
+            "a teenager actually meets (school, friends, family, money, gaming, sport). "
+            "CURIOUS items: a random everyday why. Give the real answer, and say so if nobody's certain.\n"
             "Only well-established facts. If you're not sure of a number, name or date, leave it out.\n"
             "Always explain the actual reason something is true. Don't skip the step that makes it click "
             "(e.g. not just 'triangles are rigid' but 'the side lengths fix the angles, so the shape can't change').\n"
             + ("Do NOT repeat any of these ideas she's already had, even reworded: " + "; ".join(list(avoid)[:80]) + "\n"
-               if avoid else "") + "\n"
+               if avoid else "")
+            + ("Things the reader complained about on earlier cards. Don't do these again: " + "; ".join(list(gripes)[:8]) + "\n"
+               if gripes else "") + "\n"
             + "\n".join(lines) + "\n\n"
             "For each card give:\n"
             '- "title": curiosity-inducing, under 9 words\n'
@@ -358,12 +423,14 @@ def learn_prompt(targets, avoid=()):
             '- "practice": a short real situation to practise it in (one or two sentences), or ""\n'
             '- "rabbit": 2 to 5 plain words to search next for the rabbit hole\n'
             '- "keyword": the one key term this card teaches\n'
-            '- "also": up to 2 OTHER subjects from this list that the idea genuinely links to, else []: '
+            '- "also": usually []. Only when the very same idea is taught in another subject, add '
+            '{"subject":"Physics","why":"the shared idea, in one sentence"}, 2 at most. A loose likeness is not a link '
+            '(a French tense is not Maths). Never for French or English items. Subjects: '
             'Biology, Chemistry, Physics, Design Technology, Business, Maths, Geography\n'
             '- "memorable", "actionable", "upgrade": scores 1-10, be strict\n'
             '- "check": the 30-day check, {"remember":"yes|probably|no","tell":"...","use":"...","decide":"..."}\n'
             'Reply with JSON only: {"learn":[{"n":1,"title":"...","hook":"...","why":"...","core":"...",'
-            '"joins":"...","example":"...","try":"...","practice":"...","rabbit":"...","keyword":"...","memorable":8,'
+            '"joins":"...","example":"...","try":"...","practice":"...","rabbit":"...","keyword":"...","also":[],"memorable":8,'
             '"actionable":7,"upgrade":8,"check":{"remember":"yes","tell":"probably","use":"yes","decide":"probably"}}]}')
 
 
@@ -419,6 +486,24 @@ def known_titles(conn, pwa_folder=None, limit=150):
     return [t for t in out if t]
 
 
+NO_LINKS_FROM = ("French", "English")
+
+
+def read_also(entry, subject):
+    """2026-12-22: "linking french grammar with math? seriously?!" A link to
+    another subject only counts with a reason, and never from a language."""
+    out = {}
+    if subject in NO_LINKS_FROM:
+        return out
+    for a in (entry.get("also") or [])[:5] if isinstance(entry.get("also"), list) else []:
+        if not isinstance(a, dict):
+            continue
+        name, why = _norm_subject(a.get("subject")), _clean(a.get("why"), 200)
+        if name and name != subject and name not in NO_LINKS_FROM and len(why) >= 20 and len(out) < 2:
+            out[name] = why
+    return out
+
+
 def take_learn(targets, got, is_clean=None):
     """The AI's answer -> Learn cards. Anything that fails a check is
     dropped, never patched up."""
@@ -439,18 +524,20 @@ def take_learn(targets, got, is_clean=None):
         texts = [card[k] for k in card]
         if any(BANNED.search(x) for x in texts) or not is_clean(*texts):
             continue
-        if not passes_check(entry):
+        if not passes_check(entry) and not (t.get("curious") and _score(entry.get("memorable")) >= MIN_SCORE):
             continue
+        also = read_also(entry, t["subject"])
         card.update({
             "kind": "learn", "cat": "learn", "subject": t["subject"], "life": not t["subject"],
             "topic": t["topic"], "spec_text": t["spec"], "headline": card["title"],
             "link": rabbit_link(card["rabbit"] or card["keyword"] or card["title"]),
             "src_kind": "wiki", "source": ("Classroom: " + t["topic"]) if t["why_now"].startswith("Classroom") else "",
-            "also": [x for x in (_norm_subject(a) for a in (entry.get("also") or [])[:5] if isinstance(a, str))
-                     if x and x != t["subject"]][:2],
+            "also": list(also), "also_why": also,
             "scores": {"memorable": _score(entry.get("memorable")), "actionable": _score(entry.get("actionable")),
                        "upgrade": _score(entry.get("upgrade"))},
         })
+        if t.get("curious"):
+            card.update({"curious": True, "life": False})
         out.append(card)
     return out
 
@@ -458,12 +545,16 @@ def take_learn(targets, got, is_clean=None):
 def note_learn_used(conn, cards):
     used = _state(conn, "scroll_learn_topics", [])
     seeds = _state(conn, "scroll_learn_seeds", [])
+    curious = _state(conn, "scroll_curious_used", [])
     for c in cards:
-        if c.get("subject"):
+        if c.get("curious"):
+            curious.append(c.get("topic", ""))
+        elif c.get("subject"):
             used.append((c["subject"] + "|" + c.get("topic", "")).lower())
         elif c.get("topic"):
             seeds.append(c["topic"])
     _set_state(conn, "scroll_learn_topics", used[-300:])
+    _set_state(conn, "scroll_curious_used", [] if len(set(curious)) >= len(CURIOUS_SEEDS) else curious)
     _set_state(conn, "scroll_learn_seeds", seeds[-len(LIFE_SEEDS) + 1:] if len(seeds) >= len(LIFE_SEEDS) else seeds)
 
 
@@ -528,6 +619,9 @@ def story_prompt(unit, picks, extra):
     words = "; ".join("%s (%s)" % (w["fr"], w["en"]) for w in picks + extra)
     return ("Write a short, funny French story for a Year 10 student learning iGCSE French, like a Duolingo story: "
             "two or three characters talking, 8 to 12 short lines, mostly simple present tense, a twist at the end.\n"
+            "Every line has to follow from the one before. Don't squeeze a word in where nobody would say it.\n"
+            "Use these characters, they come back every time:\n"
+            + "\n".join("- %s: %s" % row for row in CAST) + "\n" + CAST_NOTES + "\n" +
             "Topic: %s\nUse these words naturally: %s\n\n"
             "For every line give the French and an English translation. Then a glossary of EVERY French word "
             "that appears in the story (lower case, as it appears, including little words like le, de, est, "
