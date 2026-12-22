@@ -44,6 +44,18 @@
           <button id="pause" hidden>Pause</button>
         </div>
       </div>
+      <div id="ready" class="card" hidden>
+        <h2 id="ready-title"></h2>
+        <p id="ready-say" class="muted small"></p>
+        <div id="warm-row" class="row">
+          <a class="button primary" href="../mpower/">Warm up on this phone</a>
+          <button id="warm-done" class="ghost">I'm warmed up</button>
+        </div>
+        <div id="kit"></div>
+        <label id="photo-pick" class="button primary">Photo my desk
+          <input id="desk-photo" type="file" accept="image/*" capture="environment"></label>
+        <p id="photo-say" class="small" role="status"></p>
+      </div>
       <p id="need-big" class="nudge" hidden></p>
       <div id="hw" hidden>
         <h2>Homework first</h2>
@@ -83,6 +95,7 @@
     <section id="tab-report" class="tab" hidden>
       <h2>Report card</h2>
       <div id="report"></div>
+      <a class="button" href="../mpower/">Open mPower</a>
       <button id="signout" class="ghost">Sign out</button>
     </section>
 
