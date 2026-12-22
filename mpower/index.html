@@ -88,7 +88,7 @@ body.touch.notes #tjoy,body.touch.notes #tuse{display:none}
 <div id="ticket" class="panel"></div>
 <div id="notes" class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#6E2585">Notepad</b><span><button class="btn sm alt" id="pen">Pen</button> <button class="btn sm alt" id="era">Rubber</button> <button class="btn sm alt" id="undo">Undo</button> <button class="btn sm alt" id="clr">Clear</button> <button class="btn sm" id="ncl">✕</button></span></div>
 <canvas id="pad" width="720" height="440"></canvas><small>Two-finger tap or Ctrl+Z to undo. Real paper is fine too.</small><div class="calc" id="calc" style="margin-top:6px"><div class="scr" id="scr">0</div></div></div>
-<div id="zoom"><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">−</button><button id="zme" title="Back to me" style="font-size:16px">◎</button><button id="mus" title="Music on/off" style="font-size:18px">♪</button><button id="tpb" title="Topic board (T)" style="font-size:16px">☰</button></div>
+<div id="zoom"><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">−</button><button id="zme" title="Back to me" style="font-size:16px">◎</button><button id="mus" title="Music on/off" style="font-size:18px">♪</button><button id="tpb" title="Topic board (T)" style="font-size:16px">☰</button><button id="syb" title="Share your save between phone and laptop" aria-label="Your save"><svg width="20" height="15" viewBox="0 0 20 15" aria-hidden="true"><path d="M5.5 14a4.5 4.5 0 0 1-.6-8.9A5.5 5.5 0 0 1 15.4 6 4 4 0 0 1 15.5 14z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
 <div id="help">Move: WASD/arrows · E/Space: talk, use · 1-4: reply · Drag: look around · Wheel/pinch: zoom · B: book · N: notepad · M: music · T: topics</div>
 <div id="load">mPower is loading…</div>
 <script src="lessons.js"></script>
@@ -102,7 +102,7 @@ const SAVE='mpower.v1';
 let saved={};try{saved=JSON.parse(localStorage.getItem(SAVE)||localStorage.getItem('skyIslands.v1')||'{}')}catch(e){}
 const S=Object.assign({gems:20,points:340,fish:{},bakes:[],hats:['none'],hat:'none',flags:{},cases:{},plots:{},moved:{},irl:[],av:null,fr:{best:0}},saved);
 S.moved=S.moved||{};
-const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}if(window.__saved)window.__saved()};
 const cv=document.getElementById('c'),g=cv.getContext('2d');const $=s=>document.querySelector(s);
 let VW,VH;function fit(){VW=cv.width=innerWidth*devicePixelRatio;VH=cv.height=innerHeight*devicePixelRatio}fit();addEventListener('resize',fit);
 function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2200)}
@@ -738,6 +738,7 @@ function vecIsland(c,cx,cy,rx,ry,dep,tint){const I=islandPaths(cx,cy,rx,ry,dep);
  c.strokeStyle='rgba(205,230,140,.8)';c.lineWidth=5;c.stroke(I.top);if(tint){c.fillStyle=tint;c.fill(I.top)}}
 // ===== noticeboard: what's new + notes from Mom =====
 const NEWS=[
+ {id:8,d:'22 Dec',h:'One save, phone and laptop',t:'Tap the little cloud button and sign in once on each. On school days mPower does your warm-up too, then goes quiet while you work.'},
  {id:7,d:'22 Dec',h:'Step into Of Mice and Men',t:"There's a farm past Englishland. Act out scenes as George, Lennie, Crooks, Candy or Curley's wife, find the tiny details, then write about them.",go:['Take me there','farm']},
  {id:7,d:'22 Dec',h:'Make things with Bram',t:'Test the wood, measure it, saw it, sand it, finish it. Three jobs on the workbench.',go:['To the bench','bench']},
  {id:7,d:'22 Dec',h:'Le marché est ouvert',t:"A French market by the café. Do Mamie's shopping, then write a postcard.",go:['To the market','marche']},
@@ -1159,7 +1160,7 @@ const swapWait=()=>(S.swaps||[]).filter(w=>BANK&&w.was===bankRaw());
 const bankRaw=()=>BANK?(Number(BANK.minutes)||0)+(Number(BANK.points)||0):0;
 const bankHave=()=>Math.max(0,bankRaw()-swapWait().reduce((n,w)=>n+w.cost,0));
 if(CLST==='wait')(async()=>{try{const V='https://www.gstatic.com/firebasejs/10.12.2/';const [A,U,F,C]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js'),import(new URL('../firebase-config.js',location.href).href)]);
- const app=A.initializeApp(C.firebaseConfig),db=F.getFirestore(app);let stop=null;U.onAuthStateChanged(U.getAuth(app),u=>{if(stop)stop();stop=null;BANK=null;CLOUDX=null;if(!u){CLST='out';return}
+ const app=A.initializeApp(C.firebaseConfig),db=F.getFirestore(app);let stop=null;const au=U.getAuth(app);window.__fbAuth={in:(e,p)=>U.signInWithEmailAndPassword(au,e,p),out:()=>U.signOut(au)};U.onAuthStateChanged(au,u=>{if(stop)stop();stop=null;BANK=null;CLOUDX=null;dispatchEvent(new CustomEvent('mpcloud',{detail:u?{F,db,uid:u.uid}:null}));if(!u){CLST='out';return}
   const base='users/'+u.uid+'/';CLST='in';CLOUDX={redeem:async key=>{const z=n=>String(n).padStart(2,'0'),d=new Date(),at=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`;await F.addDoc(F.collection(db,base+'edits'),{at:at+'.'+String(d.getMilliseconds()).padStart(3,'0'),kind:'redeem',reward:key});await F.setDoc(F.doc(db,base+'meta/inbox'),{changed:at},{merge:true})}};
   stop=F.onSnapshot(F.doc(db,base+'live/bank'),s=>{BANK=s.exists()?s.data():null},()=>{CLST='err'})})}catch(e){CLST='err'}})();
 function drawTutorShelf(sb,ask){const L=(BANK&&BANK.rewards&&BANK.rewards.length?BANK.rewards:TREW),have=bankHave(),wait=swapWait();
@@ -1340,8 +1341,8 @@ function musStop(){MUS.on=false;clearTimeout(MUS.timer);if(MUS.out&&MUS.ctx){con
 function musToggle(){S.music=!MUS.on;save();S.music?musStart():musStop();toast(S.music?'Music on':'Music off')}
 $('#mus').onclick=e=>{e.stopPropagation();musToggle()};$('#tpb').onclick=e=>{e.stopPropagation();if(mode==='walk')openTopics()};
 const musKick=()=>{if(S.music!==false&&!MUS.on)musStart();removeEventListener('pointerdown',musKick);removeEventListener('keydown',musKick)};addEventListener('pointerdown',musKick);addEventListener('keydown',musKick);
-window.__G=/*HANDSON*/{go(sc,x,y){close();scene=sc;P.x=x;P.y=y;cam.free=false;cam.x=x;cam.y=y},IM,CH,TALK,ROOMS,DEC,DECH,say,over,gems,sfx,pop,toast,save,cardHTML,frSay,openNotice,goHere,openShop,vecIsland,setBank:b=>{BANK=b},spotQs,wellQs,proofQ,get CLOUDX(){return CLOUDX},shiftStart,shiftCook,get SC(){return SC},labGame,frOrder,frReply:(t)=>frReply(t,x=>window.__lastP=x),get FO(){return FO},fishKey,drawFishWorld,FISH,P,S,cam,enter,leave,close,get ROOMS_PIP(){return ROOMS.kitchen.npcs[0]},get K(){return K},get F(){return F},get mode(){return mode},get scene(){return scene},ISL,startFish,startBake,useStation,useBowl,useOven,openMirror,openShop,openBook,toggleNotes,talk,finishPlot,PLOTS,T:()=>T,flyTo,chat,MUS,labGame,get LG(){return LG},WSC,SCI,LANDS,GEN,openTopics,ALLSITES};
+window.__G=/*HANDSON*/{drawBlue,musStart,musStop,go(sc,x,y){close();scene=sc;P.x=x;P.y=y;cam.free=false;cam.x=x;cam.y=y},IM,CH,TALK,ROOMS,DEC,DECH,say,over,gems,sfx,pop,toast,save,cardHTML,frSay,openNotice,goHere,openShop,vecIsland,setBank:b=>{BANK=b},spotQs,wellQs,proofQ,get CLOUDX(){return CLOUDX},shiftStart,shiftCook,get SC(){return SC},labGame,frOrder,frReply:(t)=>frReply(t,x=>window.__lastP=x),get FO(){return FO},fishKey,drawFishWorld,FISH,P,S,cam,enter,leave,close,get ROOMS_PIP(){return ROOMS.kitchen.npcs[0]},get K(){return K},get F(){return F},get mode(){return mode},get scene(){return scene},ISL,startFish,startBake,useStation,useBowl,useOven,openMirror,openShop,openBook,toggleNotes,talk,finishPlot,PLOTS,T:()=>T,flyTo,chat,MUS,labGame,get LG(){return LG},WSC,SCI,LANDS,GEN,openTopics,ALLSITES};
 function boot(){$('#load').style.display='none';initNpcs();loop();
  if(!S.flags.seenIntro){S.flags.seenIntro=1;save();setTimeout(()=>say('drift',null,"Welcome to mPower! Your house is top-left, there's a mirror inside if you want to be your own person instead of Blue. Builders are working on the orange sites. The lake by the kitchen has fish. Off you go!",[{t:'Thanks!',f:close}]),400)}}
 }
-</script><script src="handson.js"></script><!--HANDSON--></body></html>
+</script><script src="handson.js"></script><!--HANDSON--><script src="cloud.js"></script></body></html>
