@@ -299,3 +299,108 @@ a[hidden] { display: none !important; }
 .timecheck .time-ask input { font-size: 1.3rem; width: 7em; padding: 8px; margin: 6px 8px 6px 0; }
 .timecheck .small-q { font-size: 1.6rem; margin: 10px 0 4px; }
 .make-subject { padding: 8px 10px; border-radius: 999px; border: 1px solid var(--line, #d0d7de); background: var(--card, #fff); font: inherit; }
+
+/* 2026-12-22: a colour per subject, so you know what you're on at a glance */
+:root { --sub: var(--accent); }
+[data-subject="Biology"] { --sub: #2E8B57; }
+[data-subject="Chemistry"] { --sub: #B4562B; }
+[data-subject="Physics"] { --sub: #3E63C9; }
+[data-subject="Maths"] { --sub: #7A5BB5; }
+[data-subject="Design Technology"] { --sub: #96701A; }
+[data-subject="Business"] { --sub: #0F7C86; }
+[data-subject="Geography"] { --sub: #5C7A1E; }
+[data-subject="French"] { --sub: #C0396B; }
+[data-subject="English"] { --sub: #8A4B9E; }
+[data-subject="Curious"] { --sub: #C2541B; }
+@media (prefers-color-scheme: dark) {
+  [data-subject="Biology"] { --sub: #6CC794; }
+  [data-subject="Chemistry"] { --sub: #EE9A72; }
+  [data-subject="Physics"] { --sub: #8FAAF5; }
+  [data-subject="Maths"] { --sub: #B9A0EA; }
+  [data-subject="Design Technology"] { --sub: #DDB65C; }
+  [data-subject="Business"] { --sub: #5CC4CD; }
+  [data-subject="Geography"] { --sub: #A9C865; }
+  [data-subject="French"] { --sub: #F08AB0; }
+  [data-subject="English"] { --sub: #CC9ADB; }
+  [data-subject="Curious"] { --sub: #F2A075; }
+}
+.card .tag.kind { color: var(--sub); background: color-mix(in srgb, var(--sub) 13%, transparent); }
+.card .learn-part h3 { color: var(--sub); text-transform: none; letter-spacing: 0; font-size: 0.86rem; }
+.card .learn-part.joins { border-left-color: var(--sub); }
+
+/* home: a tile for every subject */
+.home .lib-body { gap: 14px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+button.tile { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 11px 14px; text-align: left;
+              border-radius: 14px; box-shadow: none; border: 1.5px solid var(--line); font-weight: 500; }
+button.tile strong { color: var(--sub); font-size: 0.98rem; }
+button.tile span { font-size: 0.8rem; color: var(--muted); }
+button.tile.wide { grid-column: 1 / -1; }
+button.tile:hover { transform: none; }
+button.tile.on, button.tile.on:hover { background: color-mix(in srgb, var(--sub) 12%, var(--card)); border-color: var(--sub); }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.trio > * { text-align: center; padding: 11px 6px; font-size: 0.9rem; font-weight: 700; border-radius: 999px; }
+.trio:has(a[hidden]) { grid-template-columns: 1fr 1fr; }
+.make-box { background: var(--card); border-radius: var(--r-card); padding: 14px 16px 16px; }
+.make-box h2 { font-size: 1rem; margin: 0 0 10px; }
+.make-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+.make-row select { min-width: 0; width: 100%; color: var(--text); }
+.make-row #home-more { grid-column: 1 / -1; }
+.stepper { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; }
+.stepper button { width: 40px; height: 40px; padding: 0; font-size: 1.2rem; }
+.stepper input { width: 48px; margin: 0; padding: 6px 0; border: 0; text-align: center; font-weight: 700; background: none;
+                 appearance: textfield; -moz-appearance: textfield; }
+.stepper input::-webkit-inner-spin-button { display: none; }
+
+/* cards being made on the laptop */
+.making { font-size: 0.88rem; color: var(--muted); }
+.making.busy { color: var(--text); font-weight: 500; }
+.making .bar { height: 5px; margin-top: 6px; border-radius: 3px; background: var(--accent-soft); overflow: hidden; }
+.making .bar i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--accent); transition: width 0.6s ease; }
+#making-feed { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; background: var(--bg); text-align: center;
+               padding: 4px 16px calc(5px + env(safe-area-inset-bottom)); font-size: 0.8rem; }
+#making-feed .bar { margin-top: 3px; height: 3px; }
+
+/* think cards */
+.fr-word { font-size: 1.6rem; }
+.verse { margin: 0 0 14px; padding: 12px 14px; border-radius: var(--r-control);
+         background: color-mix(in srgb, var(--sub) 8%, transparent); line-height: 1.6; }
+.verse p { margin: 0; }
+.ask { font-weight: 500; margin: 0 0 12px; }
+.think-box { min-height: 64px; margin: 10px 0; resize: vertical; }
+.reveal { margin-top: 16px; }
+.words { margin: 0 0 12px; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 0.92rem; }
+.words dt { font-weight: 700; }
+.words dd { margin: 0; }
+.chip.on { background: color-mix(in srgb, var(--sub) 14%, var(--card)); color: var(--sub); }
+
+/* group chats */
+.chat { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; cursor: pointer; }
+.msg { align-self: flex-start; max-width: 88%; animation: rise 0.22s ease-out both; }
+.msg .speaker { display: block; font-size: 0.74rem; font-weight: 700; margin: 6px 4px 2px; }
+.msg p { margin: 0; padding: 8px 13px; border-radius: 16px 16px 16px 5px; background: var(--soft); width: fit-content; }
+.msg.mine { align-self: flex-end; }
+.msg.mine .speaker { text-align: right; }
+.msg.mine p { border-radius: 16px 16px 5px 16px; margin-left: auto; background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.msg.c0 .speaker { color: #C2541B; }
+.msg.c1 .speaker { color: var(--accent); }
+.msg.c2 .speaker { color: #2E8B57; }
+.msg.c3 .speaker { color: #A0559B; }
+@media (prefers-reduced-motion: reduce) { .msg { animation: none; } }
+
+.my-link { width: 100%; font-size: 0.9rem; }
+.hl-pop .row { gap: 6px; }
+.hl-pop .chip { padding: 5px 11px; font-size: 0.8rem; }
+.card.answer { background: var(--card); border-radius: var(--r-card); padding: 24px 72px 18px 24px; margin: 0; }
+.toast { width: max-content; max-width: calc(100vw - 40px); bottom: calc(34px + env(safe-area-inset-bottom)); }
+
+/* home fits on one screen */
+.home .lib-body { gap: 12px; padding-top: 10px; }
+.home h1, .home p { margin: 0; }
+.tiles { grid-template-columns: repeat(3, 1fr); }
+button.tile { padding: 9px 11px; justify-content: center; }
+button.tile strong { font-size: 0.92rem; line-height: 1.2; }
+#home-go, .trio > *, .make-row #home-more { display: flex; justify-content: center; align-items: center; text-align: center; }
+button.shelf strong { text-align: left; }
+.trio > a.button-link { display: flex; text-align: center; padding: 11px 6px; font-weight: 700; }
+.stepper button { display: flex; align-items: center; justify-content: center; }
