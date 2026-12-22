@@ -319,6 +319,27 @@ def subject_name(name):
     return got if got in MAKE_SUBJECTS else ""
 
 
+# 2026-12-22: for French group chats that link grammar up. The fact comes ready
+# made, so the AI only has to make it funny.
+FRENCH_LINKS = (
+    "Tu nearly always ends in -s: tu parles, tu finis, tu vends, tu as. Je and tu sound the same in -er verbs but only tu has the s. In regular -ir verbs they're spelled the same: je finis, tu finis.",
+    "The future is the whole infinitive plus the endings of avoir: je parlerai, tu parleras, il parlera, ils parleront, like j'ai, tu as, il a, ils ont. For -re verbs drop the e first: je vendrai.",
+    "Aller + infinitive is exactly 'going to': je vais manger, I'm going to eat. Only aller changes.",
+    "Son, sa and ses match the thing, not the owner. Sa sœur is his sister or her sister. You can't tell which from the word.",
+    "Ma, ta and sa turn into mon, ton and son before a vowel sound: mon amie, son école. It's only so the two vowels don't crash.",
+    "After a negative, un, une, du, de la and des all turn into de: j'ai une chaise, je n'ai pas de chaise. Not after être: ce n'est pas une chaise.",
+    "Negatives are a sandwich with the verb in the middle: je ne mange pas. In the passé composé the sandwich goes round avoir or être: je n'ai pas mangé.",
+    "Qui is followed by a verb, que is followed by a person: la fille qui chante, la fille que je connais.",
+    "Il y a means 'there is' but with a length of time it means 'ago': il y a deux ans, two years ago.",
+    "Sports with a ball or a game use jouer à (je joue au foot). Instruments use jouer de (je joue du piano).",
+    "A circumflex often marks a lost s that English kept: forêt is forest, hôpital is hospital, île is isle, côte is coast.",
+    "Most -ment words are -ly words, made from the feminine adjective: lente gives lentement, slowly. Heureuse gives heureusement, luckily.",
+    "Si plus the imperfect goes with the conditional: si j'avais une chaise, je serais content. The si half never takes the conditional.",
+    "En plus -ant means 'while doing': en mangeant, while eating. Take the nous form, drop -ons, add -ant, the same stem as the imperfect.",
+    "À + le makes au and de + le makes du, but à la and de la stay apart: au cinéma, à la plage, du pain, de la confiture.",
+)
+
+
 def subject_targets(conn, now, rng, subject, n, classroom=None, skip=()):
     """2026-12-19: n Learn targets all on one subject, for "make cards for
     Maths". Newest unused lessons first (her lesson log, then Classroom),
@@ -393,7 +414,9 @@ BOOK_FACTS = (
      "should have shot the dog himself. Candy lost a hand in a ranch accident. No wife or children of Candy's are mentioned. "
      "Curley is the boss's son. Curley's wife is never named and dreamed of being in films. Crooks is the Black stable hand, "
      "has a crooked back from a horse's kick, and has to live apart in the harness room. George shoots Lennie at the pool "
-     "with Carlson's Luger so Curley's men don't get to him first."),
+     "with Carlson's Luger so Curley's men don't get to him first. Curley wears a work glove full of vaseline on one hand. "
+     "Candy's missing hand is there from when we first meet him. The first pool scene is a hot evening going into night, the "
+     "last is late afternoon and has no hope in it. The barn scene is a Sunday afternoon."),
     (("poem", "poet", "caesura", "enjambment", "line break", "stanza", "verse"),
      "TRUE FACTS, poetry terms: enjambment is a sentence running over the end of a line. A caesura is a pause INSIDE a line, "
      "usually made by punctuation. A line ending is never a caesura."),
@@ -411,7 +434,19 @@ def book_facts(text):
 
 
 FACT_FIELDS = (("title", 90), ("hook", 260), ("why", 360), ("core", 520), ("joins", 480), ("example", 360), ("try", 240),
-               ("practice", 280), ("scene", 420), ("ask", 240))
+               ("practice", 280), ("scene", 420), ("ask", 240), ("point", 360))
+# 2026-12-22: 35 of 72 cards were wrong, and two said to shut vinegar and baking
+# soda in a bottle, which can burst. Things to try at home go if they match this.
+UNSAFE = re.compile(
+    r"(?i)(?=.*\b(vinegar|baking soda|bicarb\w*|dry ice|yeast|fizz\w*|mentos)\b)(?=.*\b(seal\w*|closed?|lid|cap|cork\w*|cover\w*|"
+    r"airtight|shut|balloon|bottle)\b)|\b(bleach|ammonia|drain cleaner|peroxide|petrol|lighter|(strike|light) a match|set (it )?(on fire|alight)|"
+    r"naked flame|mains|plug socket|power outlet|open (up )?(a|the|your) battery|while (you're )?driving|about to drive|boiling)\b")
+SLIPS = (
+    "Mistakes this writer keeps making, look for each one: a reactant called a catalyst (baking soda in a cake is used up); "
+    "things backwards (which way water moves in osmosis, charging and discharging, above or below 0 degrees, g gets smaller "
+    "higher up); sums not worked out (work out every number again yourself, weight is mass x 9.8 on Earth and x 1.6 on the "
+    "Moon); stopping distances (73 m at 60 mph on a dry road); Newton's third law pairs put on one object; momentum called a "
+    "force; neutrons said to balance charge; old models told with modern ideas in them; examples that show a different idea.\n")
 FACT_MAY_GO = ("example", "try", "practice")        # the card still works without these
 
 
@@ -433,17 +468,24 @@ def fact_prompt(cards):
             b.append("(the scene is invented on purpose, that's fine. What the reveals say happens in the book must be true.)")
         if c.get("verse"):
             b.append("the real lines of the poem: " + " / ".join(c["verse"]))
+        if c.get("lines"):
+            b.append("the chat (a joke or a mix-up is fine only if someone puts it right, else drop it):\n" + "\n".join(
+                "  %s: %s%s" % (ln.get("who", ""), ln.get("text", ""), " = " + ln["en"] if ln.get("en") else "")
+                for ln in c["lines"]))
         for i_r, r in enumerate(c.get("reveal") or [], 1):
             b.append("(reveal%d answers: %s)" % (i_r, r.get("h", "")))
         b += ["%s: %s" % kv for kv in _fact_parts(c).items()]
         blocks.append("\n".join(b))
     text = "\n\n".join(blocks)
     return ("You are a strict GCSE examiner. A student is about to revise from these cards, so check every fact.\n" + STYLE + "\n"
-            + book_facts(text) +
-            "For each card go through: Did every event really happen, done by the person named? Is every quote real, word for "
+            + book_facts(text) + SLIPS +
+            "About half of these cards have a real mistake in them, so don't wave them through. But only real mistakes count: "
+            "leave wording, tone and missing extras alone. The 'about' line is the exam board's, only there to help you. Never "
+            "judge it or fix it. For each card go through: Did every event really happen, done by the person named? Is every quote real, word for "
             "word? Is every term used the right way, in the example too? Are the numbers, names and causes right? Is an example told "
             "like a true story when it's made up (a speech that 'won the vote')? Then it must start with 'Say' or 'Imagine', "
-            "or be a real one you're certain of.\n"
+            "or be a real one you're certain of. Does the example really show this idea? Does the title promise something false? Is "
+            "everything it tells the student to do safe alone at home, and does it really show the idea? If not, make it \"\".\n"
             "Then give a verdict: \"right\" if it's all true, \"fix\" if a few words put it right, \"drop\" if the main "
             "idea is wrong or you can't be sure of it. For \"fix\" give the corrected parts only, whole, with the same names. "
             "An example, try or practice can be \"\" to take it off. Don't change things that are only style.\n\n"
@@ -474,6 +516,9 @@ def take_facts(cards, got, is_clean=None):
         fix = e.get("fix")
         if verdict != "fix" or not isinstance(fix, dict) or not fix:
             continue
+        if set(fix) <= {"about"}:            # it marked the exam board's wording, not the card
+            out.append(c)
+            continue
         parts, new, ok = _fact_parts(c), dict(c), True
         new["reveal"] = [dict(r) for r in c.get("reveal") or []]
         done = 0
@@ -481,6 +526,8 @@ def take_facts(cards, got, is_clean=None):
             if k not in parts or not isinstance(v, str):
                 continue
             v = _clean(v, limits.get(k, 420))
+            if k in ("try", "practice") and UNSAFE.search(v):
+                v = ""
             if (not v and k not in FACT_MAY_GO) or (v and (BANNED.search(v) or not is_clean(v))):
                 ok = False
                 break
@@ -540,7 +587,8 @@ def learn_prompt(targets, avoid=(), gripes=()):
             '"Three fixed side lengths only fit together one way, so the angles are locked. Angles can\'t change, '
             'so the shape can\'t change, so a triangle is rigid."\n'
             '- "example": one memorable real-life example\n'
-            '- "try": one small thing to try within 24 hours, or "" if nothing fits\n'
+            '- "try": one small thing to try within 24 hours, or "" if nothing fits. It has to be safe for a 15 year old alone '
+            'at home (nothing sealed that fizzes, no flames, no cleaning products, no mains, no driving) and really show the idea\n'
             '- "practice": a short real situation to practise it in (one or two sentences), or ""\n'
             '- "rabbit": 2 to 5 plain words to search next for the rabbit hole\n'
             '- "keyword": the one key term this card teaches\n'
@@ -645,6 +693,9 @@ def take_learn(targets, got, is_clean=None):
         texts = [card[k] for k in card]
         if any(BANNED.search(x) for x in texts) or not is_clean(*texts):
             continue
+        for k in ("try", "practice"):
+            if UNSAFE.search(card[k]):
+                card[k] = ""
         if not passes_check(entry) and not (t.get("curious") and _score(entry.get("memorable")) >= MIN_SCORE):
             continue
         also = read_also(entry, t["subject"])
