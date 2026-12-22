@@ -45,6 +45,25 @@
         </div>
       </div>
       <p id="need-big" class="nudge" hidden></p>
+      <div id="hw" hidden>
+        <h2>Homework first</h2>
+        <div id="hw-list"></div>
+      </div>
+      <button id="hw-new" class="ghost" hidden>+ Add homework</button>
+      <form id="hw-form" class="card" hidden>
+        <label>What is it?
+          <input id="hw-name" maxlength="60" placeholder="eg module booklet" required></label>
+        <label>Subject <select id="hw-subject"></select></label>
+        <div class="two">
+          <label>You're on question <input id="hw-at" type="number" inputmode="numeric" min="1" value="1"></label>
+          <label>Out of <input id="hw-total" type="number" inputmode="numeric" min="0" max="200" placeholder="no numbers"></label>
+        </div>
+        <label class="check"><input id="hw-mark" type="checkbox" checked> I have to mark it too</label>
+        <div class="row">
+          <button type="submit" class="primary">Add it</button>
+          <button type="button" id="hw-cancel" class="ghost">Cancel</button>
+        </div>
+      </form>
       <h2 id="today-title">Today</h2>
       <div id="today-list"></div>
     </section>
@@ -57,7 +76,7 @@
 
     <section id="tab-goals" class="tab" hidden>
       <h2>Big goals</h2>
-      <p class="muted small">What you want done in each subject by the end of the week. Your tutor splits it into one mini goal per lesson.</p>
+      <p class="muted small">What you want done in each subject by the end of the week. Your tutor splits it into one mini goal per lesson. The ratio is how much of the week a subject gets next to the others: 3, 1.8 or 1/6 all work.</p>
       <div id="goals-list"></div>
     </section>
 
