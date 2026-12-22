@@ -43,8 +43,8 @@
       <button id="open-learn" class="primary" title="Pick how many minutes you've got. It teaches you, with fun breaks in between.">Learn session</button>
       <p id="stock" class="muted small" title="Cards saved on this device, so you can scroll offline"></p>
       <div class="more-row">
-        <input id="more-count" type="number" min="10" max="150" step="10" value="30" aria-label="How many new cards"
-               title="How many new cards to make (10 to 150)">
+        <input id="more-count" type="number" min="5" max="150" step="5" value="30" aria-label="How many new cards"
+               title="How many new cards to make (5 to 150)">
         <select id="more-subject" class="make-subject" aria-label="Which subject" title="Make cards on everything, or just one subject or language"></select>
         <button id="make-more" class="primary" title="Asks your laptop to make this many new cards. Offline? It asks when you're back.">Make more</button>
       </div>
@@ -62,22 +62,32 @@
       <a id="to-tutor" href="../index.html" title="Back to your tutor website">Tutor website</a>
       <button id="signout" class="ghost" title="Sign out on this device">Sign out</button>
     </div>
+    <div id="making-feed" class="making" role="status" hidden><span></span><div class="bar" aria-hidden="true"><i></i></div></div>
     <main id="feed" tabindex="0" aria-label="Your feed. Swipe or scroll up for the next card."></main>
     <section id="home" class="library home" hidden aria-label="Scroll home">
       <div class="lib-body">
         <h1 class="home-title">What do you feel like?</h1>
         <p id="home-stock" class="muted small"></p>
+        <div id="making-home" class="making" role="status" hidden><span></span><div class="bar" aria-hidden="true"><i></i></div></div>
         <div id="home-plans"></div>
-        <h3>Scroll</h3>
-        <div id="home-subjects" class="row chips"></div>
+        <div id="home-subjects" class="tiles"></div>
         <button id="home-go" class="primary big" title="Start the feed">Start scrolling</button>
-        <h3>Or</h3>
-        <button id="home-learn" title="Pick how many minutes you've got. It teaches you, with Harry Potter shorts in between.">Learn session</button>
-        <a id="home-mpower" class="button-link" href="../mpower/" title="Open mPower">mPower</a>
-        <button id="home-library" title="Everything you've seen, by subject, plus Kept cards and your French words">Library</button>
-        <div class="more-row">
-          <select id="home-more-subject" class="make-subject" aria-label="Which subject" title="Make cards on everything, or just one subject or language"></select>
-          <button id="home-more" class="ghost" title="Asks your laptop for 30 new cards">Make 30 more</button>
+        <div class="trio">
+          <button id="home-learn" title="Pick how many minutes you've got. It teaches you, with Harry Potter shorts in between.">Learn session</button>
+          <button id="home-library" title="Everything you've seen, by subject, plus Kept cards and your French words">Library</button>
+          <a id="home-mpower" class="button-link" href="../mpower/" title="Open mPower">mPower</a>
+        </div>
+        <div class="make-box">
+          <h2>Make new cards</h2>
+          <div class="make-row">
+            <select id="home-more-subject" class="make-subject" aria-label="Which subject" title="Everything, or just one subject or language"></select>
+            <div class="stepper">
+              <button type="button" data-step="-5" class="ghost" aria-label="5 fewer">&minus;</button>
+              <input id="home-more-count" type="number" inputmode="numeric" step="5" value="30" aria-label="How many cards">
+              <button type="button" data-step="5" class="ghost" aria-label="5 more">+</button>
+            </div>
+            <button id="home-more" class="primary" title="Asks your laptop for new cards">Make 30</button>
+          </div>
         </div>
       </div>
     </section>
