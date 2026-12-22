@@ -17,7 +17,7 @@ import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager
 import { firebaseConfig } from "../firebase-config.js";
 import { SCROLL_NAME } from "./scroll-config.js";
 import { cardBody, takeTurns, picksWords, shareOut, isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, needMore,
-         freshSession, minutesSoFar, checkAnswer, commentsFor, foldWords, minutesBetween,
+         freshSession, minutesSoFar, schoolNight, nightDue, nightCount, nightSum, onBreak, dayWords, checkAnswer, commentsFor, foldWords, minutesBetween,
          counterWords, endWords, CAT_NAMES, REACT_FLUSH_AT, testWords, ytId, durWords, embedUrl, safeThumb,
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
          shelvesFrom, shelfOf, stockWords, MORE_DEFAULT, STOCK_WANT,
@@ -52,6 +52,8 @@ export const local = Object.assign({ done: [], reacted: {}, liked: {}, pending: 
                               learn: null,     // 2026-12-16: a Learn session, while one runs
                               learnLast: { mins: 10, subject: "" },
                               feedPicks: [],       // the subjects being scrolled, none = everything
+                              breaks: [],          // 2026-12-22: [{from, to}] school breaks she's told it about
+                              nightCheck: null,    // {night, times, at}: the last school-night check
                               seed: "",
                               readLater: {},   // 2026-12-17: rabbit holes / articles saved for when there's wifi
                               notYet: {},
@@ -206,7 +208,14 @@ document.addEventListener("visibilitychange", () => {
 window.addEventListener("pagehide", () => { logTime(true); flushReactions(true); });
 
 // ---------------------------------------------------------------- drawing
-function batchesList() { return Object.values(local.batches); }
+// 2026-12-22: cards found to be wrong are listed in packs/index.json ("pulled")
+// and disappear from every phone.
+function batchesList() {
+  const out = Object.values(local.batches);
+  const gone = new Set(local.pulled || []);
+  return gone.size ? out.map((b) => ((b.cards || []).some((c) => c && gone.has(c.id))
+    ? { ...b, cards: b.cards.filter((c) => !c || !gone.has(c.id)) } : b)) : out;
+}
 let cardIndex = null;        // id -> card, rebuilt when a batch comes in
 function cardsById() {
   if (!cardIndex) {
@@ -1188,6 +1197,75 @@ function surpriseNode() {
   return box;
 }
 
+// 2026-12-22: the school-night check. It covers the feed until the questions
+// are right, then lets her carry on. It never locks her out.
+let nightQs = [];
+function nightCheck() {
+  const night = schoolNight(new Date(), local.breaks);
+  const box = $("night");
+  if (!night || local.learn || !$("home").hidden) { box.hidden = true; return; }
+  if (!box.hidden) return;
+  if (!nightDue(local.nightCheck, night, minutesSoFar(sessionNow()))) return;
+  const times = local.nightCheck && local.nightCheck.night === night ? local.nightCheck.times || 0 : 0;
+  const n = nightCount(times);
+  nightQs = Array.from({ length: n }, () => nightSum());
+  const mins = minutesSoFar(sessionNow());
+  $("night-title").textContent = "It's a school night";
+  $("night-text").textContent = "It's " + clock12(new Date()) + (mins ? " and you've been on for " + mins + " minutes" : "") +
+    ". Still want to scroll? Get these " + n + " right first.";
+  drawNightQ();
+  box.hidden = false;
+}
+function drawNightQ() {
+  const q = nightQs[0];
+  $("night-q").textContent = q.q + " = ?";
+  $("night-left").textContent = nightQs.length > 1 ? nightQs.length + " to go" : "Last one";
+  $("night-hint").textContent = "";
+  $("night-answer").value = "";
+}
+function answerNight(e) {
+  e.preventDefault();
+  const said = $("night-answer").value.trim();
+  if (!said) return;
+  if (Number(said) !== nightQs[0].answer) {
+    nightQs[0] = nightSum();
+    drawNightQ();
+    $("night-hint").textContent = "Not quite. Here's another one.";
+    return;
+  }
+  nightQs.shift();
+  if (nightQs.length) { drawNightQ(); $("night-answer").focus(); return; }
+  const night = schoolNight(new Date(), local.breaks);
+  const was = local.nightCheck;
+  local.nightCheck = { night, times: was && was.night === night ? (was.times || 0) + 1 : 1, at: minutesSoFar(sessionNow()) };
+  save();
+  $("night").hidden = true;
+}
+function drawBreaks() {
+  const today = isoDay(new Date());
+  local.breaks = (local.breaks || []).filter((b) => b && b.to >= today);
+  const b = onBreak(today, local.breaks) || local.breaks[0];
+  document.querySelectorAll(".break-box").forEach((box) => {
+    const said = box.querySelector(".break-said");
+    said.textContent = b ? "School break: " + dayWords(b.from) + " to " + dayWords(b.to) + ". No school-night checks." : "";
+    box.querySelector(".break-off").hidden = !b;
+    if (b) { box.querySelector(".break-from").value = b.from; box.querySelector(".break-to").value = b.to; }
+    else if (!box.querySelector(".break-from").value) box.querySelector(".break-from").value = today;
+  });
+}
+function saveBreak(box) {
+  const from = box.querySelector(".break-from").value, to = box.querySelector(".break-to").value;
+  if (!from || !to) { toast("Pick both dates."); return; }
+  if (to < from) { toast("The last day is before the first one."); return; }
+  if (to < isoDay(new Date())) { toast("That break's already over."); return; }
+  local.breaks = [{ from, to }];
+  save();
+  drawBreaks();
+  nightCheck();
+  if (!schoolNight(new Date(), local.breaks)) $("night").hidden = true;
+  toast("Saved. Enjoy the break.");
+}
+
 let observer = null;
 let page = [];               // card ids on the page, in order, never shuffled under her
 let pageSession = "";        // "feed", or which Learn session the page was built for
@@ -1311,8 +1389,10 @@ function seen(entries) {
     const mins = minutesSoFar(s);
     if (mins - (s.told || 0) >= TELL_MIN) { s.told = mins; save(); toast("That's " + mins + " minutes so far."); }
     if (ahead() < REFILL_AT) setTimeout(draw, 400);
+    nightCheck();
   });
 }
+setInterval(() => nightCheck(), 60000);       // 8:30 can come round mid-scroll
 
 
 
@@ -1328,6 +1408,7 @@ function openHome() {
   homePicks = [...picks()];
   drawHome();
   $("home").hidden = false;
+  $("night").hidden = true;
 }
 
 function drawHome() {
@@ -1926,6 +2007,14 @@ async function loadPacks() {
     const res = await fetch("packs/index.json", { cache: "no-cache" });
     if (!res.ok) return;
     const list = await res.json();
+    if (Array.isArray(list.pulled) && list.pulled.join() !== (local.pulled || []).join()) {
+      local.pulled = list.pulled;
+      cardIndex = null;
+      page.filter((id) => list.pulled.includes(id)).forEach((id) => {
+        const n = $("feed").querySelector('.card[data-id="' + id + '"]');
+        if (n && id !== currentId()) n.parentElement.remove();
+      });
+    }
     for (const p of list.packs || []) {
       const have = local.batches[p.id];
       if (!p || !p.id || !p.file || (have && (have.v || 1) >= (p.v || 1))) continue;   // 2026-12-17: newer pack versions replace old
@@ -2229,6 +2318,7 @@ function start() {
     drawSubjectPill();
     redrawFeed();
     $("feed").focus();
+    nightCheck();
   });
   $("home-learn").addEventListener("click", () => { $("home").hidden = true; openLearnPick(); });
   $("home-library").addEventListener("click", () => { $("home").hidden = true; openLibrary(); });
@@ -2269,6 +2359,19 @@ function start() {
     $("menu").hidden = true;
     redrawFeed();
   });
+  $("night-form").addEventListener("submit", answerNight);
+  $("night-done").addEventListener("click", () => { $("night").hidden = true; openHome(); });
+  document.querySelectorAll(".break-box").forEach((box) => {
+    box.querySelector(".break-save").addEventListener("click", () => saveBreak(box));
+    box.querySelector(".break-off").addEventListener("click", () => {
+      local.breaks = [];
+      box.querySelector(".break-to").value = "";
+      save();
+      drawBreaks();
+      toast("Break taken off. School nights are back on.");
+    });
+  });
+  drawBreaks();
   // "What surprised you?" is only there if she asks for it. It never stops the feed.
   $("end-now").addEventListener("click", () => {
     $("menu").hidden = true;
