@@ -1,14 +1,21 @@
 {
- "turn": 6,
+ "turn": 5,
  "used": [
   "biology|topic 2 growth and mitosis",
   "chemistry|moles and concentrations of solutions",
   "physics|sp10 electricity and circuits",
   "design technology|industry and enterprise",
-  "business|1.3 business aims and objectives"
+  "business|1.3 business aims and objectives",
+  "geography|unit 2 coasts: waves and erosion",
+  "biology|growth in plants: auxin and tropisms",
+  "physics|sp11 static electricity",
+  "design technology|sustainability and the environment",
+  "business|revenue, costs, profit and break-even"
  ],
  "seeds": [
   "economies of scale",
-  "second-order thinking"
+  "second-order thinking",
+  "implementation intentions (if-then plans)",
+  "the Zeigarnik effect"
  ]
 }
