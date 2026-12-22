@@ -17,7 +17,7 @@ import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager
 import { firebaseConfig } from "../firebase-config.js";
 import { SCROLL_NAME } from "./scroll-config.js";
 import { cardBody, takeTurns, picksWords, shareOut, isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, needMore,
-         freshSession, minutesSoFar, schoolNight, nightDue, nightCount, nightSum, onBreak, dayWords, checkAnswer, commentsFor, foldWords, minutesBetween,
+         freshSession, minutesSoFar, visibleBatches, schoolNight, nightDue, nightCount, nightSum, onBreak, dayWords, checkAnswer, commentsFor, foldWords, minutesBetween,
          counterWords, endWords, CAT_NAMES, REACT_FLUSH_AT, testWords, ytId, durWords, embedUrl, safeThumb,
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
          shelvesFrom, shelfOf, stockWords, MORE_DEFAULT, STOCK_WANT,
@@ -209,12 +209,9 @@ window.addEventListener("pagehide", () => { logTime(true); flushReactions(true);
 
 // ---------------------------------------------------------------- drawing
 // 2026-12-22: cards found to be wrong are listed in packs/index.json ("pulled")
-// and disappear from every phone.
+// and disappear from every phone. "cleared" there hides everything older.
 function batchesList() {
-  const out = Object.values(local.batches);
-  const gone = new Set(local.pulled || []);
-  return gone.size ? out.map((b) => ((b.cards || []).some((c) => c && gone.has(c.id))
-    ? { ...b, cards: b.cards.filter((c) => !c || !gone.has(c.id)) } : b)) : out;
+  return visibleBatches(Object.values(local.batches), local.pulled, local.cleared, [...Object.keys(local.keeps || {}), ...plannedIds()], local.fixes);
 }
 let cardIndex = null;        // id -> card, rebuilt when a batch comes in
 function cardsById() {
@@ -428,6 +425,7 @@ const CAST_COLOUR = { Zayd: "c0", Noor: "c1", Lucas: "c2", Mamie: "c3" };
 function convoNode(card, box) {
   const lines = card.lines || [];
   box.append(el("h2", "headline", card.title || ""));
+  if (lines.some((ln) => ln.fr)) box.append(el("p", "hint left", "Tap a French word for what it means, or EN for the whole message."));
   const chat = el("div", "chat");
   const me = lines.length > 1 ? (lines.find((ln) => ln.who !== lines[0].who) || {}).who : "";   // the one who answers sits on the right
   let shown = Math.max(2, Math.min(lines.length, local.chats[card.id] || 2));
@@ -436,7 +434,17 @@ function convoNode(card, box) {
   const bubble = (ln, i) => {
     const row = el("div", "msg " + (CAST_COLOUR[ln.who] || "c0") + (ln.who === me ? " mine" : ""));
     if (!i || lines[i - 1].who !== ln.who) row.append(el("span", "speaker", ln.who));
-    row.append(el("p", "", ln.text));
+    if (!ln.fr) { row.append(el("p", "", ln.text)); return row; }
+    // 2026-12-22: French messages. Tap a word for its meaning, EN for the line.
+    const p = frLine(ln.text, card, card.glossary);
+    if (ln.en) {
+      const en = el("span", "en", ln.en);
+      en.hidden = true;
+      const eye = button("EN", "Show this message in English", "ghost eye");
+      eye.addEventListener("click", (e) => { e.stopPropagation(); en.hidden = !en.hidden; eye.classList.toggle("on", !en.hidden); });
+      p.append(eye, en);
+    }
+    row.append(p);
     return row;
   };
   const finish = () => {
@@ -2007,10 +2015,14 @@ async function loadPacks() {
     const res = await fetch("packs/index.json", { cache: "no-cache" });
     if (!res.ok) return;
     const list = await res.json();
-    if (Array.isArray(list.pulled) && list.pulled.join() !== (local.pulled || []).join()) {
-      local.pulled = list.pulled;
+    const told = (x) => JSON.stringify([x.pulled || [], x.cleared || "", x.fixes || {}]);
+    if (told(list) !== told(local)) {
+      local.pulled = list.pulled || [];
+      local.cleared = list.cleared || "";
+      local.fixes = list.fixes || {};
       cardIndex = null;
-      page.filter((id) => list.pulled.includes(id)).forEach((id) => {
+      if (!$("home").hidden) setTimeout(drawHome, 0);
+      page.filter((id) => !cardById(id)).forEach((id) => {
         const n = $("feed").querySelector('.card[data-id="' + id + '"]');
         if (n && id !== currentId()) n.parentElement.remove();
       });
