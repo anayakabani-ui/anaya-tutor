@@ -16,7 +16,7 @@ import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig } from "../firebase-config.js";
 import { SCROLL_NAME } from "./scroll-config.js";
-import { cardBody, isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, needMore, capFor,
+import { cardBody, takeTurns, picksWords, shareOut, isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, needMore, capFor,
          freshSession, sessionOver, overWords, checkAnswer, commentsFor, foldWords, minutesBetween,
          counterWords, endWords, CAT_NAMES, REACT_FLUSH_AT, testWords, ytId, durWords, embedUrl, safeThumb,
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
@@ -51,7 +51,7 @@ export const local = Object.assign({ done: [], reacted: {}, liked: {}, pending: 
                               moreQueued: 0,
                               learn: null,     // 2026-12-16: a Learn session, while one runs
                               learnLast: { mins: 10, subject: "" },
-                              feedSubject: "",     // 2026-12-16: scroll one subject only
+                              feedPicks: [],       // the subjects being scrolled, none = everything
                               seed: "",
                               readLater: {},   // 2026-12-17: rabbit holes / articles saved for when there's wifi
                               notYet: {},
@@ -1106,13 +1106,18 @@ async function addComment(e) {
   }
 }
 
+// 2026-12-22: one subject or several. feedSubject was the old single one.
+if (local.feedSubject) local.feedPicks = [local.feedSubject];
+delete local.feedSubject;
+const picks = () => (Array.isArray(local.feedPicks) ? local.feedPicks : []);
+
 function endNode() {
   const box = el("article", "card end");
   box.append(el("h2", "headline", local.rerun ? "That's every saved card, round again"
-    : local.feedSubject ? "That's all the " + local.feedSubject + " cards saved" : "You're all caught up"));
-  if (local.feedSubject) {
+    : picks().length ? "That's all the " + picksWords(picks(), 3) + " cards saved" : "You're all caught up"));
+  if (picks().length) {
     const all = button("Scroll everything", "Back to cards from every subject", "primary");
-    all.addEventListener("click", () => { local.feedSubject = ""; save(); drawSubjectPill(); redrawFeed(); });
+    all.addEventListener("click", () => { local.feedPicks = []; save(); drawSubjectPill(); redrawFeed(); });
     box.append(all);
   }
   box.append(el("p", "hook", online() ? endWords(state, Date.now())
@@ -1129,9 +1134,9 @@ function endNode() {
     });
     row.append(again);
   }
-  const subj = MAKE_SUBJECTS.includes(local.feedSubject) ? local.feedSubject : "";   // 2026-12-19
-  const more = button("Make " + MORE_DEFAULT + " more" + (subj ? " " + subj : ""), "Asks your laptop for new cards. If you're offline it asks as soon as you're back online.");
-  more.addEventListener("click", () => makeMore(MORE_DEFAULT, subj));
+  const subj = picks().filter((x) => MAKE_SUBJECTS.includes(x));   // 2026-12-19
+  const more = button("Make " + MORE_DEFAULT + " more" + (subj.length ? " " + picksWords(subj, 1) : ""), "Asks your laptop for new cards. If you're offline it asks as soon as you're back online.");
+  more.addEventListener("click", () => makeFor(MORE_DEFAULT, subj));
   row.append(more);
   const lib = button("Library", "Everything you've seen, by subject", "ghost");
   lib.addEventListener("click", () => openLibrary());
@@ -1264,8 +1269,9 @@ function nextCards() {
     ? rerunQueue(batchesList(), local.done, local.reacted, local.rerunDone)
     : weave(mixQueue(queueFrom(batchesList(), local.done), local.seed), local.seed);
   const back = Object.entries(local.notYet || {}).filter(([, t]) => t <= Date.now()).map(([id]) => cardById(id)).filter(Boolean);
-  const answers = local.feedSubject ? main.filter((c) => c.kind === "answer" && shelfOf(c) !== local.feedSubject) : [];
-  const all = [...answers, ...onlySubject([...due, ...back, ...main], local.feedSubject)];
+  const only = picks();
+  const answers = only.length ? main.filter((c) => c.kind === "answer" && !only.includes(shelfOf(c))) : [];
+  const all = [...answers, ...onlySubject([...due, ...back], only), ...takeTurns(onlySubject(main, only), only)];
   return online() ? all : all.filter((c) => !needsNet(c));   // offline: no "read the article" cards
 }
 
@@ -1389,13 +1395,13 @@ setInterval(() => {   // 2026-12-19: leave the time check alone while it's up (s
 // ---------------------------------------------------------------- 2026-12-16: Scroll home
 // "the menu should have like a scroll homepage before i can start scrolling"
 // and "i should be able to pick scroll on a specific subject".
-let homePick = "";
+let homePicks = [];      // 2026-12-22: as many as you like, none = everything
 function openHome() {
   closeWordPop();
   $("menu").hidden = true;
   $("library").hidden = true;
   $("learn-pick").hidden = true;
-  homePick = local.feedSubject || "";
+  homePicks = [...picks()];
   drawHome();
   $("home").hidden = false;
 }
@@ -1410,18 +1416,22 @@ function drawHome() {
   const count = (name) => (got.find((x) => x.name === name) || { n: 0 }).n;
   // 2026-12-22: every subject has a tile, even with nothing in it yet
   const names = [...MAKE_SUBJECTS, ...got.map((x) => x.name).filter((x) => !MAKE_SUBJECTS.includes(x))];
-  if (homePick && !names.includes(homePick)) homePick = "";
+  homePicks = homePicks.filter((x) => names.includes(x));
+  const isOn = (name) => (name ? homePicks.includes(name) : !homePicks.length);
   [{ name: "", n: unseen }, ...names.map((name) => ({ name, n: count(name) }))].forEach((x) => {
     const b = button("", x.name ? "Only " + x.name + " cards" : "Cards from every subject", "tile" + (x.name ? "" : " wide"));
     b.dataset.subject = x.name;
-    b.setAttribute("aria-pressed", String(x.name === homePick));
+    b.setAttribute("aria-pressed", String(isOn(x.name)));
     b.append(el("strong", "", x.name === "Design Technology" ? "Design Tech" : x.name || "Everything"), el("span", "", x.n ? x.n + " new" : "None yet"));
-    b.classList.toggle("on", x.name === homePick);
-    b.addEventListener("click", () => { homePick = x.name; drawHome(); });
+    b.classList.toggle("on", isOn(x.name));
+    b.addEventListener("click", () => {
+      homePicks = !x.name ? [] : homePicks.includes(x.name) ? homePicks.filter((y) => y !== x.name) : [...homePicks, x.name];
+      drawHome();
+    });
     box.append(b);
   });
-  $("home-go").textContent = homePick ? "Scroll " + homePick : "Start scrolling";
-  fillMakeSubjects($("home-more-subject"), homePick);
+  $("home-go").textContent = homePicks.length ? "Scroll " + picksWords(homePicks, 2) : "Start scrolling";
+  fillMakeSubjects($("home-more-subject"), homePicks);
   drawHomeMore();
   drawPlansHome();
   drawMaking();
@@ -1430,8 +1440,9 @@ function drawHome() {
 function drawHomeMore() {
   const v = $("home-more-subject").value;
   const n = moreCount($("home-more-count").value);
-  $("home-more").textContent = "Make " + n;
-  $("home-more").title = "Asks your laptop for " + n + " new " + (v ? v + " " : "") + "cards";
+  const many = v === PICKED ? homePicks.filter((x) => MAKE_SUBJECTS.includes(x)) : [];
+  $("home-more").textContent = many.length ? "Make " + shareOut(n, many) + " of each" : "Make " + n;
+  $("home-more").title = "Asks your laptop for new " + (many.length ? many.join(", ") + " " : v ? v + " " : "") + "cards";
 }
 
 // 2026-12-22: "an indicator while cards are being generated on the laptop"
@@ -1450,8 +1461,9 @@ setInterval(drawMaking, 20000);
 
 function drawSubjectPill() {
   const pill = $("feed-subject");
-  pill.hidden = !local.feedSubject || Boolean(local.learn);
-  pill.textContent = (local.feedSubject || "") + " ✕";
+  pill.hidden = !picks().length || Boolean(local.learn);
+  pill.textContent = picksWords(picks(), 1) + " ✕";
+  pill.title = "Scrolling " + picks().join(", ") + ". Tap to scroll everything.";
 }
 
 
@@ -1870,14 +1882,18 @@ async function askForMore(fromEnd) {
   // asked for while cards are being made, or for an hour after an ask.
   if (state.building || Number(state.want) > 0 || Object.keys(state.want_subjects || {}).length) return;
   if (local.askedAt && Date.now() - local.askedAt < AUTO_GAP_MIN * 60000) return;
-  const only = MAKE_SUBJECTS.includes(local.feedSubject) ? local.feedSubject : "";
-  if (only) {                                       // scrolling one subject: top up that one
-    if (onlySubject(queueFrom(batchesList(), local.done), only).length >= SUBJECT_LOW) return;
+  const only = picks().filter((x) => MAKE_SUBJECTS.includes(x));
+  if (only.length) {                                // scrolling some subjects: top up the ones running low
+    const unseen = queueFrom(batchesList(), local.done);
+    const low = only.filter((x) => onlySubject(unseen, x).length < SUBJECT_LOW);
+    if (!low.length) return;
     local.askedAt = Date.now();
     save();
-    if (await sendEdit({ do: "more", count: MORE_DEFAULT, force: true, auto: true, subject: only }) && fromEnd) {
-      toast("Asked your laptop for more " + only + ".");
+    let sent = 0;
+    for (const subject of low) {
+      if (await sendEdit({ do: "more", count: shareOut(MORE_DEFAULT, low), force: true, auto: true, subject })) sent += 1;
     }
+    if (sent && fromEnd) toast("Asked your laptop for more " + picksWords(low, 3) + ".");
     return;
   }
   const newest = state.newest || "none";
@@ -1918,16 +1934,26 @@ async function makeMore(n, subject, quiet) {
   drawMaking();
 }
 
+// Several subjects: the number's shared between them, one ask each.
+async function makeFor(n, subjects) {
+  if (subjects.length < 2) { await makeMore(n, subjects[0] || ""); return; }
+  const each = shareOut(n, subjects);
+  for (const s of subjects) await makeMore(each, s, true);
+  toast(online() ? "Asked for " + each + " of each: " + subjects.join(", ") + "." : "You're offline. I'll ask for them as soon as you're back online.");
+}
+
+const PICKED = "+picked";
 function fillMakeSubjects(sel, pick) {
   if (!sel) return;
-  const keep = pick !== undefined ? pick : sel.value;
+  const many = [].concat(pick || []).filter((x) => MAKE_SUBJECTS.includes(x));
+  const keep = pick === undefined ? sel.value : many.length > 1 ? PICKED : many[0] || "";
   sel.replaceChildren();
-  [["", "Everything"], ...MAKE_SUBJECTS.map((x) => [x, x])].forEach(([v, t]) => {
+  [["", "Everything"], ...(many.length > 1 ? [[PICKED, "The " + many.length + " you picked"]] : []), ...MAKE_SUBJECTS.map((x) => [x, x])].forEach(([v, t]) => {
     const o = el("option", "", t);
     o.value = v;
     sel.append(o);
   });
-  sel.value = MAKE_SUBJECTS.includes(keep) ? keep : "";
+  sel.value = MAKE_SUBJECTS.includes(keep) || keep === PICKED ? keep : "";
 }
 async function sendQueued() {
   if (!cloud || !online()) return;
@@ -2279,7 +2305,7 @@ function start() {
   $("comments-close").addEventListener("click", closeComments);
   $("comment-form").addEventListener("submit", addComment);
   $("home-go").addEventListener("click", () => {
-    local.feedSubject = homePick;
+    local.feedPicks = [...homePicks];
     local.rerun = false;
     save();
     $("home").hidden = true;
@@ -2292,7 +2318,8 @@ function start() {
   $("home-more").addEventListener("click", () => {
     $("home-more-count").value = moreCount($("home-more-count").value);
     local.makeCount = Number($("home-more-count").value);      // remembered for next time
-    makeMore(local.makeCount, $("home-more-subject").value);
+    const v = $("home-more-subject").value;
+    makeFor(local.makeCount, v === PICKED ? homePicks.filter((x) => MAKE_SUBJECTS.includes(x)) : v ? [v] : []);
   });
   $("home-more-count").min = MORE_MIN;
   $("home-more-count").max = MORE_MAX;
@@ -2303,7 +2330,7 @@ function start() {
     drawHomeMore();
   }));
   $("home-more-subject").addEventListener("change", () => drawHomeMore());
-  $("feed-subject").addEventListener("click", () => { local.feedSubject = ""; save(); drawSubjectPill(); redrawFeed(); toast("Back to every subject."); });
+  $("feed-subject").addEventListener("click", () => { local.feedPicks = []; save(); drawSubjectPill(); redrawFeed(); toast("Back to every subject."); });
   $("learn-close").addEventListener("click", () => { $("learn-pick").hidden = true; });
   $("learn-mins").addEventListener("input", () => drawLearnPick());
   $("learn-subject").addEventListener("change", () => drawLearnPick());
