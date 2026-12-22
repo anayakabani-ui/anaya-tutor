@@ -113,14 +113,45 @@ export function badSource(card) {
   return card.subject === "French" && (card.kind === "lesson" || card.kind === "wow");
 }
 
+// 2026-12-22: a question can be answered again when the first answer was
+// wrong. Only the newest answer to each question counts.
+export function staleAnswers(batches) {
+  const newest = new Map();
+  const stale = new Set();
+  (batches || []).forEach((b) => (b.cards || []).forEach((c) => {
+    if (!c || c.kind !== "answer" || !c.ask_id) return;
+    const had = newest.get(c.ask_id);
+    if (had && had !== c.id) stale.add(String(had) < String(c.id) ? had : c.id);
+    if (!had || String(had) < String(c.id)) newest.set(c.ask_id, c.id);
+  }));
+  return stale;
+}
+
+// Everything written on a card, so a question can be answered from the whole
+// thing. Same bits as card_text in scroll_more.py.
+export function cardBody(card) {
+  if (!card) return "";
+  const out = ["title", "title_en", "hook", "why", "core", "joins", "example", "try", "practice", "question", "answer", "point", "about", "scene", "ask"]
+    .filter((k) => typeof card[k] === "string" && card[k].trim()).map((k) => k + ": " + card[k].trim());
+  if (card.vocab) out.push("word: " + card.vocab.fr + " = " + card.vocab.en + ". " + (card.vocab.line || ""));
+  if (Array.isArray(card.verse)) out.push("lines: " + card.verse.join(" / "));
+  (Array.isArray(card.reveal) ? card.reveal : []).forEach((r) => { if (r) out.push((r.h || "then") + ": " + (r.p || "")); });
+  (Array.isArray(card.lines) ? card.lines : []).forEach((l) => {
+    const said = l && (l.fr || l.text);
+    if (said) out.push((l.who || "Narrator") + ": " + said + (l.en ? " (= " + l.en + ")" : ""));
+  });
+  return out.join("\n").slice(0, 4000);
+}
+
 export function queueFrom(batches, doneIds) {
   const done = new Set(doneIds || []);
+  const stale = staleAnswers(batches);
   const seenLinks = new Set();
   const seenTitles = new Set();
   const out = [];
   [...(batches || [])].sort((a, b) => String(a.id).localeCompare(String(b.id))).forEach((batch) => {
     (batch.cards || []).forEach((card) => {
-      if (!card || !card.id) return;
+      if (!card || !card.id || stale.has(card.id)) return;
       if (done.has(card.id)) { const t0 = titleKey(card); if (t0) seenTitles.add(t0); return; }
       if (card.kind === "fun") return;          // 2026-12-16: fun breaks only show in Learn sessions
       if (badSource(card)) return;               // 2026-12-19: English courses on French cards
