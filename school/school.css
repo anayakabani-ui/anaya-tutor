@@ -105,3 +105,14 @@ select { display: block; width: 100%; margin-top: 6px; padding: 11px 14px; font:
 .road summary { cursor: pointer; font-size: 0.9rem; font-weight: 500; color: var(--accent); padding: 4px 0; }
 .step { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 7px 0; font-size: 0.92rem; }
 .step.done { color: var(--muted); }
+
+/* warm-up, checklist and the desk photo (2026-12-22) */
+#ready { text-align: center; border: 2px solid var(--accent); }
+#ready h2 { margin: 0 0 4px; }
+#kit { text-align: left; margin: 12px 0; }
+.kit { color: var(--text); font-size: 1rem; min-height: 44px; margin: 0; }
+.button { display: inline-block; font: 500 0.95rem var(--font); color: var(--accent); border-radius: var(--rc);
+          padding: 12px 18px; margin: 0; text-decoration: none; cursor: pointer; }
+.button.primary { background: var(--accent); color: var(--on-accent); }
+#desk-photo { position: absolute; width: 1px; height: 1px; opacity: 0; padding: 0; margin: 0; }
+#photo-pick:focus-within { outline: 3px solid var(--mid); }
