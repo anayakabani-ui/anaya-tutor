@@ -300,32 +300,23 @@ a[hidden] { display: none !important; }
 .timecheck .small-q { font-size: 1.6rem; margin: 10px 0 4px; }
 .make-subject { padding: 8px 10px; border-radius: 999px; border: 1px solid var(--line, #d0d7de); background: var(--card, #fff); font: inherit; }
 
-/* 2026-12-22: a colour per subject, so you know what you're on at a glance */
-:root { --sub: var(--accent); }
-[data-subject="Biology"] { --sub: #2E8B57; }
-[data-subject="Chemistry"] { --sub: #B4562B; }
-[data-subject="Physics"] { --sub: #3E63C9; }
-[data-subject="Maths"] { --sub: #7A5BB5; }
-[data-subject="Design Technology"] { --sub: #96701A; }
-[data-subject="Business"] { --sub: #0F7C86; }
-[data-subject="Geography"] { --sub: #5C7A1E; }
-[data-subject="French"] { --sub: #C0396B; }
-[data-subject="English"] { --sub: #8A4B9E; }
-[data-subject="Curious"] { --sub: #C2541B; }
-@media (prefers-color-scheme: dark) {
-  [data-subject="Biology"] { --sub: #6CC794; }
-  [data-subject="Chemistry"] { --sub: #EE9A72; }
-  [data-subject="Physics"] { --sub: #8FAAF5; }
-  [data-subject="Maths"] { --sub: #B9A0EA; }
-  [data-subject="Design Technology"] { --sub: #DDB65C; }
-  [data-subject="Business"] { --sub: #5CC4CD; }
-  [data-subject="Geography"] { --sub: #A9C865; }
-  [data-subject="French"] { --sub: #F08AB0; }
-  [data-subject="English"] { --sub: #CC9ADB; }
-  [data-subject="Curious"] { --sub: #F2A075; }
-}
-.card .tag.kind { color: var(--sub); background: color-mix(in srgb, var(--sub) 13%, transparent); }
-.card .learn-part h3 { color: var(--sub); text-transform: none; letter-spacing: 0; font-size: 0.86rem; }
+/* 2026-12-22: a colour per subject: the tutor website's own (SUBJECT_HEX in
+   logic.js). --sub is that exact colour, for bars, edges and tints. --subt is
+   it pulled towards the text colour, so words stay readable on light green. */
+:root { --sub: var(--accent); --subt: var(--accent); }
+[data-subject]:not([data-subject=""]) { --subt: color-mix(in srgb, var(--sub) 58%, var(--text)); }
+[data-subject="Biology"] { --sub: #E86AA6; }
+[data-subject="Chemistry"] { --sub: #3E9A4A; }
+[data-subject="Physics"] { --sub: #EE6E66; }
+[data-subject="Maths"] { --sub: #4C8DF6; }
+[data-subject="Design Technology"] { --sub: #B5302A; }
+[data-subject="Business"] { --sub: #9AA6AE; }
+[data-subject="Geography"] { --sub: #9B6BD6; }
+[data-subject="French"] { --sub: #2FA59B; }
+[data-subject="English"] { --sub: #7CC76A; }
+[data-subject="Curious"] { --sub: #F2A93B; }
+.card .tag.kind { color: var(--subt); background: color-mix(in srgb, var(--sub) 20%, transparent); }
+.card .learn-part h3 { color: var(--subt); text-transform: none; letter-spacing: 0; font-size: 0.86rem; }
 .card .learn-part.joins { border-left-color: var(--sub); }
 
 /* home: a tile for every subject */
@@ -333,11 +324,12 @@ a[hidden] { display: none !important; }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 button.tile { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 11px 14px; text-align: left;
               border-radius: 14px; box-shadow: none; border: 1.5px solid var(--line); font-weight: 500; }
-button.tile strong { color: var(--sub); font-size: 0.98rem; }
+button.tile:not(.wide) { border-left: 6px solid var(--sub); }
+button.tile strong { color: var(--subt); font-size: 0.98rem; }
 button.tile span { font-size: 0.8rem; color: var(--muted); }
 button.tile.wide { grid-column: 1 / -1; }
 button.tile:hover { transform: none; }
-button.tile.on, button.tile.on:hover { background: color-mix(in srgb, var(--sub) 12%, var(--card)); border-color: var(--sub); }
+button.tile.on, button.tile.on:hover { background: color-mix(in srgb, var(--sub) 22%, var(--card)); border-color: var(--sub); }
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .trio > * { text-align: center; padding: 11px 6px; font-size: 0.9rem; font-weight: 700; border-radius: 999px; }
 .trio:has(a[hidden]) { grid-template-columns: 1fr 1fr; }
@@ -372,7 +364,7 @@ button.tile.on, button.tile.on:hover { background: color-mix(in srgb, var(--sub)
 .words { margin: 0 0 12px; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 0.92rem; }
 .words dt { font-weight: 700; }
 .words dd { margin: 0; }
-.chip.on { background: color-mix(in srgb, var(--sub) 14%, var(--card)); color: var(--sub); }
+.chip.on { background: color-mix(in srgb, var(--sub) 18%, var(--card)); color: var(--subt); }
 
 /* group chats */
 .chat { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; cursor: pointer; }
