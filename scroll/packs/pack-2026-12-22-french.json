@@ -20,7 +20,7 @@
     },
     {
      "who": "Noor",
-     "text": "why is he shouting in french"
+     "text": "lucas why are you shouting in french"
     },
     {
      "who": "Lucas",
@@ -58,7 +58,7 @@
     },
     {
      "who": "Noor",
-     "text": "even mamie's does it"
+     "text": "tu as. with an s. even your chair complaint does it mamie"
     }
    ],
    "point": "Tu nearly always ends in -s: tu travailles, tu finis, tu vends, tu as. With -er verbs je and tu sound the same but only tu has the s (je travaille, tu travailles). With regular -ir verbs they're spelled the same too (je finis, tu finis). The odd ones out are tu peux and tu veux, with an x.",
@@ -101,17 +101,17 @@
     },
     {
      "who": "Noor",
-     "text": "is she ok??"
+     "text": "mamie are you ok??"
     },
     {
      "who": "Mamie",
-     "text": "Je suis allée sur le balcon. Gérard est parti.",
+     "text": "Oui, ça va. Je suis allée sur le balcon et Gérard est parti.",
      "fr": true,
-     "en": "I went onto the balcony. Gérard has left."
+     "en": "Yes, I'm fine. I went onto the balcony and Gérard left."
     },
     {
      "who": "Zayd",
-     "text": "fun fact, she wrote tombée with an extra e"
+     "text": "fun fact, you wrote tombée with an extra e"
     },
     {
      "who": "Noor",
@@ -119,7 +119,7 @@
     },
     {
      "who": "Zayd",
-     "text": "it's because she's a she. fall, go and leave use être, so the ending matches the person"
+     "text": "it's because you're a woman, mamie. fall, go and leave use être, so the ending matches the person"
     },
     {
      "who": "Lucas",
@@ -129,7 +129,7 @@
     },
     {
      "who": "Noor",
-     "text": "so with être it's like an adjective. she is tall, she is fallen"
+     "text": "so with être it's like an adjective. elle est grande, elle est tombée"
     },
     {
      "who": "Mamie",
@@ -139,7 +139,7 @@
     },
     {
      "who": "Noor",
-     "text": "noted"
+     "text": "it was just an example mamie"
     }
    ],
    "point": "Verbs like aller, partir and tomber make the past with être, and then the ending agrees with the person, just like an adjective: elle est grande, elle est tombée. For a boy it's il est tombé. For girls in the plural it's elles sont tombées.",
@@ -161,7 +161,12 @@
     "e": "the letter e",
     "ne": "not (with pas)",
     "pas": "not",
-    "grande": "tall"
+    "grande": "tall",
+    "oui": "yes",
+    "ça va": "I'm fine",
+    "ça": "it",
+    "va": "goes",
+    "et": "and"
    },
    "link": "",
    "comments": []
@@ -201,7 +206,7 @@
     },
     {
      "who": "Noor",
-     "text": "and if it's just him leaving the house?"
+     "text": "and if you're just leaving the house?"
     },
     {
      "who": "Lucas",
@@ -211,17 +216,17 @@
     },
     {
      "who": "Noor",
-     "text": "he took a pigeon out for the evening"
+     "text": "you took a pigeon out for the evening"
     },
     {
      "who": "Mamie",
-     "text": "Il a monté ma chaise ! Il est monté avec !",
+     "text": "Et Gérard a monté ma chaise ! Il est monté avec !",
      "fr": true,
-     "en": "He took my chair up! He went up with it!"
+     "en": "And Gérard took my chair up! He went up with it!"
     },
     {
      "who": "Noor",
-     "text": "ok mamie gets it better than any of us"
+     "text": "ok mamie you get it better than any of us"
     }
    ],
    "point": "Ask if the verb is being done to a thing. Je suis sorti: I went out. J'ai sorti la poubelle: I took the bin out. Monter, descendre and passer do it too: il est monté (he went up), il a monté la chaise (he took the chair up).",
@@ -241,7 +246,8 @@
     "monté": "gone up, taken up",
     "ma": "my",
     "chaise": "chair",
-    "est": "is (here: has)"
+    "est": "is (here: has)",
+    "et": "and"
    },
    "link": "",
    "comments": []
@@ -273,7 +279,7 @@
     },
     {
      "who": "Zayd",
-     "text": "fun fact, she's only using one trick. take the nous form, chop off the ons, add the ending"
+     "text": "fun fact mamie, you're only using one trick. take the nous form, chop off the ons, add the ending"
     },
     {
      "who": "Noor",
@@ -352,9 +358,9 @@
     },
     {
      "who": "Lucas",
-     "text": "J'achèterais aussi un château.",
+     "text": "Oui ! Et j'achèterais un château.",
      "fr": true,
-     "en": "I would also buy a castle."
+     "en": "Yes! And I would buy a castle."
     },
     {
      "who": "Zayd",
@@ -405,7 +411,9 @@
     "pourrais": "could",
     "acheter": "to buy",
     "une": "a",
-    "chaise": "chair"
+    "chaise": "chair",
+    "oui": "yes",
+    "et": "and"
    },
    "link": "",
    "comments": []
@@ -427,7 +435,7 @@
     },
     {
      "who": "Noor",
-     "text": "what's she waiting for"
+     "text": "what are you waiting for"
     },
     {
      "who": "Lucas",
@@ -437,7 +445,7 @@
     },
     {
      "who": "Zayd",
-     "text": "fun fact, she said I WAIT since an hour, not I have been waiting"
+     "text": "fun fact, that says I WAIT since an hour, not I have been waiting"
     },
     {
      "who": "Noor",
@@ -445,7 +453,7 @@
     },
     {
      "who": "Zayd",
-     "text": "no it's right. she's still waiting, so french keeps it in the present"
+     "text": "no it's right. you're still waiting, aren't you mamie. so french keeps it in the present"
     },
     {
      "who": "Noor",
@@ -546,7 +554,7 @@
     },
     {
      "who": "Noor",
-     "text": "she has right. she really does"
+     "text": "you have right, mamie. you really do"
     }
    ],
    "point": "French uses avoir where English says 'am' for a set of phrases: j'ai chaud, froid, faim, soif, peur, sommeil, raison, tort, and your age. Think of them as things you have: hunger, thirst, fear, years. Fatigué isn't one of them, so it's je suis fatigué.",
@@ -587,11 +595,11 @@
     },
     {
      "who": "Noor",
-     "text": "her chair misses her?"
+     "text": "your chair misses you?"
     },
     {
      "who": "Zayd",
-     "text": "fun fact, it's the other way round. my chair is missing to me"
+     "text": "fun fact, it's the other way round. it says my chair is missing to me"
     },
     {
      "who": "Lucas",
@@ -676,7 +684,7 @@
     },
     {
      "who": "Noor",
-     "text": "so mon propre stand is his own. un stand propre is a clean one"
+     "text": "so mon propre stand is your own. un stand propre is a clean one"
     },
     {
      "who": "Mamie",
@@ -778,7 +786,7 @@
     },
     {
      "who": "Noor",
-     "text": "he's cured"
+     "text": "you're cured"
     },
     {
      "who": "Mamie",
@@ -836,7 +844,7 @@
     },
     {
      "who": "Zayd",
-     "text": "fun fact, me means she's doing it to herself. she lifts herself, then she lifts her arms"
+     "text": "fun fact, me means you're doing it to yourself. you lift yourself, then you lift your arms"
     },
     {
      "who": "Noor",
