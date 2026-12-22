@@ -5,7 +5,8 @@
 // up: users/<uid>/school/state (the week, every mini goal, today's live
 // lesson, the report card). This page only reads that, and sends small
 // edits back: {kind: "school", do: "big" | "mini" | "remake" | "ratio" |
-// "hw_add" | "hw_at" | "hw_stage" | "hw_remove" | "start" | "pause"}. No AI key here.
+// "hw_add" | "hw_at" | "hw_stage" | "hw_remove" | "start" | "pause" |
+// "warm_done" | "kit" | "desk_photo"}. No AI key here.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -14,7 +15,7 @@ import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig } from "../firebase-config.js";
 import { leftNow, clockText, phaseWords, resultBadge, goalLine, staleWords, dayTotals,
-         subjectsWithoutBig, parseRatio, afterStep } from "./school-logic.js";
+         subjectsWithoutBig, parseRatio, afterStep, readyWords, photoSize } from "./school-logic.js";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -50,7 +51,7 @@ async function sendEdit(edit) {
     // offline: Firestore keeps it and sends it when there's signal
     addDoc(collection(cloud.db, cloud.base + "edits"),
            { kind: "school", at: stamp(now) + "." + String(now.getMilliseconds()).padStart(3, "0"), ...edit });
-    setDoc(doc(cloud.db, cloud.base + "meta/inbox"), { changed: stamp(now) }, { merge: true });
+    setDoc(doc(cloud.db, cloud.base + "meta/inbox"), { changed: stamp(now), open: stamp(now) }, { merge: true });
     return true;
   } catch (e) {
     return false;
@@ -101,6 +102,83 @@ function drawNow() {
   $("pause").hidden = !going;
   $("pause").textContent = live.paused ? "Carry on" : "Pause";
   $("stale").textContent = staleWords(state.updated, Date.now());
+}
+
+// The start of a lesson (2026-12-22): warm-up, checklist, a photo of the desk.
+let photoFor = "";             // the lesson whose photo has been sent
+let kitDrawn = "";
+function drawReady() {
+  const live = state.live || {};
+  const words = readyWords(live);
+  $("ready").hidden = !words;
+  if (!words) return;
+  const ready = live.stage === "ready";
+  $("ready-title").textContent = words.title;
+  $("ready-say").textContent = words.say;
+  $("warm-row").hidden = ready;
+  $("kit").hidden = !ready;
+  $("photo-pick").hidden = !ready || live.photo || photoFor === live.id;
+  $("photo-say").hidden = !ready;
+  if (live.photo) $("photo-say").textContent = "Your laptop has the photo.";
+  else if (photoFor !== live.id && $("photo-say").dataset.id !== live.id) $("photo-say").textContent = "";
+  const now = JSON.stringify([live.id, live.kit]);
+  if (now === kitDrawn) return;
+  kitDrawn = now;
+  $("kit").replaceChildren(...(live.kit || []).map((x, k) => {
+    const line = el("label", "check kit");
+    const box = el("input");
+    box.type = "checkbox";
+    box.checked = Boolean(x.ok);
+    box.addEventListener("change", () => {
+      x.ok = box.checked;
+      sendEdit({ do: "kit", id: live.id, k, on: box.checked });
+      drawReady();
+    });
+    line.append(box, document.createTextNode(x.t));
+    return line;
+  }));
+}
+
+async function shrink(file) {
+  // small enough for one Firestore document (1 MB), still clear
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    await new Promise((yes, no) => { img.onload = yes; img.onerror = no; img.src = url; });
+    for (const [most, q] of [[1280, 0.72], [1024, 0.6], [800, 0.5], [640, 0.4]]) {
+      const [w, h] = photoSize(img.naturalWidth, img.naturalHeight, most);
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      const text = c.toDataURL("image/jpeg", q);
+      if (text.length < 700000) return text;
+    }
+  } finally { URL.revokeObjectURL(url); }
+  throw new Error("too big");
+}
+
+async function sendPhoto(file) {
+  const id = (state.live || {}).id;
+  if (!file || !id || !cloud) return;
+  const say = $("photo-say");
+  say.dataset.id = id;
+  say.textContent = "Sending...";
+  try {
+    const img = await shrink(file);
+    if (!await sendEdit({ do: "desk_photo", id, img })) throw new Error("not sent");
+    photoFor = id;
+    say.textContent = "Sent. Your laptop gets it in a few seconds.";
+    setTimeout(() => {                 // it never got there: another go
+      if (photoFor === id && !(state.live || {}).photo) {
+        photoFor = "";
+        say.textContent = "Your laptop hasn't got it yet. Send it again, or use the laptop camera.";
+        drawReady();
+      }
+    }, 60000);
+  } catch (e) {
+    say.textContent = "That photo didn't work. Try again, or use the laptop camera.";
+  }
+  drawReady();
 }
 
 // Homework (2026-12-22): where each one is. Moving the question number makes
@@ -165,6 +243,7 @@ function drawHomework() {
 
 function drawToday() {
   drawNow();
+  drawReady();
   drawHomework();
   const day = (state.days || []).find((d) => d.date === state.today);
   const list = $("today-list");
@@ -352,6 +431,14 @@ function start() {
   $("pause").addEventListener("click", () => {
     sendEdit({ do: "pause" });
     toast((state.live || {}).paused ? "Carrying on." : "Pausing. Your laptop asks why if it's a break.");
+  });
+  $("desk-photo").addEventListener("change", (e) => {
+    sendPhoto(e.target.files[0]);
+    e.target.value = "";
+  });
+  $("warm-done").addEventListener("click", () => {
+    sendEdit({ do: "warm_done", id: (state.live || {}).id });
+    toast("Right, checklist next.");
   });
   $("edit-save").addEventListener("click", () => {
     if (!editing) return;
