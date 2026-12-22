@@ -156,7 +156,10 @@ def run(now=None, key=None, post=None, rng=None, force=False):
     ts = targets(inputs, state, rng)
     for i in range(0, len(ts), sl.LEARN_CHUNK):
         chunk = ts[i:i + sl.LEARN_CHUNK]
-        for c in sl.take_learn(chunk, parse_json(ask(sl.learn_prompt(chunk, known), key, post)), clean):
+        drafts = sl.take_learn(chunk, parse_json(ask(sl.learn_prompt(chunk, known), key, post)), clean)
+        # 2026-12-22: a second look for facts before they go out
+        checked = sl.take_facts(drafts, parse_json(ask(sl.fact_prompt(drafts), key, post)), clean) if drafts else []
+        for c in checked:
             k = sl.title_key(c["title"])
             if k in have:
                 continue
