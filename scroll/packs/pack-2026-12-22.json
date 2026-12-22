@@ -1,0 +1,1640 @@
+{
+ "id": "p20261222",
+ "made": "2026-12-22T14:00:00",
+ "by": "Salman Kabani",
+ "cards": [
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "se souvenir de",
+   "headline": "se souvenir de",
+   "ask": "What do people bring home from a holiday, and what's it for?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to remember"
+    },
+    {
+     "h": "One way to link it",
+     "p": "A souvenir. You buy it so the trip stays in your head, and that's the verb: se souvenir de."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je me souviens de mon école primaire. (I remember my primary school.)"
+    }
+   ],
+   "vocab": {
+    "fr": "se souvenir de",
+    "en": "to remember",
+    "line": "Je me souviens de mon école primaire."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-01"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "débarrasser la table",
+   "headline": "débarrasser la table",
+   "ask": "What do you do with the plates once everyone's finished eating?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to clear the table"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Swap the em- of embarrass for dé-. Something embarrassing gets in your way. Débarrasser gets it out of the way."
+    },
+    {
+     "h": "Spelling",
+     "p": "Double r, double s, exactly like embarrass. Or de-harass the table: get rid of everything that's bothering it."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je débarrasse la table après le dîner. (I clear the table after dinner.)"
+    }
+   ],
+   "vocab": {
+    "fr": "débarrasser la table",
+    "en": "to clear the table",
+    "line": "Je débarrasse la table après le dîner."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-02"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "tondre la pelouse",
+   "headline": "tondre la pelouse",
+   "ask": "Monks used to shave the top of their heads. Do you know what that haircut's called?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to mow the lawn"
+    },
+    {
+     "h": "One way to link it",
+     "p": "A tonsure. Same root as tondre, to shear. So you're giving the garden a monk's haircut."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Mon père tond la pelouse le samedi. (My dad mows the lawn on Saturdays.)"
+    }
+   ],
+   "vocab": {
+    "fr": "tondre la pelouse",
+    "en": "to mow the lawn",
+    "line": "Mon père tond la pelouse le samedi."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-03"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "sortir la poubelle",
+   "headline": "sortir la poubelle",
+   "ask": "What if your surname became the word for something everybody has in their kitchen?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to take out the rubbish bin"
+    },
+    {
+     "h": "One way to link it",
+     "p": "It happened to Eugène Poubelle. He ran Paris in the 1880s and made every building put out containers. People named them after him."
+    },
+    {
+     "h": "In a sentence",
+     "p": "C'est ton tour de sortir la poubelle. (It's your turn to take the bin out.)"
+    }
+   ],
+   "vocab": {
+    "fr": "sortir la poubelle",
+    "en": "to take out the rubbish bin",
+    "line": "C'est ton tour de sortir la poubelle."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-04"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "passer l'aspirateur",
+   "headline": "passer l'aspirateur",
+   "ask": "In biology, what does the -spir- in respiration have to do with?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to vacuum, hoover"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Breathing. Aspirer is to breathe in, so an aspirateur is a machine that breathes your floor in."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je passe l'aspirateur dans le salon. (I hoover the living room.)"
+    }
+   ],
+   "vocab": {
+    "fr": "passer l'aspirateur",
+    "en": "to vacuum, hoover",
+    "line": "Je passe l'aspirateur dans le salon."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-05"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "se lever",
+   "headline": "se lever",
+   "ask": "What does a lever do to something heavy? What about an elevator?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to get up"
+    },
+    {
+     "h": "One way to link it",
+     "p": "They raise it. Se lever is to raise yourself, out of bed."
+    },
+    {
+     "h": "Spelling",
+     "p": "It's je me lève with an accent, but nous nous levons without one. The accent turns up when the ending goes silent."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je me lève à sept heures. (I get up at seven.)"
+    }
+   ],
+   "vocab": {
+    "fr": "se lever",
+    "en": "to get up",
+    "line": "Je me lève à sept heures."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-06"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "se coucher",
+   "headline": "se coucher",
+   "ask": "What piece of furniture is hiding in this word?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to go to bed"
+    },
+    {
+     "h": "One way to link it",
+     "p": "A couch. Se coucher is to lay yourself down, just on something comfier."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je me couche tard le week-end. (I go to bed late at the weekend.)"
+    }
+   ],
+   "vocab": {
+    "fr": "se coucher",
+    "en": "to go to bed",
+    "line": "Je me couche tard le week-end."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-07"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "se réveiller",
+   "headline": "se réveiller",
+   "ask": "In army films, what's the bugle call at sunrise for?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to wake up"
+    },
+    {
+     "h": "One way to link it",
+     "p": "It's called the reveille, straight from this verb. It's there to get everyone's eyes open."
+    },
+    {
+     "h": "Spelling",
+     "p": "Double l, and é near the start: ré-ve-iller."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je me réveille avant mon alarme. (I wake up before my alarm.)"
+    }
+   ],
+   "vocab": {
+    "fr": "se réveiller",
+    "en": "to wake up",
+    "line": "Je me réveille avant mon alarme."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-08"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "repasser",
+   "headline": "repasser",
+   "ask": "Split it up: re + passer. What are you doing over and over to a creased shirt?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to iron"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Passing over it again. That's the whole job."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je déteste repasser mes chemises. (I hate ironing my shirts.)"
+    }
+   ],
+   "vocab": {
+    "fr": "repasser",
+    "en": "to iron",
+    "line": "Je déteste repasser mes chemises."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-09"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "têtu / têtue",
+   "headline": "têtu / têtue",
+   "ask": "You know la tête. What would you call someone who's all head and won't budge?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "stubborn"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Headstrong. Têtu is basically heady: your head's made up and that's that."
+    },
+    {
+     "h": "Spelling",
+     "p": "Keep the little hat on the ê. It's a head, so it wears a hat."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Mon frère est trop têtu. (My brother is too stubborn.)"
+    }
+   ],
+   "vocab": {
+    "fr": "têtu / têtue",
+    "en": "stubborn",
+    "line": "Mon frère est trop têtu."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-10"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "la fenêtre",
+   "headline": "la fenêtre",
+   "ask": "There's a silly English word, defenestrate. What do you throw someone out of?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "window"
+    },
+    {
+     "h": "One way to link it",
+     "p": "A window. De-fenestr-ate: out of the fenêtre."
+    },
+    {
+     "h": "Spelling",
+     "p": "The ê marks a letter that dropped out. It used to be fenestre, with an s."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Ouvre la fenêtre, il fait chaud. (Open the window, it's hot.)"
+    }
+   ],
+   "vocab": {
+    "fr": "la fenêtre",
+    "en": "window",
+    "line": "Ouvre la fenêtre, il fait chaud."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-11"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "le cauchemar",
+   "headline": "le cauchemar",
+   "ask": "Look at the last three letters. Which English word for a bad night ends nearly the same?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "nightmare"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Nightmare. The mar in both is an old word for a spirit that sat on your chest while you slept."
+    },
+    {
+     "h": "Spelling",
+     "p": "Cauche + mar, and no e on the end even though the English one has it."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Cet examen, quel cauchemar! (That exam, what a nightmare!)"
+    }
+   ],
+   "vocab": {
+    "fr": "le cauchemar",
+    "en": "nightmare",
+    "line": "Cet examen, quel cauchemar!"
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-12"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "l'écran",
+   "headline": "l'écran",
+   "ask": "École is school. Étudiant is student. So what happens if you swap the é for an s here?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "screen"
+    },
+    {
+     "h": "One way to link it",
+     "p": "You get scran, which is close enough to screen. An é at the start is often a lost s: étrange, épice, état."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je passe trop de temps devant un écran. (I spend too much time in front of a screen.)"
+    }
+   ],
+   "vocab": {
+    "fr": "l'écran",
+    "en": "screen",
+    "line": "Je passe trop de temps devant un écran."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-13"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "mâcher",
+   "headline": "mâcher",
+   "ask": "What does the biology word mastication mean?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to chew"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Chewing. Mâcher is the same word after a thousand years of being chewed itself."
+    },
+    {
+     "h": "Spelling",
+     "p": "The â is where the s of mastication used to be."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Il est interdit de mâcher du chewing-gum. (Chewing gum isn't allowed.)"
+    }
+   ],
+   "vocab": {
+    "fr": "mâcher",
+    "en": "to chew",
+    "line": "Il est interdit de mâcher du chewing-gum."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-14"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "la librairie",
+   "headline": "la librairie",
+   "ask": "It looks like library. But what if you had to pay before you left?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "bookshop"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Then it's a bookshop. The place you borrow from is la bibliothèque, like the bibliography at the back of an essay."
+    },
+    {
+     "h": "Spelling",
+     "p": "It ends in -airie, not -erie like boulangerie."
+    },
+    {
+     "h": "In a sentence",
+     "p": "J'achète un roman à la librairie. (I'm buying a novel at the bookshop.)"
+    }
+   ],
+   "vocab": {
+    "fr": "la librairie",
+    "en": "bookshop",
+    "line": "J'achète un roman à la librairie."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-15"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "voler",
+   "headline": "voler",
+   "ask": "This verb also means to fly. What's happened to your phone if it's flown off without you?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to steal"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Someone's nicked it. One verb, two meanings: birds do it, and so do thieves."
+    },
+    {
+     "h": "In a sentence",
+     "p": "On a volé mon vélo! (Someone stole my bike!)"
+    }
+   ],
+   "vocab": {
+    "fr": "voler",
+    "en": "to steal",
+    "line": "On a volé mon vélo!"
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-16"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "pleurer",
+   "headline": "pleurer",
+   "ask": "If you implore someone, how do you sound?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to cry"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Close to tears. Implore and pleurer come from the same Latin verb, plorare, to weep."
+    },
+    {
+     "h": "Spelling",
+     "p": "It's eu in the middle: pl-eu-rer. Think of someone going euuuh."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Le bébé pleure toute la nuit. (The baby cries all night.)"
+    }
+   ],
+   "vocab": {
+    "fr": "pleurer",
+    "en": "to cry",
+    "line": "Le bébé pleure toute la nuit."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-17"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "George wins big",
+   "headline": "George wins big",
+   "about": "Of Mice and Men",
+   "scene": "Friday night, bunkhouse card game. George ends up with six hundred dollars, enough for the farm on his own. Lennie's asleep.",
+   "ask": "Does George slip out before he wakes up?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "He says more than once how easy life would be alone. No running, no losing jobs. He's tired, and he only planned the farm with Lennie because Lennie asks for the story."
+    },
+    {
+     "h": "The case for no",
+     "p": "He's had chances every single day and never gone. He stayed after Weed. He told Slim he stopped playing tricks on Lennie after one nearly drowned him, and he's ashamed of it."
+    },
+    {
+     "h": "The big idea",
+     "p": "Friendship against freedom. Everyone on that ranch is free to go anywhere, and that's exactly what makes them lonely."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Although George complains that Lennie holds him back, Steinbeck suggests that being needed is what stops him becoming like every other man on the ranch."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-18"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "One rabbit, one night",
+   "headline": "One rabbit, one night",
+   "about": "Of Mice and Men",
+   "scene": "Slim finds a wild rabbit with a hurt leg and hands it to Lennie till morning. George says: look, don't stroke.",
+   "ask": "Is the rabbit alright in the morning?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "A promise to George is the one thing Lennie takes seriously. The threat of not tending rabbits works on him better than anything else."
+    },
+    {
+     "h": "The case for no",
+     "p": "The mouse, the puppy, the girl's dress in Weed. He never means harm. He just can't stop once something's soft, and panic makes him grip harder."
+    },
+    {
+     "h": "The big idea",
+     "p": "Innocence isn't the same as being safe. Steinbeck keeps making the small deaths bigger, so you see the last one coming."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Steinbeck repeats the pattern of Lennie harming what he loves, so the ending feels unavoidable and not simply unlucky."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-19"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "Crooks and the book",
+   "headline": "Crooks and the book",
+   "about": "Of Mice and Men",
+   "scene": "A week after the night in the harness room, Lennie knocks and asks Crooks to read to him again.",
+   "ask": "Does Crooks let him in?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "He's lonely enough that he let him in the first time. He even asked about joining the farm, for about ten minutes, and that hope was real."
+    },
+    {
+     "h": "The case for no",
+     "p": "Curley's wife reminded him what she could have done to him with one sentence. After that he took it all back and said he never meant it. Hoping cost him too much."
+    },
+    {
+     "h": "The big idea",
+     "p": "Prejudice doesn't only keep people out. It teaches them to shut the door themselves."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "By having Crooks withdraw his offer to help, Steinbeck shows racism forcing him to give up hope before anyone can take it from him."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-20"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "The letter from Hollywood",
+   "headline": "The letter from Hollywood",
+   "about": "Of Mice and Men",
+   "scene": "A letter turns up with Curley's wife's name on it. The man who said he'd put her in films meant it after all.",
+   "ask": "Does she go?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "She's miserable. She tells Lennie she doesn't even like Curley, and that she only married him after the letter never came. This is the life she thinks was stolen from her."
+    },
+    {
+     "h": "The case for no",
+     "p": "She's got no money, no friends and a husband who'd come after her. And part of her might know the dream works better as something to blame."
+    },
+    {
+     "h": "The big idea",
+     "p": "Everyone's dream here is about escaping. Hers is the only one that's laughed at, by the other characters and often by readers."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Steinbeck gives Curley's wife a dream as real as George's, which makes it harder to see her as only the trouble the men say she is."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-21"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "A puppy for Candy",
+   "headline": "A puppy for Candy",
+   "about": "Of Mice and Men",
+   "scene": "The day after Carlson shoots the old dog, Slim puts one of the new pups on Candy's bunk and walks off.",
+   "ask": "Does Candy keep it?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "He's lost the only company he had. Slim is the one man whose word nobody argues with, and it's meant kindly."
+    },
+    {
+     "h": "The case for no",
+     "p": "He lay facing the wall and couldn't look at anyone. Taking a new dog means agreeing the old one could be swapped. He's scared the same thing's coming for him."
+    },
+    {
+     "h": "The big idea",
+     "p": "What are you worth once you stop being useful? The dog is Candy's future, and he knows it."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "The shooting of Candy's dog works as a warning: on this ranch, age and weakness are dealt with, not looked after."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-22"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "Slim and the sheriff",
+   "headline": "Slim and the sheriff",
+   "about": "Of Mice and Men",
+   "scene": "The sheriff asks Slim straight out: did Lennie really have the gun when George shot him?",
+   "ask": "Does Slim tell him the truth?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "He's the one everybody trusts, and that comes from being fair. Lying to the law could cost him all of it."
+    },
+    {
+     "h": "The case for no",
+     "p": "He's the only one who understands what George did. He told him he had to, and took him off for a drink. He'd see the truth as doing more harm."
+    },
+    {
+     "h": "The big idea",
+     "p": "Mercy and the law aren't the same thing. Slim gets that. Carlson, asking what's wrong with them, doesn't."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Slim is Steinbeck's moral measure, so his quiet support tells the reader to see George's act as mercy, even though the law would call it murder."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-23"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "Carlson says sorry",
+   "headline": "Carlson says sorry",
+   "about": "Of Mice and Men",
+   "scene": "It's a week later. Carlson notices Candy still leaves a space on the floor by his bunk.",
+   "ask": "Does he apologise?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "He wasn't being cruel, in his own head. He offered to do it so the dog wouldn't feel it, and he thought he was solving a problem."
+    },
+    {
+     "h": "The case for no",
+     "p": "He cleaned the gun in front of Candy that same night. He doesn't notice feelings, and he gets the very last line of the book to prove it."
+    },
+    {
+     "h": "The big idea",
+     "p": "Not all harm comes from hate. A lot of it comes from not noticing."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Through Carlson, Steinbeck presents a world so used to hardship that nobody recognises grief even when it's sitting in front of them."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-24"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "Curley gets a choice",
+   "headline": "Curley gets a choice",
+   "about": "Of Mice and Men",
+   "scene": "Suppose they'd found Lennie alive, sat by the river, not running. The others want to take him in to the police.",
+   "ask": "Does Curley let them?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "In front of a crowd with Slim in it, he might. He already backed down over his crushed hand because he couldn't bear being laughed at."
+    },
+    {
+     "h": "The case for no",
+     "p": "He says he'll shoot him in the guts. He barely stops to look at his wife. It's about his hand and his pride, and he finally has an excuse."
+    },
+    {
+     "h": "The big idea",
+     "p": "Power in the wrong hands. Curley's got the most of it and the least respect, and he spends the book trying to fix that with his fists."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Curley's reaction to his wife's death exposes him: he talks about revenge before he shows any grief."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-25"
+  },
+  {
+   "kind": "think",
+   "form": "poem",
+   "cat": "think",
+   "subject": "English",
+   "title": "Who's laughing now?",
+   "headline": "Who's laughing now?",
+   "about": "Ozymandias, Percy Bysshe Shelley",
+   "verse": [
+    "My name is Ozymandias, king of kings:",
+    "Look on my works, ye Mighty, and despair!",
+    "Nothing beside remains."
+   ],
+   "ask": "There's a joke in the gap between line two and line three. What is it?",
+   "reveal": [
+    {
+     "h": "What to notice",
+     "p": "He orders you to look at his works, and there aren't any. Three words flatten him. The short, plain sentence does it after all that shouting."
+    },
+    {
+     "h": "What it does",
+     "p": "You end up despairing after all, just not for the reason he wanted: if his empire went, so will everyone's."
+    },
+    {
+     "h": "The big idea",
+     "p": "Power doesn't last. Time wins, and the only thing left of the king is what an artist made."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Shelley undercuts the king's boast with a blunt short sentence, so the ruined statue mocks the power it was built to celebrate."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-26"
+  },
+  {
+   "kind": "think",
+   "form": "poem",
+   "cat": "think",
+   "subject": "English",
+   "title": "Why keep asking the tiger questions?",
+   "headline": "Why keep asking the tiger questions?",
+   "about": "The Tyger, William Blake",
+   "verse": [
+    "Tyger Tyger, burning bright,",
+    "In the forests of the night;",
+    "What immortal hand or eye,",
+    "Could frame thy fearful symmetry?"
+   ],
+   "ask": "The poem asks question after question and never answers one. Why would a poet do that?",
+   "reveal": [
+    {
+     "h": "What to notice",
+     "p": "Fearful symmetry puts two feelings side by side: beautiful pattern, terrifying animal. And the beat thumps like a hammer, or a heart."
+    },
+    {
+     "h": "What it does",
+     "p": "You're left as stuck as the speaker. You can't decide if you're impressed or scared."
+    },
+    {
+     "h": "The big idea",
+     "p": "If something made the lamb, did the same thing make this? It's about whether good and evil share a maker."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Blake's unanswered questions leave the reader in awe and doubt, as though the tiger is proof of a creator too dangerous to understand."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-27"
+  },
+  {
+   "kind": "think",
+   "form": "poem",
+   "cat": "think",
+   "subject": "English",
+   "title": "Forget me. No, really.",
+   "headline": "Forget me. No, really.",
+   "about": "Remember, Christina Rossetti",
+   "verse": [
+    "Better by far you should forget and smile",
+    "Than that you should remember and be sad."
+   ],
+   "ask": "The poem's called Remember and it says that word again and again. So why does it end by letting him off?",
+   "reveal": [
+    {
+     "h": "What to notice",
+     "p": "It's the turn near the end of a sonnet. She's been asking for one thing, then swaps it for its opposite."
+    },
+    {
+     "h": "What it does",
+     "p": "It lands as love, because she puts his happiness above being missed. Some people also hear a bit of guilt being handed over. Both work."
+    },
+    {
+     "h": "The big idea",
+     "p": "What do the dead want from us? Maybe less than we think."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Rossetti's change of heart turns a request into a gift, suggesting that real love cares more about the other person's peace than about being remembered."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-28"
+  },
+  {
+   "kind": "think",
+   "form": "poem",
+   "cat": "think",
+   "subject": "English",
+   "title": "The thing you don't say",
+   "headline": "The thing you don't say",
+   "about": "A Poison Tree, William Blake",
+   "verse": [
+    "I was angry with my friend:",
+    "I told my wrath, my wrath did end.",
+    "I was angry with my foe:",
+    "I told it not, my wrath did grow."
+   ],
+   "ask": "Two pairs of lines, nearly identical. What's the one difference, and what does it cause?",
+   "reveal": [
+    {
+     "h": "What to notice",
+     "p": "Told against told it not. Everything else matches, so your eye goes to the only thing that changed. It sounds like a nursery rhyme too, which makes it creepier."
+    },
+    {
+     "h": "What it does",
+     "p": "Simple words, nasty idea. You nod along, then notice you've agreed with something dark."
+    },
+    {
+     "h": "The big idea",
+     "p": "Anger is something you grow. Say it and it dies. Hide it and you're watering it."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "The childlike rhythm hides a warning: Blake shows that it's the silence, not the anger, that turns poisonous."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-29"
+  },
+  {
+   "kind": "think",
+   "form": "poem",
+   "cat": "think",
+   "subject": "English",
+   "title": "Love that doesn't flinch",
+   "headline": "Love that doesn't flinch",
+   "about": "Sonnet 116, William Shakespeare",
+   "verse": [
+    "Let me not to the marriage of true minds",
+    "Admit impediments. Love is not love",
+    "Which alters when it alteration finds,"
+   ],
+   "ask": "He uses alter and alteration in the same line. Sloppy, or on purpose?",
+   "reveal": [
+    {
+     "h": "What to notice",
+     "p": "On purpose. The word itself changes shape while he's telling you love shouldn't. And he defines love by saying what it isn't."
+    },
+    {
+     "h": "What it does",
+     "p": "It sounds certain, like someone in court. Whether you believe him is up to you."
+    },
+    {
+     "h": "The big idea",
+     "p": "Is love a feeling or a decision? He's saying the second one: it stays put when things change."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "By defining love through what it is not, Shakespeare makes constancy sound like the only version that counts."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-30"
+  },
+  {
+   "kind": "think",
+   "form": "poem",
+   "cat": "think",
+   "subject": "English",
+   "title": "Still, still, still, gone",
+   "headline": "Still, still, still, gone",
+   "about": "The Eagle, Alfred, Lord Tennyson",
+   "verse": [
+    "The wrinkled sea beneath him crawls;",
+    "He watches from his mountain walls,",
+    "And like a thunderbolt he falls."
+   ],
+   "ask": "Where does the speed change, and how can you tell without anyone saying so?",
+   "reveal": [
+    {
+     "h": "What to notice",
+     "p": "Crawls, watches, then a thunderbolt. Two slow verbs, then the whole drop in one line. And the sea is wrinkled, because that's how it looks from very high up."
+    },
+    {
+     "h": "What it does",
+     "p": "You wait with him, then your stomach drops. The poem stops the second he does it."
+    },
+    {
+     "h": "The big idea",
+     "p": "Power is partly patience. Or: even the highest thing comes down. Falls can mean either."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Tennyson contrasts stillness with one sudden simile, so the reader feels the eagle's power at the moment it's released."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-31"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "English",
+   "practice": "Finish this out loud: Steinbeck returns to the pool in order to...",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Why the book ends where it started",
+   "topic": "cyclical structure",
+   "link": "https://en.wikipedia.org/w/index.php?search=circular%20narrative",
+   "comments": [],
+   "title": "Why the book ends where it started",
+   "keyword": "cyclical structure",
+   "rabbit": "circular narrative",
+   "hook": "Of Mice and Men opens at a pool by a river. It closes at the same pool. That's a choice, and it's worth marks.",
+   "why": "Structure is the bit most people forget in essays. One sentence on it lifts the whole paragraph.",
+   "core": "A cyclical structure ends where it began. The place is the same, so you notice what isn't. The first time, the pool's a rest stop with a plan. The last time, it's where the plan dies.",
+   "joins": "Steinbeck takes us back to the same spot, so we remember the hope we had there. Because nothing in the setting has changed, the only thing missing is the future they talked about. So the shape of the book makes the point: these men go round and end up nowhere.",
+   "example": "In the first pool scene a heron catches a water snake quickly and quietly. In the last one it happens again. Same place, same food chain, and this time you know who's next.",
+   "try": "Think of a film that starts and ends in the same place. What's different the second time?",
+   "id": "p20261222-32"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "English",
+   "practice": "Curley wears high-heeled boots. Say what that does, using exposes or undercuts.",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Stop writing 'shows'",
+   "topic": "analytical verbs",
+   "link": "https://en.wikipedia.org/w/index.php?search=analytical%20verbs%20essay",
+   "comments": [],
+   "title": "Stop writing 'shows'",
+   "keyword": "analytical verbs",
+   "rabbit": "analytical verbs essay",
+   "hook": "'This shows Crooks is lonely.' True, and a bit flat. Swap one word and it sounds like you've had a thought.",
+   "why": "It's the cheapest upgrade in any essay. No extra reading, no extra time.",
+   "core": "Shows is neutral. Better verbs carry an opinion. Implies means it's hinted at. Exposes means it was hidden. Undercuts means it weakens something. Exaggerates, dismisses, reinforces, challenges.",
+   "joins": "To pick between implies and exposes you have to decide whether the writer is hinting or revealing. So choosing the verb makes you do the analysis. That's why the sentence sounds smarter: it is.",
+   "example": "'Crooks's room exposes how the ranch treats him' already says the ranch was hiding something. 'Shows' says nothing.",
+   "try": "Find one 'shows' in your last English essay and replace it.",
+   "id": "p20261222-33"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "English",
+   "practice": "Argue the other side: could it just be realistic for how ranch men talked?",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "She never gets a name",
+   "topic": "naming",
+   "link": "https://en.wikipedia.org/w/index.php?search=Curley%27s%20wife%20character%20analysis",
+   "comments": [],
+   "title": "She never gets a name",
+   "keyword": "naming",
+   "rabbit": "Curley's wife character analysis",
+   "hook": "Nearly everyone on the ranch has a name. Even Slim's dog has one, Lulu. She's 'Curley's wife', cover to cover.",
+   "why": "What a writer leaves out counts as evidence too. You can write about a gap.",
+   "core": "Leaving her nameless makes her a possession: she belongs to Curley, grammatically and in real life. Steinbeck is showing how the men see her, and it doesn't have to be what he thinks himself.",
+   "joins": "Names make people individuals. She hasn't got one, so the men can treat her as a type: trouble. Because we only hear their version first, we fall for it too, and then she tells Lennie her story and we feel a bit guilty.",
+   "example": "Think about how people say 'so-and-so's little sister'. You've put her in a box before she's said a word.",
+   "try": "Next time you read a story, ask who doesn't get named and why.",
+   "id": "p20261222-34"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "practice": "",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Hot water sounds different when you pour it",
+   "topic": "viscosity",
+   "link": "https://en.wikipedia.org/w/index.php?search=sound%20of%20pouring%20hot%20water",
+   "comments": [],
+   "title": "Hot water sounds different when you pour it",
+   "keyword": "viscosity",
+   "rabbit": "sound of pouring hot water",
+   "hook": "Shut your eyes and most people can tell a kettle being poured from a cold tap. They just don't know they can.",
+   "why": "You've got senses doing sums in the background that nobody's told you about.",
+   "core": "Hot water is runnier than cold, so it splashes and bubbles differently. Cold sounds a bit brighter and hot sounds a bit duller.",
+   "joins": "Heat makes the water less sticky, so the splashes and bubbles change, so the sound changes. You've heard both thousands of times, so your brain learnt the difference without bothering to mention it.",
+   "example": "Drinks adverts care about the pouring sound because you can tell when it's wrong.",
+   "try": "Get someone to pour hot then cold behind you and guess which is which. (They do the kettle bit.)",
+   "curious": true,
+   "id": "p20261222-35"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "practice": "",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Your fingers wrinkle on purpose",
+   "topic": "autonomic nervous system",
+   "link": "https://en.wikipedia.org/w/index.php?search=wrinkled%20fingers%20grip",
+   "comments": [],
+   "title": "Your fingers wrinkle on purpose",
+   "keyword": "autonomic nervous system",
+   "rabbit": "wrinkled fingers grip",
+   "hook": "Pruney bath fingers aren't soggy skin. Doctors noticed that fingers with cut nerves don't do it.",
+   "why": "It's your body making a decision and not asking you.",
+   "core": "Nerves tell the blood vessels in your fingertips to narrow. The flesh underneath shrinks a bit and the skin on top folds. Some experiments found wrinkled fingers pick up wet things faster, though not every study agrees.",
+   "joins": "If it was just skin soaking up water, damaged nerves wouldn't matter. They do, so your nervous system must be running it. And if the body bothers to do it, it probably helped with something, like gripping in the wet.",
+   "example": "Think of tyre treads: the grooves give the water somewhere to go.",
+   "try": "Next shower, pick up the wet shampoo bottle at the start and at the end. Any easier?",
+   "curious": true,
+   "id": "p20261222-36"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "practice": "",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Nobody fully agrees why ice is slippery",
+   "topic": "friction",
+   "link": "https://en.wikipedia.org/w/index.php?search=why%20is%20ice%20slippery",
+   "comments": [],
+   "title": "Nobody fully agrees why ice is slippery",
+   "keyword": "friction",
+   "rabbit": "why is ice slippery",
+   "hook": "You might've been told skates melt the ice by pressing on it. That can't be the whole story, because you slip in flat shoes too.",
+   "why": "Good reminder that 'everyone knows' and 'someone checked' are different things.",
+   "core": "The top layer of ice acts almost like a liquid even below freezing, because surface molecules have fewer neighbours holding them still. Rubbing across it adds heat too. Scientists still argue about how much each part matters.",
+   "joins": "Inside the ice every molecule is locked in by the ones around it. At the surface there's nothing above, so those ones are loose. So your shoe slides on a thin wobbly layer and has nothing solid to grip.",
+   "example": "Really, really cold ice gets less slippery, because that loose layer thins out.",
+   "try": "Slide an ice cube straight from the freezer, then again after a minute.",
+   "curious": true,
+   "id": "p20261222-37"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "practice": "",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Why pigeons walk like that",
+   "topic": "stabilised vision",
+   "link": "https://en.wikipedia.org/w/index.php?search=pigeon%20head%20bobbing",
+   "comments": [],
+   "title": "Why pigeons walk like that",
+   "keyword": "stabilised vision",
+   "rabbit": "pigeon head bobbing",
+   "hook": "Gérard isn't nodding. His head goes forward, then stays dead still while his body catches up.",
+   "why": "You do the same thing with your eyes and never notice.",
+   "core": "Pigeons can't move their eyes much. So they hold the whole head still to get a steady picture, then shove it forward to the next spot.",
+   "joins": "A moving eye gives a blurry picture, so the head has to stop for a moment. But the bird's still walking, so the body slides forward underneath. Stop, shove, stop, shove, and from outside it looks like bobbing.",
+   "example": "When pigeons were put on a treadmill, so the view didn't move past them, the bobbing mostly stopped.",
+   "try": "Read this line while shaking your head. Easy, because your eyes cancel it out. A pigeon can't.",
+   "curious": true,
+   "id": "p20261222-38"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "practice": "",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Why your voice sounds wrong on a recording",
+   "topic": "bone conduction",
+   "link": "https://en.wikipedia.org/w/index.php?search=bone%20conduction%20voice",
+   "comments": [],
+   "title": "Why your voice sounds wrong on a recording",
+   "keyword": "bone conduction",
+   "rabbit": "bone conduction voice",
+   "hook": "The recording is right. The voice you hear in your head all day is the one that's off.",
+   "why": "Everyone cringes at theirs, so you can stop thinking it's just you.",
+   "core": "You hear yourself two ways: through the air, and through the bones of your skull. Bone carries low sounds well, so you sound deeper to yourself. A recording only has the air part.",
+   "joins": "Take away the bone part and the low notes go with it, so your voice comes out thinner and higher. It isn't worse, just unfamiliar, and we tend to like what we're used to.",
+   "example": "Everyone else has only ever heard the recording version, and they're fine with it.",
+   "try": "Put your fingers in your ears and hum. That's the bone version.",
+   "curious": true,
+   "id": "p20261222-39"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "practice": "",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Why it's a pair of trousers when there's one",
+   "topic": "plural-only nouns",
+   "link": "https://en.wikipedia.org/w/index.php?search=plurale%20tantum",
+   "comments": [],
+   "title": "Why it's a pair of trousers when there's one",
+   "keyword": "plural-only nouns",
+   "rabbit": "plurale tantum",
+   "hook": "One jumper. One shirt. One pair of trousers, with nothing to pair it with.",
+   "why": "English is full of leftovers like this, and French gives it away.",
+   "core": "Things with two matching halves joined together often stay plural in English: trousers, scissors, glasses, tweezers. One idea for trousers is that the legs used to be separate pieces you put on one at a time.",
+   "joins": "Two halves make us think two things, so the word goes plural and stays there. To count them you need a helper word, so you get 'a pair of'. French looked at the same clothes and saw one object: un pantalon.",
+   "example": "Nobody says 'a scissor'. But a French person says un pantalon and that's that.",
+   "try": "Find three more things you can only say in the plural.",
+   "curious": true,
+   "id": "p20261222-40"
+  },
+  {
+   "kind": "convo",
+   "cat": "convo",
+   "headline": "Lucas is technically a millionaire",
+   "link": "",
+   "comments": [],
+   "subject": "Business",
+   "title": "Lucas is technically a millionaire",
+   "keyword": "cash flow",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "My crêpe stand made a PROFIT. I am a businessman."
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, more businesses die from running out of cash than from having no profit"
+    },
+    {
+     "who": "Noor",
+     "text": "uhh ok why are you telling him this"
+    },
+    {
+     "who": "Zayd",
+     "text": "because he can't pay for eggs"
+    },
+    {
+     "who": "Lucas",
+     "text": "I CAN pay. The wedding owes me 400 euros. They pay in March."
+    },
+    {
+     "who": "Noor",
+     "text": "it's December"
+    },
+    {
+     "who": "Lucas",
+     "text": "Yes."
+    },
+    {
+     "who": "Noor",
+     "text": "so on paper you're rich and in real life you have no eggs"
+    },
+    {
+     "who": "Mamie",
+     "text": "He has taken my eggs. Also my chair is gone."
+    },
+    {
+     "who": "Zayd",
+     "text": "that's cash flow. profit is what you're owed. cash is what you've got today"
+    },
+    {
+     "who": "Lucas",
+     "text": "So I should ask the wedding for a deposit first."
+    },
+    {
+     "who": "Noor",
+     "text": "look at him. learning."
+    }
+   ],
+   "point": "Profit counts money you've earned even if nobody's paid you yet. Cash flow is money actually coming in and going out. You can be profitable and still not be able to pay for eggs, which is why businesses ask for deposits.",
+   "id": "p20261222-41"
+  },
+  {
+   "kind": "convo",
+   "cat": "convo",
+   "headline": "The egg cannot be saved",
+   "link": "",
+   "comments": [],
+   "subject": "Biology",
+   "title": "The egg cannot be saved",
+   "keyword": "denatured",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "How do you un-boil an egg"
+    },
+    {
+     "who": "Noor",
+     "text": "you don't"
+    },
+    {
+     "who": "Lucas",
+     "text": "But I put it in the fridge. Cold is the opposite of hot."
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, fevers over about 41 are dangerous partly for the same reason"
+    },
+    {
+     "who": "Noor",
+     "text": "is it though. he asked about an egg"
+    },
+    {
+     "who": "Zayd",
+     "text": "proteins are folded into a shape. heat shakes them until they unfold and tangle up. cooling it down doesn't refold it"
+    },
+    {
+     "who": "Lucas",
+     "text": "So my egg is broken forever."
+    },
+    {
+     "who": "Noor",
+     "text": "denatured. and your enzymes are proteins. so if you get too hot they lose their shape and stop working"
+    },
+    {
+     "who": "Lucas",
+     "text": "I AM an egg"
+    },
+    {
+     "who": "Mamie",
+     "text": "That explains why he has a temperature and is no use to me."
+    },
+    {
+     "who": "Noor",
+     "text": "honestly she's got it"
+    }
+   ],
+   "point": "Enzymes are proteins, and they only work because of their shape. Too much heat breaks the bonds holding that shape, so the active site no longer fits. That's denaturing, and cooling down doesn't bring it back.",
+   "id": "p20261222-42"
+  },
+  {
+   "kind": "convo",
+   "cat": "convo",
+   "headline": "Mamie versus the pigeon",
+   "link": "",
+   "comments": [],
+   "subject": "Physics",
+   "title": "Mamie versus the pigeon",
+   "keyword": "pressure",
+   "lines": [
+    {
+     "who": "Mamie",
+     "text": "The new chair has gone through the lawn."
+    },
+    {
+     "who": "Noor",
+     "text": "through it?"
+    },
+    {
+     "who": "Mamie",
+     "text": "All four legs. I sat. It sank. Gérard watched."
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, a high heel can press on the floor harder than an elephant's foot"
+    },
+    {
+     "who": "Noor",
+     "text": "why are you telling a grandmother about elephants"
+    },
+    {
+     "who": "Zayd",
+     "text": "pressure is force divided by area. tiny legs, tiny area, massive pressure"
+    },
+    {
+     "who": "Lucas",
+     "text": "So Mamie is not heavy. The chair is POINTY."
+    },
+    {
+     "who": "Mamie",
+     "text": "This is the first sensible thing he has said."
+    },
+    {
+     "who": "Noor",
+     "text": "put a plank under the legs. same weight, more area, less pressure"
+    },
+    {
+     "who": "Mamie",
+     "text": "It works. Gérard has left. Coincidence? No."
+    }
+   ],
+   "point": "Pressure = force ÷ area. Mamie's weight didn't change. Thin legs squeeze it into a tiny area, so the pressure on the ground is huge. A plank spreads the same force out, like snowshoes do.",
+   "id": "p20261222-43"
+  },
+  {
+   "kind": "convo",
+   "cat": "convo",
+   "headline": "Lucas has a system",
+   "link": "",
+   "comments": [],
+   "subject": "Maths",
+   "title": "Lucas has a system",
+   "keyword": "independent events",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "The coin has landed on heads five times. I have bet my whole pocket money on tails."
+    },
+    {
+     "who": "Zayd",
+     "text": "oh no"
+    },
+    {
+     "who": "Lucas",
+     "text": "Tails is DUE."
+    },
+    {
+     "who": "Noor",
+     "text": "due according to who"
+    },
+    {
+     "who": "Lucas",
+     "text": "The universe."
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, the coin has no memory. it's still a half"
+    },
+    {
+     "who": "Lucas",
+     "text": "But six heads in a row is 1 in 64!"
+    },
+    {
+     "who": "Noor",
+     "text": "before you started, yes. five of them already happened. you're only paying for one flip now"
+    },
+    {
+     "who": "Lucas",
+     "text": "It was heads."
+    },
+    {
+     "who": "Mamie",
+     "text": "He owes me for the eggs as well."
+    },
+    {
+     "who": "Noor",
+     "text": "it could've been tails and you'd still have been wrong, you know"
+    },
+    {
+     "who": "Lucas",
+     "text": "That is the cruellest thing you've ever said."
+    }
+   ],
+   "point": "Each flip is independent, so past flips don't change the next one: it's still 1/2. Six heads in a row is 1/64 only before any flips have happened. Thinking a result is 'due' is called the gambler's fallacy.",
+   "id": "p20261222-44"
+  },
+  {
+   "kind": "convo",
+   "cat": "convo",
+   "headline": "Lucas cleans the kettle",
+   "link": "",
+   "comments": [],
+   "subject": "Chemistry",
+   "title": "Lucas cleans the kettle",
+   "keyword": "acid and carbonate",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "The kettle is FIZZING. I only put vinegar in it. Have I made a bomb"
+    },
+    {
+     "who": "Noor",
+     "text": "what was in it before"
+    },
+    {
+     "who": "Lucas",
+     "text": "White crust. Mamie says it is antique."
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, that's calcium carbonate. same stuff as chalk and snail shells"
+    },
+    {
+     "who": "Noor",
+     "text": "why do you know what's in his gran's kettle"
+    },
+    {
+     "who": "Zayd",
+     "text": "hard water. and acid plus carbonate gives you a salt, water and carbon dioxide"
+    },
+    {
+     "who": "Lucas",
+     "text": "So the fizz is carbon dioxide. Like in cola."
+    },
+    {
+     "who": "Noor",
+     "text": "exactly like in cola. rinse it before you make tea"
+    },
+    {
+     "who": "Mamie",
+     "text": "The tea tastes of salad."
+    },
+    {
+     "who": "Noor",
+     "text": "i did say rinse it"
+    }
+   ],
+   "point": "Limescale is calcium carbonate left behind by hard water. Acid + carbonate makes a salt, water and carbon dioxide. The fizz is the carbon dioxide leaving, and the crust goes because it's been turned into something that dissolves.",
+   "id": "p20261222-45"
+  },
+  {
+   "kind": "convo",
+   "cat": "convo",
+   "headline": "Eight persons in a lift",
+   "link": "",
+   "comments": [],
+   "subject": "",
+   "title": "Eight persons in a lift",
+   "keyword": "people and persons",
+   "lines": [
+    {
+     "who": "Zayd",
+     "text": "why does the lift say MAX 8 PERSONS and not 8 people"
+    },
+    {
+     "who": "Noor",
+     "text": "it's 2am"
+    },
+    {
+     "who": "Lucas",
+     "text": "Because it is a fancy lift?"
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, persons counts them one by one. people is them as a group"
+    },
+    {
+     "who": "Noor",
+     "text": "is it though"
+    },
+    {
+     "who": "Zayd",
+     "text": "law does it on purpose. 'any person or persons' means each single one. so nobody can wriggle out by saying they meant the group"
+    },
+    {
+     "who": "Lucas",
+     "text": "So the lift is a lawyer."
+    },
+    {
+     "who": "Noor",
+     "text": "kind of? the sign cares about how many bodies. you'd never say 'i met some nice persons'"
+    },
+    {
+     "who": "Mamie",
+     "text": "A person or persons unknown has my chair."
+    },
+    {
+     "who": "Noor",
+     "text": "...ok that's actually the correct use"
+    }
+   ],
+   "point": "Both are plurals of person. People is the everyday one. Persons hangs on in law, police reports and safety signs, where it matters that each individual is counted separately.",
+   "id": "p20261222-46"
+  }
+ ]
+}
