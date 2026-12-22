@@ -1,0 +1,660 @@
+{
+ "id": "p20261222180000",
+ "made": "2026-12-22T18:00:00",
+ "by": "Salman Kabani",
+ "cards": [
+  {
+   "id": "p20261222180000-01",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "Physics",
+   "title": "Lucas brakes, nothing happens",
+   "headline": "Lucas brakes, nothing happens",
+   "keyword": "thinking distance",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "I nearly hit Gérard with my bike."
+    },
+    {
+     "who": "Noor",
+     "text": "are you ok??"
+    },
+    {
+     "who": "Lucas",
+     "text": "Yes. He's fine too. But I braked and nothing happened!"
+    },
+    {
+     "who": "Zayd",
+     "text": "something happened. you kept moving while your brain was still noticing him"
+    },
+    {
+     "who": "Lucas",
+     "text": "I noticed him straight away."
+    },
+    {
+     "who": "Zayd",
+     "text": "feels like it. but reacting takes most people 0.2 to 0.9 seconds. at 5 metres a second, half a second is 2.5 metres"
+    },
+    {
+     "who": "Noor",
+     "text": "so that's thinking distance. how far you go before you even touch the brakes"
+    },
+    {
+     "who": "Zayd",
+     "text": "yep, and braking distance goes on top of that"
+    },
+    {
+     "who": "Noor",
+     "text": "lucas, were you on your phone?"
+    },
+    {
+     "who": "Lucas",
+     "text": "I was replying to you."
+    },
+    {
+     "who": "Noor",
+     "text": "well that's why. being distracted makes your reaction time longer. put it in your pocket"
+    }
+   ],
+   "point": "Stopping distance is thinking distance plus braking distance. Being tired, distracted, drunk or on drugs makes your reaction time longer, so you travel further before you even brake. The brakes haven't got any worse.",
+   "glossary": {},
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222180000-02",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "Physics",
+   "title": "Harry falls off his broom",
+   "headline": "Harry falls off his broom",
+   "keyword": "terminal velocity",
+   "lines": [
+    {
+     "who": "Noor",
+     "text": "rewatching harry potter. he falls off his broom from miles up and he's fine??"
+    },
+    {
+     "who": "Zayd",
+     "text": "dumbledore slows him down before he lands"
+    },
+    {
+     "who": "Noor",
+     "text": "and if dumbledore's looking the other way?"
+    },
+    {
+     "who": "Zayd",
+     "text": "then he keeps speeding up, but not forever. the faster he goes, the harder the air pushes back"
+    },
+    {
+     "who": "Lucas",
+     "text": "So the air catches him!"
+    },
+    {
+     "who": "Zayd",
+     "text": "no, it pushes up until it matches his weight. then he stops getting faster"
+    },
+    {
+     "who": "Noor",
+     "text": "so he's just hovering there?"
+    },
+    {
+     "who": "Zayd",
+     "text": "still falling, and really fast. just at a steady speed. that's terminal velocity"
+    },
+    {
+     "who": "Noor",
+     "text": "oh so balanced forces doesn't mean stopped. it means nothing changes"
+    },
+    {
+     "who": "Lucas",
+     "text": "And if he holds his cloak open?"
+    },
+    {
+     "who": "Zayd",
+     "text": "more area, more air pushing up, so they balance at a slower speed. that's all a parachute does"
+    }
+   ],
+   "point": "When something falls, air resistance grows as it speeds up. Once it equals the weight, the forces are balanced and the speed stops changing: that's terminal velocity. Balanced forces mean steady speed, not no speed.",
+   "glossary": {},
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222180000-03",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "Chemistry",
+   "title": "A month to make one potion",
+   "headline": "A month to make one potion",
+   "keyword": "activation energy",
+   "lines": [
+    {
+     "who": "Noor",
+     "text": "polyjuice potion takes them a month to make. in a school toilet"
+    },
+    {
+     "who": "Lucas",
+     "text": "A month! Why don't they turn up the heat?"
+    },
+    {
+     "who": "Noor",
+     "text": "would that even help?"
+    },
+    {
+     "who": "Zayd",
+     "text": "if it worked like our chemistry, yeah. hotter means the particles move faster, so they hit each other more often"
+    },
+    {
+     "who": "Lucas",
+     "text": "More hits, finished sooner. Easy."
+    },
+    {
+     "who": "Zayd",
+     "text": "and they hit harder, which matters even more. a hit only counts if it's got enough energy"
+    },
+    {
+     "who": "Noor",
+     "text": "that's the activation energy, right?"
+    },
+    {
+     "who": "Zayd",
+     "text": "yep. a catalyst would help too. it gives them a different route that needs less energy"
+    },
+    {
+     "who": "Lucas",
+     "text": "So I'll cook my crêpes twice as hot and sell twice as many."
+    },
+    {
+     "who": "Noor",
+     "text": "you'll sell charcoal. the burning speeds up as well"
+    }
+   ],
+   "point": "A reaction goes faster when more collisions have enough energy to count (the activation energy). Heating makes particles collide more often and with more energy. A catalyst lowers the activation energy instead, and doesn't get used up.",
+   "glossary": {},
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222180000-04",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "Biology",
+   "title": "Lucas's jelly is soup",
+   "headline": "Lucas's jelly is soup",
+   "keyword": "denatured",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "My pineapple jelly won't set. It's soup."
+    },
+    {
+     "who": "Noor",
+     "text": "fresh pineapple or tinned?"
+    },
+    {
+     "who": "Lucas",
+     "text": "Fresh, of course."
+    },
+    {
+     "who": "Zayd",
+     "text": "that's why. fresh pineapple has an enzyme that cuts up protein, and protein's what holds jelly together"
+    },
+    {
+     "who": "Noor",
+     "text": "wait, so the pineapple's digesting your jelly?"
+    },
+    {
+     "who": "Zayd",
+     "text": "basically, yeah"
+    },
+    {
+     "who": "Lucas",
+     "text": "So tinned is better?!"
+    },
+    {
+     "who": "Zayd",
+     "text": "for this it is. tinned gets heated, and that changes the shape of the enzyme's active site. the protein doesn't fit any more"
+    },
+    {
+     "who": "Noor",
+     "text": "so it's denatured. not dead, it was never alive. just the wrong shape"
+    },
+    {
+     "who": "Lucas",
+     "text": "And when it cools down, the shape comes back?"
+    },
+    {
+     "who": "Zayd",
+     "text": "nope, it stays like that. go and buy a tin"
+    }
+   ],
+   "point": "An enzyme only works on something that fits its active site. Too much heat changes the shape of that site, so nothing fits and the enzyme is denatured. Cooling it down doesn't undo it.",
+   "glossary": {},
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222180000-05",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "Biology",
+   "title": "How is Hermione magic?",
+   "headline": "How is Hermione magic?",
+   "keyword": "recessive",
+   "lines": [
+    {
+     "who": "Noor",
+     "text": "how's hermione magic if both her parents are dentists"
+    },
+    {
+     "who": "Zayd",
+     "text": "pretend magic's one gene, and it's the recessive version"
+    },
+    {
+     "who": "Lucas",
+     "text": "Recessive, that's the weak one?"
+    },
+    {
+     "who": "Zayd",
+     "text": "not weak. it just only shows if you've got two copies, one from each parent"
+    },
+    {
+     "who": "Noor",
+     "text": "so her mum and dad could each have one copy and never know"
+    },
+    {
+     "who": "Zayd",
+     "text": "yep, they'd be carriers. so what are the chances their kid's magic?"
+    },
+    {
+     "who": "Noor",
+     "text": "MM, Mm, Mm, mm. one in four"
+    },
+    {
+     "who": "Lucas",
+     "text": "So if they have three normal children, the fourth one's magic!"
+    },
+    {
+     "who": "Noor",
+     "text": "no, it's one in four every single time. it doesn't keep count"
+    },
+    {
+     "who": "Zayd",
+     "text": "exactly. and most real things about you come from loads of genes, so this is the easy version"
+    },
+    {
+     "who": "Noor",
+     "text": "it's a magic gene, zayd. let us have it"
+    }
+   ],
+   "point": "A recessive allele only shows if you get two copies, one from each parent. Two carriers don't show it themselves, but each child has a 1 in 4 chance. Cystic fibrosis is passed on this way. Every child is a fresh 1 in 4.",
+   "glossary": {},
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222180000-06",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "Maths",
+   "title": "Noor's jumper maths",
+   "headline": "Noor's jumper maths",
+   "keyword": "reverse percentage",
+   "lines": [
+    {
+     "who": "Noor",
+     "text": "got a jumper for £48, it was 20% off. so it used to be £57.60"
+    },
+    {
+     "who": "Zayd",
+     "text": "it didn't"
+    },
+    {
+     "who": "Noor",
+     "text": "20% of 48 is 9.60. add it back on, 57.60"
+    },
+    {
+     "who": "Zayd",
+     "text": "but they took 20% off the old price, not off 48"
+    },
+    {
+     "who": "Noor",
+     "text": "ok so how do I find the old price"
+    },
+    {
+     "who": "Zayd",
+     "text": "you paid 80% of it. so 80% is 48. what's 10%?"
+    },
+    {
+     "who": "Noor",
+     "text": "6"
+    },
+    {
+     "who": "Zayd",
+     "text": "so what's 100%?"
+    },
+    {
+     "who": "Noor",
+     "text": "60. it was £60, I saved more than I thought"
+    },
+    {
+     "who": "Lucas",
+     "text": "So I can put my prices up 20%, then do 20% off, and I lose nothing!"
+    },
+    {
+     "who": "Noor",
+     "text": "you do though. 10 euros goes up to 12, then 20% off 12 is 2.40. you're at 9.60"
+    }
+   ],
+   "point": "To undo a percentage change, work out what percentage you've got left. After 20% off you have 80%, so divide by 0.8. Adding 20% back doesn't work, because it's 20% of a smaller number.",
+   "glossary": {},
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222180000-07",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "Business",
+   "title": "Lucas thinks 67 crêpes is rich",
+   "headline": "Lucas thinks 67 crêpes is rich",
+   "keyword": "break-even",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "My stand costs 200 euros a week and I sell crêpes for 3. So I sell 67 and I'm rich."
+    },
+    {
+     "who": "Noor",
+     "text": "are the ingredients free?"
+    },
+    {
+     "who": "Lucas",
+     "text": "No. One euro each."
+    },
+    {
+     "who": "Zayd",
+     "text": "then each crêpe only gives you 2 euros towards the 200"
+    },
+    {
+     "who": "Lucas",
+     "text": "So it's 100 crêpes. Then I'm rich."
+    },
+    {
+     "who": "Zayd",
+     "text": "at 100 you've made exactly nothing. that's break-even. crêpe 101 is your first 2 euros of profit"
+    },
+    {
+     "who": "Noor",
+     "text": "how many did you sell last week?"
+    },
+    {
+     "who": "Lucas",
+     "text": "Forty."
+    },
+    {
+     "who": "Noor",
+     "text": "so that's 80 towards the 200. you lost 120"
+    },
+    {
+     "who": "Lucas",
+     "text": "Fine, I'll charge 5."
+    },
+    {
+     "who": "Zayd",
+     "text": "then you only need 50. if people still buy them"
+    }
+   ],
+   "point": "Break-even is where you've made no profit and no loss. Divide the fixed costs by what each sale leaves you (price minus variable cost): 200 divided by (3 minus 1) is 100. Put the price up and you need fewer sales, but you might get fewer too.",
+   "glossary": {},
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222180000-08",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "Geography",
+   "title": "Mamie's chair goes for a swim",
+   "headline": "Mamie's chair goes for a swim",
+   "keyword": "longshore drift",
+   "lines": [
+    {
+     "who": "Mamie",
+     "text": "My chair is in the sea."
+    },
+    {
+     "who": "Noor",
+     "text": "oh no, can you reach it?"
+    },
+    {
+     "who": "Mamie",
+     "text": "No. It moves. It's further down the beach now."
+    },
+    {
+     "who": "Zayd",
+     "text": "the waves are doing that. the wind pushes them in at an angle, so they carry things up the beach sideways"
+    },
+    {
+     "who": "Lucas",
+     "text": "But the water comes back down straight."
+    },
+    {
+     "who": "Zayd",
+     "text": "yep, gravity pulls it straight back. up at an angle, down straight, over and over. so it zigzags along"
+    },
+    {
+     "who": "Noor",
+     "text": "does sand do that too?"
+    },
+    {
+     "who": "Zayd",
+     "text": "all day. that's longshore drift, it's how sand and pebbles move along a coast"
+    },
+    {
+     "who": "Noor",
+     "text": "oh so that's why they build those wooden fence things into the sea"
+    },
+    {
+     "who": "Zayd",
+     "text": "groynes, yeah. they trap the sand. but then the next beach along gets less"
+    },
+    {
+     "who": "Noor",
+     "text": "mamie, which way's the wind blowing?"
+    },
+    {
+     "who": "Mamie",
+     "text": "To the harbour."
+    },
+    {
+     "who": "Noor",
+     "text": "ok so look by the harbour"
+    }
+   ],
+   "point": "In longshore drift, waves carry material up the beach at the angle of the wind (swash), and gravity pulls it straight back down (backwash). So it zigzags along the coast. Groynes trap it, which can leave the next beach short of sand.",
+   "glossary": {},
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222180000-09",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "English",
+   "title": "Noor is not ok about the dog",
+   "headline": "Noor is not ok about the dog",
+   "keyword": "foreshadowing",
+   "lines": [
+    {
+     "who": "Noor",
+     "text": "rereading of mice and men. they've just shot candy's dog and I'm not ok"
+    },
+    {
+     "who": "Lucas",
+     "text": "Who shoots a dog?!"
+    },
+    {
+     "who": "Noor",
+     "text": "carlson. he says it's old and it's suffering, so it's kinder"
+    },
+    {
+     "who": "Zayd",
+     "text": "what does candy say about it after?"
+    },
+    {
+     "who": "Noor",
+     "text": "that he should've done it himself, not let a stranger do it"
+    },
+    {
+     "who": "Zayd",
+     "text": "now think about george at the end"
+    },
+    {
+     "who": "Noor",
+     "text": "oh. he does it himself, so it isn't curley"
+    },
+    {
+     "who": "Lucas",
+     "text": "So the dog was a warning?"
+    },
+    {
+     "who": "Noor",
+     "text": "yeah, that's foreshadowing. steinbeck shows us the small one first"
+    },
+    {
+     "who": "Zayd",
+     "text": "and that's what you write about. not just that it matches, but what it does to the reader"
+    },
+    {
+     "who": "Noor",
+     "text": "it makes the ending feel like it was coming the whole time. like nobody could've stopped it"
+    }
+   ],
+   "point": "Foreshadowing is an early event that hints at a later one. Candy's regret about his dog helps explain why George shoots Lennie himself. In an essay, say what the hint does: it makes the ending feel like it couldn't be avoided.",
+   "glossary": {},
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222180000-10",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "Design Technology",
+   "title": "The sign that bent like a crisp",
+   "headline": "The sign that bent like a crisp",
+   "keyword": "plywood",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "The sign for my stand has bent. It looks like a crisp."
+    },
+    {
+     "who": "Noor",
+     "text": "did you leave it in the rain?"
+    },
+    {
+     "who": "Lucas",
+     "text": "Only for one night."
+    },
+    {
+     "who": "Zayd",
+     "text": "what's it made of?"
+    },
+    {
+     "who": "Lucas",
+     "text": "A plank. Real wood."
+    },
+    {
+     "who": "Zayd",
+     "text": "that'll be it. real wood swells across the grain when it's damp, and hardly at all along it. so it bends"
+    },
+    {
+     "who": "Noor",
+     "text": "so what should you use instead, plastic?"
+    },
+    {
+     "who": "Zayd",
+     "text": "could do, or plywood. it's thin layers glued together, and the grain turns 90 degrees each time"
+    },
+    {
+     "who": "Noor",
+     "text": "so every layer stops the next one from moving"
+    },
+    {
+     "who": "Zayd",
+     "text": "yep, so it stays flat and it's strong in both directions"
+    },
+    {
+     "who": "Lucas",
+     "text": "Then I'll leave the plywood one outside!"
+    },
+    {
+     "who": "Zayd",
+     "text": "get the exterior kind then. the glue in the indoor stuff can come apart when it's wet"
+    }
+   ],
+   "point": "Solid wood moves across the grain as it takes in or loses moisture, so it can warp. Plywood is layers (usually an odd number) glued with the grain at 90 degrees to the one before, so it stays flat and is strong both ways.",
+   "glossary": {},
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222180000-11",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "Curious",
+   "title": "Lucas tries to tickle himself",
+   "headline": "Lucas tries to tickle himself",
+   "keyword": "prediction",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "I tried to tickle myself. Nothing happened."
+    },
+    {
+     "who": "Noor",
+     "text": "why were you doing that"
+    },
+    {
+     "who": "Lucas",
+     "text": "I was bored. But why doesn't it work?"
+    },
+    {
+     "who": "Zayd",
+     "text": "your brain knows what your own hand's about to do, so it turns the feeling down"
+    },
+    {
+     "who": "Noor",
+     "text": "and it can't do that when it's someone else?"
+    },
+    {
+     "who": "Zayd",
+     "text": "nope, it can't guess exactly what they'll do. so you feel all of it"
+    },
+    {
+     "who": "Noor",
+     "text": "is that why I don't notice my own footsteps but I hear someone else's straight away"
+    },
+    {
+     "who": "Zayd",
+     "text": "same sort of thing, yeah. your brain keeps guessing what's next and mostly tells you when it's wrong"
+    },
+    {
+     "who": "Lucas",
+     "text": "So I must surprise myself."
+    },
+    {
+     "who": "Zayd",
+     "text": "scientists sort of did that. a robot copied your hand, but a tiny bit late. the later it was, the more it tickled"
+    }
+   ],
+   "point": "Your brain predicts what your own movements will feel like and turns that feeling down. Someone else's touch can't be predicted as well, so it feels stronger. It's also how you can tell what you did from what the world did to you.",
+   "glossary": {},
+   "link": "",
+   "comments": []
+  }
+ ]
+}
