@@ -1,0 +1,362 @@
+// mPower's cloud side (2026-12-22, Salman Kabani): your save shared between
+// phone and laptop, and School at home (warm-up, get ready, calm work screen).
+// Loaded after the game. Everything it needs from the game is on window.__G.
+(() => {
+const G = window.__G, S = G.S, $ = (s, r = document) => r.querySelector(s);
+const SAVE = 'mpower.v1', SYNC = 'mpower.sync';
+const get = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } };
+let sync = get(SYNC) || { at: 0, dirty: false };
+if (!sync.dev) { sync.dev = Math.random().toString(36).slice(2, 10); put(SYNC, sync); }
+let fresh = !localStorage.getItem(SAVE);         // nothing played here yet
+let FB = null, uid = '', stops = [], pushT = null, school = {};
+
+// ---------------------------------------------------------------- the save
+const OWN = ['ui', 'shift', 'music', 'frMute'];  // stays on each device
+const pack = () => { const o = {}; Object.keys(S).sort().forEach((k) => { if (!OWN.includes(k)) o[k] = S[k]; }); return JSON.stringify(o); };
+let last = sync.dirty || !sync.at ? '' : pack();
+
+// Both devices were played apart: keep the best of both, lose nothing.
+function merge(a, b) {
+  if (a === undefined || a === null) return b;
+  if (b === undefined || b === null) return a;
+  if (typeof a === 'number' && typeof b === 'number') return Math.max(a, b);
+  if (typeof a === 'boolean' && typeof b === 'boolean') return a || b;
+  if (Array.isArray(a) && Array.isArray(b)) {
+    const seen = new Set(), out = [];
+    a.concat(b).forEach((x) => { const k = JSON.stringify(x); if (!seen.has(k)) { seen.add(k); out.push(x); } });
+    return out;
+  }
+  if (typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) {
+    const out = {};
+    new Set(Object.keys(a).concat(Object.keys(b))).forEach((k) => { out[k] = merge(a[k], b[k]); });
+    return out;
+  }
+  return a === '' || a === 'none' ? b : a;
+}
+
+function adopt(data) {
+  Object.keys(S).forEach((k) => { if (!OWN.includes(k) && !(k in data)) delete S[k]; });
+  Object.keys(data).forEach((k) => { if (!OWN.includes(k)) S[k] = data[k]; });
+  put(SAVE, S);
+  fresh = false;
+}
+
+window.__saved = () => {                         // the game calls this on every save
+  if (pack() === last) return;
+  if (!sync.dirty) { sync.dirty = true; put(SYNC, sync); }
+  if (FB) { clearTimeout(pushT); pushT = setTimeout(push, 4000); }
+};
+
+async function push() {
+  clearTimeout(pushT);
+  if (!FB) return;
+  const text = pack(), at = Date.now();
+  last = text;
+  sync = { ...sync, at, dirty: false, uid };
+  put(SYNC, sync);
+  try {
+    await FB.F.setDoc(FB.F.doc(FB.db, 'users/' + uid + '/mpower/save'), { data: text, at, dev: sync.dev });
+  } catch (e) {
+    sync.dirty = true; put(SYNC, sync);          // goes up with the next save
+  }
+}
+
+function saveCame(snap) {
+  if (!snap.exists()) { if (!snap.metadata || !snap.metadata.fromCache) push(); return; }
+  const r = snap.data();
+  if (!r.at || r.at === sync.at) { if (sync.dirty) push(); return; }
+  let theirs = null;
+  try { theirs = JSON.parse(r.data); } catch (e) { return; }
+  const linked = sync.at && sync.uid === uid;
+  if (r.at < sync.at && linked) return;          // an old one, ours is on its way
+  if (fresh || (linked && !sync.dirty)) {
+    adopt(theirs);
+    last = pack();
+    sync = { ...sync, at: r.at, dirty: false, uid };
+    put(SYNC, sync);
+  } else {
+    adopt(merge(JSON.parse(pack()), theirs));
+    push();
+  }
+  if (syncOpen()) drawSync();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && sync.dirty) push();
+});
+
+// ---------------------------------------------------------------- signing in
+window.addEventListener('mpcloud', (e) => {
+  stops.forEach((f) => f()); stops = [];
+  FB = e.detail; uid = FB ? FB.uid : ''; school = {};
+  if (FB) {
+    const at = (p) => FB.F.doc(FB.db, 'users/' + uid + '/' + p);
+    stops.push(FB.F.onSnapshot(at('mpower/save'), saveCame, () => {}));
+    stops.push(FB.F.onSnapshot(at('school/state'), (s) => { school = s.exists() ? s.data() : {}; gems(); paint(); }, () => {}));
+  }
+  if (syncOpen()) drawSync();
+  paint();
+});
+
+const syncOpen = () => Boolean($('#sy-box'));
+function drawSync(err) {
+  const o = G.over('<div id="sy-box"></div>'), box = $('#sy-box', o);
+  if (FB) {
+    box.innerHTML = '<h2>Your save</h2><p>Signed in. What you do here shows up on your other devices.</p><p id="sy-when"></p><button class="btn" id="sy-x">Close</button> <button class="btn alt" id="sy-out">Sign out</button>';
+    $('#sy-when').textContent = sync.at ? 'Last synced ' + new Date(sync.at).toLocaleString('en-GB', { weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) + '.' : 'Syncing...';
+    $('#sy-out').onclick = () => window.__fbAuth.out();
+  } else if (window.__fbAuth) {
+    box.innerHTML = '<h2>Your save</h2><p>Sign in with your tutor\'s email and password. Your phone and laptop then share one save. If you\'ve played on both, nothing gets lost.</p><form id="sy-f"><p><input class="frin" id="sy-e" type="email" autocomplete="username" placeholder="Email" aria-label="Email" required></p><p><input class="frin" id="sy-p" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required></p><p id="sy-err" role="alert" style="color:#b3261e"></p><button class="btn">Sign in</button> <button type="button" class="btn alt" id="sy-x">Not now</button></form>';
+    $('#sy-err').textContent = err || '';
+    $('#sy-f').onsubmit = (ev) => {
+      ev.preventDefault();
+      window.__fbAuth.in($('#sy-e').value.trim(), $('#sy-p').value).catch(() => { if ($('#sy-err')) $('#sy-err').textContent = "That email or password isn't right, or you're offline."; });
+    };
+  } else {
+    box.innerHTML = '<h2>Your save</h2><p>Sharing your save works on your own site, once it\'s online:<br><a href="https://anayakabani-ui.github.io/anaya-tutor/mpower/">anayakabani-ui.github.io/anaya-tutor/mpower</a></p><button class="btn" id="sy-x">Close</button>';
+  }
+  $('#sy-x').onclick = G.close;
+}
+$('#syb').onclick = () => drawSync();
+
+// ---------------------------------------------------------------- school at home
+const pad = (n) => String(n).padStart(2, '0');
+const stamp = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+async function send(edit) {
+  if (!FB) return;
+  const d = new Date();
+  const a = FB.F.addDoc(FB.F.collection(FB.db, 'users/' + uid + '/edits'), { kind: 'school', at: stamp(d) + '.' + String(d.getMilliseconds()).padStart(3, '0'), ...edit });
+  FB.F.setDoc(FB.F.doc(FB.db, 'users/' + uid + '/meta/inbox'), { changed: stamp(d), open: stamp(d) }, { merge: true }).catch(() => {});
+  return a;
+}
+
+// A goal you hit in a lesson earns gems here, once.
+function gems() {
+  S.sch = S.sch || {};
+  let won = 0;
+  (school.days || []).forEach((d) => d.slots.forEach((r) => {
+    const n = { done: 15, partly: 5 }[r.result];
+    if (n && r.id && !S.sch[r.id]) { S.sch[r.id] = n; won += n; }
+  }));
+  if (won) { S.gems += won; G.save(); setTimeout(() => G.toast('Lesson goals: +' + won + ' gems'), 1500); }
+}
+
+// The laptop opens mPower with the lesson after #school=. Used when this
+// browser isn't signed in, or the cloud hasn't answered yet.
+let link = null;
+function readLink() {
+  const h = location.hash;
+  if (h.startsWith('#school=')) {
+    try {
+      const bin = atob(h.slice(8).replace(/-/g, '+').replace(/_/g, '/'));
+      const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+      link = { s: String(o.s || '').slice(0, 40), g: String(o.g || '').slice(0, 240), id: String(o.id || ''), warm: Number(o.warm) || 0, end: Number(o.end) || 0 };
+      sessionStorage.setItem('mp.school', JSON.stringify(link));
+    } catch (e) { /* not ours */ }
+    history.replaceState(null, '', location.pathname + location.search);
+  } else {
+    try { link = JSON.parse(sessionStorage.getItem('mp.school')); } catch (e) { link = null; }
+  }
+}
+readLink();
+window.addEventListener('hashchange', () => { if (location.hash.startsWith('#school=')) { readLink(); paint(); } });
+
+// What school wants on screen right now, or null for just the game.
+function now(ms) {
+  const v = school.live;
+  if (v && v.phase && school.at_ms && ms - school.at_ms < 6 * 60000) {
+    const gone = v.paused ? 0 : Math.max(0, (ms - school.at_ms) / 1000);
+    const left = v.left === null || v.left === undefined ? null : Math.max(0, v.left - gone);
+    const base = { cloud: true, id: v.id, s: v.subject, room: v.room, g: v.goal || '', left, paused: v.paused, why: v.pause_why, n: v.n, of: v.of, kit: v.kit || [], photo: v.photo };
+    if (v.phase === 'lesson') return { ...base, at: v.stage || 'work', warm: Math.max(0, (v.warm_left || 0) - gone) };
+    if (v.phase === 'break') return { ...base, at: v.subject === 'Break' ? 'break' : 'namaz' };
+    if (v.phase === 'change') return { ...base, at: 'change' };
+    return null;                                 // school's done
+  }
+  if (link && ms < link.end) {
+    const base = { id: link.id, s: link.s, g: link.g, kit: [], left: (link.end - ms) / 1000 };
+    if (ms < link.warm) return { ...base, at: 'warm', warm: (link.warm - ms) / 1000 };
+    return { ...base, at: link.ready ? 'work' : 'ready' };
+  }
+  return null;
+}
+
+const SPOTS = [[/math/i, ['spot', 'forge', 'trig', 'circ', 'kitchen']], [/english|lit/i, ['ranch', 'pier', 'mill']], [/chem/i, ['mine']], [/phys/i, ['spark']],
+  [/bio/i, ['cell']], [/french/i, ['well', 'cafe']], [/geo/i, ['star']], [/\bdt\b|design|nea/i, ['wood']], [/business/i, ['potion']]];
+function spotFor(subject, id) {
+  const hit = SPOTS.find((x) => x[0].test(subject || ''));
+  if (!hit) return '';
+  let n = 0;
+  for (const c of String(id)) n = (n * 31 + c.charCodeAt(0)) % 9973;
+  return hit[1][n % hit[1].length];              // a different one each lesson
+}
+function warmGo(v) { const id = spotFor(v.s, v.id); if (id) { G.goHere(id); G.toast(v.s + ' warm-up'); } }
+
+// ---- sounds for working: made here, no files
+const SND = { ctx: null, nodes: [], kind: 'off', t: null };
+function hush() { SND.nodes.forEach((n) => { try { n.stop ? n.stop() : n.disconnect(); } catch (e) { /* stopped */ } }); SND.nodes = []; clearInterval(SND.t); SND.kind = 'off'; }
+function sound(kind) {
+  hush();
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (kind === 'off' || !AC) return;
+  const C = SND.ctx = SND.ctx || new AC(); C.resume();
+  const buf = C.createBuffer(1, C.sampleRate * 6, C.sampleRate), d = buf.getChannelData(0);
+  let b = 0;
+  for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; if (kind === 'rain') d[i] = w; else { b = (b + 0.02 * w) / 1.02; d[i] = b * 3.5; } }
+  const n = Math.floor(C.sampleRate / 10);       // no click where it loops
+  for (let i = 0; i < n; i++) d[i] = d[i] * (i / n) + d[d.length - n + i] * (1 - i / n);
+  const src = C.createBufferSource(); src.buffer = buf; src.loop = true; src.loopEnd = (d.length - n) / C.sampleRate;
+  const f = C.createBiquadFilter(), g = C.createGain();
+  f.type = 'lowpass'; f.frequency.value = kind === 'rain' ? 5200 : 750;
+  g.gain.value = 0; g.gain.linearRampToValueAtTime(kind === 'rain' ? 0.05 : 0.3, C.currentTime + 2);
+  src.connect(f); f.connect(g); g.connect(C.destination); src.start();
+  SND.nodes = [src]; SND.kind = kind;
+  if (kind === 'cafe') SND.t = setInterval(() => {   // a cup down now and then
+    if (Math.random() > 0.35) return;
+    const o = C.createOscillator(), v = C.createGain(), t = C.currentTime;
+    o.frequency.value = 1900 + Math.random() * 1400; v.gain.setValueAtTime(0.012, t); v.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+    o.connect(v); v.connect(C.destination); o.start(t); o.stop(t + 0.3);
+  }, 2500);
+}
+
+// ---- the screens
+const css = document.createElement('style');
+css.textContent = `#sch{position:fixed;inset:0;z-index:60;background:#241a33;color:#f3ecfa;display:none;overflow:auto;touch-action:pan-y;font-family:inherit}
+#sch .in{min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 20px;gap:10px;max-width:640px;margin:0 auto}
+#sch h2{margin:0;font-size:26px;color:#FFCB05}#sch p{margin:0;font-size:17px;line-height:1.45}#sch .q{color:#BDABCC;font-size:15px}
+#sch .big{font-size:clamp(64px,19vw,132px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#sch .goal{font-size:20px;font-weight:600;overflow-wrap:anywhere}
+#sch button,#sch .pick{font:700 16px inherit;font-family:inherit;min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid #BDABCC;background:none;color:#f3ecfa;cursor:pointer;display:inline-flex;align-items:center;box-sizing:border-box}
+#sch button.on,#sch .pick{background:#FFCB05;color:#241a33;border-color:#FFCB05}#sch .rowb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+#sch label.k{display:flex;gap:12px;align-items:center;min-height:46px;font-size:18px;cursor:pointer;text-align:left}#sch label.k input{width:24px;height:24px;accent-color:#FFCB05}
+#sch .pick input{position:absolute;opacity:0;width:1px;height:1px}
+#schb{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:40;display:none;align-items:center;gap:10px;background:#FFCB05;color:#241a33;font-weight:700;font-size:15px;border-radius:999px;padding:8px 10px 8px 18px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 24px);box-sizing:border-box}
+#schb button{font:700 14px inherit;font-family:inherit;min-height:40px;border:0;border-radius:999px;background:#6E2585;color:#fff;padding:8px 14px;cursor:pointer}`;
+document.head.appendChild(css);
+const el = document.createElement('div'); el.id = 'sch'; document.body.appendChild(el);
+const bar = document.createElement('div'); bar.id = 'schb'; document.body.appendChild(bar);
+const clock = (s) => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + pad(s % 60); };
+const text = (sel, t) => { const n = $(sel); if (n && n.textContent !== t) n.textContent = t; };
+const TOUCH = matchMedia('(pointer:coarse)').matches;
+let drawn = '', sentFor = '', wasMusic = false;
+
+function nextStep(v) {
+  const s = (school.subjects || []).find((x) => x.name === v.s);
+  const open = s ? (s.path || []).filter((p) => p.result !== 'done' && p.id !== v.id) : [];
+  return open.length ? 'Next ' + v.s + ' lesson: ' + open[0].text : '';
+}
+const homework = (v) => (school.homework || []).filter((h) => h.subject === v.s && h.stage !== 'done').map((h) => h.name + ', ' + h.line).join(' · ');
+
+function locked(v) { return Boolean(v && (v.at === 'ready' || v.at === 'work' || v.at === 'namaz')); }
+
+function paint() {
+  const v = now(Date.now()), lock = locked(v);
+  const key = !v ? '' : JSON.stringify([v.at, v.id, v.g, v.cloud, v.at === 'ready' ? [v.kit, v.photo, sentFor === v.id] : 0]);
+  if (key !== drawn) { drawn = key; build(v); }
+  if (!v) return;
+  if (v.at === 'warm') text('#wb-t', v.s + ' warm-up · ' + clock(v.warm) + (v.paused ? ' (paused)' : ''));
+  if (v.at === 'change') text('#wb-t', 'Next up: ' + v.s + (v.room ? ', ' + v.room : ''));
+  if (v.at === 'break') text('#wb-t', 'Break · ' + clock(v.left));
+  if (lock) text('#sc-t', v.left === null ? '' : clock(v.left));
+  if (v.at === 'work') text('#sc-p', v.paused ? 'Paused' + (v.why ? ' (' + v.why + ')' : '') : '');
+}
+
+function build(v) {
+  const lock = locked(v);
+  el.style.display = lock ? 'block' : 'none';
+  bar.style.display = v && !lock ? 'flex' : 'none';
+  if (lock && G.MUS.on) { wasMusic = true; G.musStop(); }
+  if (!lock) { hush(); if (wasMusic) { wasMusic = false; G.musStart(); } }
+  if (!v) return;
+  if (!lock) {
+    bar.innerHTML = '<span id="wb-t"></span>' + (v.at === 'warm' ? '<button id="wb-g">Take me there</button><button id="wb-d">I\'m warmed up</button>' : '');
+    if (v.at === 'warm') {
+      $('#wb-g').onclick = () => warmGo(v);
+      $('#wb-d').onclick = () => { if (v.cloud) { send({ do: 'warm_done', id: v.id }); G.toast('Checklist next'); } else { link.warm = Date.now(); paint(); } };
+      if (sessionStorage.getItem('mp.warm') !== v.id) { sessionStorage.setItem('mp.warm', v.id); when(() => warmGo(v)); }
+    }
+    return;
+  }
+  if (v.at === 'work') {
+    el.innerHTML = '<div class="in"><p class="q" id="sc-n"></p><h2 id="sc-s"></h2><div class="big" id="sc-t"></div><p id="sc-p" class="q"></p><p class="goal" id="sc-g"></p><p class="q" id="sc-h"></p><canvas id="sc-b" width="260" height="220" style="width:130px;height:110px" aria-label="Blue, sitting with you"></canvas><div class="rowb" id="sc-r"><button data-k="off">Quiet</button><button data-k="rain">Rain</button><button data-k="cafe">Café</button></div><p class="q" id="sc-x"></p></div>';
+    text('#sc-n', v.of ? 'Lesson ' + v.n + ' of ' + v.of + (v.room ? ' · ' + v.room : '') : '');
+    text('#sc-s', v.s); text('#sc-g', v.g ? 'Goal: ' + v.g : ''); text('#sc-h', homework(v) ? 'Homework: ' + homework(v) : ''); text('#sc-x', nextStep(v));
+    const mark = () => el.querySelectorAll('[data-k]').forEach((b) => b.classList.toggle('on', b.dataset.k === SND.kind));
+    el.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { sound(b.dataset.k); mark(); }; });
+    mark(); blue();
+    return;
+  }
+  hush();
+  if (v.at === 'namaz') {
+    el.innerHTML = '<div class="in"><h2 id="sc-s"></h2><div class="big" id="sc-t"></div><p>School waits for you.</p></div>';
+    text('#sc-s', v.s + ' namaz');
+    return;
+  }
+  // get ready
+  el.innerHTML = '<div class="in"><h2 id="sc-s"></h2><p id="sc-i"></p><div id="sc-k"></div><div class="rowb" id="sc-r"></div><p class="q" id="sc-m" role="status"></p><p class="q"><span id="sc-t"></span> left in this lesson</p></div>';
+  text('#sc-s', 'Get ready for ' + v.s);
+  if (!v.cloud) {
+    text('#sc-i', "Your checklist is on the laptop's card. Once your desk's ready and the photo's sent, come back here.");
+    $('#sc-r').innerHTML = '<button class="on" id="sc-go">I\'m ready to work</button>';
+    $('#sc-go').onclick = () => { link.ready = true; sessionStorage.setItem('mp.school', JSON.stringify(link)); paint(); };
+    text('#sc-m', 'Sign in on this device (the cloud button in mPower) and this keeps up by itself.');
+    return;
+  }
+  text('#sc-i', v.photo ? "Photo's in. Tick what's left." : "Tick what's on your desk, then a photo of it.");
+  v.kit.forEach((x, k) => {
+    const l = document.createElement('label'), i = document.createElement('input');
+    l.className = 'k'; i.type = 'checkbox'; i.checked = Boolean(x.ok);
+    i.onchange = () => { x.ok = i.checked; if (school.live.kit[k]) school.live.kit[k].ok = i.checked; send({ do: 'kit', id: v.id, k, on: i.checked }); };
+    l.append(i, document.createTextNode(x.t)); $('#sc-k').appendChild(l);
+  });
+  if (v.photo) return;
+  if (sentFor === v.id) return text('#sc-m', 'Photo sent. Your laptop gets it in a few seconds.');
+  if (!TOUCH) return text('#sc-m', 'Take the photo on your phone: open mPower or School at home there.');
+  $('#sc-r').innerHTML = '<label class="pick">Photo my desk<input type="file" accept="image/*" capture="environment"></label>';
+  $('#sc-r input').onchange = (e) => desk(e.target.files[0], v.id);
+}
+
+async function desk(file, id) {
+  if (!file) return;
+  text('#sc-m', 'Sending...');
+  const url = URL.createObjectURL(file);
+  try {
+    const im = new Image();
+    await new Promise((yes, no) => { im.onload = yes; im.onerror = no; im.src = url; });
+    let img = '';
+    for (const [most, q] of [[1280, 0.72], [1024, 0.6], [800, 0.5], [640, 0.4]]) {
+      const k = Math.min(1, most / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      img = c.toDataURL('image/jpeg', q);
+      if (img.length < 700000) break;
+    }
+    if (img.length >= 700000) throw new Error('too big');
+    send({ do: 'desk_photo', id, img }).catch(() => { sentFor = ''; });
+    sentFor = id;
+    setTimeout(() => { if (sentFor === id && !(school.live || {}).photo) { sentFor = ''; paint(); } }, 60000);
+    paint();
+  } catch (e) { text('#sc-m', "That photo didn't work. Try again."); } finally { URL.revokeObjectURL(url); }
+}
+
+// Blue, just breathing
+function blue() {
+  const c = $('#sc-b');
+  if (!c) return;
+  const g = c.getContext('2d'), t = Date.now() / 60;
+  g.clearRect(0, 0, 260, 220); g.save(); g.translate(130, 120); const k = 3.4 + Math.sin(t / 22) * 0.05; g.scale(3.4, k);
+  G.drawBlue(g, 0, 0, false); g.restore();
+  setTimeout(() => requestAnimationFrame(blue), 90);
+}
+
+// the game has to be up, and not in the middle of something
+function when(fn, n = 0) {
+  if (n > 40) return;
+  const l = document.getElementById('load'), up = !l || getComputedStyle(l).display === 'none';
+  if (up && G.mode !== 'over' && G.mode !== 'travel') fn(); else setTimeout(() => when(fn, n + 1), 500);
+}
+// While it's locked, keys don't reach the game underneath.
+['keydown', 'keyup'].forEach((n) => window.addEventListener(n, (e) => { if (el.style.display === 'block') { e.stopImmediatePropagation(); } }, true));
+setInterval(paint, 1000); paint();
+window.__MP = { merge, now, pack, get sync() { return sync; }, spotFor, drawSync, setSchool: (x) => { school = x; paint(); } };
+})();
