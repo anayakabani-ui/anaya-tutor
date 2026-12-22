@@ -1,0 +1,992 @@
+{
+ "id": "p20261222170500",
+ "made": "2026-12-22T17:05:00",
+ "by": "Salman Kabani",
+ "cards": [
+  {
+   "id": "p20261222170500-01",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Lucas has picked a fight with verbs",
+   "headline": "Lucas has picked a fight with verbs",
+   "keyword": "je and tu endings",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "J'en ai marre ! Je travaille trop.",
+     "fr": true,
+     "en": "I'm fed up! I work too much."
+    },
+    {
+     "who": "Noor",
+     "text": "why is he shouting in french"
+    },
+    {
+     "who": "Lucas",
+     "text": "Je travaille, tu travailles... c'est pareil !",
+     "fr": true,
+     "en": "I work, you work... it's the same!"
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, they sound the same but tu has an s on the end"
+    },
+    {
+     "who": "Noor",
+     "text": "so for er verbs you can hear nothing and lose a mark anyway"
+    },
+    {
+     "who": "Lucas",
+     "text": "Et je finis, tu finis ?",
+     "fr": true,
+     "en": "And I finish, you finish?"
+    },
+    {
+     "who": "Zayd",
+     "text": "ir verbs are kinder. finis and finis, spelled exactly the same"
+    },
+    {
+     "who": "Noor",
+     "text": "hang on. tu travailles, tu finis, tu vends. tu always gets an s"
+    },
+    {
+     "who": "Mamie",
+     "text": "Tu as volé ma chaise.",
+     "fr": true,
+     "en": "You've stolen my chair."
+    },
+    {
+     "who": "Noor",
+     "text": "even mamie's does it"
+    }
+   ],
+   "point": "Tu nearly always ends in -s: tu travailles, tu finis, tu vends, tu as. With -er verbs je and tu sound the same but only tu has the s (je travaille, tu travailles). With regular -ir verbs they're spelled the same too (je finis, tu finis). The odd ones out are tu peux and tu veux, with an x.",
+   "glossary": {
+    "j'": "I",
+    "en": "of it",
+    "ai": "have",
+    "marre": "fed up (en avoir marre)",
+    "je": "I",
+    "travaille": "work",
+    "trop": "too much",
+    "tu": "you",
+    "travailles": "work",
+    "c'est": "it's",
+    "pareil": "the same",
+    "et": "and",
+    "finis": "finish",
+    "as": "have",
+    "volé": "stolen",
+    "ma": "my",
+    "chaise": "chair"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222170500-02",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Mamie has fallen (she's fine)",
+   "headline": "Mamie has fallen (she's fine)",
+   "keyword": "être verbs and agreement",
+   "lines": [
+    {
+     "who": "Mamie",
+     "text": "Je suis tombée.",
+     "fr": true,
+     "en": "I fell."
+    },
+    {
+     "who": "Noor",
+     "text": "is she ok??"
+    },
+    {
+     "who": "Mamie",
+     "text": "Je suis allée sur le balcon. Gérard est parti.",
+     "fr": true,
+     "en": "I went onto the balcony. Gérard has left."
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, she wrote tombée with an extra e"
+    },
+    {
+     "who": "Noor",
+     "text": "is now the time"
+    },
+    {
+     "who": "Zayd",
+     "text": "it's because she's a she. fall, go and leave use être, so the ending matches the person"
+    },
+    {
+     "who": "Lucas",
+     "text": "Moi, je suis tombé hier. Sans e.",
+     "fr": true,
+     "en": "Me, I fell yesterday. Without an e."
+    },
+    {
+     "who": "Noor",
+     "text": "so with être it's like an adjective. she is tall, she is fallen"
+    },
+    {
+     "who": "Mamie",
+     "text": "Je ne suis pas grande.",
+     "fr": true,
+     "en": "I'm not tall."
+    },
+    {
+     "who": "Noor",
+     "text": "noted"
+    }
+   ],
+   "point": "Verbs like aller, partir and tomber make the past with être, and then the ending agrees with the person, just like an adjective: elle est grande, elle est tombée. For a boy it's il est tombé. For girls in the plural it's elles sont tombées.",
+   "glossary": {
+    "je": "I",
+    "suis": "am (here: have)",
+    "tombée": "fallen (a girl or woman)",
+    "tombé": "fallen (a boy or man)",
+    "allée": "gone (a girl or woman)",
+    "sur": "on, onto",
+    "le": "the",
+    "balcon": "balcony",
+    "gérard": "Gérard, the pigeon",
+    "est": "is (here: has)",
+    "parti": "left",
+    "moi": "me",
+    "hier": "yesterday",
+    "sans": "without",
+    "e": "the letter e",
+    "ne": "not (with pas)",
+    "pas": "not",
+    "grande": "tall"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222170500-03",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Lucas went out. So did the bin.",
+   "headline": "Lucas went out. So did the bin.",
+   "keyword": "sortir with être or avoir",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "Je suis sorti la poubelle.",
+     "fr": true,
+     "en": "I went out the bin. (He means: I took the bin out.)"
+    },
+    {
+     "who": "Noor",
+     "text": "lucas did you just say you ARE the bin"
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, sortir can use être or avoir and it changes what you mean"
+    },
+    {
+     "who": "Lucas",
+     "text": "Non ! J'ai sorti la poubelle.",
+     "fr": true,
+     "en": "No! I took the bin out."
+    },
+    {
+     "who": "Zayd",
+     "text": "yes. you did it TO something, so avoir"
+    },
+    {
+     "who": "Noor",
+     "text": "and if it's just him leaving the house?"
+    },
+    {
+     "who": "Lucas",
+     "text": "Je suis sorti avec Gérard.",
+     "fr": true,
+     "en": "I went out with Gérard."
+    },
+    {
+     "who": "Noor",
+     "text": "he took a pigeon out for the evening"
+    },
+    {
+     "who": "Mamie",
+     "text": "Il a monté ma chaise ! Il est monté avec !",
+     "fr": true,
+     "en": "He took my chair up! He went up with it!"
+    },
+    {
+     "who": "Noor",
+     "text": "ok mamie gets it better than any of us"
+    }
+   ],
+   "point": "Ask if the verb is being done to a thing. Je suis sorti: I went out. J'ai sorti la poubelle: I took the bin out. Monter, descendre and passer do it too: il est monté (he went up), il a monté la chaise (he took the chair up).",
+   "glossary": {
+    "je": "I",
+    "suis": "am (here: have)",
+    "sorti": "gone out, taken out",
+    "la": "the",
+    "poubelle": "bin",
+    "non": "no",
+    "j'": "I",
+    "ai": "have",
+    "avec": "with (it)",
+    "gérard": "Gérard, the pigeon",
+    "il": "he",
+    "a": "has",
+    "monté": "gone up, taken up",
+    "ma": "my",
+    "chaise": "chair",
+    "est": "is (here: has)"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222170500-04",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Mamie remembers everything",
+   "headline": "Mamie remembers everything",
+   "keyword": "imperfect endings",
+   "lines": [
+    {
+     "who": "Mamie",
+     "text": "Avant, j'avais une chaise.",
+     "fr": true,
+     "en": "Before, I had a chair."
+    },
+    {
+     "who": "Noor",
+     "text": "here we go"
+    },
+    {
+     "who": "Mamie",
+     "text": "Nous avions un jardin. Les pigeons étaient polis.",
+     "fr": true,
+     "en": "We had a garden. The pigeons were polite."
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, she's only using one trick. take the nous form, chop off the ons, add the ending"
+    },
+    {
+     "who": "Noor",
+     "text": "nous avons, av, j'avais. ok"
+    },
+    {
+     "who": "Lucas",
+     "text": "Je finissais, tu finissais, il finissait...",
+     "fr": true,
+     "en": "I was finishing, you were finishing, he was finishing..."
+    },
+    {
+     "who": "Noor",
+     "text": "those all sound the same"
+    },
+    {
+     "who": "Zayd",
+     "text": "ais, ais, ait and aient all do. you only see the difference on paper"
+    },
+    {
+     "who": "Mamie",
+     "text": "Gérard était petit.",
+     "fr": true,
+     "en": "Gérard was little."
+    },
+    {
+     "who": "Noor",
+     "text": "why did that make me sad"
+    }
+   ],
+   "point": "For the imparfait, take the nous form in the present, drop -ons and add -ais, -ais, -ait, -ions, -iez, -aient. Nous avons gives j'avais, nous finissons gives je finissais. Four of the six endings sound the same. Only être is irregular: it starts with ét-, so j'étais.",
+   "glossary": {
+    "avant": "before",
+    "j'": "I",
+    "avais": "had",
+    "une": "a",
+    "chaise": "chair",
+    "nous": "we",
+    "avions": "had",
+    "un": "a",
+    "jardin": "garden",
+    "les": "the",
+    "pigeons": "pigeons",
+    "étaient": "were",
+    "polis": "polite",
+    "je": "I",
+    "finissais": "was finishing",
+    "tu": "you",
+    "il": "he",
+    "finissait": "was finishing",
+    "gérard": "Gérard, the pigeon",
+    "était": "was",
+    "petit": "little"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222170500-05",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Lucas would like to be rich",
+   "headline": "Lucas would like to be rich",
+   "keyword": "conditional",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "Je voudrais un hélicoptère.",
+     "fr": true,
+     "en": "I would like a helicopter."
+    },
+    {
+     "who": "Noor",
+     "text": "for the crêpes?"
+    },
+    {
+     "who": "Lucas",
+     "text": "J'achèterais aussi un château.",
+     "fr": true,
+     "en": "I would also buy a castle."
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, that's two tenses glued together"
+    },
+    {
+     "who": "Noor",
+     "text": "is it though"
+    },
+    {
+     "who": "Zayd",
+     "text": "yes. the front half is the future, voudr. the back half is the imperfect, ais"
+    },
+    {
+     "who": "Noor",
+     "text": "so future plus past makes would"
+    },
+    {
+     "who": "Lucas",
+     "text": "Je serais célèbre !",
+     "fr": true,
+     "en": "I would be famous!"
+    },
+    {
+     "who": "Noor",
+     "text": "ser from the future, ais from the past. ok that's actually neat"
+    },
+    {
+     "who": "Mamie",
+     "text": "Tu pourrais acheter une chaise.",
+     "fr": true,
+     "en": "You could buy a chair."
+    }
+   ],
+   "point": "The conditional is the future stem with imperfect endings. Je voudrai (I will want) and je voulais (I wanted) give je voudrais (I would like). So if you know those two tenses, you already know this one: je serais, tu pourrais, j'achèterais.",
+   "glossary": {
+    "je": "I",
+    "voudrais": "would like",
+    "un": "a",
+    "hélicoptère": "helicopter",
+    "j'": "I",
+    "achèterais": "would buy",
+    "aussi": "also",
+    "château": "castle",
+    "serais": "would be",
+    "célèbre": "famous",
+    "tu": "you",
+    "pourrais": "could",
+    "acheter": "to buy",
+    "une": "a",
+    "chaise": "chair"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222170500-06",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Waiting for one crêpe",
+   "headline": "Waiting for one crêpe",
+   "keyword": "depuis",
+   "lines": [
+    {
+     "who": "Mamie",
+     "text": "J'attends depuis une heure !",
+     "fr": true,
+     "en": "I've been waiting for an hour!"
+    },
+    {
+     "who": "Noor",
+     "text": "what's she waiting for"
+    },
+    {
+     "who": "Lucas",
+     "text": "Une crêpe. J'attends les œufs.",
+     "fr": true,
+     "en": "A crêpe. I'm waiting for the eggs."
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, she said I WAIT since an hour, not I have been waiting"
+    },
+    {
+     "who": "Noor",
+     "text": "so that's wrong?"
+    },
+    {
+     "who": "Zayd",
+     "text": "no it's right. she's still waiting, so french keeps it in the present"
+    },
+    {
+     "who": "Noor",
+     "text": "makes sense. it's happening now so use the now tense"
+    },
+    {
+     "who": "Lucas",
+     "text": "J'habite ici depuis dix ans.",
+     "fr": true,
+     "en": "I've lived here for ten years."
+    },
+    {
+     "who": "Noor",
+     "text": "and you still live there. present"
+    },
+    {
+     "who": "Mamie",
+     "text": "J'ai faim depuis midi.",
+     "fr": true,
+     "en": "I've been hungry since midday."
+    }
+   ],
+   "point": "Depuis with the present means you started and you're still doing it. J'apprends le français depuis cinq ans: I've been learning French for five years. English says 'have been', French just asks if it's still going on now. And attendre already means 'to wait for', so don't add pour.",
+   "glossary": {
+    "j'": "I",
+    "attends": "wait, am waiting for",
+    "depuis": "since, for",
+    "une": "a, one",
+    "heure": "hour",
+    "crêpe": "crêpe",
+    "les": "the",
+    "œufs": "eggs",
+    "habite": "live",
+    "ici": "here",
+    "dix": "ten",
+    "ans": "years",
+    "ai": "have (here: am)",
+    "faim": "hunger",
+    "midi": "midday"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222170500-07",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Noor is not a cold person",
+   "headline": "Noor is not a cold person",
+   "keyword": "avoir phrases",
+   "lines": [
+    {
+     "who": "Noor",
+     "text": "Je suis froide.",
+     "fr": true,
+     "en": "I'm a cold person. (She means: I'm cold.)"
+    },
+    {
+     "who": "Lucas",
+     "text": "Oui, un peu.",
+     "fr": true,
+     "en": "Yes, a bit."
+    },
+    {
+     "who": "Noor",
+     "text": "rude. I just want a jumper"
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, in french you HAVE cold. you said you're a cold person"
+    },
+    {
+     "who": "Noor",
+     "text": "J'ai froid.",
+     "fr": true,
+     "en": "I'm cold."
+    },
+    {
+     "who": "Lucas",
+     "text": "J'ai faim, j'ai soif, j'ai peur, j'ai seize ans.",
+     "fr": true,
+     "en": "I'm hungry, I'm thirsty, I'm scared, I'm sixteen."
+    },
+    {
+     "who": "Noor",
+     "text": "so things your body gives you are things you have"
+    },
+    {
+     "who": "Zayd",
+     "text": "and your age. you've collected sixteen years"
+    },
+    {
+     "who": "Mamie",
+     "text": "J'ai raison.",
+     "fr": true,
+     "en": "I'm right."
+    },
+    {
+     "who": "Noor",
+     "text": "she has right. she really does"
+    }
+   ],
+   "point": "French uses avoir where English says 'am' for a set of phrases: j'ai chaud, froid, faim, soif, peur, sommeil, raison, tort, and your age. Think of them as things you have: hunger, thirst, fear, years. Fatigué isn't one of them, so it's je suis fatigué.",
+   "glossary": {
+    "je": "I",
+    "suis": "am",
+    "froide": "cold (about a person)",
+    "oui": "yes",
+    "un": "a",
+    "peu": "little, bit",
+    "j'": "I",
+    "ai": "have",
+    "froid": "cold",
+    "faim": "hunger",
+    "soif": "thirst",
+    "peur": "fear",
+    "seize": "sixteen",
+    "ans": "years",
+    "raison": "right, reason"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222170500-08",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Who misses who",
+   "headline": "Who misses who",
+   "keyword": "manquer",
+   "lines": [
+    {
+     "who": "Mamie",
+     "text": "Ma chaise me manque.",
+     "fr": true,
+     "en": "I miss my chair."
+    },
+    {
+     "who": "Noor",
+     "text": "her chair misses her?"
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, it's the other way round. my chair is missing to me"
+    },
+    {
+     "who": "Lucas",
+     "text": "Tu me manques, Gérard.",
+     "fr": true,
+     "en": "I miss you, Gérard."
+    },
+    {
+     "who": "Noor",
+     "text": "that starts with tu though"
+    },
+    {
+     "who": "Zayd",
+     "text": "because he's the one who's missing. you're just the one feeling it"
+    },
+    {
+     "who": "Noor",
+     "text": "so it's like plaire. ça me plaît, it's pleasing to me"
+    },
+    {
+     "who": "Lucas",
+     "text": "Je manque à Gérard ?",
+     "fr": true,
+     "en": "Does Gérard miss me?"
+    },
+    {
+     "who": "Noor",
+     "text": "no lucas"
+    },
+    {
+     "who": "Mamie",
+     "text": "Gérard ne me manque pas.",
+     "fr": true,
+     "en": "I don't miss Gérard."
+    }
+   ],
+   "point": "In French, the person or thing that isn't there comes first. Tu me manques: you're missing to me, so I miss you. Ma chaise me manque: I miss my chair. Plaire works the same way round: ça me plaît, it pleases me, so I like it.",
+   "glossary": {
+    "ma": "my",
+    "chaise": "chair",
+    "me": "to me",
+    "manque": "is missing",
+    "tu": "you",
+    "manques": "are missing",
+    "gérard": "Gérard, the pigeon",
+    "je": "I",
+    "à": "to",
+    "ne": "not (with pas)",
+    "pas": "not"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222170500-09",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Lucas's own clean stand",
+   "headline": "Lucas's own clean stand",
+   "keyword": "adjective position",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "J'ai mon propre stand !",
+     "fr": true,
+     "en": "I have my own stand!"
+    },
+    {
+     "who": "Noor",
+     "text": "is it clean?"
+    },
+    {
+     "who": "Lucas",
+     "text": "Pourquoi ?",
+     "fr": true,
+     "en": "Why?"
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, propre means own before the noun and clean after it"
+    },
+    {
+     "who": "Noor",
+     "text": "so mon propre stand is his own. un stand propre is a clean one"
+    },
+    {
+     "who": "Mamie",
+     "text": "Ce n'est pas un stand propre.",
+     "fr": true,
+     "en": "It is not a clean stand."
+    },
+    {
+     "who": "Noor",
+     "text": "brutal"
+    },
+    {
+     "who": "Zayd",
+     "text": "ancien does it too. mon ancien prof is your ex teacher, not a really old one"
+    },
+    {
+     "who": "Lucas",
+     "text": "Mon ancien stand était propre.",
+     "fr": true,
+     "en": "My old stand was clean."
+    },
+    {
+     "who": "Noor",
+     "text": "what happened to it"
+    },
+    {
+     "who": "Lucas",
+     "text": "Gérard.",
+     "fr": true,
+     "en": "Gérard."
+    }
+   ],
+   "point": "A few adjectives change meaning depending on where they sit. Mon propre stand is my own stand, un stand propre is a clean one. Mon ancien prof is my former teacher. Un cher ami is a dear friend, un pull cher is an expensive jumper. Before the noun is usually the feeling, after it is usually the plain fact.",
+   "glossary": {
+    "j'": "I",
+    "ai": "have",
+    "mon": "my",
+    "propre": "own (before the noun), clean (after it)",
+    "stand": "stand",
+    "pourquoi": "why",
+    "ce": "it, this",
+    "n'": "not (with pas)",
+    "est": "is",
+    "pas": "not",
+    "un": "a",
+    "ancien": "former",
+    "était": "was",
+    "gérard": "Gérard, the pigeon"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222170500-10",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "One sound, three spellings",
+   "headline": "One sound, three spellings",
+   "keyword": "é, er or ez",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "J'ai manger une crêpe.",
+     "fr": true,
+     "en": "I have to eat a crêpe. (He means: I ate a crêpe.)"
+    },
+    {
+     "who": "Noor",
+     "text": "even I know that's wrong"
+    },
+    {
+     "who": "Lucas",
+     "text": "Quoi ? Ça sonne bien.",
+     "fr": true,
+     "en": "What? It sounds fine."
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, manger, mangé and mangez all sound the same"
+    },
+    {
+     "who": "Noor",
+     "text": "so how do french people know"
+    },
+    {
+     "who": "Zayd",
+     "text": "swap in a verb that doesn't. vendre and vendu"
+    },
+    {
+     "who": "Noor",
+     "text": "j'ai vendre, no. j'ai vendu, yes. so it's mangé"
+    },
+    {
+     "who": "Lucas",
+     "text": "Je vais manger... je vais vendre. Donc E R !",
+     "fr": true,
+     "en": "I'm going to eat... I'm going to sell. So E R!"
+    },
+    {
+     "who": "Noor",
+     "text": "he's cured"
+    },
+    {
+     "who": "Mamie",
+     "text": "Mangez, les enfants.",
+     "fr": true,
+     "en": "Eat, children."
+    },
+    {
+     "who": "Noor",
+     "text": "vous. ez. got it"
+    }
+   ],
+   "point": "If you're stuck between -er, -é and -ez, put vendre in instead. If vendu fits, write -é (j'ai vendu, j'ai mangé). If vendre fits, write -er (je vais vendre, je vais manger). If it's vous, it's -ez.",
+   "glossary": {
+    "j'": "I",
+    "ai": "have",
+    "manger": "to eat",
+    "une": "a",
+    "crêpe": "crêpe",
+    "quoi": "what",
+    "ça": "it, that",
+    "sonne": "sounds",
+    "bien": "good, fine",
+    "je": "I",
+    "vais": "am going",
+    "vendre": "to sell",
+    "donc": "so",
+    "e": "the letter e",
+    "r": "the letter r",
+    "mangez": "eat (vous)",
+    "les": "the",
+    "enfants": "children"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222170500-11",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Mamie's day, minute by minute",
+   "headline": "Mamie's day, minute by minute",
+   "keyword": "reflexive verbs",
+   "lines": [
+    {
+     "who": "Mamie",
+     "text": "Je me lève à six heures. Je lève les bras.",
+     "fr": true,
+     "en": "I get up at six. I raise my arms."
+    },
+    {
+     "who": "Noor",
+     "text": "why two different ones"
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, me means she's doing it to herself. she lifts herself, then she lifts her arms"
+    },
+    {
+     "who": "Noor",
+     "text": "so get up is just lift yourself"
+    },
+    {
+     "who": "Lucas",
+     "text": "Je me couche à trois heures !",
+     "fr": true,
+     "en": "I go to bed at three!"
+    },
+    {
+     "who": "Noor",
+     "text": "you put yourself to bed. adorable"
+    },
+    {
+     "who": "Zayd",
+     "text": "and if you do it to someone else you drop the me"
+    },
+    {
+     "who": "Lucas",
+     "text": "Je couche Gérard, puis je me couche.",
+     "fr": true,
+     "en": "I put Gérard to bed, then I go to bed."
+    },
+    {
+     "who": "Noor",
+     "text": "please stop tucking in the pigeon"
+    },
+    {
+     "who": "Mamie",
+     "text": "Il s'appelle Voleur.",
+     "fr": true,
+     "en": "His name is Thief."
+    },
+    {
+     "who": "Zayd",
+     "text": "s'appelle. he calls himself thief"
+    }
+   ],
+   "point": "Me, te and se mean the action comes back to the same person. Je lève le bras: I raise my arm. Je me lève: I raise myself, so I get up. Je m'appelle is really 'I call myself'. In the past they all use être: je me suis levé, or levée for a girl.",
+   "glossary": {
+    "je": "I",
+    "me": "myself",
+    "lève": "raise, lift",
+    "à": "at",
+    "six": "six",
+    "heures": "o'clock",
+    "les": "the, my",
+    "bras": "arms",
+    "couche": "put to bed",
+    "trois": "three",
+    "gérard": "Gérard, the pigeon",
+    "puis": "then",
+    "il": "he",
+    "s'": "himself",
+    "appelle": "calls",
+    "voleur": "thief"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261222170500-12",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "The words that lied to Zayd",
+   "headline": "The words that lied to Zayd",
+   "keyword": "false friends",
+   "lines": [
+    {
+     "who": "Zayd",
+     "text": "Je reste à la librairie.",
+     "fr": true,
+     "en": "I'm staying at the bookshop. (He means: I'm resting at the library.)"
+    },
+    {
+     "who": "Lucas",
+     "text": "Combien de temps ?",
+     "fr": true,
+     "en": "How long for?"
+    },
+    {
+     "who": "Zayd",
+     "text": "until I feel better"
+    },
+    {
+     "who": "Noor",
+     "text": "zayd you just moved into a bookshop"
+    },
+    {
+     "who": "Lucas",
+     "text": "Une librairie vend des livres. Une bibliothèque prête des livres.",
+     "fr": true,
+     "en": "A bookshop sells books. A library lends books."
+    },
+    {
+     "who": "Zayd",
+     "text": "and reste isn't rest?"
+    },
+    {
+     "who": "Noor",
+     "text": "it's stay. like the rest of the cake, the bit that stays behind"
+    },
+    {
+     "who": "Lucas",
+     "text": "Repose-toi, Zayd.",
+     "fr": true,
+     "en": "Have a rest, Zayd."
+    },
+    {
+     "who": "Noor",
+     "text": "fun fact, french did that to you on purpose"
+    },
+    {
+     "who": "Mamie",
+     "text": "Je reste debout. Je n'ai pas de chaise.",
+     "fr": true,
+     "en": "I'm staying on my feet. I don't have a chair."
+    }
+   ],
+   "point": "Rester means to stay, not to rest. To rest is se reposer. A librairie sells books, a library is une bibliothèque. The trick for rester: think of 'the rest', the part that stays behind.",
+   "glossary": {
+    "je": "I",
+    "reste": "stay",
+    "à": "at",
+    "la": "the",
+    "librairie": "bookshop",
+    "combien": "how much",
+    "de": "of",
+    "temps": "time",
+    "une": "a",
+    "vend": "sells",
+    "des": "some",
+    "livres": "books",
+    "bibliothèque": "library",
+    "prête": "lends",
+    "repose-toi": "have a rest",
+    "repose": "rest",
+    "toi": "yourself",
+    "zayd": "Zayd",
+    "debout": "standing up",
+    "n'": "not (with pas)",
+    "ai": "have",
+    "pas": "not",
+    "chaise": "chair"
+   },
+   "link": "",
+   "comments": []
+  }
+ ]
+}
