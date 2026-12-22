@@ -4,8 +4,8 @@
 // The laptop tutor (school_home.py) does all the planning and puts ONE doc
 // up: users/<uid>/school/state (the week, every mini goal, today's live
 // lesson, the report card). This page only reads that, and sends small
-// edits back: {kind: "school", do: "big" | "mini" | "remake" | "start" |
-// "pause"}. No AI key here.
+// edits back: {kind: "school", do: "big" | "mini" | "remake" | "ratio" |
+// "hw_add" | "hw_at" | "hw_stage" | "hw_remove" | "start" | "pause"}. No AI key here.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -14,7 +14,7 @@ import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig } from "../firebase-config.js";
 import { leftNow, clockText, phaseWords, resultBadge, goalLine, staleWords, dayTotals,
-         subjectsWithoutBig } from "./school-logic.js";
+         subjectsWithoutBig, parseRatio, afterStep } from "./school-logic.js";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -27,6 +27,7 @@ let cloud = null;
 let state = {};
 let editing = null;          // the lesson row being edited
 let tab = "today";
+const openRoads = new Set();
 
 function toast(text) {
   const t = $("toast");
@@ -102,8 +103,69 @@ function drawNow() {
   $("stale").textContent = staleWords(state.updated, Date.now());
 }
 
+// Homework (2026-12-22): where each one is. Moving the question number makes
+// the laptop deal out the rest again.
+let stepTimer = null;
+function homeworkCard(hw, k) {
+  const card = el("div", "card hwbox" + (hw.stage === "done" ? " over" : ""));
+  const head = el("div", "hwhead");
+  head.append(el("b", "", hw.name), el("span", "muted small", hw.subject));
+  const bar = el("div", "bar");
+  const fill = el("i");
+  fill.style.width = Math.max(3, hw.share || 0) + "%";
+  bar.append(fill);
+  card.append(head, bar);
+  const row = el("div", "hwrow");
+  const say = el("span", "", hw.line);
+  if (hw.total && (hw.stage === "do" || hw.stage === "mark")) {
+    const move = (by) => {
+      const now = afterStep(state.homework[k], state.homework[k].at + by);
+      state.homework[k] = now;
+      drawHomework();
+      clearTimeout(stepTimer);        // one edit once the tapping stops
+      stepTimer = setTimeout(() => sendEdit({ do: "hw_at", id: now.id, q: now.at }), 900);
+    };
+    const less = el("button", "round", "−"), more = el("button", "round", "+");
+    less.setAttribute("aria-label", "Back a question");
+    more.setAttribute("aria-label", "Next question");
+    less.disabled = hw.at <= 1;
+    more.disabled = hw.at > hw.total;
+    less.addEventListener("click", () => move(-1));
+    more.addEventListener("click", () => move(1));
+    row.append(less, say, more);
+  } else row.append(say);
+  card.append(row);
+  if (hw.stage !== "done") {
+    const done = el("button", "ghost small", hw.total && hw.stage !== "do" ? "Marked and finished" : "It's all finished");
+    done.addEventListener("click", () => {
+      sendEdit({ do: "hw_stage", id: hw.id, stage: "done" });
+      state.homework[k] = { ...hw, stage: "done", line: "all done", share: 100 };
+      drawHomework();
+      toast(hw.name + " is done. Nice.");
+    });
+    card.append(done);
+  } else {
+    const gone = el("button", "ghost small", "Take it off the list");
+    gone.addEventListener("click", () => {
+      sendEdit({ do: "hw_remove", id: hw.id });
+      state.homework.splice(k, 1);
+      drawHomework();
+    });
+    card.append(gone);
+  }
+  return card;
+}
+
+function drawHomework() {
+  const list = state.homework || [];
+  $("hw").hidden = !list.length;
+  $("hw-new").hidden = !state.homework || !$("hw-form").hidden;
+  $("hw-list").replaceChildren(...list.map(homeworkCard));
+}
+
 function drawToday() {
   drawNow();
+  drawHomework();
   const day = (state.days || []).find((d) => d.date === state.today);
   const list = $("today-list");
   list.replaceChildren();
@@ -146,6 +208,26 @@ function drawGoals() {
     box.value = s.big || "";
     box.placeholder = "eg Circle theorems and algebraic proof, all of chapter 27 questions";
     card.append(box);
+    if (s.ratio !== undefined) {
+      const lab = el("label", "ratio", "Ratio ");
+      const ratio = el("input");
+      ratio.value = s.ratio;
+      ratio.maxLength = 12;
+      ratio.setAttribute("aria-label", "Ratio for " + s.name);
+      ratio.addEventListener("change", () => {
+        if (parseRatio(ratio.value) === null) {
+          toast("Try a number like 3, 1.8 or 1/6.");
+          ratio.value = s.ratio;
+          return;
+        }
+        s.ratio = ratio.value.trim();
+        sendEdit({ do: "ratio", subject: s.name, text: s.ratio });
+        toast(s.name + " is " + s.ratio + " now. Days that haven't started get planned again.");
+      });
+      lab.append(ratio);
+      if (s.per_day) lab.append(el("span", "muted small", "plus at least " + s.per_day + " a day"));
+      card.append(lab);
+    }
     const row = el("div", "row");
     const save = el("button", "primary", "Save");
     save.addEventListener("click", () => {
@@ -162,6 +244,19 @@ function drawGoals() {
     row.append(save, again);
     if (s.making) row.append(el("span", "muted small", "Making mini goals..."));
     card.append(row);
+    if ((s.path || []).length) {
+      const got = s.path.filter((p) => p.result === "done").length;
+      const road = el("details", "road");
+      road.open = openRoads.has(s.name);
+      road.addEventListener("toggle", () => openRoads[road.open ? "add" : "delete"](s.name));
+      road.append(el("summary", "", "How you get there: " + got + " of " + s.path.length + " steps done"));
+      s.path.forEach((p) => {
+        const step = el("div", "step" + (p.result === "done" ? " done" : ""));
+        step.append(el("span", "muted small", p.result === "done" ? "✓ " + p.day : p.day), el("span", "", p.text));
+        road.append(step);
+      });
+      card.append(road);
+    }
     list.append(card);
   });
 }
@@ -274,6 +369,21 @@ function start() {
     toast("Back to the planned goal.");
   });
   $("edit-cancel").addEventListener("click", closeEdit);
+  const hwForm = (show) => { $("hw-form").hidden = !show; $("hw-new").hidden = show; };
+  $("hw-new").addEventListener("click", () => {
+    $("hw-subject").replaceChildren(...(state.subjects || []).map((s) => el("option", "", s.name)));
+    hwForm(true);
+    $("hw-name").focus();
+  });
+  $("hw-cancel").addEventListener("click", () => hwForm(false));
+  $("hw-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    sendEdit({ do: "hw_add", subject: $("hw-subject").value, name: $("hw-name").value.trim(),
+               q: $("hw-at").value || "1", total: $("hw-total").value || "0", mark: $("hw-mark").checked });
+    $("hw-form").reset();
+    hwForm(false);
+    toast("Added. It goes at the front of that subject's next lessons.");
+  });
   $("edit").addEventListener("click", (e) => { if (e.target === $("edit")) closeEdit(); });
   setInterval(drawNow, 1000);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
