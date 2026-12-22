@@ -295,10 +295,6 @@ a[hidden] { display: none !important; }
 /* 2026-12-18: "the final ultimate link" stands out */
 .learn-part.joins { border-left: 4px solid var(--accent); padding-left: 12px; }
 
-/* 2026-12-19: time check instead of a hard stop */
-.timecheck .row.chips { margin: 12px 0; gap: 8px; }
-.timecheck .time-ask input { font-size: 1.3rem; width: 7em; padding: 8px; margin: 6px 8px 6px 0; }
-.timecheck .small-q { font-size: 1.6rem; margin: 10px 0 4px; }
 .make-subject { padding: 8px 10px; border-radius: 999px; border: 1px solid var(--line, #d0d7de); background: var(--card, #fff); font: inherit; }
 
 /* 2026-12-22: a colour per subject: the tutor website's own (SUBJECT_HEX in
@@ -396,3 +392,10 @@ button.tile strong { font-size: 0.92rem; line-height: 1.2; }
 button.shelf strong { text-align: left; }
 .trio > a.button-link { display: flex; text-align: center; padding: 11px 6px; font-weight: 700; }
 .stepper button { display: flex; align-items: center; justify-content: center; }
+
+/* 2026-12-22: the menu's Make more row ran off the side of the phone */
+.menu .more-row, #menu .more-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; }
+#menu .more-row select { min-width: 0; width: 100%; }
+#menu .more-row #make-more { grid-column: 1 / -1; }
+#menu .toggle-row { display: flex; flex-direction: row; align-items: center; gap: 10px; }
+#menu .toggle-row input { width: auto; flex: none; margin: 0; }
