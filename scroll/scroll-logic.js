@@ -194,6 +194,47 @@ export function addActive(session, nowMs) {
   return session;
 }
 
+// 2026-12-22: "nighttime it should ask more questions and say it's a school
+// night, unless I say it's winter break from x to y". From 8:30pm to 5am on
+// the evening before a school day. After midnight it's still last night.
+export const NIGHT_FROM_MIN = 20 * 60 + 30, NIGHT_TO_MIN = 5 * 60, NIGHT_EVERY_MIN = 10, NIGHT_QS_MAX = 5;
+export function nightOf(now) {
+  const m = now.getHours() * 60 + now.getMinutes();
+  if (m >= NIGHT_FROM_MIN) return isoDay(now);
+  if (m < NIGHT_TO_MIN) { const d = new Date(now); d.setDate(d.getDate() - 1); return isoDay(d); }
+  return "";
+}
+export function onBreak(day, breaks) {
+  return (breaks || []).find((b) => b && b.from && b.to && b.from <= day && day <= b.to) || null;
+}
+// The night before school: tomorrow is Sunday to Thursday and not in a break.
+// The last night of a break counts, because school's back the next morning.
+export function schoolNight(now, breaks) {
+  const night = nightOf(now);
+  if (!night) return "";
+  const next = new Date(night + "T12:00:00");
+  next.setDate(next.getDate() + 1);
+  return next.getDay() <= 4 && !onBreak(isoDay(next), breaks) ? night : "";
+}
+// Two questions the first time, one more each time after that.
+export function nightCount(times) { return Math.min(NIGHT_QS_MAX, 2 + (Number(times) || 0)); }
+export function nightSum(rng) {
+  const r = rng || Math.random;
+  const pick = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+  if (r() < 0.5) { const a = pick(3, 9), b = pick(3, 9); return { q: a + " × " + b, answer: a * b }; }
+  const a = pick(12, 49), b = pick(7, 38);
+  return { q: a + " + " + b, answer: a + b };
+}
+// Is a check due? First card of the night, then every ten minutes on cards.
+export function nightDue(check, night, minutes) {
+  if (!night) return false;
+  if (!check || check.night !== night) return true;
+  return minutes < (check.at || 0) || minutes - (check.at || 0) >= NIGHT_EVERY_MIN;
+}
+export function dayWords(iso) {
+  return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+}
+
 // Minutes on cards so far, for the little "20 minutes so far" note.
 export function minutesSoFar(session) {
   return Math.floor((Number((session || {}).active) || 0) / 60000);
