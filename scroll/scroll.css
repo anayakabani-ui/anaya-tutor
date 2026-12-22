@@ -416,3 +416,8 @@ button.shelf strong { text-align: left; }
 .break-row label { display: grid; gap: 4px; font-size: 0.85rem; color: var(--muted); }
 .break-row input { margin: 0; width: 100%; min-width: 0; }
 .night .break-row { grid-template-columns: 1fr 1fr; }
+
+/* 2026-12-22: French messages in group chats */
+.msg .fr .eye { display: inline-block; margin: 0 0 0 8px; padding: 1px 8px; font-size: 0.72rem; min-height: 0; width: auto; vertical-align: middle; }
+.msg .fr .en { display: block; margin-top: 4px; color: var(--muted); font-size: 0.88rem; }
+.msg .fr .en[hidden] { display: none; }
