@@ -81,7 +81,8 @@ CAST = (
     ("Mamie", "Lucas's gran. Texts like a telegram. Convinced someone keeps stealing her chair."),
 )
 CAST_NOTES = ("Running jokes: Mamie's missing chair. Gérard, the pigeon on the balcony, who Mamie suspects. "
-              "Lucas's failed businesses. Zayd saying \"fun fact\" and Noor saying \"is it though\". Use one or two, lightly.")
+              "Lucas's failed businesses. Zayd saying \"fun fact\" and Noor saying \"is it though\". Only use one if it really "
+              "fits what's being talked about. Never drop one in at the end. None is fine.")
 
 STYLE = ("Plain, friendly, spoken English for a 15 year old in the UK. Short sentences. Contractions. "
          "No hype words, no emojis, never a dash as punctuation, never 'Did you know'. "
@@ -469,7 +470,9 @@ def fact_prompt(cards):
         if c.get("verse"):
             b.append("the real lines of the poem: " + " / ".join(c["verse"]))
         if c.get("lines"):
-            b.append("the chat (a joke or a mix-up is fine only if someone puts it right, else drop it):\n" + "\n".join(
+            b.append("the chat (a joke or a mix-up is fine only if someone puts it right, else drop it. Also drop it if a message doesn't "
+                     "answer the one before it, if a line comes from nowhere, if they "
+                     "say he or she about someone who's in the chat instead of talking to them, or if you couldn't explain the fact from the chat alone):\n" + "\n".join(
                 "  %s: %s%s" % (ln.get("who", ""), ln.get("text", ""), " = " + ln["en"] if ln.get("en") else "")
                 for ln in c["lines"]))
         for i_r, r in enumerate(c.get("reveal") or [], 1):
