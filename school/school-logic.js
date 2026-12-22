@@ -35,6 +35,23 @@ export function resultBadge(row) {
   return { text: "", cls: "" };
 }
 
+export function parseRatio(text) {
+  // "3", "1.8", "1/6", "1 1/2" -> a number, else null. Same rules as the laptop.
+  const low = String(text || "").trim().replace(/\s*([./])\s*/g, "$1").replace(",", ".");
+  const m = low.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)$/);
+  const got = m ? Number(m[1] || 0) + Number(m[2]) / Number(m[3]) : /^\d*\.?\d+$/.test(low) ? Number(low) : NaN;
+  return got > 0 && got < 1000 ? got : null;
+}
+
+export function afterStep(hw, next) {
+  // the homework as it'll look once the laptop has taken "I'm on question N"
+  const at = Math.max(1, Math.min(hw.total + 1, next));
+  const over = at > hw.total;
+  return { ...hw, at, stage: over ? "mark" : "do",
+           line: over ? "all answered" : "on Q" + at + " of " + hw.total,
+           share: Math.round(80 * (at - 1) / hw.total) };
+}
+
 export function goalLine(row) {
   // what this lesson's goal box will say at the bell
   if (!row) return "";
