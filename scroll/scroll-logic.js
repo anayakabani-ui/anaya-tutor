@@ -430,6 +430,27 @@ export function mixQueue(queue, seed) {
   return out;
 }
 
+// 2026-12-22: "clear all except for the saved ones". Cards from before a set
+// moment are hidden, not deleted. A batch's id starts with when it was made.
+export function isCleared(batchId, before) {
+  const m = /^(?:pr|p)?(\d{8,14})/.exec(String(batchId || ""));
+  return Boolean(before && m && m[1].padEnd(14, "0") < String(before));
+}
+// The batches without wrong or cleared cards. keep: ids that stay anyway
+// (saved, or in a planned session). Answers to her own questions stay too.
+export function visibleBatches(batches, pulled, before, keep, fixes) {
+  const gone = new Set(pulled || []);
+  const saved = new Set(keep || []);
+  const fix = fixes || {};                 // {card id: the parts put right}
+  if (!gone.size && !before && !Object.keys(fix).length) return batches;
+  return batches.map((b) => {
+    const old = isCleared(b.id, before);
+    const cards = (b.cards || []).filter((c) => !c || !(gone.has(c.id) || (old && c.kind !== "answer" && !saved.has(c.id))));
+    const mended = cards.map((c) => (c && fix[c.id] ? { ...c, ...fix[c.id] } : c));
+    return cards.length === (b.cards || []).length && mended.every((c, i) => c === cards[i]) ? b : { ...b, cards: mended };
+  });
+}
+
 // Which batches the phone keeps: every pack, and the newest laptop ones.
 export function stashTrim(ids, max) {
   const packs = ids.filter((id) => String(id).startsWith("p"));
