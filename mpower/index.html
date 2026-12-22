@@ -639,11 +639,11 @@ const TOPICS=[
  {sub:'Physics',land:'sci',site:'spark',done:['Motion','Forces and motion','Conservation of energy','Forces doing work'],next:[['Now','Electricity and circuits'],['Next','Static electricity']]},
  {sub:'Biology',land:'sci',site:'cell',done:['Cells + specialised cells','Microscopy + magnification','Enzymes (core prac)','Osmosis (core prac)','Mitosis + growth'],next:[['Next','Stem cells'],['Then','Nervous system + reflexes']]},
  {sub:'Maths',land:'math',site:'forge',sites:['forge','trig','circ','spot'],here:[['kitchen','Ratio Kitchen (ratio)']],done:['Surds','Indices + standard form','Fractional algebra','Sine + cosine rule','Bounds','Cumulative frequency + histograms','Proof','Circle theorems','Similarity + congruence'],next:[['Soon','GCSE mock exams']]},
- {sub:'English Lit',land:'eng',site:'ranch',sites:['ranch','pier','mill'],done:['Of Mice and Men: Crooks, Curley\'s wife, ch 6 structure','The Tyger','War Photographer','Half-caste','Search For My Tongue','Prayer Before Birth'],next:[['Dec','Year 10 Lit mock'],['Next','More anthology poems']]},
+ {sub:'English Lit',land:'eng',site:'ranch',sites:['ranch','pier','mill'],here:[['farm','The Farm (Of Mice and Men)']],done:['Of Mice and Men: Crooks, Curley\'s wife, ch 6 structure','The Tyger','War Photographer','Half-caste','Search For My Tongue','Prayer Before Birth'],next:[['Dec','Year 10 Lit mock'],['Next','More anthology poems']]},
  {sub:'Geography',land:'magic',site:'star',here:[['fizz','Dr Fizz (coasts)']],done:['Rivers (all of Unit 1)','Map skills: grid refs, scale, bearings, gradient','Coursework methodology'],next:[['Now','Coasts: waves, erosion, landforms']]},
  {sub:'Business',land:'magic',site:'potion',done:['Enterprise, risk and reward','Customer needs + market research','Revenue, costs, profit, break-even','Cash flow + sources of finance'],next:[['Next','Theme 1.4 and 1.5']]},
- {sub:'French',land:'magic',site:'well',here:[['cafe','Café Coco (ordering)'],['laurent','Laurent (speaking)']],done:['Module 1 (units 1-6)','Postcard from Oman'],next:[['Next','Module 2']]},
- {sub:'DT',land:null,site:null,here:[['wood',"Bram's Woodshop"]],done:['New + emerging technologies (1-4)','Informing design decisions (5-7)','Design principles (21-24)','Illumination project'],next:[['Weekends','Woodshop case files']]}];
+ {sub:'French',land:'magic',site:'well',here:[['marche','Le marché (shopping + postcard)'],['cafe','Café Coco (ordering)'],['laurent','Laurent (speaking)']],done:['Module 1 (units 1-6)','Postcard from Oman'],next:[['Next','Module 2']]},
+ {sub:'DT',land:null,site:null,here:[['bench',"Bram's bench (make something)"],['wood',"Bram's Woodshop"]],done:['New + emerging technologies (1-4)','Informing design decisions (5-7)','Design principles (21-24)','Illumination project'],next:[['Weekends','Woodshop case files']]}];
 function openTopics(){const at=scene.land||null;
  const row=t=>{const ids=t.sites||(t.site?[t.site]:[]);const bs=ids.map(i=>ALLSITES().find(x=>x.id===i));
  return `<div class="tp"><div class="tph"><b>${t.sub}</b></div>
@@ -738,6 +738,9 @@ function vecIsland(c,cx,cy,rx,ry,dep,tint){const I=islandPaths(cx,cy,rx,ry,dep);
  c.strokeStyle='rgba(205,230,140,.8)';c.lineWidth=5;c.stroke(I.top);if(tint){c.fillStyle=tint;c.fill(I.top)}}
 // ===== noticeboard: what's new + notes from Mom =====
 const NEWS=[
+ {id:7,d:'22 Dec',h:'Step into Of Mice and Men',t:"There's a farm past Englishland. Act out scenes as George, Lennie, Crooks, Candy or Curley's wife, find the tiny details, then write about them.",go:['Take me there','farm']},
+ {id:7,d:'22 Dec',h:'Make things with Bram',t:'Test the wood, measure it, saw it, sand it, finish it. Three jobs on the workbench.',go:['To the bench','bench']},
+ {id:7,d:'22 Dec',h:'Le marché est ouvert',t:"A French market by the café. Do Mamie's shopping, then write a postcard.",go:['To the market','marche']},
  {id:6,d:'22 Dec',h:"Spotter's Lookout is open",t:'New site in Mathland. Quick-fire trig values, which rule to use, circle theorems, and proofs where you give the reason for every line. Beat the yellow bar for a lightning bonus.',go:['Take me there','spot']},
  {id:5,d:'22 Dec',h:'The Whispering Well talks',t:'It whispers in French and you work out what it said. Build sentences, type them, and old phrases come back to test you.',go:['Take me there','well']},
  {id:4,d:'22 Dec',h:'New on the island',t:'The noticeboard works (hi). Topic board has Go here buttons. Every room got pictures, shelves and clocks. The shop shows the real rewards from your tutor.'},
@@ -769,7 +772,7 @@ function hashNotes(){const h=location.hash;if(h==='#mom'){noteForm(true)}else if
 addEventListener('hashchange',hashNotes);
 // ===== "Go here": jump straight to a place, flying first if it's on another island =====
 let GO=null;
-function goHere(id){close();const b=ALLSITES().find(q=>q.id===id);
+function goHere(id){close();if(window.HO&&HO.go&&HO.go[id])return HO.go[id]();/*HANDSON*/const b=ALLSITES().find(q=>q.id===id);
  const there=()=>{if(b){P.x=b.spot.x;P.y=b.spot.y+4;cam.x=P.x;cam.y=P.y;cam.free=false;return labGame(id)}
   if(ROOMS[id]){const d=ISL.doors.find(q=>q.id===id);P.x=d.x;P.y=d.y+14;enter(id);if(id==='cafe')toast('Talk to Pierre to order');return}
   const n=npc(id);if(n){P.x=n.x+46;P.y=n.y+24;if(scene.blocked(P.x,P.y)){P.x=n.x;P.y=n.y+34}cam.x=P.x;cam.y=P.y;cam.free=false;return talk(n)}
@@ -779,6 +782,7 @@ function goHere(id){close();const b=ALLSITES().find(q=>q.id===id);
 
 function drawWip(c,sc,t){const w=sc.wip;for(const cl of clouds){c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.ellipse(cl.x*.6,cl.y*.6,110*cl.s,30*cl.s,0,0,7);c.ellipse(cl.x*.6+46*cl.s,cl.y*.6-16*cl.s,60*cl.s,36*cl.s,0,0,7);c.fill()}
  vecIsland(c,700,518,674,384,225,w.tint);
+ if(sc.draw)return sc.draw(c,t);/*HANDSON*/
  if(sc.land){drawSciGround(c,t);if(sc.land==='math'){c.strokeStyle='#e9d29a';c.lineWidth=34;c.lineCap='round';c.beginPath();c.moveTo(860,590);c.quadraticCurveTo(960,640,1010,728);c.stroke();c.strokeStyle='#f3e2b4';c.lineWidth=20;c.stroke()}if(sc.land==='magic'){for(let i=0;i<26;i++){const x=120+((i*397)%1160),y=200+((i*251)%640)-((t*.4+i*37)%120);const a=.35+.35*Math.sin(t/14+i);c.fillStyle=`rgba(255,215,90,${a})`;c.beginPath();c.moveTo(x,y-6);c.lineTo(x+2,y-2);c.lineTo(x+6,y);c.lineTo(x+2,y+2);c.lineTo(x,y+6);c.lineTo(x-2,y+2);c.lineTo(x-6,y);c.lineTo(x-2,y-2);c.fill()}}return}
  c.strokeStyle='#e9d29a';c.lineWidth=34;c.lineCap='round';c.beginPath();c.moveTo(1180,580);c.quadraticCurveTo(900,560,700,560);c.lineTo(640,770);c.stroke();c.strokeStyle='#f3e2b4';c.lineWidth=20;c.stroke();
  c.setLineDash([10,8]);c.strokeStyle='#ff7f2a';c.lineWidth=3;c.strokeRect(470,330,280,140);c.strokeRect(750,515,240,130);c.setLineDash([])}
@@ -829,7 +833,7 @@ cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const p0=p
 const pu=e=>{if(mode==='fish')fishKey(' ',false,e);ptr.delete(e.pointerId);if(ptr.size<2)pinch0=null};cv.addEventListener('pointerup',pu);cv.addEventListener('pointercancel',pu);
 function targets(){return [...(scene.npcs||[]).filter(n=>!n.leaving&&!(n.path&&n.path.length)).map(o=>({t:'npc',o:Object.assign(o,{name:CH[o.id].n})})),...(scene.spots||[]).map(o=>({t:'spot',o})),...(scene.doors||[]).map(o=>({t:'door',o}))]}
 function near(){let best=null,bd=72;for(const x of targets()){const d=Math.hypot(x.o.x-P.x,x.o.y-P.y);if(d<bd){bd=d;best=x}}return best}
-function interact(){const n=near();if(!n)return;
+function interact(){const n=near();if(!n)return;if(n.o.go)return n.o.go();/*HANDSON*/
  if(n.t==='door'){return n.o.id==='out'?leave():enter(n.o.id)}
  if(n.t==='spot'){const id=n.o.id;if(id.startsWith('sci:'))return labGame(id.slice(4));if(id==='dock')return startFish();if(id==='notice')return openNotice();if(id==='mirror')return openMirror();if(id==='momshelf')return openShop('mom');if(id==='oven')return useOven();if(id==='bowl')return useBowl();if(id.startsWith('stn:'))return useStation(id.slice(4))}
  talk(n.o)}
@@ -1336,8 +1340,8 @@ function musStop(){MUS.on=false;clearTimeout(MUS.timer);if(MUS.out&&MUS.ctx){con
 function musToggle(){S.music=!MUS.on;save();S.music?musStart():musStop();toast(S.music?'Music on':'Music off')}
 $('#mus').onclick=e=>{e.stopPropagation();musToggle()};$('#tpb').onclick=e=>{e.stopPropagation();if(mode==='walk')openTopics()};
 const musKick=()=>{if(S.music!==false&&!MUS.on)musStart();removeEventListener('pointerdown',musKick);removeEventListener('keydown',musKick)};addEventListener('pointerdown',musKick);addEventListener('keydown',musKick);
-window.__G={openNotice,goHere,openShop,vecIsland,setBank:b=>{BANK=b},spotQs,wellQs,proofQ,get CLOUDX(){return CLOUDX},shiftStart,shiftCook,get SC(){return SC},labGame,frOrder,frReply:(t)=>frReply(t,x=>window.__lastP=x),get FO(){return FO},fishKey,drawFishWorld,FISH,P,S,cam,enter,leave,close,get ROOMS_PIP(){return ROOMS.kitchen.npcs[0]},get K(){return K},get F(){return F},get mode(){return mode},get scene(){return scene},ISL,startFish,startBake,useStation,useBowl,useOven,openMirror,openShop,openBook,toggleNotes,talk,finishPlot,PLOTS,T:()=>T,flyTo,chat,MUS,labGame,get LG(){return LG},WSC,SCI,LANDS,GEN,openTopics,ALLSITES};
+window.__G=/*HANDSON*/{go(sc,x,y){close();scene=sc;P.x=x;P.y=y;cam.free=false;cam.x=x;cam.y=y},IM,CH,TALK,ROOMS,DEC,DECH,say,over,gems,sfx,pop,toast,save,cardHTML,frSay,openNotice,goHere,openShop,vecIsland,setBank:b=>{BANK=b},spotQs,wellQs,proofQ,get CLOUDX(){return CLOUDX},shiftStart,shiftCook,get SC(){return SC},labGame,frOrder,frReply:(t)=>frReply(t,x=>window.__lastP=x),get FO(){return FO},fishKey,drawFishWorld,FISH,P,S,cam,enter,leave,close,get ROOMS_PIP(){return ROOMS.kitchen.npcs[0]},get K(){return K},get F(){return F},get mode(){return mode},get scene(){return scene},ISL,startFish,startBake,useStation,useBowl,useOven,openMirror,openShop,openBook,toggleNotes,talk,finishPlot,PLOTS,T:()=>T,flyTo,chat,MUS,labGame,get LG(){return LG},WSC,SCI,LANDS,GEN,openTopics,ALLSITES};
 function boot(){$('#load').style.display='none';initNpcs();loop();
  if(!S.flags.seenIntro){S.flags.seenIntro=1;save();setTimeout(()=>say('drift',null,"Welcome to mPower! Your house is top-left, there's a mirror inside if you want to be your own person instead of Blue. Builders are working on the orange sites. The lake by the kitchen has fish. Off you go!",[{t:'Thanks!',f:close}]),400)}}
 }
-</script></body></html>
+</script><script src="handson.js"></script><!--HANDSON--></body></html>
