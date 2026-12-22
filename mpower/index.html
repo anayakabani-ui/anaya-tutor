@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="author" content="Salman Kabani">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>mPower (private prototype)</title>
 <meta name="claude:search" content="mPower, a private cosy island game prototype. Walk and zoom around a floating sky island, go inside shops and workshops, talk to characters with multiple-choice replies, fish in the lake, bake recipes in the kitchen by solving ratio questions, practise quick French replies, and watch builders finish plots before new neighbours move in. Flat cartoon vector art.">
 <style>
@@ -59,6 +59,27 @@ input.amt{width:110px;font-size:20px;padding:6px 8px;border:3px solid #BDABCC;bo
 .calc .scr{grid-column:1/-1;background:#1d2b44;color:#9ef0a0;font:18px monospace;text-align:right;padding:6px 8px;border-radius:8px;min-height:34px;overflow:hidden}
 #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#6E2585;background:#8fd3f4;z-index:20}
 .tps{display:grid;gap:10px;max-height:60vh;overflow:auto;padding-right:6px}.tp{background:#f7f2fb;border-radius:14px;padding:10px 12px}.tph{display:flex;align-items:center;gap:10px}.tph b{color:#6E2585;font-size:17px}.tph span{flex:1;color:#7a6d88;font-size:13px}.tpc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tpc span{font-size:13px;padding:4px 9px;border-radius:99px}.tpc .ok{background:#e3f3dc;color:#2f6b1f}.tpc .nx{background:#fff3c4;color:#7a5a00}
+
+input,textarea,select{font-size:16px}button{touch-action:manipulation}#over,#dlg,#notes,#fchat,.tps{touch-action:pan-y}
+@media (max-width:640px),(max-height:520px){
+#dlg{width:calc(100vw - 12px);bottom:6px;padding:10px 12px 10px 92px;min-height:0;max-height:62vh;overflow:auto;box-sizing:border-box}
+#face{width:68px;height:68px;left:10px;top:10px}
+#dlg.story{padding-top:18px;min-height:0}#dlg.story .who{left:92px;font-size:15px;top:-16px;padding:4px 14px}#dlg.story .txt{font-size:16px;min-height:0;margin:2px 0 8px}#dlg .txt{font-size:15px}
+.ch{min-height:44px;font-size:15px}.ch.say{min-height:40px;padding:8px 14px}.next{padding:8px 18px;font-size:16px}
+#over{width:calc(100vw - 12px);max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);padding:12px;box-sizing:border-box;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#over h2{font-size:20px}.labhead img{height:56px}.labq{font-size:17px}.card{font-size:15px;padding:10px 12px}.card h3{font-size:18px}
+.lesson .tch{display:none}.btn{min-height:44px}.btn.sm{min-height:38px;padding:6px 12px}
+#notes{width:min(380px,calc(100vw - 76px));right:62px;top:8px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow:auto;box-sizing:border-box;touch-action:pan-y}
+#pad{height:150px}.calc button{padding:9px 0;min-height:38px}
+#ticket{top:54px;left:8px;width:min(300px,calc(100vw - 80px));box-sizing:border-box}
+#zoom{right:8px;top:8px;gap:5px}
+.tps{max-height:none}
+body.touch.notes #tjoy,body.touch.notes #tuse{display:none}
+#dlg.story{overflow:visible;max-height:none}
+}
+@media (max-height:520px){svg.bowl{width:150px;height:87px}}
+@media (max-width:520px){.lstart{grid-template-columns:1fr}}
+@media (max-height:520px){#pad{height:110px}#tjoy{width:110px!important;height:110px!important;left:14px!important;bottom:14px!important}#tjoy i{left:27px!important;top:27px!important}#tuse{width:78px!important;height:78px!important;bottom:20px!important;right:16px!important}}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="dlg" class="panel"><canvas id="face" width="240" height="240"></canvas><div class="who"></div><div class="txt"></div><div class="chs"></div></div>
@@ -567,7 +588,7 @@ function zoom(f,sx,sy){const nz=Math.min(2.4,Math.max(.4,cam.z*f));if(sx!=null){
 function toWorld(sx,sy){const k=cam.z*devicePixelRatio;return {x:cam.x+(sx*devicePixelRatio-VW/2)/k,y:cam.y+(sy*devicePixelRatio-VH/2)/k}}
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.1:1/1.1,e.clientX,e.clientY)},{passive:false});
 $('#zin').onclick=()=>zoom(1.2);$('#zout').onclick=()=>zoom(1/1.2);$('#zme').onclick=()=>{cam.free=false};
-const ptr=new Map();let pinch0=null;
+const ptr=new Map();let pinch0=null;['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 cv.addEventListener('pointerdown',e=>{if(mode==='fish'){fishKey(' ',true,e);return}ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const p0=ptr.get(e.pointerId);
  if(ptr.size===1){const k=cam.z;cam.x-=(e.clientX-p0.x)/k;cam.y-=(e.clientY-p0.y)/k;if(Math.abs(e.clientX-p0.x)+Math.abs(e.clientY-p0.y)>0)cam.free=true}
@@ -691,7 +712,7 @@ function drawScene(c,t){
  if(mode==='walk'){const n=near();if(n)lab(c,n.o.x,n.t==='npc'?n.o.y+24:n.o.y-70,'E: '+n.o.name,'#FFCB05','#2a2238')}
  c.setTransform(1,0,0,1,0,0)}
 function confetti(x,y){for(let i=0;i<50;i++)conf.push({x,y,vx:(Math.random()-.5)*7,vy:-Math.random()*7-2,t:0,col:['#FFCB05','#6E2585','#f6a5c0','#5fae45','#4a90e2'][i%5]})}
-function hud(c){const d=devicePixelRatio;c.save();c.scale(d,d);rr(c,12,12,610,46,23,'rgba(110,37,133,.95)');c.font='bold 20px Segoe UI';c.textAlign='left';c.fillStyle='#FFCB05';c.fillText('mPower',28,43);
+function hud(c){const d=devicePixelRatio;c.save();c.scale(d,d);const sm=innerWidth<700;if(sm){const w=Math.min(610,innerWidth-72),nm=w>300;rr(c,8,8,w,40,20,'rgba(110,37,133,.95)');c.textAlign='left';let x=20;if(nm){c.font='bold 17px Segoe UI';c.fillStyle='#FFCB05';c.fillText('mPower',x,34);x+=70}c.font='bold 14px Segoe UI';spr(c,'gem',x+10,42,24);c.fillStyle='#fff';c.fillText(S.gems+' gems',x+24,33);x+=c.measureText(S.gems+' gems').width+34;spr(c,'coin',x+10,42,22);c.fillStyle='#FFCB05';c.fillText(S.points+' pts',x+24,33);c.restore();return}rr(c,12,12,610,46,23,'rgba(110,37,133,.95)');c.font='bold 20px Segoe UI';c.textAlign='left';c.fillStyle='#FFCB05';c.fillText('mPower',28,43);
  c.font='bold 16px Segoe UI';spr(c,'gem',128,48,28);c.fillStyle='#fff';c.fillText(S.gems+' gems',146,41);spr(c,'coin',240,48,26);c.fillStyle='#FFCB05';c.fillText(S.points+' tutor pts',258,41);
  c.fillStyle='#fff';c.fillText('Fish '+Object.keys(S.fish).length+'/'+FISH.length,385,41);c.fillText('Bakes '+S.bakes.length,480,41);c.fillText('B: book',552,41);c.restore()}
 // ===== loop =====
@@ -703,7 +724,7 @@ function loop(){T++;
  if(scene===ISL)npcTick();
  if(scene.id==='kitchen'&&K&&K.stage==='baking'){K.bakeT++;if(K.bakeT>=180)bakeDone()}
  ambient();
- if(!cam.free){const open=scene===ISL||scene.wip;let tx=open?P.x:450,ty=open?P.y-30:330;if(mode==='fish'&&F){tx=(P.x+F.bx)/2+40;ty=(P.y+F.by)/2-40;cam.z+=(1.35-cam.z)*.05}cam.x+=(tx-cam.x)*.12;cam.y+=(ty-cam.y)*.12}
+ if(!cam.free){const open=scene===ISL||scene.wip;let tx=open?P.x:450,ty=open?P.y-30:330;if(!open){const hw=innerWidth/2/cam.z,hh=innerHeight/2/cam.z,mx=Math.max(0,560-hw),my=Math.max(0,400-hh);tx=450+Math.max(-mx,Math.min(mx,P.x-450));ty=330+Math.max(-my,Math.min(my,P.y-40-330))}const vv=window.visualViewport;if(vv&&vv.scale>1.02){tx-=(vv.offsetLeft+vv.width/2-innerWidth/2)/cam.z;ty-=(vv.offsetTop+vv.height/2-innerHeight/2)/cam.z}if(mode==='fish'&&F){tx=(P.x+F.bx)/2+40;ty=(P.y+F.by)/2-40;cam.z+=(1.35-cam.z)*.05}cam.x+=(tx-cam.x)*.12;cam.y+=(ty-cam.y)*.12}
  if(mode==='travel'){TRAV.t++;drawTravel(g,T);if(TRAV.t>=150)arrive(TRAV.to);requestAnimationFrame(loop);return}
  drawScene(g,T);hud(g);requestAnimationFrame(loop)}
 function npcTick(){for(const n of [...ISL.npcs]){if(!n.path||!n.path.length)continue;const p=n.path[0];const dx=p.x-n.x,dy=p.y-n.y,d=Math.hypot(dx,dy);if(d<3){n.path.shift();if(!n.path.length&&n.onArrive)n.onArrive();continue}n.x+=dx/d*2.4;n.y+=dy/d*2.4;if(Math.abs(dx)>1)n.flip=dx<0}}
@@ -956,7 +977,7 @@ function makeTask(){const R=RECIPES[Math.floor(Math.random()*RECIPES.length)],b=
  const k=[2,3,5][Math.floor(Math.random()*3)];return {R,ans:b.map(v=>v*k),known:0,q:`The ratio of ${R.ing.map(i=>i[0]).join(' : ')} is ${b.join(' : ')}. I already put in ${b[0]*k}${R.ing[0][1]} of ${R.ing[0][0]}. How much of the rest?`}}
 // ===== Pip's stove shift: batch pancakes for lots of people, ratio scaling, flip mini-game (Salman 16 Dec) =====
 const SHB={name:'Pancakes',per:2,ing:[['flour','g',100],['milk','ml',200],['eggs','',1]]};
-function bowlSVG(n,fill){const s=.55+n/12*.6,w=200*s,h=110*s,lv=fill==null?1:fill,top=140-h,bot=140-.375*h,id='bw'+Math.random().toString(36).slice(2,7);const d=`M${130-w/2} ${top} Q130 ${140+h*.25} ${130+w/2} ${top} Z`;const by=bot-(bot-top)*lv;return `<svg viewBox="0 0 260 150" width="260" height="150"><defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><ellipse cx="130" cy="${bot+6}" rx="${w*.35}" ry="5" fill="rgba(0,0,0,.12)"/><path d="${d}" fill="#cfe6f5" stroke="#6E2585" stroke-width="3"/><rect x="0" y="${by}" width="260" height="150" fill="#f5deb0" clip-path="url(#${id})"/><ellipse cx="130" cy="${by}" rx="${w/2*Math.min(1,.35+lv*.65)}" ry="${5*s}" fill="#f9e7c2" clip-path="url(#${id})"/><ellipse cx="130" cy="${top}" rx="${w/2}" ry="${8*s}" fill="none" stroke="#6E2585" stroke-width="3"/></svg>`}
+function bowlSVG(n,fill){const s=.55+n/12*.6,w=200*s,h=110*s,lv=fill==null?1:fill,top=140-h,bot=140-.375*h,id='bw'+Math.random().toString(36).slice(2,7);const d=`M${130-w/2} ${top} Q130 ${140+h*.25} ${130+w/2} ${top} Z`;const by=bot-(bot-top)*lv;return `<svg class="bowl" viewBox="0 0 260 150" width="260" height="150"><defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><ellipse cx="130" cy="${bot+6}" rx="${w*.35}" ry="5" fill="rgba(0,0,0,.12)"/><path d="${d}" fill="#cfe6f5" stroke="#6E2585" stroke-width="3"/><rect x="0" y="${by}" width="260" height="150" fill="#f5deb0" clip-path="url(#${id})"/><ellipse cx="130" cy="${by}" rx="${w/2*Math.min(1,.35+lv*.65)}" ry="${5*s}" fill="#f9e7c2" clip-path="url(#${id})"/><ellipse cx="130" cy="${top}" rx="${w/2}" ry="${8*s}" fill="none" stroke="#6E2585" stroke-width="3"/></svg>`}
 function shiftStart(){const n=pick([4,6,8,10,12]);S.shift={n,stage:'mix',done:0,res:[],wrong:0};save();shiftMix()}
 function shiftMix(msg){const sh=S.shift,n=sh.n,k=n/SHB.per;const plates=Array.from({length:n},()=>'<span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #BDABCC;margin:2px"></span>').join('');
  const o=over(`<h2>Pip's stove: pancakes for ${n} people!</h2><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><div>${bowlSVG(n,0.15)}<div style="text-align:center;font-size:13px;color:#6b5b7a">A batch for ${n}: ${n>=10?'the big bowl!':n>=8?'a big bowl':'a medium bowl'}</div></div><div style="flex:1 1 260px"><p style="margin:0">Pip: "Darling, the café's packed! My recipe makes pancakes for <b>${SHB.per} people</b>:</p><p style="font-size:18px;margin:6px 0"><b>${SHB.ing.map(i=>i[2]+(i[1]||'')+' '+(i[2]===1&&i[0]==='eggs'?'egg':i[0])).join(', ')}</b></p><p style="margin:0">...but I need it for <b>${n} people</b>!"</p><div>${plates}</div></div></div>${msg?`<div class="fb bad">${msg}</div>`:''}
@@ -1023,7 +1044,7 @@ function bakeDone(){const perfect=!K.bad,pip=npc('pip');K.stage='done';K.doneT=T
  if(perfect){confetti(450,230);pop(pip,`Divine, darling! You saved my party. +${gw} gems`,5)}else pop(pip,`Hmm. Interesting... texture. +${gw} gems. Right amounts: `+K.ans.map((v,i)=>v+K.R.ing[i][1]+' '+K.R.ing[i][0]).join(', '),8);toast((perfect?'Perfect ':'Wonky ')+K.R.name+'!');ticket()}
 // ===== notepad + calculator (side panel, you can still walk) =====
 const NOTE={strokes:[],init:false};
-function toggleNotes(){const n=$('#notes');const on=n.style.display!=='block';n.style.display=on?'block':'none';if(on&&!NOTE.init){NOTE.init=true;pad();calc()}}
+function toggleNotes(){const n=$('#notes');const on=n.style.display!=='block';n.style.display=on?'block':'none';document.body.classList.toggle('notes',on);if(on&&!NOTE.init){NOTE.init=true;pad();calc()}}
 $('#ncl').onclick=toggleNotes;
 function pad(){const cn=$('#pad'),c=cn.getContext('2d');let tool='pen',cur=null;const pts=new Map();let tapStart=0,maxTouch=0;
  const redraw=NOTE.redraw=()=>{c.clearRect(0,0,cn.width,cn.height);c.strokeStyle='#e6dcf0';c.lineWidth=1;for(let y=36;y<cn.height;y+=36){c.beginPath();c.moveTo(0,y);c.lineTo(cn.width,y);c.stroke()}
