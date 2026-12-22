@@ -325,12 +325,11 @@ a[hidden] { display: none !important; }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 button.tile { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 11px 14px; text-align: left;
               border-radius: 14px; box-shadow: none; border: 1.5px solid var(--line); font-weight: 500; }
-button.tile:not(.wide) { border-left: 6px solid var(--sub); }
 button.tile strong { color: var(--subt); font-size: 0.98rem; }
 button.tile span { font-size: 0.8rem; color: var(--muted); }
 button.tile.wide { grid-column: 1 / -1; }
 button.tile:hover { transform: none; }
-button.tile.on, button.tile.on:hover { background: color-mix(in srgb, var(--sub) 22%, var(--card)); border-color: var(--sub); }
+button.tile.on, button.tile.on:hover { background: color-mix(in srgb, var(--sub) 6%, var(--card)); border-color: var(--sub); box-shadow: 0 0 0 1.5px var(--sub); }
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .trio > * { text-align: center; padding: 11px 6px; font-size: 0.9rem; font-weight: 700; border-radius: 999px; }
 .trio:has(a[hidden]) { grid-template-columns: 1fr 1fr; }
