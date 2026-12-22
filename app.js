@@ -4765,6 +4765,10 @@ function drawWonder() {
   open.href = "scroll/";
   open.title = "Your scroll feed. It installs as its own app.";
   top.append(open);
+  const game = el("a", "button-link", "Open mPower");       // 2026-12-22
+  game.href = "mpower/";
+  game.title = "Your island game";
+  top.append(game);
   if (s.new_count) top.append(el("span", "muted", s.new_count + " things new to you so far"));
   box.append(top);
   const search = el("input");
