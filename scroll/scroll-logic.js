@@ -173,37 +173,15 @@ export function needMore(left, newestId, askedFor) {
   return left <= NEED_MORE_AT && askedFor !== (newestId || "none");
 }
 
-// Is it a school night after 8:30pm? Then the cap is 10.
-export function capFor(settings, now, schoolNights, nightCap, nightFrom) {
-  const base = Math.max(1, Number((settings || {}).cap_cards) || 30);
-  const [h, m] = String(nightFrom || "20:30").split(":").map(Number);
-  const late = now.getHours() > h || (now.getHours() === h && now.getMinutes() >= (m || 0));
-  if (late && (schoolNights || []).includes(isoDay(now))) return Math.min(base, Number(nightCap) || 10);
-  return base;
-}
-
 // The session: {started, cards, lastAt}. A long gap starts a fresh one.
-// Once she's said what surprised her, the session stays shut for a 30
-// minute break.
+// 2026-12-22: "remove session limits". It only counts minutes and keeps the
+// trail for the Wonder log. Nothing here shuts the feed.
 export function freshSession(session, nowMs) {
   const gap = SESSION_GAP_MIN * 60000;
-  const fresh = () => ({ started: nowMs, cards: 0, lastAt: nowMs, active: 0, trail: [], closed: false });
-  if (!session) return fresh();
-  if (session.closed) return nowMs - (session.closedAt || 0) > gap ? fresh() : session;
+  const fresh = () => ({ started: nowMs, cards: 0, lastAt: nowMs, active: 0, trail: [] });
+  if (!session || session.closed) return fresh();      // closed: left by the old version
   if (!session.lastAt || nowMs - session.lastAt > gap) return fresh();
   return session;
-}
-
-// Why the session stops, or "" while she can carry on.
-export function sessionOver(session, settings, nowMs, cap) {
-  if (!session) return "";
-  if (session.cards >= cap) return "cards";
-  const minutes = Math.max(1, Number((settings || {}).cap_minutes) || 20);
-  // 2026-12-19: only time actually spent on cards counts, never the home
-  // screen or time away (it used to be the clock since the first card)
-  const extra = Number(session.extra) || 0;           // 2026-12-19: more time she asked for
-  if ((Number(session.active) || 0) >= (minutes + extra) * 60000) return "time";
-  return "";
 }
 
 // 2026-12-19: time on cards. The gap since the last card counts, but never
@@ -216,24 +194,9 @@ export function addActive(session, nowMs) {
   return session;
 }
 
-export function overWords(why, cap, settings, session) {
-  if (why === "cards") return "That's " + cap + " cards for now.";
-  if (why === "time") return "You've been scrolling for " + onMinutes(session, settings) + " minutes.";
-  return "";
-}
-
-// 2026-12-19: minutes on cards so far (no hard stop any more, just a check in)
-export function onMinutes(session, settings) {
-  const got = Math.round((Number((session || {}).active) || 0) / 60000);
-  if (got > 0) return got;
-  return Number((settings || {}).cap_minutes) || 20;
-}
-
-// 2026-12-19: "it'll just ask me eg 1+1= what": a quick sum before more time
-export function checkSum(rng) {
-  const r = rng || Math.random;
-  const a = 2 + Math.floor(r() * 12), b = 2 + Math.floor(r() * 12);
-  return { q: a + " + " + b + " = ?", answer: a + b };
+// Minutes on cards so far, for the little "20 minutes so far" note.
+export function minutesSoFar(session) {
+  return Math.floor((Number((session || {}).active) || 0) / 60000);
 }
 
 // A quick question: anything over 2 letters is an answer. Spelling is never
