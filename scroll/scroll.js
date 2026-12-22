@@ -22,7 +22,8 @@ import { isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, ne
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
          shelvesFrom, shelfOf, stockWords, MORE_DEFAULT, STOCK_WANT,
          SESSION_MINS, sessionMins, sessionPlan, sessionSubjects, timeLeftWords, planWords,
-         onlySubject, feedSubjects, plansSorted, whenWords, planState, noteLine, robotBases, addActive, onMinutes, checkSum, MAKE_SUBJECTS, planNeed } from "./scroll-logic.js";
+         onlySubject, feedSubjects, plansSorted, whenWords, planState, noteLine, robotBases, addActive, onMinutes, checkSum, MAKE_SUBJECTS, planNeed,
+         linksOf, hardRead, weave, makingWords, MORE_MIN, MORE_MAX } from "./scroll-logic.js";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -55,6 +56,12 @@ export const local = Object.assign({ done: [], reacted: {}, liked: {}, pending: 
                               readLater: {},   // 2026-12-17: rabbit holes / articles saved for when there's wifi
                               notYet: {},
                               notes: [],       // 2026-12-17: highlights and her own notes
+                              thinks: {},      // 2026-12-22: her own link or argument, per card
+                              chats: {},       // how far through each group chat
+                              asks: [],        // highlights she's asked about
+                              reports: [],     // feedback for Claude, F1, F2...
+                              outbox: [],      // edits made offline, sent when back online
+                              lastAsk: null,   // the last "make cards" {at, count, subject}
                               plans: [],
                               mpower: true }, load());   // 2026-12-17: mPower button on/off     // 2026-12-17: Learn sessions planned ahead     // 2026-12-17: "haven't covered this yet", id -> when it comes back
 if (!local.seed) local.seed = Math.random().toString(36).slice(2, 10);   // this phone's shuffle
@@ -142,6 +149,14 @@ async function sendEdit(edit) {
   }
 }
 
+// 2026-12-22: sent now, or kept and sent when there's signal.
+async function sendOrKeep(edit) {
+  if (online() && await sendEdit(edit)) return true;
+  local.outbox = [...(local.outbox || []), edit].slice(-300);
+  save();
+  return false;
+}
+
 let beatAt = 0;
 async function beat() {      // the laptop looks more often while this is open
   if (!cloud || document.visibilityState !== "visible" || Date.now() - beatAt < 29000) return;
@@ -216,6 +231,7 @@ function cardNode(card) {
   const now = new Date();
   const box = el("article", "card " + (card.kind || ""));
   box.dataset.id = card.id;
+  box.dataset.subject = shelfOf(card);            // 2026-12-22: each subject has its own colour
   const tags = el("div", "tags");
   cardTags(card, now).forEach((t, i) => {
     const tag = el("span", "tag" + (i === 0 ? " kind" : "") + (t.startsWith("test") ? " test" : ""), t);
@@ -229,6 +245,9 @@ function cardNode(card) {
     box.prepend(el("p", "back-again", "Back for another look. You kept this one."));
   }
   if (card.kind === "story") return storyNode(card, box);
+  if (card.kind === "think") return thinkNode(card, box);
+  if (card.kind === "convo") return convoNode(card, box);
+  if (card.kind === "answer") return answerNode(card, box);
   const media = mediaNode(card);
   if (media) box.prepend(media);           // the picture sits on top, above the tags
   const line = lessonLine(card, now);
@@ -236,6 +255,7 @@ function cardNode(card) {
   box.append(el("h2", "headline", card.title || card.headline || ""));
   box.append(el("p", "hook", card.hook || ""));
   if (card.kind === "learn") learnBits(card, box);
+  if (card.plain) plainBits(card, box);
   const source = el("p", "source", card.source ? "From " + card.source : "");
   if (card.published) {
     const d = new Date(card.published);
@@ -254,6 +274,15 @@ function cardNode(card) {
     }
     const linkRow = el("div", "row");
     linkRow.append(open, laterButton(card));
+    if (hardRead(card) && !card.plain) {          // 2026-12-22: a paper nobody's explained yet
+      const explain = button("Explain it", "Asks for this one in plain English. It comes back as a card.");
+      explain.addEventListener("click", () => {
+        askAbout(card, card.title || "", "What is this paper about, in plain English?");
+        explain.disabled = true;
+        explain.textContent = "Asked";
+      });
+      linkRow.append(explain);
+    }
     box.append(linkRow);
   }
   if (card.kind === "fun") return box;      // a fun break: just the video
@@ -274,6 +303,186 @@ function cardNode(card) {
   }
   // 2026-12-16: comments open from the side rail, like YouTube
   return box;
+}
+
+// ---------------------------------------------------------------- 2026-12-22: new card types
+function part(head, text, cls) {
+  const box = el("div", "learn-part" + (cls ? " " + cls : ""));
+  box.append(el("h3", "", head), el("p", "", text));
+  return box;
+}
+
+function reactRow(card, yes, no) {
+  const was = local.reacted[card.id];
+  const row = el("div", "row react");
+  const isNew = button(yes, "Counts towards your new-to-me total.", was === "new" ? "on" : "");
+  const knew = button(no, "Already knew it", was === "knew" ? "on" : "");
+  isNew.addEventListener("click", () => setReaction(card, "new", isNew, knew));
+  knew.addEventListener("click", () => setReaction(card, "knew", knew, isNew));
+  row.append(isNew, knew);
+  return row;
+}
+
+// A paper from Nature and friends, said in normal words.
+function plainBits(card, box) {
+  const p = card.plain;
+  box.append(part("In plain English", p.gist, "joins"));
+  if ((p.words || []).length) {
+    const words = el("dl", "words");
+    p.words.forEach((w) => words.append(el("dt", "", w.w), el("dd", "", w.m)));
+    box.append(words);
+  }
+  if (p.matters) box.append(part("Why anyone cares", p.matters));
+  if (p.title_only) box.append(el("p", "hint left", "Worked out from the title. The paper's own summary wasn't available."));
+}
+
+const THINK_BOX = {
+  hook: ["What does it remind you of? Your own link sticks best.", "Save my link", "My link"],
+  scenario: ["Argue it. One thing from the book beats three opinions.", "Save and see both sides", "My argument"],
+  poem: ["What do you notice?", "Save and compare", "What I noticed"],
+};
+// Your idea first, then the reveal. What you write goes in My notes.
+function thinkNode(card, box) {
+  const [hint, saveWords] = THINK_BOX[card.form] || THINK_BOX.poem;
+  const kept = local.keeps[card.id];
+  const mine = local.thinks[card.id] || { text: "", choice: "", open: false };
+  const open = mine.open && !(kept && kept.due <= Date.now());       // back for a second look: have a go first
+  box.append(el("h2", "headline" + (card.form === "hook" ? " fr-word" : ""), card.title || ""));
+  if (card.about) box.append(el("p", "source", card.about));
+  if (card.scene) box.append(el("p", "hook", card.scene));
+  if ((card.verse || []).length) {
+    const verse = el("blockquote", "verse");
+    card.verse.forEach((line) => verse.append(el("p", "", line)));
+    box.append(verse);
+  }
+  box.append(el("p", "ask", card.ask || ""));
+  let choice = mine.choice;
+  if ((card.choices || []).length) {
+    const row = el("div", "row chips");
+    card.choices.forEach((c) => {
+      const b = button(c, "Pick a side", "chip" + (c === choice ? " on" : ""));
+      b.addEventListener("click", () => {
+        choice = c;
+        row.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+      });
+      row.append(b);
+    });
+    box.append(row);
+  }
+  const area = el("textarea", "think-box");
+  area.rows = 2;
+  area.maxLength = 900;
+  area.placeholder = hint;
+  area.setAttribute("aria-label", hint);
+  area.value = open || !kept ? mine.text : "";
+  const reveal = el("div", "reveal");
+  const show = () => {
+    reveal.replaceChildren(...(card.reveal || []).map((r, i) => part(r.h, r.p, i === 1 && card.form === "hook" ? "joins" : "")));
+    reveal.append(reactRow(card, "New to me", "Knew it"));
+  };
+  const go = button(saveWords, "Saves yours to Library > My notes", "primary");
+  const skip = button("Just show me", "Skip straight to it", "ghost");
+  go.addEventListener("click", () => {
+    const text = area.value.trim();
+    if (!text && !choice) { toast("Have a go first, even a silly one."); area.focus(); return; }
+    keepThink(card, text, choice);
+    show();
+    skip.hidden = true;
+    toast("Saved to My notes.");
+  });
+  skip.addEventListener("click", () => {
+    local.thinks[card.id] = { text: area.value.trim(), choice, open: true };
+    save();
+    show();
+    skip.hidden = true;
+  });
+  const row = el("div", "row");
+  row.append(go, skip);
+  box.append(area, row, reveal);
+  if (open) { show(); skip.hidden = true; }
+  return box;
+}
+
+function keepThink(card, text, choice) {
+  local.thinks[card.id] = { text, choice, open: true };
+  const label = (THINK_BOX[card.form] || THINK_BOX.poem)[2];
+  const said = [choice, text].filter(Boolean).join(". ");
+  local.notes = (local.notes || []).filter((n) => !(n.think && n.card === card.id));     // an edit replaces the old one
+  addNote(card, card.form === "hook" ? card.title : card.ask, label + ": " + said, { think: true });
+  if (card.vocab && card.vocab.fr) {                 // the word and her link sit together in My French words
+    const fr = card.vocab.fr.toLowerCase();
+    if (!local.vocab[fr]) saveWord(fr, card.vocab.en, card, card.vocab.line);
+    local.vocab[fr].mine = text;
+    save();
+  }
+}
+
+// Texts between the cast. Tap for the next message.
+const CAST_COLOUR = { Zayd: "c0", Noor: "c1", Lucas: "c2", Mamie: "c3" };
+function convoNode(card, box) {
+  const lines = card.lines || [];
+  box.append(el("h2", "headline", card.title || ""));
+  const chat = el("div", "chat");
+  const me = lines.length > 1 ? (lines.find((ln) => ln.who !== lines[0].who) || {}).who : "";   // the one who answers sits on the right
+  let shown = Math.max(2, Math.min(lines.length, local.chats[card.id] || 2));
+  const foot = el("div", "row chat-foot");
+  const end = el("div");
+  const bubble = (ln, i) => {
+    const row = el("div", "msg " + (CAST_COLOUR[ln.who] || "c0") + (ln.who === me ? " mine" : ""));
+    if (!i || lines[i - 1].who !== ln.who) row.append(el("span", "speaker", ln.who));
+    row.append(el("p", "", ln.text));
+    return row;
+  };
+  const finish = () => {
+    foot.replaceChildren();
+    end.replaceChildren(part("The actual fact", card.point || "", "joins"), reactRow(card, "New to me", "Knew it"));
+  };
+  const next = (all) => {
+    const to = all ? lines.length : Math.min(lines.length, shown + 1);
+    for (; shown < to; shown++) chat.append(bubble(lines[shown], shown));
+    local.chats[card.id] = shown;
+    save();
+    if (shown >= lines.length) finish();
+    box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+  };
+  lines.slice(0, shown).forEach((ln, i) => chat.append(bubble(ln, i)));
+  if (shown < lines.length) {
+    const more = button("Next message", "Or tap the chat", "primary");
+    more.addEventListener("click", () => next(false));
+    const all = button("Show it all", "Every message at once", "ghost");
+    all.addEventListener("click", () => next(true));
+    foot.append(more, all);
+    chat.addEventListener("click", () => {
+      const sel = document.getSelection();
+      if (shown < lines.length && (!sel || sel.isCollapsed)) next(false);
+    });
+  } else finish();
+  box.append(chat, foot, end);
+  return box;
+}
+
+function answerNode(card, box) {
+  box.append(el("h2", "headline", card.title || ""));
+  if (card.quote) box.append(el("blockquote", "verse", "\u201c" + card.quote + "\u201d"));
+  if (card.asked) box.append(el("p", "source", "You asked: " + card.asked));
+  box.append(part("The answer", card.core || ""));
+  if (card.joins) box.append(part("How it works", card.joins, "joins"));
+  if (card.example) box.append(part("For example", card.example));
+  const from = card.from_card && cardById(card.from_card);
+  const row = reactRow(card, "Makes sense", "Knew it");
+  if (from) {
+    const back = button("The card it came from", "Opens it in the Library", "ghost");
+    back.addEventListener("click", () => openCard(from));
+    row.append(back);
+  }
+  box.append(row);
+  return box;
+}
+
+function openCard(card, back) {
+  openLibrary(back || shelfOf(card));
+  $("library-body").replaceChildren(cardNode(card));
+  $("library-back").onclick = () => openLibrary(back || shelfOf(card));
 }
 
 // ---------------------------------------------------------------- 2026-12-16: Learn cards
@@ -316,8 +525,12 @@ function learnBits(card, box) {
 
 // "link it to biology, see like this linked across subjects"
 function alsoRow(card, box) {
-  const also = (card.also || []).filter((x) => x && x !== card.subject);
+  const also = linksOf(card);
   if (!also.length) return;
+  if (card.also_why) {                 // 2026-12-22: a link has to say why
+    also.forEach((sub) => box.append(part("Also in " + sub, card.also_why[sub])));
+    return;
+  }
   const row = el("div", "row also");
   row.append(el("span", "muted small", "Also links to"));
   also.forEach((sub) => {
@@ -336,7 +549,7 @@ function laterButton(card) {
     if (on()) { delete local.readLater[card.id]; toast("Taken out of Read later."); }
     else {
       local.readLater[card.id] = { at: Date.now(), title: card.title || card.headline || "", link: card.link,
-                                   subject: card.subject || (card.kind === "story" ? "French" : ""), also: card.also || [],
+                                   subject: card.subject || (card.kind === "story" ? "French" : ""), also: linksOf(card),
                                    what: card.kind === "learn" ? "Rabbit hole: " + (card.rabbit || card.keyword || "") : (card.source || "Article") };
       react(card, "later");
       floatUp(b, "Saved");
@@ -582,8 +795,8 @@ function questionNode(card, box) {
   const was = local.answered[card.id];
   const form = el("form", "qbox");
   const input = el("input");
-  input.placeholder = "Your answer, a few words";
-  input.title = "Type anything over 2 letters. Spelling doesn't count.";
+  input.placeholder = "Your answer";
+  input.title = "Words or numbers. Spelling doesn't count.";
   input.value = was || "";
   const go = button("Check", "See the book's answer", "primary");
   go.type = "submit";
@@ -591,7 +804,7 @@ function questionNode(card, box) {
   const out = el("div");
   const show = (given) => {
     const got = checkAnswer(given, card.answer);
-    if (!got.ok) { toast("A few letters more, then check."); return false; }
+    if (!got.ok) { toast("Type a bit more, then check."); return false; }
     out.replaceChildren();
     const model = el("div", "model");
     model.append(el("strong", "", got.close ? "Spot on. The book says:" : "Here's the book's answer:"));
@@ -1049,9 +1262,10 @@ function nextCards() {
   const due = keepsDue(local.keeps, Date.now()).map(cardById).filter(Boolean);
   const main = local.rerun
     ? rerunQueue(batchesList(), local.done, local.reacted, local.rerunDone)
-    : mixQueue(queueFrom(batchesList(), local.done), local.seed);
+    : weave(mixQueue(queueFrom(batchesList(), local.done), local.seed), local.seed);
   const back = Object.entries(local.notYet || {}).filter(([, t]) => t <= Date.now()).map(([id]) => cardById(id)).filter(Boolean);
-  const all = onlySubject([...due, ...back, ...main], local.feedSubject);
+  const answers = local.feedSubject ? main.filter((c) => c.kind === "answer" && shelfOf(c) !== local.feedSubject) : [];
+  const all = [...answers, ...onlySubject([...due, ...back, ...main], local.feedSubject)];
   return online() ? all : all.filter((c) => !needsNet(c));   // offline: no "read the article" cards
 }
 
@@ -1189,15 +1403,19 @@ function openHome() {
 function drawHome() {
   const all = queueFrom(batchesList(), []).length;
   const unseen = queueFrom(batchesList(), local.done).length;
-  $("home-stock").textContent = stockWords(unseen, all, state, online());
+  $("home-stock").textContent = stockWords(unseen, all, {}, online());
   const box = $("home-subjects");
   box.replaceChildren();
-  const subjects = feedSubjects(batchesList(), local.done);
-  // 2026-12-19: French stays on the list even with nothing new (seen stories go round again, or make more)
-  if (!subjects.some((x) => x.name === "French")) subjects.push({ name: "French", n: 0 });
-  if (homePick && !subjects.some((x) => x.name === homePick)) homePick = "";
-  [{ name: "", n: unseen }, ...subjects].forEach((x) => {
-    const b = button((x.name || "Everything") + " · " + x.n, x.name ? "Only " + x.name + " cards" : "Cards from every subject", "chip");
+  const got = feedSubjects(batchesList(), local.done);
+  const count = (name) => (got.find((x) => x.name === name) || { n: 0 }).n;
+  // 2026-12-22: every subject has a tile, even with nothing in it yet
+  const names = [...MAKE_SUBJECTS, ...got.map((x) => x.name).filter((x) => !MAKE_SUBJECTS.includes(x))];
+  if (homePick && !names.includes(homePick)) homePick = "";
+  [{ name: "", n: unseen }, ...names.map((name) => ({ name, n: count(name) }))].forEach((x) => {
+    const b = button("", x.name ? "Only " + x.name + " cards" : "Cards from every subject", "tile" + (x.name ? "" : " wide"));
+    b.dataset.subject = x.name;
+    b.setAttribute("aria-pressed", String(x.name === homePick));
+    b.append(el("strong", "", x.name === "Design Technology" ? "Design Tech" : x.name || "Everything"), el("span", "", x.n ? x.n + " new" : "None yet"));
     b.classList.toggle("on", x.name === homePick);
     b.addEventListener("click", () => { homePick = x.name; drawHome(); });
     box.append(b);
@@ -1206,13 +1424,29 @@ function drawHome() {
   fillMakeSubjects($("home-more-subject"), homePick);
   drawHomeMore();
   drawPlansHome();
+  drawMaking();
 }
 
 function drawHomeMore() {
   const v = $("home-more-subject").value;
-  $("home-more").textContent = "Make " + MORE_DEFAULT + " more" + (v ? " " + v : "");
-  $("home-more").title = v ? "Asks your laptop for " + MORE_DEFAULT + " new " + v + " cards" : "Asks your laptop for " + MORE_DEFAULT + " new cards";
+  const n = moreCount($("home-more-count").value);
+  $("home-more").textContent = "Make " + n;
+  $("home-more").title = "Asks your laptop for " + n + " new " + (v ? v + " " : "") + "cards";
 }
+
+// 2026-12-22: "an indicator while cards are being generated on the laptop"
+function drawMaking() {
+  const m = makingWords(state, local.lastAsk, Date.now());
+  document.querySelectorAll(".making").forEach((bar) => {
+    bar.hidden = !m || (bar.id === "making-feed" && Boolean(local.learn));
+    if (!m) return;
+    bar.classList.toggle("busy", m.busy);
+    bar.querySelector("span").textContent = m.text;
+    bar.querySelector("i").style.width = m.goal ? Math.round(100 * m.done / m.goal) + "%" : m.busy ? "15%" : "0";
+    bar.querySelector(".bar").hidden = !m.busy;
+  });
+}
+setInterval(drawMaking, 20000);
 
 function drawSubjectPill() {
   const pill = $("feed-subject");
@@ -1278,36 +1512,90 @@ function addNote(card, text, note, extra) {
     title: card ? (card.title || card.headline || card.question || "") : "", subject: card ? shelfOf(card) : "",
     text: (text || "").slice(0, 500), note: (note || "").slice(0, 1000), at: isoNow(new Date()) }, extra || {})].slice(-500);
   save();
-  sendEdit({ do: "note", card: card ? card.id : "", text: (text || "").slice(0, 500), note: (note || "").slice(0, 1000) });
+  sendOrKeep({ do: "note", card: card ? card.id : "", text: (text || "").slice(0, 500), note: (note || "").slice(0, 1000) });
 }
 
-function noteBox(card, text, anchor) {
+// 2026-12-22: "when highlighting something be able to ask it, and it'll
+// reappear in my feed as how does xyz do abc"
+async function askAbout(card, text, question) {
+  const ask = { id: "ask-" + Date.now(), card: card ? card.id : "", title: card ? (card.title || card.headline || "") : "",
+                subject: card ? card.subject || "" : "", text: (text || "").slice(0, 500), question: (question || "").slice(0, 400) };
+  local.asks = [...(local.asks || []), { ...ask, at: Date.now() }].slice(-200);
+  save();
+  const sent = await sendOrKeep({ do: "ask", ...ask });
+  toast(sent ? "Asked. The answer turns up in your feed." : "Saved. It asks when you're back online.");
+}
+
+// "highlight to report feedback that Claude can read ... I can refer to it"
+const REPORT_WHY = ["Wrong", "Makes no sense", "Seen it before", "Too hard", "Boring", "Looks broken"];
+async function report(card, text, why, note) {
+  const n = Math.max(0, Number(state.feedback_n) || 0, ...(local.reports || []).map((x) => x.n)) + 1;
+  const row = { id: "fb-" + Date.now(), n, card: card ? card.id : "", title: card ? (card.title || card.headline || card.question || "") : "",
+                why, text: (text || "").slice(0, 500), note: (note || "").slice(0, 1000) };
+  local.reports = [...(local.reports || []), { ...row, at: isoNow(new Date()) }].slice(-300);
+  save();
+  await sendOrKeep({ do: "feedback", ...row });
+  toast("Reported as F" + n + ". Tell Claude \u201cfix F" + n + "\u201d any time.");
+}
+
+// One box, three things to do with it: keep a note, ask, or report.
+function noteBox(card, text, anchor, mode) {
   closeHl();
   const pop = el("div", "word-pop hl-pop");
   if (text) pop.append(el("em", "", "\u201c" + text + "\u201d"));
   const area = el("textarea");
-  area.placeholder = text ? "Your note (optional)" : "Write a note on this card...";
+  area.placeholder = mode === "ask" ? "What do you want to know? Leave it empty to just get it explained."
+    : mode === "report" ? "What's wrong with it? (optional)" : text ? "Your note (optional)" : "Write a note, a question or a complaint...";
   area.rows = 3;
-  const go = button("Save note", "Saved to Library > My notes", "primary");
-  go.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (!text && !area.value.trim()) { toast("Write something first."); return; }
-    addNote(card, text, area.value.trim());
-    closeHl();
-    toast("Saved to My notes.");
+  let why = "";
+  const reasons = el("div", "row chips");
+  REPORT_WHY.forEach((x) => {
+    const b = button(x, "", "chip");
+    b.addEventListener("click", () => { why = x; reasons.querySelectorAll("button").forEach((y) => y.classList.toggle("on", y === b)); });
+    reasons.append(b);
   });
-  pop.append(area, go);
+  reasons.hidden = mode !== "report";
+  const act = (label, title, run) => {
+    const b = button(label, title, "");
+    b.addEventListener("click", (e) => { e.stopPropagation(); if (run(area.value.trim()) !== false) closeHl(); });
+    return b;
+  };
+  const saveB = act("Save note", "Saved to Library > My notes", (said) => {
+    if (!text && !said) { toast("Write something first."); return false; }
+    addNote(card, text, said);
+    if (/\?\s*$/.test(said)) askAbout(card, text, said);       // a note that's a question gets an answer too
+    else toast("Saved to My notes.");
+    return true;
+  });
+  const askB = act("Ask", "The answer comes back as a card in your feed", (said) => {
+    if (!text && !said) { toast("Type your question first."); return false; }
+    askAbout(card, text, said);
+    return true;
+  });
+  const reportB = act("Report", "Tells Claude something's off with this card", (said) => {
+    if (reasons.hidden) { reasons.hidden = false; return false; }
+    if (!why && !said) { toast("Pick what's wrong, or type it."); return false; }
+    report(card, text, why || "Other", said);
+    return true;
+  });
+  const row = el("div", "row");
+  const order = mode === "ask" ? [askB, saveB, reportB] : mode === "report" ? [reportB, askB, saveB] : [saveB, askB, reportB];
+  order[0].className = "primary";
+  row.append(...order);
+  pop.append(reasons, area, row);
   placePop(pop, anchor);
-  area.focus();
+  if (mode !== "report") area.focus();
 }
 
 function placePop(pop, r) {
   document.body.append(pop);
-  const w = Math.min(280, window.innerWidth - 20);
+  const w = Math.min(330, window.innerWidth - 20);
   pop.style.width = w + "px";
   pop.style.left = Math.max(10, Math.min(window.innerWidth - w - 10, r.left + r.width / 2 - w / 2)) + "px";
   // below the selection, so the phone's own copy menu above it stays usable
-  pop.style.top = Math.min(window.innerHeight - pop.offsetHeight - 10, r.bottom + 12) + "px";
+  // a box you type in stays in the top half, clear of the keyboard
+  const lowest = pop.querySelector("textarea") ? window.innerHeight * 0.52 - pop.offsetHeight : window.innerHeight - pop.offsetHeight - 10;
+  pop.style.top = Math.max(60, Math.min(lowest, r.bottom + 12)) + "px";
   hlPop = pop;
 }
 
@@ -1337,15 +1625,21 @@ function onSelection() {
     });
     pop.append(b);
   } else {
-    const b = button("Save highlight", "Saved to Library > My notes", "primary");
+    const b = button("Save", "Saved to Library > My notes", "primary");
     b.addEventListener("mousedown", (e) => e.preventDefault());
     b.addEventListener("click", () => { addNote(card, text, ""); closeHl(); toast("Saved to My notes."); });
     pop.append(b);
   }
-  const n = button("+ Note", "Save it with a note of your own");
+  const n = button("Note", "Save it with a note of your own");
   n.addEventListener("mousedown", (e) => e.preventDefault());
   n.addEventListener("click", () => noteBox(card, text, r));
-  pop.append(n);
+  const ask = button("Ask", "Ask about this. The answer comes back in your feed.");
+  ask.addEventListener("mousedown", (e) => e.preventDefault());
+  ask.addEventListener("click", () => noteBox(card, text, r, "ask"));
+  const rep = button("Report", "Tell Claude something's off with this bit");
+  rep.addEventListener("mousedown", (e) => e.preventDefault());
+  rep.addEventListener("click", () => noteBox(card, text, r, "report"));
+  pop.append(n, ask, rep);
   pop.style.flexDirection = "row";
   placePop(pop, r);
 }
@@ -1568,8 +1862,24 @@ setInterval(() => {
   if (Date.now() >= local.learn.ends) { endLearn(true); drawLearn(); } else drawLearnBar();
 }, 1000);
 
+const AUTO_GAP_MIN = 60, SUBJECT_LOW = 10;
 async function askForMore(fromEnd) {
   if (!cloud || !state.laptop_at) return;          // nothing heard from the laptop yet
+  // 2026-12-22: "one subject seems to do the same as all". Every few cards
+  // that landed used to set off another mixed top-up behind it. Now nothing's
+  // asked for while cards are being made, or for an hour after an ask.
+  if (state.building || Number(state.want) > 0 || Object.keys(state.want_subjects || {}).length) return;
+  if (local.askedAt && Date.now() - local.askedAt < AUTO_GAP_MIN * 60000) return;
+  const only = MAKE_SUBJECTS.includes(local.feedSubject) ? local.feedSubject : "";
+  if (only) {                                       // scrolling one subject: top up that one
+    if (onlySubject(queueFrom(batchesList(), local.done), only).length >= SUBJECT_LOW) return;
+    local.askedAt = Date.now();
+    save();
+    if (await sendEdit({ do: "more", count: MORE_DEFAULT, force: true, auto: true, subject: only }) && fromEnd) {
+      toast("Asked your laptop for more " + only + ".");
+    }
+    return;
+  }
   const newest = state.newest || "none";
   const left = queueFrom(batchesList(), local.done).length;
   if (!wantStock(left, newest, local.askedFor, local.askedAt, Date.now())) return;
@@ -1578,7 +1888,7 @@ async function askForMore(fromEnd) {
   save();
   await flushReactions(true);
   const count = Math.min(150, Math.max(MORE_DEFAULT, STOCK_WANT - left));   // 2026-12-18: fill right up
-  if (!(await sendEdit({ do: "more", count, force: true, have: left }))) { local.askedFor = ""; save(); }
+  if (!(await sendEdit({ do: "more", count, force: true, auto: true, have: left }))) { local.askedFor = ""; save(); }
   else if (fromEnd) toast("Asked your laptop for more.");
 }
 
@@ -1591,8 +1901,9 @@ async function makeMore(n, subject, quiet) {
   if (subject) edit.subject = subject;               // 2026-12-19: just one subject or language
   if (cloud && online() && await sendEdit(edit)) {
     local.askedAt = Date.now();
+    local.lastAsk = { at: Date.now(), count, subject: subject || "" };
     save();
-    if (!quiet) toast("Asked for " + what + ". They land here a few at a time and stay saved for offline.");
+    if (!quiet) toast("Asked for " + what + ". They land here a few at a time.");
   } else if (subject) {
     local.moreQueuedFor = local.moreQueuedFor || {};
     local.moreQueuedFor[subject] = Math.min(150, (Number(local.moreQueuedFor[subject]) || 0) + count);
@@ -1604,6 +1915,7 @@ async function makeMore(n, subject, quiet) {
     if (!quiet) toast("You're offline. I'll ask for " + local.moreQueued + " as soon as you're back online.");
   }
   drawStock();
+  drawMaking();
 }
 
 function fillMakeSubjects(sel, pick) {
@@ -1629,6 +1941,10 @@ async function sendQueued() {
       delete local.moreQueuedFor[subject];
       save();
     }
+  }
+  while ((local.outbox || []).length && await sendEdit(local.outbox[0])) {      // 2026-12-22
+    local.outbox = local.outbox.slice(1);
+    save();
   }
   const words = [...(local.vocabQueue || [])];
   local.vocabQueue = [];
@@ -1708,6 +2024,7 @@ function openLibrary(shelfName) {
   lib.hidden = false;
   $("library-title").textContent = shelfName || "Library";
   $("library-back").hidden = !shelfName;
+  $("library-back").onclick = () => openLibrary();      // 2026-12-22: Back did nothing in My French words
   if (!shelfName) {
     const list = el("div", "shelves");
     const kept = Object.keys(local.keeps).map(cardById).filter(Boolean);
@@ -1722,6 +2039,10 @@ function openLibrary(shelfName) {
     add("My French words", words.length, words.length === 1 ? "word" : "words", () => openLibrary("My French words"));
     const nn = (local.notes || []).length;
     add("My notes", nn, nn === 1 ? "note" : "notes", () => openLibrary("My notes"));
+    const qs = (local.asks || []).length;
+    if (qs) add("My questions", qs, "asked", () => openLibrary("My questions"));
+    const fb = (local.reports || []).length;
+    if (fb) add("Reported", fb, fb === 1 ? "report" : "reports", () => openLibrary("Reported"));
     const rl = Object.keys(local.readLater || {}).length;
     add("Read later", rl, rl === 1 ? "link" : "links", () => openLibrary("Read later"));
     shelvesFrom(batchesList(), local.done).forEach((sh) => {
@@ -1736,6 +2057,7 @@ function openLibrary(shelfName) {
     words.forEach(([fr, v]) => {
       const r = el("div", "vocab-row");
       r.append(el("strong", "", fr), el("span", "", v.en));
+      if (v.mine) r.append(el("span", "my-link", "My link: " + v.mine));
       if (v.line && v.line.toLowerCase() !== fr) r.append(el("em", "muted small", v.line));
       const out = button("Remove", "Take it out of My French words", "ghost");
       out.addEventListener("click", () => {
@@ -1770,6 +2092,34 @@ function openLibrary(shelfName) {
     $("library-back").onclick = () => openLibrary();
     return;
   }
+  if (shelfName === "My questions") {
+    const answers = new Map([...cardsById().values()].filter((c) => c.ask_id).map((c) => [c.ask_id, c]));
+    [...(local.asks || [])].reverse().forEach((q) => {
+      const r = el("div", "vocab-row");
+      const got = answers.get(q.id);
+      r.append(el("span", "", q.question || "Explain this"));
+      if (q.text) r.append(el("em", "muted small", "\u201c" + q.text + "\u201d"));
+      if (got) {
+        const open = button("Answer", "Open the answer", "primary");
+        open.addEventListener("click", () => openCard(got, "My questions"));
+        r.append(open);
+      } else r.append(el("span", "muted small", "Waiting for your laptop"));
+      body.append(r);
+    });
+    $("library-back").onclick = () => openLibrary();
+    return;
+  }
+  if (shelfName === "Reported") {
+    body.append(el("p", "muted", "Claude can read these. Say the number, like \u201cfix F3\u201d."));
+    [...(local.reports || [])].reverse().forEach((x) => {
+      const r = el("div", "vocab-row");
+      r.append(el("strong", "", "F" + x.n), el("span", "", [x.why, x.note].filter(Boolean).join(". ")));
+      r.append(el("em", "muted small", x.text ? "\u201c" + x.text + "\u201d" : x.title));
+      body.append(r);
+    });
+    $("library-back").onclick = () => openLibrary();
+    return;
+  }
   if (shelfName === "Read later") {
     const items = Object.entries(local.readLater || {}).sort((a, b) => b[1].at - a[1].at);
     if (!items.length) body.append(el("p", "muted", "Tap Save for later next to a rabbit hole or article. It waits here till you've got wifi."));
@@ -1790,7 +2140,7 @@ function openLibrary(shelfName) {
     return;
   }
   const linked = shelfName === "Kept" ? [] : queueFrom(batchesList(), []).filter((c) =>
-    (c.also || []).includes(shelfName) && shelfOf(c) !== shelfName);
+    linksOf(c).includes(shelfName) && shelfOf(c) !== shelfName);
   const cards = shelfName === "Kept"
     ? Object.entries(local.keeps).sort((a, b) => b[1].at - a[1].at).map(([id]) => cardById(id)).filter(Boolean)
     : (shelvesFrom(batchesList(), local.done).find((s) => s.name === shelfName) || { seen: [] }).seen;
@@ -1807,7 +2157,7 @@ function openLibrary(shelfName) {
   });
   cards.forEach((c) => {
     const item = button("", "Open this card", "lib-item");
-    item.append(el("span", "tag kind", (c.kind === "learn" ? "Learn" : c.kind === "story" ? "Story" : c.kind === "question" ? "Question" : "Card")),
+    item.append(el("span", "tag kind", cardTags(c, new Date())[0]),
                 el("strong", "", c.title || c.headline || c.question || ""));
     item.addEventListener("click", () => {
       body.replaceChildren(cardNode(c));
@@ -1844,6 +2194,7 @@ function attach(db, base) {
     state = snap.exists() ? snap.data() : {};
     if (state.name) document.querySelectorAll(".app-name").forEach((n) => { n.textContent = state.name; });
     drawCounter();
+    drawMaking();
     fillSettings();
     (state.batches || []).forEach(getBatch);
     draw();
@@ -1938,7 +2289,19 @@ function start() {
   });
   $("home-learn").addEventListener("click", () => { $("home").hidden = true; openLearnPick(); });
   $("home-library").addEventListener("click", () => { $("home").hidden = true; openLibrary(); });
-  $("home-more").addEventListener("click", () => makeMore(MORE_DEFAULT, $("home-more-subject").value));
+  $("home-more").addEventListener("click", () => {
+    $("home-more-count").value = moreCount($("home-more-count").value);
+    local.makeCount = Number($("home-more-count").value);      // remembered for next time
+    makeMore(local.makeCount, $("home-more-subject").value);
+  });
+  $("home-more-count").min = MORE_MIN;
+  $("home-more-count").max = MORE_MAX;
+  $("home-more-count").value = local.makeCount || MORE_DEFAULT;
+  $("home-more-count").addEventListener("input", drawHomeMore);
+  document.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => {
+    $("home-more-count").value = moreCount(Math.max(MORE_MIN, Number($("home-more-count").value) + Number(b.dataset.step)));
+    drawHomeMore();
+  }));
   $("home-more-subject").addEventListener("change", () => drawHomeMore());
   $("feed-subject").addEventListener("click", () => { local.feedSubject = ""; save(); drawSubjectPill(); redrawFeed(); toast("Back to every subject."); });
   $("learn-close").addEventListener("click", () => { $("learn-pick").hidden = true; });
