@@ -430,6 +430,15 @@ export function mixQueue(queue, seed) {
   return out;
 }
 
+// 2026-12-22: "a button on the side for later, and it'll appear once later".
+// Back after ten more cards or three hours, whichever's first.
+export const LATER_CARDS = 10, LATER_MS = 3 * 3600000;
+export function laterEntry(seen, nowMs) { return { n: seen + LATER_CARDS, t: nowMs + LATER_MS }; }
+export function laterDue(later, seen, nowMs, all) {
+  return Object.entries(later || {}).filter(([, e]) => e && (all || e.back || seen >= e.n || nowMs >= e.t))
+    .sort((a, b) => a[1].t - b[1].t).map(([id]) => id);
+}
+
 // 2026-12-22: "clear all except for the saved ones". Cards from before a set
 // moment are hidden, not deleted. A batch's id starts with when it was made.
 export function isCleared(batchId, before) {
