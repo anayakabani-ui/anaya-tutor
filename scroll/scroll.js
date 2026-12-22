@@ -17,7 +17,7 @@ import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager
 import { firebaseConfig } from "../firebase-config.js";
 import { SCROLL_NAME } from "./scroll-config.js";
 import { cardBody, takeTurns, picksWords, shareOut, isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, needMore,
-         freshSession, minutesSoFar, visibleBatches, schoolNight, nightDue, nightCount, nightSum, onBreak, dayWords, checkAnswer, commentsFor, foldWords, minutesBetween,
+         freshSession, minutesSoFar, visibleBatches, laterEntry, laterDue, schoolNight, nightDue, nightCount, nightSum, onBreak, dayWords, checkAnswer, commentsFor, foldWords, minutesBetween,
          counterWords, endWords, CAT_NAMES, REACT_FLUSH_AT, testWords, ytId, durWords, embedUrl, safeThumb,
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
          shelvesFrom, shelfOf, stockWords, MORE_DEFAULT, STOCK_WANT,
@@ -57,6 +57,7 @@ export const local = Object.assign({ done: [], reacted: {}, liked: {}, pending: 
                               seed: "",
                               readLater: {},   // 2026-12-17: rabbit holes / articles saved for when there's wifi
                               notYet: {},
+                              later: {},       // 2026-12-22: {card id: when it comes back}, "Later" on the side
                               notes: [],       // 2026-12-17: highlights and her own notes
                               thinks: {},      // 2026-12-22: her own link or argument, per card
                               chats: {},       // how far through each group chat
@@ -202,7 +203,8 @@ function logTime(force) {
 }
 
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") { visibleSince = Date.now(); beatAt = 0; beat(); }
+  if (document.visibilityState === "visible") { visibleSince = Date.now(); beatAt = 0; beat();
+    if (packsAt && Date.now() - packsAt > 5 * 60000) loadPacks(); }   // 2026-12-22: reopened from the background gets fixes too
   else { logTime(true); flushReactions(true); }
 });
 window.addEventListener("pagehide", () => { logTime(true); flushReactions(true); });
@@ -211,7 +213,8 @@ window.addEventListener("pagehide", () => { logTime(true); flushReactions(true);
 // 2026-12-22: cards found to be wrong are listed in packs/index.json ("pulled")
 // and disappear from every phone. "cleared" there hides everything older.
 function batchesList() {
-  return visibleBatches(Object.values(local.batches), local.pulled, local.cleared, [...Object.keys(local.keeps || {}), ...plannedIds()], local.fixes);
+  return visibleBatches(Object.values(local.batches), local.pulled, local.cleared, [...Object.keys(local.keeps || {}), ...plannedIds(),
+    ...Object.keys(local.later || {})], local.fixes);
 }
 let cardIndex = null;        // id -> card, rebuilt when a batch comes in
 function cardsById() {
@@ -243,6 +246,7 @@ function cardNode(card) {
     tags.append(tag);
   });
   box.append(tags);
+  if (local.later && local.later[card.id] && local.later[card.id].back) box.prepend(el("p", "back-again", "You said later. Here it is."));
   if (card.kind === "question") return questionNode(card, box);
   if (local.keeps[card.id] && keepsDue(local.keeps, Date.now()).includes(card.id)) {
     box.prepend(el("p", "back-again", "Back for another look. You kept this one."));
@@ -953,6 +957,7 @@ function redrawCard(card) {
   if (!old) return;
   const fresh = cardNode(card);
   fresh.scrollTop = old.scrollTop;
+  if (old.classList.contains("has-rail")) fresh.classList.add("has-rail");   // 2026-12-22: or the side buttons sit on the words
   old.replaceWith(fresh);
   if (observer) observer.observe(fresh);
 }
@@ -974,6 +979,7 @@ const ICONS = {     // 2026-12-17: solid icons, like YouTube Shorts
   save: "M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z",
   rate: "M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z",
   share: "M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z",
+  later: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 11.4 4.2 2.5-.9 1.5L11 14.3V6.5h2v6.9z",
   note: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z",
 };
 function railButton(icon, label, title, cls) {
@@ -1059,8 +1065,47 @@ function railNode(card) {
   });
   const noteB = railButton("note", (local.notes || []).some((x) => x.card === card.id) ? "Noted" : "Note", "Add a note to this card. Or highlight any text to save it.");
   noteB.addEventListener("click", () => noteBox(card, "", noteB.getBoundingClientRect()));
-  rail.append(like, talk, keep, rate, noteB, share);
+  const later = railButton("later", "Later", "Skip it for now. It comes back once, later on.");
+  later.addEventListener("click", () => sendLater(card, later));
+  rail.append(like, talk, keep, later, rate, noteB, share);
   return rail;
+}
+
+// 2026-12-22: "Later": on to the next card, and this one comes back once.
+function sendLater(card, btn) {
+  local.later = local.later || {};
+  local.later[card.id] = laterEntry(local.done.length, Date.now());
+  save();
+  toast("Okay, it'll come back later.");
+  const sl = btn.closest(".slot");
+  const next = sl && sl.nextElementSibling;
+  if (next) next.scrollIntoView({ behavior: "smooth" });
+  if (!next || local.learn) return;
+  setTimeout(() => {                       // out of the page, so it can go back in further down
+    const feed = $("feed");
+    if (local.learn || !sl.isConnected || currentId() === card.id) return;
+    const at = feed.scrollTop - sl.offsetHeight;
+    sl.remove();
+    feed.scrollTo({ top: Math.max(0, at), behavior: "instant" });
+    page = page.filter((id) => id !== card.id);
+  }, 900);
+}
+// Cards whose "later" has come go in just after the one she's on.
+function bringBack() {
+  if (local.learn || pageSession !== "feed") return;
+  const only = picks();
+  const cards = onlySubject(laterDue(local.later, local.done.length, Date.now()).map(cardById).filter(Boolean), only)
+    .filter((c) => !page.includes(c.id) && (online() || !needsNet(c)));
+  if (!cards.length) return;
+  const here = $("feed").querySelector('.card[data-id="' + currentId() + '"]');
+  if (!here) return;
+  const card = cards[0];
+  local.later[card.id].back = true;
+  const sl = slot(cardNode(card));
+  here.parentElement.after(sl);
+  ensureObserver().observe(sl.firstChild);
+  page.splice(page.indexOf(here.dataset.id) + 1, 0, card.id);
+  save();
 }
 
 let starPop = null;
@@ -1297,11 +1342,13 @@ function nextCards() {
   const due = keepsDue(local.keeps, Date.now()).map(cardById).filter(Boolean);
   const main = local.rerun
     ? rerunQueue(batchesList(), local.done, local.reacted, local.rerunDone)
-    : weave(mixQueue(queueFrom(batchesList(), local.done), local.seed), local.seed);
+    : weave(mixQueue(queueFrom(batchesList(), [...local.done, ...Object.keys(local.later || {})]), local.seed), local.seed);
   const back = Object.entries(local.notYet || {}).filter(([, t]) => t <= Date.now()).map(([id]) => cardById(id)).filter(Boolean);
   const only = picks();
   const answers = only.length ? main.filter((c) => c.kind === "answer" && !only.includes(shelfOf(c))) : [];
-  const all = [...answers, ...onlySubject([...due, ...back], only), ...takeTurns(onlySubject(main, only), only)];
+  const waiting = laterDue(local.later, local.done.length, Date.now(),
+    onlySubject(main, only).every((c) => page.includes(c.id))).map(cardById).filter(Boolean);
+  const all = [...answers, ...onlySubject([...waiting, ...due, ...back], only), ...takeTurns(onlySubject(main, only), only)];
   return online() ? all : all.filter((c) => !needsNet(c));   // offline: no "read the article" cards
 }
 
@@ -1326,6 +1373,7 @@ function draw() {
   if (room > 0) {
     nextCards().forEach((card) => {
       if (room <= 0 || page.includes(card.id)) return;
+      if (local.later && local.later[card.id]) local.later[card.id].back = true;
       const sl = slot(cardNode(card));
       feed.append(sl);
       ensureObserver().observe(sl.firstChild);
@@ -1358,6 +1406,7 @@ function seen(entries) {
     if (entry.target.dataset.surprise) return;
     if (entry.target.dataset.summary) { endLearn(false); return; }
     if (entry.target.dataset.end) {
+      if (!local.learn && Object.keys(local.later || {}).length) setTimeout(draw, 400);   // nothing else left: the "later" ones
       // really out of cards (every batch the laptop listed is here): ask
       const loaded = (state.batches || []).every((b) => local.batches[b]);
       if (loaded && !queueFrom(batchesList(), local.done).length && !local.rerun) askForMore(true);
@@ -1371,7 +1420,9 @@ function seen(entries) {
       save();
     }
     if (local.notYet && local.notYet[id] && local.notYet[id] <= Date.now()) { delete local.notYet[id]; save(); }
+    if (local.later && local.later[id] && local.later[id].back) { delete local.later[id]; save(); }
     if (local.learn) { learnSeen(id); return; }
+    setTimeout(bringBack, 500);
     if (local.done.includes(id)) {
       if (local.rerun && !local.rerunDone.includes(id)) {
         local.rerunDone.push(id);
@@ -2009,8 +2060,10 @@ function drawStock() {
 // ---------------------------------------------------------------- 2026-12-16: packs
 // Cards written for her and saved with the website (packs/), so they work
 // the first time she opens it, even offline once they've loaded.
+let packsAt = 0;
 async function loadPacks() {
   if (!online()) return;
+  packsAt = Date.now();
   try {
     const res = await fetch("packs/index.json", { cache: "no-cache" });
     if (!res.ok) return;
