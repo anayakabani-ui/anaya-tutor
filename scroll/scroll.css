@@ -421,3 +421,7 @@ button.shelf strong { text-align: left; }
 .msg .fr .eye { display: inline-block; margin: 0 0 0 8px; padding: 1px 8px; font-size: 0.72rem; min-height: 0; width: auto; vertical-align: middle; }
 .msg .fr .en { display: block; margin-top: 4px; color: var(--muted); font-size: 0.88rem; }
 .msg .fr .en[hidden] { display: none; }
+
+/* 2026-12-22: seven buttons on the side now */
+.rail { gap: 9px; }
+@media (max-height: 700px) { .rail { gap: 5px; } .rail-icon { width: 42px; height: 42px; } .rail-icon svg { width: 23px; height: 23px; } }
