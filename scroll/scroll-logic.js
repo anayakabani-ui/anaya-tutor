@@ -9,8 +9,14 @@ export const REACT_FLUSH_AT = 8;          // reactions sent up in one edit
 export const KIND_WORDS = {
   wow: "Wow story", lesson: "Lesson link", question: "Quick question", whimsy: "Whimsy",
   learn: "Learn", story: "French story",           // 2026-12-16
-  fun: "Fun break"
+  fun: "Fun break",
+  think: "Have a think", convo: "Group chat", answer: "You asked"      // 2026-12-22
 };
+const FORM_WORDS = { hook: "Link the word", scenario: "Would they?", poem: "Pick it apart" };
+export function kindWord(card) {
+  if (card.curious) return "Curious";
+  return FORM_WORDS[card.form] || KIND_WORDS[card.kind] || "Card";
+}
 export const CAT_NAMES = { jayfeather: "Jayfeather", graystripe: "Graystripe", firestar: "Firestar" };
 
 export function pad2(n) { return String(n).padStart(2, "0"); }
@@ -44,7 +50,7 @@ export function testWords(testDate, now) {
 // The small line at the top of a card: subject, spec code, test.
 export function cardTags(card, now) {
   const tags = [];
-  tags.push(KIND_WORDS[card.kind] || "Card");
+  tags.push(kindWord(card));
   if (card.subject) tags.push(card.subject);
   if (card.code) tags.push(card.code);
   const t = testWords(card.test_date, now);
@@ -99,8 +105,10 @@ export function titleKey(card) {
 // 2026-12-19: "how is English French?" Cards already on the phone that link a
 // course for learning English, or a French link card from the old way, stay hidden.
 const LANGUAGE_COURSE = /\b(learning english|6 minute english|six minute english|learn english|english vocabulary|esl\b|ielts|toefl|english lesson)/i;
+const JUNK_TITLE = /^(communications \w+|scientific reports|nature \w+)$|_\w+_\d+|\b\d+\.\.\d+\b|\| topics\b/i;
 export function badSource(card) {
-  if (!card || card.kind === "learn" || card.kind === "story" || card.kind === "question") return false;
+  if (!card || ["learn", "story", "question", "think", "convo", "answer"].includes(card.kind)) return false;
+  if (JUNK_TITLE.test(String(card.title || "").trim())) return true;      // 2026-12-22: a journal's name, not an article
   if (LANGUAGE_COURSE.test([card.title, card.headline, card.source].join(" "))) return true;
   return card.subject === "French" && (card.kind === "lesson" || card.kind === "wow");
 }
@@ -204,12 +212,21 @@ const STOP = new Set(("the a an and or of to in on for with is are was be it its
 export function wordsOf(text) {
   return String(text || "").toLowerCase().match(/[a-z0-9]+/g) || [];
 }
+// 2026-12-22: "in qs numbers don't count??" They do. So does a short answer
+// that's a word of the book's answer (CO2, Fe, no).
+function numbersIn(text) {
+  return (String(text || "").replace(/(\d),(?=\d{3}\b)/g, "$1").match(/\d+(?:\.\d+)?/g) || []).map(Number);
+}
 export function checkAnswer(given, model) {
   const letters = (String(given || "").match(/[a-z]/gi) || []).length;
-  if (letters < QUESTION_MIN_LETTERS) return { ok: false, close: false };
+  const nums = numbersIn(given);
+  const modelWords = new Set(wordsOf(model));
+  const short = wordsOf(given).some((w) => modelWords.has(w));
+  if (letters < QUESTION_MIN_LETTERS && !nums.length && !short) return { ok: false, close: false };
   const want = new Set(wordsOf(model).filter((w) => w.length > 3 && !STOP.has(w)).map((w) => w.slice(0, 5)));
   const got = wordsOf(given).filter((w) => w.length > 3).map((w) => w.slice(0, 5));
-  const close = got.some((w) => want.has(w));
+  const wantNums = numbersIn(model);
+  const close = got.some((w) => want.has(w)) || nums.some((n) => wantNums.includes(n)) || (letters < QUESTION_MIN_LETTERS && short);
   return { ok: true, close };
 }
 
@@ -272,7 +289,7 @@ export function endWords(state, nowMs) {
 
 export const STOCK_WANT = 150;            // fewer unseen than this on the phone: ask for more (2026-12-18: was 60, so the laptop can be off for days)
 export const ASK_AGAIN_MIN = 180;         // asked and nothing came: ask again after 3 hours
-export const MORE_MIN = 10, MORE_MAX = 150, MORE_DEFAULT = 30;
+export const MORE_MIN = 5, MORE_MAX = 150, MORE_DEFAULT = 30;
 // 2026-12-19: subjects and languages she can ask cards for
 export const MAKE_SUBJECTS = ["Biology", "Chemistry", "Physics", "Maths", "Design Technology", "Business",
                               "Geography", "French", "English"];
@@ -283,7 +300,7 @@ export function planNeed(mins, taught) {
   const want = Math.ceil((Number(mins) || 10) * 1.2);
   const short = want - (Number(taught) || 0);
   if (short <= 0) return 0;
-  return Math.min(MORE_MAX, Math.max(MORE_MIN, Math.ceil(short / 10) * 10));
+  return Math.min(MORE_MAX, Math.max(10, Math.ceil(short / 10) * 10));
 }
 export const STASH_BATCHES = 80;          // batches kept on the phone (about 2,400 cards)
 export const KEEP_STEPS = [1, 3, 7, 21, 60];   // days before a kept card comes back
@@ -435,8 +452,78 @@ export const SHELF_ORDER = ["Biology", "Chemistry", "Physics", "Design Technolog
 export function shelfOf(card) {
   if (card.kind === "story") return "French";
   if (card.subject) return card.subject;
+  if (card.curious || card.kind === "convo" || card.kind === "answer") return "Curious";
   if (card.kind === "learn") return "Big ideas";
   return "Wonders";
+}
+
+// ---------------------------------------------------------------- 2026-12-22
+// "linking french grammar with math? seriously?!" A link to another subject
+// shows only with its reason, and never from a language. Cards written with
+// the site (packs) were checked by hand, so theirs stay.
+export function linksOf(card) {
+  if (!card || card.subject === "French" || card.subject === "English" || card.kind === "story") return [];
+  const list = (card.also || []).filter((x) => x && x !== card.subject && x !== "French" && x !== "English");
+  if (card.also_why) return list.filter((x) => card.also_why[x]);
+  const id = String(card.id);
+  return id.startsWith("p") && !id.startsWith("pr") ? list : [];
+}
+
+// A paper written for scientists, so it needs explaining. BBC and friends don't.
+const HARD_SITES = /(^|\.)(nature\.com|science\.org|cell\.com|sciencedirect\.com|pnas\.org|arxiv\.org|springer\.com|wiley\.com|thelancet\.com|plos\.org|mdpi\.com|frontiersin\.org)$/i;
+export function hardRead(card) {
+  return Boolean(card) && card.src_kind !== "video" && HARD_SITES.test(String(card.site || ""));
+}
+
+// The cards worth stopping for (word links, arguments, chats) come up every
+// third card, instead of sitting behind a week of older ones. Papers nobody
+// has explained yet go to the back.
+export function weave(cards, seed) {
+  const isTreat = (c) => c.kind === "think" || c.kind === "convo" || c.curious;
+  const first = cards.filter((c) => c.kind === "answer");
+  const treats = spreadKinds(cards.filter((c) => c.kind !== "answer" && isTreat(c)), seed);
+  const last = cards.filter((c) => hardRead(c) && !c.plain);
+  const back = new Set(last);
+  const plain = cards.filter((c) => c.kind !== "answer" && !isTreat(c) && !back.has(c));
+  const out = [...first];
+  let n = 1;
+  while (treats.length || plain.length) {
+    out.push(treats.length && (n % 3 === 1 || !plain.length) ? treats.shift() : plain.shift());
+    n += 1;
+  }
+  return [...out, ...last];
+}
+// Shuffled, then turns round the kinds, so it isn't four word links running.
+function spreadKinds(cards, seed) {
+  const by = new Map();
+  [...cards].sort((a, b) => cardHash(a.id, seed) - cardHash(b.id, seed)).forEach((c) => {
+    const k = kindWord(c);
+    if (!by.has(k)) by.set(k, []);
+    by.get(k).push(c);
+  });
+  const out = [];
+  while (by.size) for (const [k, q] of [...by]) { out.push(q.shift()); if (!q.length) by.delete(k); }
+  return out;
+}
+
+// What the laptop is up to, for the bar on the phone. asked: this phone's
+// last ask {at, count, subject}. Returns {text, done, goal, busy} or null.
+const BUILD_STALE_MIN = 15, NOTE_MIN = 3;
+export function makingWords(state, asked, nowMs) {
+  const st = state || {};
+  const seenAt = st.laptop_at ? new Date(st.laptop_at).getTime() : 0;
+  const p = st.progress || {};
+  if (st.building && nowMs - seenAt < BUILD_STALE_MIN * 60000) {
+    if (!p.goal) return { text: "Your laptop is making cards", done: 0, goal: 0, busy: true };
+    return { text: "Making " + (p.subject || "mixed") + " cards, " + (p.done || 0) + " of " + p.goal,
+             done: Number(p.done) || 0, goal: Number(p.goal), busy: true };
+  }
+  if (asked && asked.at > seenAt && nowMs - asked.at < 86400000) {
+    return { text: "Asked for " + asked.count + (asked.subject ? " " + asked.subject : "") + " cards. Waiting for your laptop.",
+             done: 0, goal: 0, busy: false };
+  }
+  if (st.note && nowMs - seenAt < NOTE_MIN * 60000) return { text: st.note, done: 0, goal: 0, busy: false };
+  return null;
 }
 export function shelvesFrom(batches, doneIds) {
   const seen = new Set(doneIds || []);
@@ -467,7 +554,7 @@ export function stockWords(unseen, total, state, online) {
 export const SESSION_MINS = [5, 10, 15, 20, 30];
 export const SESSION_MIN = 2, SESSION_MAX = 90;
 export const FUN_EVERY = 3;                  // a fun break after every 3 teaching cards
-const SECS = { learn: 90, story: 150, question: 30, lesson: 45, wow: 40, whimsy: 35 };
+const SECS = { learn: 90, story: 150, think: 90, convo: 60, answer: 45, question: 30, lesson: 45, wow: 40, whimsy: 35 };
 
 export function sessionMins(v) {
   const n = Math.round(Number(v));
@@ -485,7 +572,7 @@ export function cardSecs(card) {
 
 function subjectOf(card) {
   if (card.kind === "story") return "French";
-  return card.subject || (card.kind === "learn" ? "Big ideas" : "");
+  return card.subject || (["learn", "convo", "answer"].includes(card.kind) ? shelfOf(card) : "");
 }
 
 // Every card a session could teach, with link repeats taken out.
@@ -507,7 +594,7 @@ function allCards(batches) {
 export function sessionSubjects(batches) {
   const n = {};
   allCards(batches).forEach((c) => {
-    if (!["learn", "story", "question", "lesson"].includes(c.kind)) return;
+    if (!["learn", "story", "question", "lesson", "think", "convo", "answer"].includes(c.kind)) return;
     const s = subjectOf(c);
     if (s) n[s] = (n[s] || 0) + 1;
   });
@@ -541,7 +628,7 @@ export function sessionPlan(batches, opts) {
     return out;
   };
   const teach = [
-    ...turns(mixQueue(fresh(["learn", "story"]), o.seed)),
+    ...turns(mixQueue(fresh(["learn", "story", "think", "convo", "answer"]), o.seed)),
     ...fresh(["question"]),
     ...fresh(["lesson"]),
     ...all.filter((c) => due.has(c.id) && fits(c) && c.kind !== "fun"),
