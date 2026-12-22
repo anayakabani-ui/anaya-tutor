@@ -16,7 +16,7 @@ import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig } from "../firebase-config.js";
 import { SCROLL_NAME } from "./scroll-config.js";
-import { isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, needMore, capFor,
+import { cardBody, isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, needMore, capFor,
          freshSession, sessionOver, overWords, checkAnswer, commentsFor, foldWords, minutesBetween,
          counterWords, endWords, CAT_NAMES, REACT_FLUSH_AT, testWords, ytId, durWords, embedUrl, safeThumb,
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
@@ -1522,7 +1522,7 @@ async function askAbout(card, text, question) {
                 subject: card ? card.subject || "" : "", text: (text || "").slice(0, 500), question: (question || "").slice(0, 400) };
   local.asks = [...(local.asks || []), { ...ask, at: Date.now() }].slice(-200);
   save();
-  const sent = await sendOrKeep({ do: "ask", ...ask });
+  const sent = await sendOrKeep({ do: "ask", ...ask, body: cardBody(card) });
   toast(sent ? "Asked. The answer turns up in your feed." : "Saved. It asks when you're back online.");
 }
 
