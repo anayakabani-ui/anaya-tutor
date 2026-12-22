@@ -380,6 +380,125 @@ def subject_targets(conn, now, rng, subject, n, classroom=None, skip=()):
     return out[:n]
 
 
+# 2026-12-22: the AI got the plot and a poetry term wrong on English cards
+# ("the boss orders Candy's dog shot"). So it's told what really happens, and
+# every new card gets a second look before it's sent.
+BOOK_FACTS = (
+    (("mice and men", "omam", "steinbeck", "lennie", "candy's dog", "curley", "crooks"),
+     "TRUE FACTS, Of Mice and Men (nothing on a card may go against these): It starts and ends at the pool by the Salinas "
+     "River. George and Lennie ran from Weed after Lennie wouldn't let go of a woman's red dress. Lennie strokes soft things "
+     "too hard: he has killed mice, then his puppy, then he breaks Curley's wife's neck in the barn without meaning to. He "
+     "never harms a horse. He crushes Curley's hand after Curley attacks him. Carlson is the one who pushes to shoot Candy's "
+     "old dog, Slim agrees, and Carlson shoots it with his Luger. The boss has nothing to do with it. Candy says later he "
+     "should have shot the dog himself. Candy lost a hand in a ranch accident. No wife or children of Candy's are mentioned. "
+     "Curley is the boss's son. Curley's wife is never named and dreamed of being in films. Crooks is the Black stable hand, "
+     "has a crooked back from a horse's kick, and has to live apart in the harness room. George shoots Lennie at the pool "
+     "with Carlson's Luger so Curley's men don't get to him first."),
+    (("poem", "poet", "caesura", "enjambment", "line break", "stanza", "verse"),
+     "TRUE FACTS, poetry terms: enjambment is a sentence running over the end of a line. A caesura is a pause INSIDE a line, "
+     "usually made by punctuation. A line ending is never a caesura."),
+    (("poison tree",),
+     "TRUE FACTS, A Poison Tree: he tells his friend he's angry and it ends. He hides it from his foe and it grows into a tree "
+     "with an apple. The foe steals in at night, and in the morning is found outstretched beneath the tree, usually read as "
+     "dead. So they can't meet years later."),
+)
+
+
+def book_facts(text):
+    low = str(text or "").lower()
+    got = [fact for keys, fact in BOOK_FACTS if any(re.search(r"\b" + re.escape(k), low) for k in keys)]
+    return "\n".join(got) + "\n" if got else ""
+
+
+FACT_FIELDS = (("title", 90), ("hook", 260), ("why", 360), ("core", 520), ("joins", 480), ("example", 360), ("try", 240),
+               ("practice", 280), ("scene", 420), ("ask", 240))
+FACT_MAY_GO = ("example", "try", "practice")        # the card still works without these
+
+
+def _fact_parts(card):
+    parts = {k: card[k] for k, _lim in FACT_FIELDS if isinstance(card.get(k), str) and card[k]}
+    for i, r in enumerate(card.get("reveal") or [], 1):
+        parts["reveal%d" % i] = r.get("p", "")
+    return parts
+
+
+def fact_prompt(cards):
+    """A second look at finished cards, only for facts."""
+    blocks = []
+    for i, c in enumerate(cards, 1):
+        b = ["CARD %d (%s)" % (i, c.get("subject") or "everyday life")]
+        if c.get("about") or c.get("topic"):
+            b.append("about: %s" % (c.get("about") or c.get("topic")))
+        if c.get("form") == "scenario":
+            b.append("(the scene is invented on purpose, that's fine. What the reveals say happens in the book must be true.)")
+        if c.get("verse"):
+            b.append("the real lines of the poem: " + " / ".join(c["verse"]))
+        for i_r, r in enumerate(c.get("reveal") or [], 1):
+            b.append("(reveal%d answers: %s)" % (i_r, r.get("h", "")))
+        b += ["%s: %s" % kv for kv in _fact_parts(c).items()]
+        blocks.append("\n".join(b))
+    text = "\n\n".join(blocks)
+    return ("You are a strict GCSE examiner. A student is about to revise from these cards, so check every fact.\n" + STYLE + "\n"
+            + book_facts(text) +
+            "For each card go through: Did every event really happen, done by the person named? Is every quote real, word for "
+            "word? Is every term used the right way, in the example too? Are the numbers, names and causes right? Is an example told "
+            "like a true story when it's made up (a speech that 'won the vote')? Then it must start with 'Say' or 'Imagine', "
+            "or be a real one you're certain of.\n"
+            "Then give a verdict: \"right\" if it's all true, \"fix\" if a few words put it right, \"drop\" if the main "
+            "idea is wrong or you can't be sure of it. For \"fix\" give the corrected parts only, whole, with the same names. "
+            "An example, try or practice can be \"\" to take it off. Don't change things that are only style.\n\n"
+            + text + "\n\n"
+            'Reply with JSON only: {"facts":[{"n":1,"wrong":"what is wrong, or empty","verdict":"right|fix|drop",'
+            '"fix":{"example":"..."}}]}')
+
+
+def take_facts(cards, got, is_clean=None):
+    """The cards that passed, with their fixes in. A card nobody vouched for
+    doesn't go out."""
+    is_clean = is_clean or (lambda *t: True)
+    said = {}
+    for e in (got or {}).get("facts") or []:
+        if isinstance(e, dict):
+            try:
+                said.setdefault(int(e.get("n")), e)
+            except (TypeError, ValueError):
+                continue
+    out = []
+    limits = dict(FACT_FIELDS)
+    for i, c in enumerate(cards, 1):
+        e = said.get(i) or {}
+        verdict = str(e.get("verdict") or "").strip().lower()
+        if verdict == "right":
+            out.append(c)
+            continue
+        fix = e.get("fix")
+        if verdict != "fix" or not isinstance(fix, dict) or not fix:
+            continue
+        parts, new, ok = _fact_parts(c), dict(c), True
+        new["reveal"] = [dict(r) for r in c.get("reveal") or []]
+        done = 0
+        for k, v in fix.items():
+            if k not in parts or not isinstance(v, str):
+                continue
+            v = _clean(v, limits.get(k, 420))
+            if (not v and k not in FACT_MAY_GO) or (v and (BANNED.search(v) or not is_clean(v))):
+                ok = False
+                break
+            if k.startswith("reveal"):
+                new["reveal"][int(k[6:]) - 1]["p"] = v
+            else:
+                new[k] = v
+            done += 1
+        if not ok or not done:
+            continue
+        if not c.get("reveal"):
+            new.pop("reveal")
+        if "headline" in c:
+            new["headline"] = new["title"]
+        out.append(new)
+    return out
+
+
 def learn_prompt(targets, avoid=(), gripes=()):
     lines = []
     for i, t in enumerate(targets, 1):
@@ -402,6 +521,8 @@ def learn_prompt(targets, avoid=(), gripes=()):
             "a teenager actually meets (school, friends, family, money, gaming, sport). "
             "CURIOUS items: a random everyday why. Give the real answer, and say so if nobody's certain.\n"
             "Only well-established facts. If you're not sure of a number, name or date, leave it out.\n"
+            "Never quote a book, film or speech unless you're certain of the exact words. Don't tell a made-up example like it "
+            "really happened, start it with 'Say' or 'Imagine'.\n" + book_facts(" ".join(lines)) +
             "Always explain the actual reason something is true. Don't skip the step that makes it click "
             "(e.g. not just 'triangles are rigid' but 'the side lengths fix the angles, so the shape can't change').\n"
             + ("Do NOT repeat any of these ideas she's already had, even reworded: " + "; ".join(list(avoid)[:80]) + "\n"
