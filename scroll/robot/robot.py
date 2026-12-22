@@ -63,14 +63,21 @@ def parse_json(text):
     return {}
 
 
-def ask(prompt, key, post=None):
+def ask(prompt, key, post=None, effort=""):
     """One answer from Groq, trying the next model if one's busy or gone."""
     post = post or _post
     for model in MODELS:
         for attempt in range(2):
             try:
-                got = post({"model": model, "temperature": 0.7, "max_tokens": 6000,
-                            "messages": [{"role": "user", "content": prompt}]}, key)
+                body = {"model": model, "temperature": 0.2 if effort else 0.7, "max_tokens": 6000,
+                        "messages": [{"role": "user", "content": prompt}]}
+                if effort and "gpt-oss" in model:
+                    body["reasoning_effort"] = effort
+                got = post(body, key)
+                if effort and got["choices"][0].get("finish_reason") == "length":
+                    effort = "medium" if effort == "high" else "low"      # thought too long: think a bit less
+                    time.sleep(60)
+                    continue
                 return got["choices"][0]["message"]["content"]
             except Exception as exc:
                 print("model", model, "failed:", str(exc)[:120])
@@ -158,7 +165,11 @@ def run(now=None, key=None, post=None, rng=None, force=False):
         chunk = ts[i:i + sl.LEARN_CHUNK]
         drafts = sl.take_learn(chunk, parse_json(ask(sl.learn_prompt(chunk, known), key, post)), clean)
         # 2026-12-22: a second look for facts before they go out
-        checked = sl.take_facts(drafts, parse_json(ask(sl.fact_prompt(drafts), key, post)), clean) if drafts else []
+        checked = []
+        for d in drafts:
+            if post is None:
+                time.sleep(60)               # the free minute limit
+            checked += sl.take_facts([d], parse_json(ask(sl.fact_prompt([d]), key, post, "high")), clean)
         for c in checked:
             k = sl.title_key(c["title"])
             if k in have:
