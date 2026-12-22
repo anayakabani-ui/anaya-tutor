@@ -20,8 +20,29 @@ export function clockText(secs) {
 export function phaseWords(live) {
   if (!live || !live.phase) return "";
   if (live.paused) return "Paused" + (live.pause_why ? " (" + live.pause_why + ")" : "");
+  if (live.phase === "lesson" && live.stage === "warm") return "Warm-up in mPower";
+  if (live.phase === "lesson" && live.stage === "ready") return "Get your desk ready";
   return { change: "Beat the bell! Get to the " + (live.room || "next room"),
            lesson: "Lesson on", break: "Break", done: "School's done for today" }[live.phase] || "";
+}
+
+export function readyWords(live) {
+  // 2026-12-22: the start of a lesson, warm-up then checklist and desk photo
+  if (!live || live.phase !== "lesson" || live.paused) return null;
+  if (live.stage === "warm") {
+    return { title: "Warm-up: " + live.subject, say: "It's open on your laptop. You can do it here instead." };
+  }
+  if (live.stage !== "ready") return null;
+  const left = (live.kit || []).filter((x) => !x.ok).length;
+  return { title: "Get ready for " + live.subject,
+           say: live.photo ? "Photo's in. Tick what's left." :
+                left ? "Tick what's on your desk, then send a photo of it." : "All there. Just the photo left." };
+}
+
+export function photoSize(w, h, most) {
+  // the longest side becomes `most`, never bigger than it was
+  const k = Math.min(1, most / Math.max(w, h));
+  return [Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))];
 }
 
 export function resultBadge(row) {
