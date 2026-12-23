@@ -7,18 +7,17 @@
 // always comes from the internet first, and pictures catch up one visit later.
 const CACHE = "mpower-app-1";
 const FILES = {
-"index.html": "f4dfa7a1",
-"ui.css": "ad7c75d9",
-"ui.js": "3b3183c9",
+"index.html": "10355ab4",
+"ui.css": "46eb5e80",
+"ui.js": "608dea7d",
 "cloud.js": "03ecc2d3",
 "speak.js": "486d021a",
 "handson.js": "817fb5f6",
 "lessons.js": "ad49a674",
-"manifest.webmanifest": "14a49f91",
-"icon-192.png": "7a4bf707",
-"icon-512.png": "2d14fb03",
-"icon-clear-192.png": "f82f8719",
-"icon-clear-512.png": "5c8149ef",
+"manifest.webmanifest": "3e4c31f5",
+"icon-192.png": "d39da55b",
+"icon-512.png": "74bec832",
+"icon-full-512.png": "1233f747",
 "font/flex-Bold.woff2": "c7d18b3a",
 "font/flex-Medium.woff2": "fad09361",
 "font/flex-Regular.woff2": "b12238c6",
@@ -144,11 +143,6 @@ const FILES = {
 "img/i_flour.webp": "732d2237",
 "img/i_milk.webp": "b277ad94",
 "img/i_sugar.webp": "9bf16267",
-"img/ic_bakery.webp": "514fa9d3",
-"img/ic_cafe.webp": "66a097fc",
-"img/ic_house.webp": "84b1816c",
-"img/ic_shop.webp": "37eb3136",
-"img/ic_wood.webp": "9eae7057",
 "img/isl1.webp": "af3f2595",
 "img/isl2.webp": "9405727d",
 "img/isl3.webp": "aad8b479",
@@ -280,22 +274,23 @@ const FILES = {
 "img/tv.webp": "ee9100dd",
 "img/wallshelf.webp": "5909d828",
 "img/wardrobe.webp": "c788fc92",
-"img/wd_blueprint.webp": "898b1753",
-"img/wd_boat.webp": "0cb8b1d8",
+"img/wd_blueprint.webp": "48aef589",
+"img/wd_boat.webp": "1bf6f331",
 "img/wd_clock.webp": "1671eca9",
-"img/wd_cork.webp": "12a7a074",
+"img/wd_cork.webp": "bf909305",
 "img/wd_cups.webp": "e9fee8dd",
-"img/wd_eiffel.webp": "736abcbd",
+"img/wd_eiffel.webp": "6fa4c341",
 "img/wd_hats.webp": "b9aacbd5",
-"img/wd_island.webp": "e9b615f6",
+"img/wd_island.webp": "546be8ff",
 "img/wd_paint.webp": "42760301",
 "img/wd_pans.webp": "8bc82cdc",
 "img/wd_plants.webp": "18df1e35",
-"img/wd_tools.webp": "b1b40648",
+"img/wd_tools.webp": "d583d988",
 "img/whisk.webp": "d8fd45d9",
 "img/wil.webp": "4193e7a4",
 "img/window.webp": "b9b64e66",
-"img/workbench.webp": "2e273a81"
+"img/workbench.webp": "2e273a81",
+"version.js": "e6379c46"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const HOME = new URL("./", self.location).href;
@@ -339,20 +334,33 @@ self.addEventListener("activate", (e) => {
   })());
 });
 self.addEventListener("message", (e) => {
+  if (e.data === "ran") e.source.postMessage({ mpower: "ran", kept: ran.get(e.source.id) || {} });
   if (e.data === "fill") e.waitUntil(fill().then((left) => e.source && e.source.postMessage({ mpower: "files", left })));
 });
 
+// Which kept copies each open page was given, so the page can tell if any of it is old.
+const ran = new Map();
+const print = async (r) => [...new Uint8Array(await crypto.subtle.digest("SHA-1", await r.arrayBuffer()))].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 10);
+
 // The newest copy if the internet answers in time, the kept one if not.
-async function newest(req, key, wait) {
+// Without this the browser holds on to code for ten minutes by itself and never asks us.
+const fresh = (r) => { if (!r.ok || r.redirected || r.type === "opaque") return r; const head = new Headers(r.headers); head.set("cache-control", "no-cache"); return new Response(r.body, { status: r.status, headers: head }); };
+async function newest(req, key, wait, page) {
   const c = await caches.open(CACHE), kept = await c.match(key);
   const net = fetch(req.mode === "navigate" ? req.url : req, { cache: "no-cache" }).then(async (r) => {
     if (r.ok) await c.put(key, r.clone());
     return r;
   });
-  if (!kept) return net;
+  if (!kept) return net.then(fresh);
   net.catch(() => {});
-  const slow = new Promise((ok) => setTimeout(() => ok(kept.clone()), wait));
-  return Promise.race([net.then((r) => (r.ok ? r : kept)).catch(() => kept), slow]);
+  const slow = new Promise((ok) => setTimeout(() => ok(kept), wait));
+  const got = await Promise.race([net.then((r) => (r.ok ? r : kept)).catch(() => kept), slow]);
+  if (got !== kept) return fresh(got);
+  if (page && key.startsWith(HOME)) {
+    if (!ran.has(page)) ran.set(page, {});
+    ran.get(page)[key.slice(HOME.length)] = await print(kept.clone());
+  }
+  return fresh(kept);
 }
 // Pictures and fonts: the kept copy straight away, refreshed quietly behind it.
 async function quick(req, key, event) {
@@ -372,6 +380,7 @@ self.addEventListener("fetch", (e) => {
   if (SDK.includes(key)) { e.respondWith(caches.open(CACHE).then(async (c) => (await c.match(key)) || fetch(req))); return; }
   if (key === keyOf("../firebase-config.js")) { e.respondWith(newest(req, key, 4000)); return; }
   if (url.origin !== self.location.origin || !key.startsWith(HOME)) return;   // cloud save and sign in go straight out
+  if (url.pathname.endsWith("/version.json")) return;                          // "am I on the latest?" must really ask the site
   if (/\.(webp|png|woff2)$/.test(url.pathname)) e.respondWith(quick(req, key, e));
-  else e.respondWith(newest(req, key, 4000));
+  else e.respondWith(newest(req, key, 4000, req.mode === "navigate" ? e.resultingClientId : e.clientId));
 });
