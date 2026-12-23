@@ -22,7 +22,8 @@ function pic(c, n, x, y, h, o = {}) { // standing on x,y
 }
 const box = (c, x, y, w, h, r, f) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = f; c.fill(); };
 const line = (c, pts, col, w, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; if (dash) c.setLineDash(dash); c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke(); c.restore(); };
-function word(c, t, x, y, s = 20, f = '#2a2238', bg = '#fff') { c.font = `700 ${s}px Flex,Segoe UI`; c.textAlign = 'center'; const w = c.measureText(t).width; if (bg) box(c, x - w / 2 - s * .55, y - s * 1.08, w + s * 1.1, s * 1.62, s * .5, bg); c.fillStyle = f; c.fillText(t, x, y); }
+let tiny = 0; // smallest writing in the pictures, so a phone can still read it
+function word(c, t, x, y, s = 20, f = '#2a2238', bg = '#fff') { s = Math.max(s, tiny); c.font = `700 ${s}px Flex,Segoe UI`; c.textAlign = 'center'; const w = c.measureText(t).width; if (bg) box(c, x - w / 2 - s * .55, y - s * 1.08, w + s * 1.1, s * 1.62, s * .5, bg); c.fillStyle = f; c.fillText(t, x, y); }
 function ropeLine(c, pts, w = 6) { // the Gemini rope laid along any curve
   const i = G.IM.pi_ropeh; line(c, pts, '#c79f66', w * .8); if (!i || !i.naturalWidth) return; const h = w * 1.35, k = i.naturalHeight / h, L = i.naturalWidth / k, S = Math.max(10, w * 2.4); let at = 0;
   for (let p = 1; p < pts.length; p++) { const [x0, y0] = pts[p - 1], [x1, y1] = pts[p], d = Math.hypot(x1 - x0, y1 - y0), a = Math.atan2(y1 - y0, x1 - x0); if (d < .5) continue; c.save(); c.translate(x0, y0); c.rotate(a); for (let u = 0; u < d;) { const n = Math.min(S * 4, d - u, L - at); if (d - u < .05) break; if (n < .05) { at = 0; continue; } c.drawImage(i, at * k, 0, n * k, i.naturalHeight, u, -h / 2, n + .6, h); u += n; at = (at + n) % L; if (L - at < .05) at = 0; } c.restore(); }
@@ -63,7 +64,7 @@ function paint() {
   const v = fit(); c.translate(v.ox, v.oy); c.scale(v.k, v.k);
   const X0 = -v.ox / v.k, Y0 = -v.oy / v.k, X1 = X0 + w / v.k, Y1 = Y0 + h / v.k;
   if (!view || !view.plain) for (let i = 0; i < 4; i++) puff(c, X0 + ((i * 310 + tick * (.15 + i * .05)) % (X1 - X0 + 400)) - 150, Y0 + 40 + (i * 53) % 110, .5 + (i % 3) * .15, .75);
-  if (view) view.draw(c, { X0, Y0, X1, Y1 });
+  if (view) { tiny = view.plain ? 10.5 / (c.getTransform().a / (cv.width / cv.clientWidth)) : 0; view.draw(c, { X0, Y0, X1, Y1 }); tiny = 0; }
 }
 function openScreen() { G.over(''); $('#over').style.display = 'none'; el.classList.add('on'); if (!raf) paint(); }
 function hide() { el.classList.remove('on'); cancelAnimationFrame(raf); raf = 0; view = null; G.close(); }
@@ -84,6 +85,7 @@ function choose(html, opts, next, nextText = 'Next') {
 }
 // type a number. hints: {wrong number: what probably happened}
 function type(html, ans, unit, hints, help, good, next) {
+  if (location.hostname === 'localhost') window.__ans = ans; // for the tests
   panel(html); const r = q('.pb .pr'); let n = 0, done = 0;
   r.innerHTML = `<div class="pn"><input class="amt" inputmode="decimal" autocomplete="off" aria-label="Your answer"><span>${unit}</span><button class="btn">Check</button></div>`;
   const inp = r.querySelector('input'), go = () => {
@@ -357,7 +359,7 @@ function islandScene() {
     },
     ents(c, t) {
       const E = PROPS.map(([n, x, y, h]) => ({ y, d: () => { const p = G.P, w = h * .4, hide = p.y < y - 8 && p.y > y - h && Math.abs(p.x - x) < w * .8 && h > 90; pic(c, n, x, y, h, { a: hide ? .5 : 1, rot: /palm/.test(n) ? Math.sin(t / 70 + x) * .012 : 0 }); } }));
-      E.push({ y: WRECK.y, d: () => { const p = G.P, h = p.y < WRECK.y - 60 && Math.abs(p.x - WRECK.x) < 240 && p.y > 200; pic(c, 'wreck', WRECK.x, WRECK.y + 8, WRECK.h, { rot: -.06, a: h ? .55 : 1 }); c.fillStyle = '#f3dfa6'; c.beginPath(); c.ellipse(1300, 566, 250, 22, -.02, 0, 7); c.fill(); c.fillStyle = '#e7cc8b'; c.beginPath(); c.ellipse(1300, 574, 236, 11, -.02, 0, 7); c.fill(); } });
+      E.push({ y: WRECK.y, d: () => { const p = G.P, h = p.y < WRECK.y - 60 && Math.abs(p.x - WRECK.x) < 240 && p.y > 200; const m = PIR.ship && PIR.ship(); pic(c, m ? m[0] : 'wreck', WRECK.x, WRECK.y + 8, m ? m[1] : WRECK.h, { rot: m ? -.03 : -.06, a: h ? .55 : 1 }); c.fillStyle = '#f3dfa6'; c.beginPath(); c.ellipse(1300, 566, 250, 22, -.02, 0, 7); c.fill(); c.fillStyle = '#e7cc8b'; c.beginPath(); c.ellipse(1300, 574, 236, 11, -.02, 0, 7); c.fill(); } });
       crabs.forEach((k) => E.push({ y: k.y, d: () => pic(c, 'crab', k.x, k.y + (k.go ? -Math.abs(Math.sin(t / 3)) * 4 : 0), 34) }));
       E.push({ y: 1290, d: () => { gulls(c, t, 1800); bits = bits.filter((b) => b.t < 40); for (const b of bits) { b.t++; const i = G.IM.pi_dub; c.save(); c.globalAlpha = 1 - b.t / 40; c.drawImage(i, b.x - 16, b.y - 40 - b.t * 1.6, 32, 32); c.restore(); } } });
       if (PIR.ents) PIR.ents(E, c, t);
@@ -437,7 +439,7 @@ const boot = setInterval(() => {
   WM.under = mathUnder; WM.ents = mathEnts; WM.doors.push({ id: 'pbr', x: 1158, y: 744, get name() { return built() ? 'Cross to the pirate island' : D().step ? 'Carry on with the bridge' : 'Broken bridge'; }, go: atGap });
   const drift = G.TALK.drift; G.TALK.drift = (n) => { if (G.scene === WM && !built()) { const d = D(); if (!d.story) return atGap(); return G.chat('drift', ['Bridge, or somewhere else?'], [{ t: d.step ? 'Carry on building' : 'The bridge', go: () => build() }, { t: 'Fly me somewhere', go: () => drift(n) }, { t: 'Nothing' }]); } drift(n); };
   let was = null; setInterval(() => { const s = G.scene; document.body.classList.toggle('pirate', s === isle || s === bridge); if (s === WM && was !== WM && !built()) setTimeout(() => { if (G.scene === WM && G.mode === 'walk') G.pop(WM.npcs.find((n) => n.id === 'drift'), D().step ? 'Ready to do some more bridge?' : 'Psst. Got a minute?', 6); }, 2600); was = s; }, 250);
-  window.PIR = { kit: { G, $, pick, ri, shuf, clamp, mix, ease, pic, box, line, word, ropeLine, board, puff, panel, note, goOn, choose, type, openScreen, hide, head, D, sum, coins, hud, today, daySeed, inEl, EL, POOL, PROPS, WRECK, q, setView: (v) => { view = v; }, tick: () => tick, fit }, visit() { if (built()) land(); else { G.go(WM, 1110, 716); atGap(); } }, build, isle, bridge, land, cross, coins, D, nick, fit, get view() { return view; }, FIND, get wash() { return wash; } };
+  window.PIR = { kit: { G, $, pick, ri, shuf, clamp, mix, ease, pic, box, line, word, ropeLine, board, puff, panel, note, goOn, choose, type, openScreen, hide, head, D, sum, coins, hud, today, daySeed, inEl, EL, POOL, PROPS, WRECK, q, setView: (v) => { view = v; }, tick: () => tick, fit }, deckY, visit() { if (built()) land(); else { G.go(WM, 1110, 716); atGap(); } }, build, isle, bridge, land, cross, coins, D, nick, fit, get view() { return view; }, FIND, get wash() { return wash; } };
   if (location.hash === '#pirate') setTimeout(() => window.PIR.visit(), 900);
 }, 120);
 })();
