@@ -322,6 +322,70 @@ const SCENES = [
       ['D\'accord. Buvez beaucoup d\'eau et reposez-vous. Il y a quelqu\'un avec vous ?', 'Okay. Drink lots of water and rest. Is someone with you?', 'Say who you\'re with, and thank them', /\bavec\b|\bseule?\b|\bmerci\b|\bma mere\b|\bmon pere\b|\boui\b|\bnon\b/, ['Oui, je suis avec ma mère. Merci beaucoup.', 'Non, mais ma sœur m\'attend dehors.']],
     ] },
 ];
+
+// Little lessons: taught from nothing, one idea a card, then said out loud.
+// cards: h, p, ex [[English, French]], ask {q, opts, a, why}.
+// lines: ['pr', ...a tense line] or {en, fr, alt, need, watch, use, hint}. need/watch look at the words with accents off.
+const LESSONS = [
+  { id: 'y', n: 'Nous allons or nous y allons?', sub: 'The tiny word "y", and why aller needs it', tease: 'One of these sounds unfinished. Do you know which?',
+    cards: [
+      { h: 'Aller always wants a place', p: 'In English you can just say "we\'re going". In French, aller feels unfinished until you say where. "Nous allons..." leaves people waiting for the rest.',
+        ex: [['We\'re going to the beach', 'Nous allons à la plage.'], ['We\'re going to the cinema', 'Nous allons au cinéma.']] },
+      { h: 'Already said the place? Use y', p: 'Y means "there". It stands in for the place, so you don\'t have to say it twice. That\'s the whole trick: nous y allons = we\'re going there.',
+        ex: [['Are you going to the beach?', 'Vous allez à la plage ?'], ['Yes, we\'re going (there)', 'Oui, nous y allons.']],
+        ask: { q: 'Someone asks "Vous allez au cinéma ?" You say yes, you\'re going.', opts: ['Oui, nous allons.', 'Oui, nous y allons.'], a: 1, why: 'The place has been said already, so y stands in for it. On its own, "nous allons" sounds cut off.' } },
+      { h: 'It goes right before the verb', p: 'Not at the end like "there" in English. Je becomes j\' in front of it, and ne becomes n\'. If there are two verbs, y sits before the second one.',
+        ex: [['I\'m going there', 'J\'y vais.'], ['I\'m not going', 'Je n\'y vais pas.'], ['I went there', 'J\'y suis allé(e).'], ['I\'m going to go there', 'Je vais y aller.']],
+        ask: { q: 'How do you say "I\'m not going" (there)?', opts: ['Je ne vais pas y.', 'Je n\'y vais pas.'], a: 1, why: 'Y goes before the verb, and ne and pas wrap round both.' } },
+      { h: 'When you don\'t need y', p: 'You\'ve named the place: nous allons à la plage. Or allons is only helping another verb: nous allons manger, "we\'re going to eat". And "I\'ll go" is just j\'irai, because y + irai is too hard to say.',
+        ex: [['We\'re going to eat', 'Nous allons manger.'], ['I\'ll go tomorrow', 'J\'irai demain.']],
+        ask: { q: 'Which one is right for "we\'re going to eat"?', opts: ['Nous allons manger.', 'Nous y allons manger.'], a: 0, why: 'Allons is helping manger here. There\'s no place to stand in for.' } },
+      { h: 'The one you\'ll use every day', p: 'With friends, "on" takes over from "nous". So "on y va" is "let\'s go", and with a question in your voice, "shall we go?". Y also covers things after à: penser à quelque chose becomes j\'y pense.',
+        ex: [['Let\'s go!', 'On y va !'], ['I\'m thinking about it', 'J\'y pense.']] },
+    ],
+    lines: [
+      ['pr', 'We\'re going there now', 'nous', 'aller', 'maintenant', { o: 'y' }],
+      ['pr', 'We\'re going to the beach', 'nous', 'aller', 'à la plage', { tip: 'You said where, so no y.' }],
+      { en: 'Let\'s go!', fr: 'On y va !', alt: ['Allons-y', 'Allez, on y va'], need: [/\by\b|\bi va\b/, 'Without y it sounds unfinished: on y va.'], use: 'Allons-y works too.', hint: 'Use <b>on</b>, <b>y</b> and <b>aller</b>' },
+      ['pr', 'Are you going? (to the party)', 'tu', 'aller', '?', { o: 'y', tip: 'The party\'s been mentioned, so y stands in for it.' }],
+      ['pr', 'I\'m not going (there)', 'je', 'aller', '', { o: 'y', mid: 'pas' }],
+      ['fp', 'We\'re going to eat', 'nous', 'manger', '', { tip: 'Allons is just helping manger, so no y.' }],
+      ['pr', 'I go there every Saturday', 'je', 'aller', 'tous les samedis', { o: 'y' }],
+      ['pc', 'We went there yesterday', 'on', 'aller', 'hier', { o: 'y' }],
+      ['pc', 'I\'ve already been there', 'je', 'aller', '', { o: 'y', mid: 'déjà' }],
+      ['fp', 'I\'m going to go there tomorrow', 'je', 'aller', 'demain', { o: 'y', tip: 'Two verbs, so y goes before the second one.' }],
+      ['im', 'We used to go there every summer', 'on', 'aller', 'tous les étés', { o: 'y' }],
+      ['pr', 'I\'m thinking about it', 'je', 'penser', '', { o: 'y', tip: 'Penser à something, so à + thing becomes y.' }],
+    ] },
+  { id: 'feel', n: 'Say how you feel, and why', sub: 'Thrilled, relieved, fed up, and "we don\'t have to any more"', tease: 'Could you say "I\'m thrilled because we don\'t have to take any more pictures"?',
+    cards: [
+      { h: 'Je suis + the feeling', p: 'Ravi(e) is thrilled. With friends you\'ll hear trop content(e) more, where trop means "so". For "I\'m so excited", say j\'ai hâte (I can\'t wait). Skip "excité(e)", it can sound a bit rude.',
+        ex: [['I\'m thrilled', 'Je suis ravi(e).'], ['I\'m so happy', 'Je suis trop content(e).'], ['I\'m relieved', 'Je suis soulagé(e).'], ['I\'m annoyed', 'Je suis énervé(e).'], ['I\'m disappointed', 'Je suis déçu(e).']] },
+      { h: 'Parce que, then a whole sentence', p: 'Say the feeling, then parce que, then what happened. Before il, elle or on it shortens to parce qu\'. If it\'s just a verb, use de: content(e) de partir, happy to leave.',
+        ex: [['I\'m relieved because it\'s over', 'Je suis soulagé(e) parce que c\'est fini.'], ['I\'m happy to see you', 'Je suis content(e) de te voir.']],
+        ask: { q: 'Finish it: Je suis content(e) ... on part demain.', opts: ['parce que', 'parce qu\''], a: 1, why: 'On starts with a vowel, so que shortens: parce qu\'on part.' } },
+      { h: '"Don\'t have to" is not "on ne doit pas"', p: 'On ne doit pas means "we mustn\'t". For "we don\'t have to", say on n\'a pas besoin de, "we don\'t need to". On n\'est pas obligé(e)s de works too.',
+        ex: [['We don\'t have to come', 'On n\'a pas besoin de venir.'], ['We mustn\'t come', 'On ne doit pas venir.']],
+        ask: { q: 'It\'s Friday and there\'s no school tomorrow. "I don\'t have to get up early."', opts: ['Je ne dois pas me lever tôt.', 'Je n\'ai pas besoin de me lever tôt.'], a: 1, why: 'The first one says you\'re not allowed to get up early.' } },
+      { h: 'Not any more: swap pas for plus', p: 'Ne... plus means not any more. Don\'t say the s in plus here. And after a "not", des shrinks to de: prendre des photos becomes plus besoin de prendre de photos.',
+        ex: [['We don\'t have to take any more pictures', 'On n\'a plus besoin de prendre de photos.']] },
+      { h: 'Now stick it together', p: 'Feeling, parce que, reason. That\'s all it is.',
+        ex: [['I\'m thrilled because we don\'t have to take any more pictures', 'Je suis ravi(e) parce qu\'on n\'a plus besoin de prendre de photos.']] },
+    ],
+    lines: [
+      { en: 'I\'m thrilled', fr: 'Je suis ravi(e)', alt: ['Je suis trop content(e)', 'Je suis super content(e)', 'Je suis très content(e)'], use: 'With friends, je suis trop content(e) is even more common.' },
+      { en: 'I\'m relieved because it\'s over', fr: 'Je suis soulagé(e) parce que c\'est fini', alt: ['Je suis soulagé(e) parce que c\'est terminé'], need: [/\bparce qu/, 'Join the two halves with parce que.'] },
+      { en: 'I\'m happy to see you', fr: 'Je suis content(e) de te voir', alt: ['Je suis content(e) de vous voir', 'Je suis ravi(e) de te voir'], use: 'Feeling + de + verb.' },
+      { en: 'I\'m annoyed because the bus is late', fr: 'Je suis énervé(e) parce que le bus est en retard', alt: ['Ça m\'énerve parce que le bus est en retard'], need: [/\bparce qu/, 'Join the two halves with parce que.'], use: 'To be late = être en retard.' },
+      { en: 'We don\'t have to come', fr: 'On n\'a pas besoin de venir', alt: ['On n\'est pas obligé(e)s de venir', 'On n\'a pas à venir', 'Nous n\'avons pas besoin de venir', 'Nous ne sommes pas obligé(e)s de venir'], watch: [/\b(doit|devons|dois) pas\b/, 'That says "we mustn\'t come". For "don\'t have to", use pas besoin de.'], need: [/\bpas\b/, 'Don\'t lose the pas.'], hint: 'Use <b>avoir besoin de</b>' },
+      { en: 'I don\'t have to get up early', fr: 'Je n\'ai pas besoin de me lever tôt', alt: ['Je ne suis pas obligé(e) de me lever tôt', 'J\'ai pas à me lever tôt'], watch: [/\bdois pas\b/, 'That says "I mustn\'t get up early". For "don\'t have to", use pas besoin de.'], need: [/\bpas\b/, 'Don\'t lose the pas.'], hint: 'Use <b>avoir besoin de</b> and <b>se lever</b>' },
+      { en: 'I\'m disappointed because we can\'t go', fr: 'Je suis déçu(e) parce qu\'on ne peut pas y aller', alt: ['Je suis déçu(e) parce que nous ne pouvons pas y aller'], need: [/\bpas\b/, 'Don\'t lose the pas.'], use: 'There\'s that y again, because aller wants a place.' },
+      { en: 'We don\'t have to take any more pictures', fr: 'On n\'a plus besoin de prendre de photos', alt: ['On n\'a plus besoin de prendre des photos', 'On n\'a plus à prendre de photos', 'On n\'est plus obligé(e)s de prendre des photos', 'Nous n\'avons plus besoin de prendre de photos'], watch: [/\b(doit|devons) (plus|pas)\b/, 'That says "we mustn\'t". For "don\'t have to", use besoin de.'], need: [/\bplus?\b/, 'For "any more", swap pas for plus.'], use: 'You don\'t hear the s in plus.', hint: '<b>ne... plus</b> with <b>avoir besoin de</b>' },
+      { en: 'I\'m thrilled because we don\'t have to take any more pictures', fr: 'Je suis ravi(e) parce qu\'on n\'a plus besoin de prendre de photos', alt: ['Je suis trop content(e) parce qu\'on n\'a plus besoin de prendre de photos', 'Je suis ravi(e) parce qu\'on n\'a plus à prendre de photos', 'Je suis ravi(e) parce qu\'on n\'est plus obligé(e)s de prendre des photos', 'Je suis ravi(e) parce que nous n\'avons plus besoin de prendre de photos'], watch: [/\b(doit|devons) (plus|pas)\b/, 'That says "we mustn\'t". For "don\'t have to", use besoin de.'], need: [/\bplus?\b/, 'For "any more", swap pas for plus.'], hint: 'Feeling, <b>parce qu\'on</b>, then <b>ne... plus besoin de</b>' },
+      { en: 'I can\'t wait for the holidays', fr: 'J\'ai hâte d\'être en vacances', alt: ['Vivement les vacances', 'J\'ai trop hâte d\'être en vacances'], use: 'Avoir hâte de = to be looking forward to.' },
+      { en: 'I\'m fed up', fr: 'J\'en ai marre', alt: ['J\'en ai assez'], use: 'Add de: j\'en ai marre de réviser, "I\'m fed up of revising".' },
+    ] },
+];
 // ===== building the right answer =====
 const SLOT = { je: 0, tu: 1, il: 2, elle: 2, on: 2, ce: 2, nous: 3, vous: 4, ils: 5, elles: 5, 'mes parents': 5 };
 const vowel = (w) => /^[aeiouyhàâéèêîôûœ]/i.test(w);
@@ -382,6 +446,9 @@ const ITEMS = Object.entries(LINES).flatMap(([t, l]) => l.map((L) => build(t, L)
 const PH = PHRASES.flatMap(([g, l]) => l.map(([en, fr, alt, use]) => ({ id: 'p:' + fr.toLowerCase().slice(0, 40), g, en, fr, alt, use, phrase: true })));
 SCENES.forEach((s) => s.prep.forEach(([en, fr, alt]) => { const id = 'p:' + fr.toLowerCase().slice(0, 40); if (!PH.some((p) => p.id === id)) PH.push({ id, g: s.n, en, fr, alt, use: '', phrase: true, scene: s.id }); }));
 
+LESSONS.forEach((l) => { l.items = l.lines.map((L) => Array.isArray(L) ? { ...build(L[0], L.slice(1)), g: l.id, id: 'l:' + build(L[0], L.slice(1)).id } : { ...L, id: 'l:' + L.fr.toLowerCase().slice(0, 60), g: l.id, phrase: true }); });
+const TAUGHT = (st) => LESSONS.filter((l) => st.met['l:' + l.id]).flatMap((l) => l.items);   // these join the mix once learnt
+
 // ===== listening: compare how things SOUND =====
 // The mic can't hear the difference between parle and parles, so neither do we.
 const NUM = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize'];
@@ -430,7 +497,7 @@ function share(want, heard) {            // how much of it was there, 0 to 1
   const left = [...heard];
   return want.filter((w) => { const i = left.findIndex((h) => near(w, h)); if (i < 0) return false; left.splice(i, 1); return true; }).length / want.length;
 }
-const SWAP = { tu: ['vous'], vous: ['tu'], on: ['nous'], ce: ['ça'] };
+const SWAP = { tu: ['vous'], vous: ['tu'], on: ['nous'], nous: ['on'], ce: ['ça'] };
 SLOT['ça'] = 2;
 function shapes(it, t, opt = {}) {
   const whos = [it.who, ...(SWAP[it.who] || [])], out = [];
@@ -446,7 +513,11 @@ function judgeOne(it, said) {
   const h = keys(said);
   if (!h.length) return { ok: false, kind: 'none', said };
   if (it.phrase) {
-    const best = Math.max(...[it.fr, ...it.alt].map((f) => { const k = keys(f); return Math.min(share(k, h), has(h, k) ? 1 : 0.95); }));
+    const p = plain(said);
+    if (it.watch && it.watch[0].test(p)) return { ok: false, kind: 'watch', why: it.watch[1], score: 0.8, said };
+    const all = [it.fr, ...it.alt];
+    const best = Math.max(...[...all, ...all.filter((f) => /\(e\)/.test(f)).map((f) => f.replace(/\(e\)/g, 'e'))].map((f) => { const k = keys(f); return Math.min(share(k, h), has(h, k) ? 1 : 0.95); }));
+    if (best >= 0.6 && it.need && !it.need[0].test(p)) return { ok: false, kind: 'watch', why: it.need[1], score: 0.7, said };
     return { ok: best >= 0.75, kind: best >= 0.75 ? 'right' : 'other', score: best, said };
   }
   const rest = share([...keys(it.x.pre || ''), ...keys(it.rest)], h);
@@ -461,6 +532,7 @@ function judgeOne(it, said) {
   if (it.t === 'pc' && shapes(it, 'pc', { swap: true }).some((c) => has(h, keys(c)))) return { ok: false, kind: 'aux', score: 0.6, said };
   if (it.x.mid && shapes({ ...it, x: { ...it.x, mid: '' } }, it.t).some((c) => has(h, keys(c)))) return { ok: false, kind: 'mid', score: 0.6, said };
   if (it.x.o && shapes({ ...it, x: { ...it.x, o: '' } }, it.t).some((c) => has(h, keys(c)))) return { ok: false, kind: 'obj', score: 0.6, said };
+  if (!it.x.o && shapes({ ...it, x: { ...it.x, o: 'y' } }, it.t).some((c) => has(h, keys(c)))) return { ok: false, kind: 'extra', score: 0.6, said };
   const pp = keys(verb(it.v).pp);
   if (it.t === 'pc' && has(h, pp)) return { ok: false, kind: 'noaux', score: 0.5, said };
   for (const w of ['je', 'tu', 'il', 'nous', 'vous', 'ils']) { for (const o of [it.x.o || '', '']) { const f = chunk(w, it.v, it.t, { ...it.x, mid: '', o }, { bare: true }); if (f && has(h, keys(f))) return { ok: false, kind: 'person', score: 0.5, said }; } }
@@ -481,6 +553,7 @@ function whyNot(it, r) {
     case 'noaux': return `You've got "${pp}". It needs its helper in front: ${it.chunk}.`;
     case 'mid': return `The verb's right, but "${it.x.mid}" went missing.`;
     case 'obj': return `The verb's right. Don't forget the little "${it.x.o}" before it.`;
+    case 'extra': return 'The verb\'s right, but leave out the y this time.';
     case 'person': return 'Right tense, but check who\'s doing it. Listen to the start.';
     case 'inf': return `That's the plain verb, "${v}". It still needs changing for this tense.`;
     default: return T.how;
@@ -624,6 +697,8 @@ const CSS = `
 .spk .fb2{border-radius:18px;padding:16px 18px;margin:10px 0 14px;background:var(--sokb)}.spk .fb2.no{background:var(--snob)}.spk .fb2.sh{background:var(--ssoft)}.spk .fb2 .v{font-weight:700;color:var(--sok)}.spk .fb2.no .v{color:var(--sno)}.spk .fb2.sh .v{color:var(--sa)}
 .spk .fb2 .hd{font-size:14.5px;color:var(--smu);margin-top:2px}.spk .fb2 .fr{font-size:clamp(20px,5vw,25px);font-weight:600;line-height:1.3;margin:10px 0 10px}.spk .fb2 .fr mark{background:none;color:var(--sa);font-weight:800}.spk .fb2 .why{margin-top:10px;font-size:15px}.spk .fb2 .sb{background:var(--scard);min-height:42px;padding:8px 16px;font-size:15px}
 .spk .teach{background:var(--ssoft);border-radius:18px;padding:16px 18px;display:grid;gap:10px}.spk .teach .exf{font-size:20px;font-weight:700;color:var(--sa)}.spk .teach .lb{display:block;font-size:14px;color:var(--smu)}
+.spk .teach .exs{display:grid;gap:8px}.spk .teach .exs div{display:flex;gap:12px;align-items:center;background:var(--scard);border-radius:14px;padding:8px 12px}.spk .teach .exs b{display:block;font-size:17px;color:var(--sa)}.spk .teach .exs small{color:var(--smu);font-size:14px}
+.spk .qk{margin-top:14px;border-radius:18px;padding:14px 18px;background:color-mix(in srgb,#FFCB05 18%,var(--scard));display:grid;gap:10px}.spk .c.yes{background:var(--sok)!important;color:#fff!important;border-color:var(--sok)}.spk .c.nope{opacity:.55;text-decoration:line-through}.spk .qa:empty{display:none}.spk .sc .nw{color:var(--sa);font-weight:700;margin:0}
 .spk .log{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .spk .m{display:flex;gap:8px;max-width:92%;align-items:flex-end}.spk .m .av{width:36px;height:36px;font-size:14px}.spk .m .bb{background:var(--ssoft);border-radius:18px 18px 18px 5px;padding:10px 14px}.spk .m .bb p{font-size:17px}
 .spk .m .bb small{display:block;color:var(--smu);font-size:14px;margin-top:3px}.spk .m .tl{display:flex;gap:2px;margin:4px 0 -4px -8px}.spk .m .tl button{background:none;border:0;box-shadow:none;color:var(--sa);font-weight:600;font-size:13.5px;padding:6px 8px;min-height:36px;display:inline-flex;gap:5px;align-items:center}
@@ -665,11 +740,12 @@ function mount(root, host) {
   function home() {
     if (SR) noMic = '';                          // give the mic another chance
     st = blend(st, read(KEY));
-    const now = Date.now(), due = dueList(st, [...ITEMS, ...PH], now).length, s = setts();
+    const now = Date.now(), due = dueList(st, [...ITEMS, ...TAUGHT(st)], now).length, s = setts();
     screen(`<div class="st">${host.exit ? `<button class="sic" data-back aria-label="Close">${ico('back')}</button>` : ''}<h2>Say it out loud</h2></div>
      <div class="hero"><div><b class="t">Quickfire tenses</b><p>You get English, you say it in French. 10 goes, about 4 minutes.${due ? ` ${due} old one${due > 1 ? 's' : ''} to check.` : ''}</p></div>
       <div class="chs"><button class="c ${pick.length ? '' : 'on'}" data-t="" aria-pressed="${!pick.length}">Mix them all</button>${Object.entries(TENSES).map(([k, t]) => `<button class="c ${pick.includes(k) ? 'on' : ''}" data-t="${k}" aria-pressed="${pick.includes(k)}">${t.n}</button>`).join('')}</div>
       <div class="srow"><button class="sb go" data-start>Start</button>${pick.length === 1 ? '<button class="sb" data-teach style="background:var(--scard)">How it works</button>' : ''}</div></div>
+     <h3>Little lessons</h3><div class="scs">${LESSONS.map((l) => `<button class="sc" data-ls="${l.id}"><span><b>${esc(l.n)}</b><small>${esc(l.sub)}</small></span>${st.met['l:' + l.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : '<small class="nw">New</small>'}</button>`).join('')}</div>
      <h3>Have a conversation</h3><div class="scs">${SCENES.map((c) => `<button class="sc" data-sc="${c.id}">${face(c.who)}<span><b>${c.n}</b><small>${c.sub}</small></span>${st.scenes[c.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : ''}</button>`).join('')}</div>
      <h3>Phrases people really use</h3><div class="scs">${PHRASES.map(([g, l]) => { const n = l.filter(([, fr]) => (st.w['p:' + fr.toLowerCase().slice(0, 40)] || {}).b >= 2).length; return `<button class="sc" data-ph="${esc(g)}"><span><b>${g}</b><small>${esc(l.slice(0, 2).map((p) => spoken(p[1])).join(', '))}...</small></span><small>${n}/${l.length}</small></button>`; }).join('')}</div>
      <label class="set"><input type="checkbox" ${s.auto ? 'checked' : ''} data-auto> Open the mic by itself</label>
@@ -679,6 +755,7 @@ function mount(root, host) {
     on('[data-start]', () => begin(pick));
     on('[data-teach]', () => teach(pick[0], home));
     on('[data-sc]', (e) => scene(SCENES.find((c) => c.id === e.currentTarget.dataset.sc)));
+    on('[data-ls]', (e) => lesson(e.currentTarget.dataset.ls));
     on('[data-ph]', (e) => phrases(e.currentTarget.dataset.ph));
     $('[data-auto]').onchange = (e) => write(KSET, { ...setts(), auto: e.target.checked });
   }
@@ -695,8 +772,31 @@ function mount(root, host) {
   }
   function begin(ks) {
     const fresh = ks.length === 1 && !st.met[ks[0]];
-    const go = () => play(deal(st, ITEMS.filter((i) => !ks.length || ks.includes(i.t)), 10, Date.now()), { again: () => begin(ks), name: 'tenses' });
+    const go = () => play(deal(st, [...ITEMS, ...TAUGHT(st)].filter((i) => !ks.length || ks.includes(i.t)), 10, Date.now()), { again: () => begin(ks), name: 'tenses' });
     fresh ? teach(ks[0], go) : go();
+  }
+  // ---------- a little lesson: cards first, then say it
+  function lesson(id) {
+    const L = LESSONS.find((l) => l.id === id), key = 'l:' + id; let k = 0;
+    if (!L) return home();
+    const go = () => { const old = st.met[key]; st.met[key] = 1; keep(); play(old ? shuffle(L.items) : L.items, { again: () => go(), name: 'lesson' }); };
+    const card = () => {
+      const c = L.cards[k], last = k === L.cards.length - 1;
+      screen(`<div class="st"><button class="sic" data-back aria-label="Back">${ico('back')}</button><div class="prog"><i style="width:${Math.round(100 * (k + 1) / L.cards.length)}%"></i></div><span class="cnt">${k + 1} of ${L.cards.length}</span></div>
+        <div class="teach"><b class="big" style="margin:0;font-size:22px;line-height:1.25">${esc(c.h)}</b><p>${esc(c.p)}</p><div class="exs">${c.ex.map(([en, fr], i) => `<div><button class="sic" data-i="${i}" aria-label="Hear it">${ico('ear')}</button><span><b lang="fr">${esc(fr)}</b><small>${esc(en)}</small></span></div>`).join('')}</div></div>
+        ${c.ask ? `<div class="qk"><p><b>Quick check.</b> ${esc(c.ask.q)}</p><div class="srow">${c.ask.opts.map((o, i) => `<button class="c" data-o="${i}" lang="fr">${esc(o)}</button>`).join('')}</div><p class="qa" aria-live="polite"></p></div>` : ''}
+        <div class="srow" style="margin-top:14px"><button class="sb go" data-next data-key>${last ? 'Now say it out loud' : 'Next'}</button>${st.met[key] && !last ? '<button class="sb ln" data-skip>Skip to speaking</button>' : ''}</div>`);
+      on('[data-back]', () => { if (k) { k--; card(); } else home(); });
+      on('[data-i]', (e) => talk(c.ex[+e.currentTarget.dataset.i][1]));
+      on('[data-skip]', go);
+      on('[data-next]', () => { if (last) return go(); k++; card(); });
+      on('[data-o]', (e) => {
+        const i = +e.currentTarget.dataset.o, ok = i === c.ask.a;
+        $$('[data-o]').forEach((b) => { b.classList.toggle('yes', +b.dataset.o === c.ask.a); b.classList.toggle('nope', !ok && +b.dataset.o === i); });
+        $('.qa').textContent = (ok ? 'Yes. ' : 'Not that one. ') + c.ask.why; sfx(ok ? 'ok' : 'bad');
+      });
+    };
+    card();
   }
   function phrases(g) {
     const l = PH.filter((p) => p.g === g && !p.scene);
@@ -747,7 +847,7 @@ function mount(root, host) {
       const done = (said) => mark1(judge(it, said), true);
       const mark1 = (j, viaMic) => answer(it, j, { helped, viaMic, again, quick: Date.now() - t0 < 12000 });
       on('[data-back]', out);
-      on('[data-hint]', () => { helped = 1; $('.hint').innerHTML = it.phrase ? `Starts with <b>${esc(it.fr.split(' ').slice(0, it.fr.split(' ').length > 3 ? 2 : 1).join(' '))}...</b>` : `<b>${TENSES[it.t].n}</b> of <b>${esc(it.v)}</b>, with <b>${it.who === 'ce' ? 'c\' / ce' : it.who}</b>`; });
+      on('[data-hint]', () => { helped = 1; $('.hint').innerHTML = it.hint ? it.hint : it.phrase ? `Starts with <b>${esc(it.fr.split(' ').slice(0, it.fr.split(' ').length > 3 ? 2 : 1).join(' '))}...</b>` : `<b>${TENSES[it.t].n}</b> of <b>${esc(it.v)}</b>, with <b>${it.who === 'ce' ? 'c\' / ce' : it.who}</b>${it.x.o === 'y' ? ', and don\'t forget <b>y</b>' : ''}`; });
       on('[data-type]', () => typeBox((s) => mark1(judge(it, s), false)));
       on('[data-show]', () => mark1({ ok: false, kind: 'shown', said: '' }, false));
       on('[data-said]', () => { st.said++; self(it, again, helped); });
@@ -773,7 +873,7 @@ function mount(root, host) {
       const file = () => { if (!saved) { saved = true; log(it, ok, x); } };
       const loose = ok && !it.phrase && j.rest < 0.5;
       const we = it.who === 'on' ? 'People say "on" for "we" when they talk. Nous is right too.' : '';
-      const why = ok ? (loose ? 'Verb\'s spot on. The rest was a bit different, so have a listen.' : it.x && it.x.tip || it.use || we) : j.kind === 'shown' ? (it.phrase ? it.use : (it.x.tip || TENSES[it.t].how)) : it.phrase ? it.use : [whyNot(it, j), it.x.tip].filter(Boolean).join(' ');
+      const why = ok ? (loose ? 'Verb\'s spot on. The rest was a bit different, so have a listen.' : it.x && it.x.tip || it.use || we) : j.kind === 'shown' ? (it.phrase ? it.use : (it.x.tip || TENSES[it.t].how)) : it.phrase ? j.why || it.use : [whyNot(it, j), it.x.tip].filter(Boolean).join(' ');
       const head1 = ok ? (x.helped ? 'Yes, that\'s it' : pickOne(['Yes!', 'Spot on', 'Exactly', 'Perfect'])) : j.kind === 'shown' ? 'Here it is' : j.kind === 'twin' ? 'Nearly' : 'Not quite';
       screen(`${bar()}<div class="lab" style="text-align:center;color:var(--smu)">${esc(it.en)}</div>
         <div class="fb2 ${ok ? '' : j.kind === 'shown' ? 'sh' : 'no'}"><div class="v">${head1}</div>${j.said ? `<div class="hd">I heard: ${esc(j.said)}</div>` : ''}<div class="fr" lang="fr">${frHTML(it)}</div><div class="srow">${hear()}</div>${why ? `<p class="why">${esc(why)}</p>` : ''}</div>
@@ -869,7 +969,7 @@ function mount(root, host) {
     step();
   }
 
-  return { home, stop: () => { run++; quiet(); }, one: () => play(deal(st, [...ITEMS, ...PH.filter((p) => !p.scene)], 1, Date.now()), {}), visible: () => root.isConnected && root.offsetParent !== null };
+  return { home, lesson, stop: () => { run++; quiet(); }, one: () => play(deal(st, [...ITEMS, ...TAUGHT(st), ...PH.filter((p) => !p.scene)], 1, Date.now()), {}), visible: () => root.isConnected && root.offsetParent !== null };
 }
 // Laptop: space or Enter works the mic / Next, Esc goes back.
 let open1 = null;
@@ -883,8 +983,10 @@ window.addEventListener('keydown', (e) => {
   }
 }, true);
 setInterval(() => { if (open1 && !open1.app.visible()) { const h = open1.host; open1.app.stop(); open1 = null; h.shut && h.shut(); } }, 600);   // closed some other way: mic off
-function show(root, host) { const app = mount(root, host); open1 = { root, app, host }; host.begin && host.begin(); app.home(); return app; }
-window.SPEAK = { show, mount, open: () => {} };
+function show(root, host, id) { const app = mount(root, host); open1 = { root, app, host }; host.begin && host.begin(); id ? app.lesson(id) : app.home(); return app; }
+// The first little lesson that hasn't been done on this device, for the Wanderwhy feed.
+const newLesson = () => { const m = read(KEY).met || {}, l = LESSONS.find((x) => !m['l:' + x.id]); return l ? { id: l.id, n: l.n, tease: l.tease } : null; };
+window.SPEAK = { show, mount, newLesson, open: () => {} };
 
 // ===== in mPower: Madame Laurent runs it, islanders are who you talk to =====
 (function mp(n) {
@@ -898,11 +1000,11 @@ window.SPEAK = { show, mount, open: () => {} };
     begin: () => G.musStop && G.musStop(), shut: () => G.S.music !== false && G.musStart && G.musStart(),   // the mic would hear the music
     scroller: () => document.getElementById('over'),
   };
-  const open = () => { const o = G.over('<div></div>'); show(o.firstElementChild, host); };
+  const open = (id) => { const o = G.over('<div></div>'); show(o.firstElementChild, host, typeof id === 'string' ? id : ''); };
   window.SPEAK.open = open;
   const was = G.TALK.laurent;
   G.TALK.laurent = (a) => G.say('laurent', null, 'Bonjour ! Want to talk? You say it out loud, I listen, and you hear how it should sound. The more you do it, the less you freeze.', [
-    { t: 'Say it out loud: tenses, phrases, conversations', f: open }, { t: 'Réponse rapide (answer before the timer)', f: () => was(a) }, { t: 'Plus tard', f: G.close }]);
+    { t: 'Say it out loud: tenses, phrases, conversations', f: () => open() }, { t: 'Réponse rapide (answer before the timer)', f: () => was(a) }, { t: 'Plus tard', f: G.close }]);
   if (location.hash === '#parler') setTimeout(open, 1200);
   window.addEventListener('hashchange', () => { if (location.hash === '#parler') open(); });
 })(0);
