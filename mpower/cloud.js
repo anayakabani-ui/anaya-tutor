@@ -48,41 +48,61 @@ window.__saved = () => {                         // the game calls this on every
   if (FB) { clearTimeout(pushT); pushT = setTimeout(push, 4000); }
 };
 
+// Marked as sent only once the cloud has said yes, so a save made with no
+// internet is never forgotten. Before sending, look at what's up there: if
+// the other device got in first, the two are put together.
+let busy = false, again = false, sending = 0;
+const soon = (p) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('slow')), 15000))]);
 async function push() {
   clearTimeout(pushT);
-  if (!FB) return;
-  const text = pack(), at = Date.now();
-  last = text;
-  sync = { ...sync, at, dirty: false, uid };
-  put(SYNC, sync);
+  if (!FB || navigator.onLine === false) return;
+  if (busy) { again = true; return; }
+  busy = true;
+  const { F, db } = FB, me = uid;
   try {
-    await FB.F.setDoc(FB.F.doc(FB.db, 'users/' + uid + '/mpower/save'), { data: text, at, dev: sync.dev });
+    const ref = F.doc(db, 'users/' + me + '/mpower/save');
+    const snap = await soon((F.getDocFromServer || F.getDoc)(ref));
+    if (snap.exists()) take(snap.data());
+    const text = pack(), at = Date.now();
+    sending = at;
+    await soon(F.setDoc(ref, { data: text, at, dev: sync.dev }));
+    last = text;
+    sync = { ...sync, at, dirty: pack() !== text, uid: me };
+    again = again || sync.dirty;
   } catch (e) {
-    sync.dirty = true; put(SYNC, sync);          // goes up with the next save
+    sync.dirty = true;                             // goes up with the next save, or when you're back online
   }
+  busy = false; put(SYNC, sync);
+  if (again) { again = false; pushT = setTimeout(push, 4000); }
+  if (syncOpen()) drawSync();
 }
+window.addEventListener('online', () => { if (sync.dirty) setTimeout(push, 1500); });
 
-function saveCame(snap) {
-  if (!snap.exists()) { if (!snap.metadata || !snap.metadata.fromCache) push(); return; }
-  const r = snap.data();
-  if (!r.at || r.at === sync.at) { if (sync.dirty) push(); return; }
-  let theirs = null;
-  try { theirs = JSON.parse(r.data); } catch (e) { return; }
+// Bring in a save from the cloud. Says true if this device has something to add.
+function take(r) {
+  if (!r.at || r.at === sync.at || r.at === sending) return sync.dirty;
   const linked = sync.at && sync.uid === uid;
-  if (r.at < sync.at && linked) return;          // an old one, ours is on its way
+  if (r.at < sync.at && linked) return sync.dirty; // an old one
+  let theirs = null;
+  try { theirs = JSON.parse(r.data); } catch (e) { return false; }
   if (fresh || (linked && !sync.dirty)) {
     adopt(theirs);
     last = pack();
     sync = { ...sync, at: r.at, dirty: false, uid };
-    put(SYNC, sync);
   } else {
     adopt(merge(JSON.parse(pack()), theirs));
-    push();
+    sync = { ...sync, at: r.at, dirty: true, uid };
   }
+  put(SYNC, sync);
+  return sync.dirty;
+}
+function saveCame(snap) {
+  if (!snap.exists()) { if (!snap.metadata || !snap.metadata.fromCache) push(); return; }
+  if (take(snap.data())) push();
   if (syncOpen()) drawSync();
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden' && sync.dirty) push();
+  if (sync.dirty) push();
 });
 
 // ---------------------------------------------------------------- signing in
