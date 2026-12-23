@@ -1,0 +1,374 @@
+// mPower's own service worker (2026-12-23, Salman Kabani): lets it install as
+// an app and play with no signal. It looks after this folder only, and only
+// ever deletes its own old files, so the tutor and Wanderwhy are left alone.
+//
+// Made by make_sw.py. Run that again whenever any file here changes: it
+// refreshes the list below. If someone forgets, nothing breaks: the code
+// always comes from the internet first, and pictures catch up one visit later.
+const CACHE = "mpower-app-1";
+const FILES = {
+"index.html": "e0fb5df8",
+"ui.css": "ad7c75d9",
+"ui.js": "3b3183c9",
+"cloud.js": "03ecc2d3",
+"speak.js": "486d021a",
+"handson.js": "21371a9d",
+"lessons.js": "ad49a674",
+"manifest.webmanifest": "ec8c0de3",
+"icon-192.png": "7a4bf707",
+"icon-512.png": "2d14fb03",
+"font/flex-Bold.woff2": "c7d18b3a",
+"font/flex-Medium.woff2": "fad09361",
+"font/flex-Regular.woff2": "b12238c6",
+"img/airdock.webp": "016586c3",
+"img/airship.webp": "796607d7",
+"img/arcade.webp": "c0335a25",
+"img/archie.webp": "656639ac",
+"img/armchair.webp": "76856d83",
+"img/b_cell.webp": "686e388b",
+"img/b_circ.webp": "256bcf4c",
+"img/b_forge.webp": "5b98d868",
+"img/b_mill.webp": "eb1fd0fa",
+"img/b_mine.webp": "dac49726",
+"img/b_pier.webp": "1d4dcdfb",
+"img/b_potion.webp": "5b783570",
+"img/b_ranch.webp": "d5fb1954",
+"img/b_spark.webp": "24ddff2a",
+"img/b_star.webp": "7b280d14",
+"img/b_trig.webp": "f93f2f07",
+"img/b_well.webp": "2f814ef9",
+"img/bag.webp": "ca1caf56",
+"img/bakery.webp": "18c5739f",
+"img/barn.webp": "50fa806e",
+"img/batter.webp": "f69a2e82",
+"img/beanbag.webp": "2a3646cc",
+"img/bed.webp": "0b4e2900",
+"img/bedside.webp": "434d18bc",
+"img/bo.webp": "c2578cc5",
+"img/board.webp": "4120b31e",
+"img/bobber.webp": "3fedda70",
+"img/bookshelf.webp": "f2e1dd30",
+"img/bowl.webp": "a82f1f3f",
+"img/bram.webp": "945145da",
+"img/bram_h0.webp": "5ff15a68",
+"img/bram_h1.webp": "bf5ad78b",
+"img/bram_h2.webp": "80ce4ed1",
+"img/bridge.webp": "134cda41",
+"img/bush1.webp": "0306df6c",
+"img/bush2.webp": "1da8b469",
+"img/bush3.webp": "1fd1c0c2",
+"img/cactus.webp": "b2830815",
+"img/cafe.webp": "75408ba9",
+"img/cake.webp": "6a6ae753",
+"img/chair.webp": "90445923",
+"img/chalk.webp": "77d552a8",
+"img/clock.webp": "39eda83f",
+"img/coco.webp": "8efd0b16",
+"img/coffee.webp": "5d739953",
+"img/coin.webp": "caf3977a",
+"img/cone.webp": "a1d32345",
+"img/counter.webp": "d0f417d1",
+"img/cplant.webp": "9c8c8076",
+"img/crates.webp": "a5f3d011",
+"img/ctable.webp": "981e67ac",
+"img/cup.webp": "f0d33a99",
+"img/cupcake.webp": "1c77f00c",
+"img/desk.webp": "ca218107",
+"img/display.webp": "6ef5d41b",
+"img/dock.webp": "ea014918",
+"img/door.webp": "39f5763e",
+"img/drift.webp": "166c563c",
+"img/f_angler.webp": "12aa458e",
+"img/f_boot.webp": "2815db5a",
+"img/f_chest.webp": "81dd552e",
+"img/f_crown.webp": "092c5f3f",
+"img/f_ember.webp": "c0419336",
+"img/f_gold.webp": "ddd399d0",
+"img/f_kite.webp": "b495bb19",
+"img/f_koi.webp": "07b355a1",
+"img/f_minnow.webp": "233e8048",
+"img/f_moss.webp": "485bc3ea",
+"img/f_pink.webp": "c4b37aae",
+"img/f_puff.webp": "ba2d54e7",
+"img/f_royal.webp": "c23d5a4c",
+"img/f_stripe.webp": "c811b1c3",
+"img/fb_barn.webp": "a671d210",
+"img/fb_bunk.webp": "b2d03902",
+"img/fb_harness.webp": "eb635e26",
+"img/fb_pool.webp": "c03805f8",
+"img/fence.webp": "27159780",
+"img/fern.webp": "1767f81e",
+"img/fizz.webp": "2002481c",
+"img/flowerbed.webp": "7f5a5722",
+"img/flowers1.webp": "57a9d033",
+"img/flowers2.webp": "8d921df9",
+"img/fm_candy.webp": "1f09d84d",
+"img/fm_crooks.webp": "9bd4e869",
+"img/fm_cwife.webp": "f3f0fbdf",
+"img/fm_george.webp": "b0476452",
+"img/fm_lennie.webp": "39738e34",
+"img/fm_marchand.webp": "df5abb4d",
+"img/fm_poppy.webp": "6e9d9237",
+"img/fm_slim.webp": "dd9b0e08",
+"img/fp_beans.webp": "0f301350",
+"img/fp_bindle.webp": "d40d7938",
+"img/fp_books.webp": "9b5e4c68",
+"img/fp_bunkbox.webp": "1d2972e5",
+"img/fp_cards.webp": "a7ee6b9e",
+"img/fp_dog.webp": "13dd9efa",
+"img/fp_door.webp": "a0bc3074",
+"img/fp_dream.webp": "628329d2",
+"img/fp_fire.webp": "d007ca54",
+"img/fp_gun.webp": "9db265c2",
+"img/fp_hay.webp": "8ae28a13",
+"img/fp_heron.webp": "e08be426",
+"img/fp_horseshoe.webp": "a479e3d5",
+"img/fp_mouse.webp": "f2a0e032",
+"img/fp_pup.webp": "d167d380",
+"img/fp_shoes.webp": "45abdd94",
+"img/fp_shovel.webp": "b933e57a",
+"img/fp_snake.webp": "9380723a",
+"img/fp_specs.webp": "dc9be089",
+"img/fridge.webp": "de014ae0",
+"img/gem.webp": "40a16247",
+"img/hammer.webp": "c176463b",
+"img/hatstand.webp": "c41a52c1",
+"img/house.webp": "658cbcf9",
+"img/i_butter.webp": "2c6aa898",
+"img/i_chips.webp": "548a3022",
+"img/i_choc.webp": "f34d4661",
+"img/i_egg.webp": "73c36044",
+"img/i_flour.webp": "732d2237",
+"img/i_milk.webp": "b277ad94",
+"img/i_sugar.webp": "9bf16267",
+"img/ic_bakery.webp": "514fa9d3",
+"img/ic_cafe.webp": "66a097fc",
+"img/ic_house.webp": "84b1816c",
+"img/ic_shop.webp": "37eb3136",
+"img/ic_wood.webp": "9eae7057",
+"img/isl1.webp": "af3f2595",
+"img/isl2.webp": "9405727d",
+"img/isl3.webp": "aad8b479",
+"img/isl4.webp": "668baed9",
+"img/isl5.webp": "d083bc79",
+"img/ivy.webp": "cb915539",
+"img/jarshelf.webp": "5ab682a1",
+"img/jingle.webp": "2239b632",
+"img/juniper.webp": "0f9c8ba9",
+"img/k_b1.webp": "2ba6c7b0",
+"img/k_banana.webp": "046089ef",
+"img/k_bbread.webp": "1ffd6e8b",
+"img/k_board.webp": "3f0e2c08",
+"img/k_box.webp": "c4519692",
+"img/k_carrot.webp": "1421d5f4",
+"img/k_ccake.webp": "3e67a1f1",
+"img/k_cheese.webp": "30616582",
+"img/k_choc.webp": "5d95f9db",
+"img/k_coin.webp": "64796edb",
+"img/k_cookies.webp": "565cf79d",
+"img/k_f1.webp": "1d34a5f8",
+"img/k_flap.webp": "8ed198ed",
+"img/k_grater.webp": "99565843",
+"img/k_hbanana.webp": "869bba60",
+"img/k_hbutter.webp": "9d4e877c",
+"img/k_hcarrot.webp": "31e305a5",
+"img/k_hcheese.webp": "420c9e26",
+"img/k_hchoc.webp": "1fe3f64a",
+"img/k_knife.webp": "a1945068",
+"img/k_lbanana.webp": "d59edeff",
+"img/k_lbutter.webp": "d74007a0",
+"img/k_lcarrot.webp": "80e89337",
+"img/k_lcheese.webp": "29dc6d21",
+"img/k_lchoc.webp": "1c510877",
+"img/k_masher.webp": "0884dc1b",
+"img/k_oats.webp": "381d4d8a",
+"img/k_oven.webp": "bcc6afb2",
+"img/k_p1.webp": "2a08d0cc",
+"img/k_pancakes.webp": "373805b2",
+"img/k_plate.webp": "3117973b",
+"img/k_s1.webp": "9b7d2952",
+"img/k_scale.webp": "e990631e",
+"img/k_scones.webp": "6716c5f2",
+"img/k_whisk.webp": "4912ed23",
+"img/kb_kitchen.webp": "5c5970d6",
+"img/kb_market.webp": "29ba3d33",
+"img/kb_shop.webp": "aab91183",
+"img/kb_work.webp": "627a8708",
+"img/kcounter.webp": "d38156a6",
+"img/ken.webp": "b448b3c1",
+"img/lamp.webp": "5afda558",
+"img/laurent.webp": "e55150a8",
+"img/log.webp": "c9adc02c",
+"img/logs.webp": "4abd34e5",
+"img/lookout.webp": "7f047f0f",
+"img/mabel.webp": "3e6e8966",
+"img/macaron.webp": "fd12ff4f",
+"img/mapdesk.webp": "65724565",
+"img/mirror.webp": "59efe1d9",
+"img/mo.webp": "4187184b",
+"img/oven.webp": "d405f8ad",
+"img/p_battery.webp": "66469afc",
+"img/p_cart.webp": "366bce2b",
+"img/p_scale.webp": "60b1642e",
+"img/p_scope.webp": "6b7d2b06",
+"img/pg2_body.webp": "43ee5eee",
+"img/pg2_legl.webp": "4fe657fd",
+"img/pg2_legr.webp": "4151e839",
+"img/pg_eye0.webp": "cd4ce37a",
+"img/pg_eye1.webp": "b407a03b",
+"img/pg_eye2.webp": "7bcc5328",
+"img/pg_fal.webp": "2bca1ed4",
+"img/pg_far.webp": "0b1984ef",
+"img/pg_front.webp": "fb5e104e",
+"img/pg_hair.webp": "b73b4393",
+"img/pg_head.webp": "2579e3d7",
+"img/pg_m0.webp": "fe46d5f2",
+"img/pg_m1.webp": "9e79d904",
+"img/pg_m2.webp": "98bf0595",
+"img/pg_shl.webp": "4226526d",
+"img/pg_shr.webp": "582fc681",
+"img/pg_sll.webp": "128f40ba",
+"img/pg_slr.webp": "cf59ef2b",
+"img/pg_tail.webp": "35805390",
+"img/pg_thl.webp": "0cd6efa1",
+"img/pg_thr.webp": "8e749bc1",
+"img/pg_torso.webp": "fce2e691",
+"img/pier.webp": "8cc01d7f",
+"img/pierre.webp": "ac22c002",
+"img/pierre_h0.webp": "641ec133",
+"img/pierre_h1.webp": "feb52f74",
+"img/pierre_h2.webp": "37ec7877",
+"img/pip.webp": "57cb874a",
+"img/plane.webp": "b0c11f3b",
+"img/planks.webp": "f7d15f29",
+"img/plant.webp": "f6f4565f",
+"img/plotsite.webp": "1f055340",
+"img/r_brownies.webp": "56a9f070",
+"img/r_burnt.webp": "940afa41",
+"img/r_cookie.webp": "23f05b0c",
+"img/r_mess.webp": "681e90b0",
+"img/r_pancakes.webp": "a7cbfda3",
+"img/r_splat.webp": "19947204",
+"img/rack.webp": "d8eec12f",
+"img/rocks.webp": "e1bba482",
+"img/rod.webp": "eb516bea",
+"img/rosa.webp": "0b748467",
+"img/rug.webp": "d617b24f",
+"img/rug2.webp": "54205763",
+"img/shop.webp": "0ffecc70",
+"img/shopcounter.webp": "c6dfe524",
+"img/shrooms.webp": "633d0af6",
+"img/sign.webp": "72b7cd9b",
+"img/sink.webp": "d5c62061",
+"img/stand.webp": "b4d5982a",
+"img/stool.webp": "a1128dc7",
+"img/stump.webp": "0962e3a4",
+"img/tablesaw.webp": "0473b3e8",
+"img/till.webp": "0a9187c0",
+"img/toolbench.webp": "3d03bea0",
+"img/toolbox.webp": "15592568",
+"img/tree1.webp": "756b3e4e",
+"img/tree2.webp": "3af54717",
+"img/tree3.webp": "07beb81d",
+"img/tree4.webp": "c0eff576",
+"img/tree5.webp": "9942fd1e",
+"img/tree6.webp": "9bfd1b3e",
+"img/trophy.webp": "b920b7cf",
+"img/tv.webp": "ee9100dd",
+"img/wallshelf.webp": "5909d828",
+"img/wardrobe.webp": "c788fc92",
+"img/wd_blueprint.webp": "898b1753",
+"img/wd_boat.webp": "0cb8b1d8",
+"img/wd_clock.webp": "1671eca9",
+"img/wd_cork.webp": "12a7a074",
+"img/wd_cups.webp": "e9fee8dd",
+"img/wd_eiffel.webp": "736abcbd",
+"img/wd_hats.webp": "b9aacbd5",
+"img/wd_island.webp": "e9b615f6",
+"img/wd_paint.webp": "42760301",
+"img/wd_pans.webp": "8bc82cdc",
+"img/wd_plants.webp": "18df1e35",
+"img/wd_tools.webp": "b1b40648",
+"img/whisk.webp": "d8fd45d9",
+"img/wil.webp": "4193e7a4",
+"img/window.webp": "b9b64e66",
+"img/workbench.webp": "cb2f1c4d"
+};
+const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
+const HOME = new URL("./", self.location).href;
+const MARK = HOME + "__files";                       // which version of each file is kept
+
+const keyOf = (u) => { const x = new URL(u, HOME); x.search = ""; x.hash = ""; return x.href === HOME ? HOME + "index.html" : x.href; };
+
+// Download whatever is missing or changed since last time.
+let filling = null;
+function fill() {
+  return filling || (filling = (async () => {
+    const c = await caches.open(CACHE);
+    const old = await c.match(MARK).then((r) => (r ? r.json() : {})).catch(() => ({}));
+    const have = { ...old }, todo = [];
+    for (const [f, h] of Object.entries(FILES)) if (old[f] !== h || !(await c.match(keyOf(f)))) todo.push([f, h]);
+    for (const u of SDK) if (!(await c.match(u))) todo.push([u, 0]);
+    if (!(await c.match(keyOf("../firebase-config.js")))) todo.push(["../firebase-config.js", 0]);
+    let left = 0;
+    const work = async () => {
+      for (let t; (t = todo.shift());) {
+        try {
+          const r = await fetch(new URL(t[0], HOME).href, { cache: "no-cache" });
+          if (!r.ok) throw 0;
+          await c.put(keyOf(t[0]), r);
+          if (t[1]) have[t[0]] = t[1];
+        } catch (e) { if (t[1]) left++; }
+      }
+    };
+    await Promise.all([1, 2, 3, 4, 5, 6].map(work));
+    for (const f of Object.keys(have)) if (!(f in FILES)) { delete have[f]; await c.delete(keyOf(f)); }
+    await c.put(MARK, new Response(JSON.stringify(have)));
+    return left;
+  })().finally(() => { filling = null; }));
+}
+
+self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(fill()); });
+self.addEventListener("activate", (e) => {
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) if (k.startsWith("mpower-app-") && k !== CACHE) await caches.delete(k);
+    await self.clients.claim();
+  })());
+});
+self.addEventListener("message", (e) => {
+  if (e.data === "fill") e.waitUntil(fill().then((left) => e.source && e.source.postMessage({ mpower: "files", left })));
+});
+
+// The newest copy if the internet answers in time, the kept one if not.
+async function newest(req, key, wait) {
+  const c = await caches.open(CACHE), kept = await c.match(key);
+  const net = fetch(req.mode === "navigate" ? req.url : req, { cache: "no-cache" }).then(async (r) => {
+    if (r.ok) await c.put(key, r.clone());
+    return r;
+  });
+  if (!kept) return net;
+  net.catch(() => {});
+  const slow = new Promise((ok) => setTimeout(() => ok(kept.clone()), wait));
+  return Promise.race([net.then((r) => (r.ok ? r : kept)).catch(() => kept), slow]);
+}
+// Pictures and fonts: the kept copy straight away, refreshed quietly behind it.
+async function quick(req, key, event) {
+  const c = await caches.open(CACHE), kept = await c.match(key);
+  const net = fetch(req, { cache: "no-cache" }).then(async (r) => { if (r.ok) await c.put(key, r.clone()); return r; });
+  if (!kept) return net;
+  event.waitUntil(net.catch(() => {}));
+  // without this the page holds on to a picture for ten minutes and never asks again
+  const head = new Headers(kept.headers); head.set("cache-control", "no-cache");
+  return new Response(kept.body, { status: 200, headers: head });
+}
+
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url), key = keyOf(req.url);
+  if (SDK.includes(key)) { e.respondWith(caches.open(CACHE).then(async (c) => (await c.match(key)) || fetch(req))); return; }
+  if (key === keyOf("../firebase-config.js")) { e.respondWith(newest(req, key, 4000)); return; }
+  if (url.origin !== self.location.origin || !key.startsWith(HOME)) return;   // cloud save and sign in go straight out
+  if (/\.(webp|png|woff2)$/.test(url.pathname)) e.respondWith(quick(req, key, e));
+  else e.respondWith(newest(req, key, 4000));
+});
