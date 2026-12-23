@@ -25,7 +25,7 @@ LEARN_SUBJECTS = ("Biology", "Chemistry", "Physics", "Design Technology", "Busin
 LEARN_SCHOOL = 6                 # school Learn cards a batch, one per subject in turn
 LEARN_LIFE = 2                   # mental models / psychology / communication a batch
 LEARN_CHUNK = 4                  # Learn cards written per AI call
-STORY_SLOTS = 1                  # French stories a batch
+STORY_SLOTS = 0                  # 2026-12-23: Claude writes the stories now, the free AI's made no sense (1 = back on)
 STORY_WORDS = 8                  # unit words worked into one story
 MIN_SCORE = 6                    # memorable / usable / thinking upgrade, out of 10
 GLOSS_COVER = 0.85               # share of a story's French words that must have a meaning
