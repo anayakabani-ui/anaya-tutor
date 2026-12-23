@@ -18,6 +18,8 @@ learn_targets / learn_prompt / take_learn and story_* with its own ask_llm.
 import json
 import os
 import re
+import urllib.request
+import time
 import urllib.parse
 from datetime import datetime, timedelta
 
@@ -25,7 +27,7 @@ LEARN_SUBJECTS = ("Biology", "Chemistry", "Physics", "Design Technology", "Busin
 LEARN_SCHOOL = 6                 # school Learn cards a batch, one per subject in turn
 LEARN_LIFE = 2                   # mental models / psychology / communication a batch
 LEARN_CHUNK = 4                  # Learn cards written per AI call
-STORY_SLOTS = 0                  # 2026-12-23: Claude writes the stories now, the free AI's made no sense (1 = back on)
+STORY_SLOTS = 1                  # French stories a batch (0 = off)
 STORY_WORDS = 8                  # unit words worked into one story
 MIN_SCORE = 6                    # memorable / usable / thinking upgrade, out of 10
 GLOSS_COVER = 0.85               # share of a story's French words that must have a meaning
@@ -816,28 +818,319 @@ def saved_words(conn, limit=3):
         return []
 
 
-def story_prompt(unit, picks, extra):
+# ------------------------------------------------------------------ 2026-12-23: chats and stories, written in steps
+# The AI used to do the idea, the jokes, the French, the word list and the JSON
+# in one go, on the "be careful" setting, off a page of rules. Now it picks from
+# a few ideas, writes it as a plain script with good ones to copy from, goes back
+# over it message by message, and does the word list last.
+EXAMPLE_PACKS = ("p20261222180000", "p20261223050000")       # chats and stories that read well
+STORY_TWISTS = (
+    "the person complaining turns out to have caused it", "the thing they're looking for was there the whole time",
+    "someone says yes before hearing what it is", "a small lie that gets found out by one simple question",
+    "someone suddenly changes their mind when they hear what's in it for them", "two of them mean different things by the same word",
+    "a good plan that works too well", "someone's hiding a nice surprise, badly",
+)
+
+
+def script_line(ln):
+    fr = ln.get("fr") if isinstance(ln.get("fr"), str) else ln.get("text", "")
+    return "%s: %s%s" % (ln.get("who", ""), fr, " | " + ln["en"] if ln.get("en") else "")
+
+
+def as_script(card):
+    """A chat or story card in the plain form the AI writes in."""
+    out = ["TITLE: " + card.get("title", "") + (" | " + card["title_en"] if card.get("title_en") else "")]
+    out += [script_line(ln) for ln in card.get("lines") or []]
+    if card.get("kind") == "story":
+        out += ["PHRASE: %s | %s | %s" % (p.get("fr", ""), p.get("en", ""), p.get("why", "")) for p in card.get("phrases") or []]
+        out += ["QUESTION: " + card.get("question", ""), "ANSWER: " + card.get("answer", "")]
+    else:
+        out += ["POINT: " + card.get("point", ""), "KEYWORD: " + card.get("keyword", "")]
+        if card.get("recap"):
+            out.append("RECAP: " + card["recap"])
+    return "\n".join(out)
+
+
+def good_ones(pwa_folder, kind, french, rng, n=2, potter=False):
+    """A few good chats or stories to copy the feel of, as scripts."""
+    folder, found = os.path.join(pwa_folder or "", "scroll", "packs"), []
+    try:
+        with open(os.path.join(folder, "index.json"), encoding="utf-8") as handle:
+            index = json.load(handle)
+        for p in index.get("packs") or []:
+            if p.get("id") in EXAMPLE_PACKS:
+                with open(os.path.join(folder, p["file"]), encoding="utf-8") as handle:
+                    found += [c for c in json.load(handle).get("cards") or [] if c.get("kind") == kind
+                              and (c.get("subject") == "French") == french and c.get("id") not in (index.get("pulled") or [])
+                              and len({ln.get("who") for ln in c.get("lines") or []}) <= 3]
+    except (OSError, ValueError, KeyError, AttributeError):
+        pass
+    rng.shuffle(found)
+    if potter:                           # one that does Harry Potter well goes first
+        found.sort(key=lambda c: not re.search(r"(?i)harry|hermione|polyjuice", " ".join(ln.get("text", "") for ln in c["lines"])))
+    return [as_script(c) for c in found[:n]]
+
+
+HEADS = ("TITLE", "POINT", "KEYWORD", "RECAP", "PHRASE", "QUESTION", "ANSWER")
+
+
+def parse_script(text, kind):
+    """The plain script back into {"convo": ...} or {"story": ...}, or {}."""
+    text = str(text or "")
+    try:                                 # an AI that sent JSON anyway is fine too
+        got = json.loads(text[text.index("{"):text.rindex("}") + 1])
+        if isinstance(got, dict) and isinstance(got.get(kind), dict):
+            return got
+    except ValueError:
+        pass
+    text = re.split(r"(?m)^\W*FINAL\b.*$", text)[-1].replace("*", "")
+    names, head, lines, phrases = {n.lower(): n for n, _w in CAST}, {}, [], []
+    for row in text.splitlines():
+        m = re.match(r"^\W*(?:\d+[.)]\s*)?([A-Za-z]+)\s*:\s*(.+)$", row.strip())
+        if not m:
+            continue
+        who, said = m.group(1), m.group(2).strip()
+        bits = [b.strip() for b in said.split(" | ")]
+        if who.upper() == "PHRASE":
+            if len(bits) >= 2:
+                phrases.append({"fr": bits[0], "en": bits[1], "why": bits[2] if len(bits) > 2 else ""})
+        elif who.upper() in HEADS:
+            head[who.upper()] = said
+        elif who.lower() in names and "TITLE" in head and "POINT" not in head and "QUESTION" not in head:
+            ln = {"who": names[who.lower()], "text": bits[0], "en": bits[1] if len(bits) > 1 else ""}
+            lines.append(ln if kind == "convo" else {"who": ln["who"], "fr": ln["text"], "en": ln["en"]})
+    if not lines:
+        return {}
+    title = [b.strip() for b in head.get("TITLE", "").split(" | ")]
+    return {kind: {"title": title[0], "title_en": title[1] if len(title) > 1 else "", "lines": lines, "phrases": phrases,
+                   "point": head.get("POINT", ""), "keyword": head.get("KEYWORD", ""), "recap": head.get("RECAP", ""),
+                   "question": head.get("QUESTION", ""), "answer": head.get("ANSWER", ""), "glossary": {}}}
+
+
+def script_problems(card, french=False):
+    """What plain code can see is off, in words, for the second go."""
+    out, lines = [], card.get("lines") or []
+    said = [ln.get("text") or ln.get("fr") or "" for ln in lines]
+    for n, (ln, t) in enumerate(zip(lines, said), 1):
+        if re.search(r"\b[A-ZÀ-Þ]{4,}\b", t):
+            out.append("Message %d shouts in capitals." % n)
+        if len(t.split()) > (16 if card.get("kind") == "story" else 26):
+            out.append("Message %d is too long for a text." % n)
+        if n > 1 and lines[n - 2].get("who") == ln.get("who"):
+            out.append("Messages %d and %d are the same person twice running." % (n - 1, n))
+        if n > 1 and re.search(r"(?i)\b(is|did|has|does|was) (she|he)\b|\b(she|he)('s| is| has) (ok|fine|hurt|fallen|right|wrong)\b", t):
+            out.append("Message %d says he or she. If that's someone in this chat, talk to them: you." % n)
+        if n > 1 and n == len(lines):
+            for word in ("chair", "chaise", "Gérard", "pigeon"):
+                if word in t and not any(word in x for x in said[:-1]):
+                    out.append("The last message brings up %s from nowhere." % word)
+        if t.endswith("?") and n == len(lines):
+            out.append("It ends on a question nobody answers.")
+    if len({ln.get("who") for ln in lines}) > 3:
+        out.append("Four people is too many. Use 2 or 3.")
+    for n, ln in enumerate(lines, 1):
+        if re.search(r"(?i)\((he|she) (needs|means)", ln.get("en") or "") and ln.get("who") in ("Lucas", "Mamie"):
+            out.append("!Message %d has %s getting French wrong. They're French. Give that mistake to Noor or Zayd." % (n, ln["who"]))
+    if french and card.get("kind") != "story":
+        for n, ln in enumerate(lines, 1):
+            if not ln.get("en") and len(re.findall(r"(?i)\b(je|tu|est|suis|une|les|dans|c'est|j'ai|pas|mais)\b", ln.get("text", ""))) > 3:
+                out.append("Message %d looks French but has no English after it." % n)
+    return out
+
+
+def polish_prompt(card, problems):
+    story = card.get("kind") == "story"
+    rows = card.get("lines") or []
+    return ("You edit " + ("short French dialogues for GCSE students" if story else "group chats that teach GCSE students one thing")
+            + ". A friend wrote this draft. Read it like someone who's never seen it.\n\nTHE DRAFT\n" + as_script(card) + "\n\n"
+            + ("ALREADY SPOTTED\n" + "\n".join("- " + p.lstrip("!") for p in problems) + "\n\n" if problems else "") +
+            "Put right what's been spotted, and anything like this you see in the %d messages:\n"
+            "- a question that never gets a straight answer\n"
+            "- a line you could take out without anyone noticing, or one that comes from nowhere\n"
+            "- people talking about someone who's in the chat instead of to them\n"
+            "- a joke that doesn't make sense, or a reply that ignores what just happened\n"
+            "- a line that sounds like a textbook\n" % len(rows)
+            + ("- French that's wrong, unnatural or too hard, a wrong accent or agreement, English that doesn't match\n"
+               "- a twist that isn't set up earlier, or that you'd have to explain\n" if story else
+               "- anything untrue, or true but only the what and never the why\n"
+               "- a mistake someone makes that nobody puts right\n"
+               "- French that's wrong, or a wrong accent or agreement. Lucas and Mamie are French so they never get it wrong\n")
+            + "Change as few words as you can. Every message that already works stays exactly as it is. If a message sounds like a textbook, "
+            "say it shorter and looser, the way a friend would, don't explain more. Same people, same idea, no longer than it was. If the idea itself makes no sense, write only BIN.\n\n"
+            "Write a line that says FINAL, then the finished thing in exactly the same form as the draft, TITLE: and all.")
+
+
+def glossary_prompt(card, missing=()):
+    rows = "\n".join(script_line(ln) for ln in card.get("lines") or [] if ln.get("en"))
+    return ("A GCSE student taps a French word to see what it means here.\n\n" + rows + "\n\n"
+            + "Give each of these words, lower case, exactly as written, with what it means in these lines in 1 to 4 words: "
+            + ", ".join(missing) + '\nReply with JSON only: {"glossary":{"mot":"meaning"}}')
+
+
+def fill_glossary(card, ask, parse):
+    """Every French word gets a meaning. True if there are enough of them."""
+    gloss = dict(card.get("glossary") or {})
+    words = []
+    for ln in card.get("lines") or []:
+        if ln.get("en"):
+            words += fr_tokens(ln["fr"] if isinstance(ln.get("fr"), str) else ln.get("text"))
+    names = {n.lower() for n, _w in CAST}
+    todo = lambda: [w for w in dict.fromkeys(words) if w not in names and not gloss_for(w, gloss)]
+    for _go in (1, 2):
+        if not todo():
+            break
+        got = parse(ask(glossary_prompt(card, todo()), "words")).get("glossary")
+        for k, v in (got.items() if isinstance(got, dict) else ()):
+            if isinstance(v, str) and _clean(v, 80):
+                gloss[_clean(k, 40).lower().replace("’", "'")] = _clean(v, 80)
+    card["glossary"] = gloss
+    return not words or 1 - len(todo()) / float(len(set(words))) >= GLOSS_COVER
+
+
+# Best writer first. Each has its own small free daily limit, so one that's
+# used up or busy is left alone for a while and the next one has a go.
+GOOD = ("gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemma-4-31b-it")
+LITE = "gemini-flash-lite-latest"
+WRITERS = {"creative": GOOD, "edit": GOOD, "judge": GOOD, "words": (LITE,) + GOOD[::-1]}   # Lite marks its own work too kindly
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
+_RESTING = {}
+
+
+def gemini_write(key, prompt, effort, post=None, now=None, said=None, sleep=None):
+    """Text from the first writer that answers. They're often busy for a
+    minute or two, so it waits and goes round again. Raises if none do."""
+    if not key:
+        raise RuntimeError("No Gemini key, so no chats or stories")
+    now, said, last = now or time.time, said or (lambda text: None), "all resting"
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 1.0 if effort == "creative" else 0.3, "maxOutputTokens": 12000}}
+    rounds = [(WRITERS.get(effort, GOOD), 0)] + [(WRITERS.get(effort, GOOD), w) for w in ((60,) if effort == "creative" else (60, 120))]
+    if effort != "words" and all(_RESTING.get(m, 0) > now() + 600 for m in GOOD[:4]):
+        raise RuntimeError("Gemini, used up for now")      # a draft nobody can judge is no use
+    if effort == "creative":             # better a Lite draft for the good ones to judge than none
+        rounds.append(((LITE,), 0))
+    for models, wait in rounds:
+        if wait:
+            if all(_RESTING.get(m, 0) > now() + 600 for m in models):
+                continue                 # used up for the day, not just busy
+            (sleep or time.sleep)(wait)
+        for model in models:
+            if _RESTING.get(model, 0) > now():
+                continue
+            try:
+                got = (post or _gemini_post)(GEMINI_URL % model, body, key)
+                best = (got.get("candidates") or [{}])[0]
+                text = "".join(p.get("text", "") for p in (best.get("content") or {}).get("parts") or [] if not p.get("thought"))
+                if text.strip() and best.get("finishReason") in (None, "STOP"):
+                    said(model)
+                    return text
+                last = "%s: %s" % (model, best.get("finishReason") or "nothing back")
+            except Exception as exc:
+                code, why = getattr(exc, "code", 0), ""
+                try:
+                    why = exc.read().decode("utf-8", "ignore") if code else ""
+                except Exception:
+                    pass
+                last = "%s: %s" % (model, code or type(exc).__name__)
+                _RESTING[model] = now() + ((7200 if "PerDay" in why else 90) if code == 429 else 86400 if code in (400, 404) else 45 if code else 300)
+            said(last)
+    raise RuntimeError("Gemini, " + last)
+
+
+def _gemini_post(url, body, key):
+    request = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers={
+        "x-goog-api-key": key, "Content-Type": "application/json", "User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(request, timeout=120) as handle:
+        return json.loads(handle.read().decode("utf-8"))
+
+
+def judge_prompt(card):
+    story, french = card.get("kind") == "story", card.get("subject") == "French"
+    return ("You're two people at once: a 15 year old who gets bored fast, and a strict GCSE examiner. Read this "
+            + ("French dialogue" if story else "group chat") + " once, cold.\n\n" + as_script(card) + "\n\n"
+            + (SLIPS + "\n" if card.get("subject") in ("Biology", "Chemistry", "Physics") else "") +
+            "The 15 year old marks, out of 10:\n"
+            "- sense: could you retell what happened, and does every message properly answer the one before? 10 means yes, all of them. "
+            "One line that makes you go huh is 5 at most.\n"
+            "- real: do they sound like actual friends texting, or like a worksheet with names on it?\n"
+            "- fun: did anything make you smile, and does the ending land?\n"
+            "The examiner lists only what would teach a student something wrong. Style, tone and other ways of putting it aren't mistakes, "
+            "and an empty list is normal. What counts: a wrong or half right fact, the wrong word for something (in osmosis it's the "
+            "cell membrane that's partially permeable, not the wall), "
+            + ("French that's wrong or that no French person would say, English that doesn't match it, a French person (Lucas, Mamie) making "
+               "the mistake, " if french else "")
+            + "a reason that isn't really the reason, a mistake in the chat nobody puts right. A mistake that someone in it corrects is fine, "
+            "and so is anything clearly made up for the story.\n"
+            'Reply with JSON only: {"judge":{"sense":0,"real":0,"fun":0,"mistakes":["..."],"fix":"what to change, in 1 or 2 sentences, or empty"}}')
+
+
+def judged(card, ask, parse):
+    """[] if it's good to go, else what's wrong with it. None if nobody could look."""
+    got = parse(ask(judge_prompt(card), "judge")).get("judge")
+    if not isinstance(got, dict):
+        return None
+    bad = [_clean(m, 300) for m in got.get("mistakes") or [] if str(m).strip()]
+    low = [k for k, least in (("sense", 8), ("real", 6), ("fun", 5)) if _score(got.get(k)) < least]
+    if low:
+        bad.append("Low marks for: %s. %s" % (", ".join(low), _clean(got.get("fix"), 400)))
+    return bad
+
+
+def write_in_steps(prompt, take, ask, parse, kind, french):
+    """Draft, second go, a cold read, and one more go if that finds something.
+    Then the word list. ask(prompt, effort) gives text. A card, or None."""
+    card = take(parse_script(ask(prompt, "creative"), kind))
+    if not card:
+        return None
+    for go in (1, 2, 3):
+        wrong = judged(card, ask, parse)
+        if wrong is None:                # nobody could look at it, so it doesn't go out
+            return None
+        spotted = script_problems(card, french)
+        if not wrong and (go > 1 or not spotted) and not any(p.startswith("!") for p in spotted):
+            break
+        said = ask(polish_prompt(card, wrong + spotted), "edit") if go < 3 else ""
+        if not str(said).strip() or re.search(r"(?m)^\W*BIN\W*$", str(said)):
+            return None
+        old = as_script(card).splitlines()
+        new = re.split(r"(?m)^\W*FINAL\b.*$", str(said))[-1]
+        for row in old:                  # it left out the title or the point: they're still the same
+            head = row.split(":")[0]
+            if head in ("TITLE", "POINT", "KEYWORD", "RECAP", "QUESTION", "ANSWER") and not re.search(r"(?m)^\W*%s\W*:" % head, new):
+                new = row + "\n" + new if head == "TITLE" else new + "\n" + row
+        card = take(parse_script(new, kind))
+        if not card:
+            return None
+    else:
+        return None
+    if french and not fill_glossary(card, ask, parse):
+        return None
+    return card
+
+
+def story_prompt(unit, picks, extra, examples=(), twist=""):
     words = "; ".join("%s (%s)" % (w["fr"], w["en"]) for w in picks + extra)
-    return ("Write a short, funny French story for a Year 10 student learning iGCSE French, like a Duolingo story: "
-            "two or three characters talking, 8 to 12 short lines, mostly simple present tense, a twist at the end.\n"
-            "Every line answers or follows from the one before, so a stranger could follow it. If someone asks something, the next "
-            "line answers it. People who are there get talked TO (tu, vous), not about. Don't squeeze a word in where nobody would "
-            "say it: leave the word out instead. Use the right word for the thing (a bathroom sink is le lavabo, a kitchen one is "
-            "l'évier). Anything told as a fact has to be true. Mamie is blunt, but nobody writes the word telegram.\n"
-            "Use these characters, they come back every time:\n"
-            + "\n".join("- %s: %s" % row for row in CAST) + "\n" +
-            "One place, one small problem, and it gets sorted out or gets worse. No fun facts, no pigeon, no chair, no English words "
-            "inside the French.\n"
-            "Topic: %s\nUse only the ones of these words that fit the problem, 3 is plenty: %s\n\n"
-            "For every line give the French and an English translation. Then a glossary of EVERY French word "
-            "that appears in the story (lower case, as it appears, including little words like le, de, est, "
-            "and verb forms), each with a short English meaning. Pick 2 or 3 cool phrases worth stealing for "
-            "speaking or writing, and one quick comprehension question in English with its answer.\n"
-            "Narration lines use the speaker \"\". No emojis, no dashes as punctuation.\n"
-            'Reply with JSON only: {"story":{"title":"...","title_en":"...","cast":["Lucas","Mamie"],'
-            '"lines":[{"who":"Lucas","fr":"...","en":"..."}],"glossary":{"mot":"meaning"},'
-            '"phrases":[{"fr":"...","en":"...","why":"..."}],"question":"...","answer":"..."}}'
-            % (unit.get("title", ""), words))
+    return ("Write a very short French comedy scene for a 15 year old learning GCSE French. Two or three people talking, and it has "
+            "to actually make sense and be a bit funny.\n\nTHE PEOPLE\n"
+            + "\n".join("- %s: %s" % row for row in CAST) + "\n"
+            "Mamie and Lucas say tu to each other. Everyone's kind underneath.\n\n"
+            "FIRST, THREE IDEAS. Write three different ideas, one line each: who wants what, what's in the way, and how it turns "
+            "out. Everyday things at home, at school, in a shop. The topic to stay near is \"" + unit.get("title", "") + "\". The kind of ending: "
+            + (twist or "a small surprise that was set up earlier") + ". Then write PICK and the number of the one a stranger would follow "
+            "and smile at.\n\n"
+            "THEN WRITE IT, 8 to 10 lines:\n"
+            "- One place, one problem. By line 2 we know what it is.\n"
+            "- Each line is a direct reply to the line before. A question gets answered in the very next line.\n"
+            "- The last line or two is the turn, and something earlier made it possible.\n"
+            "- Short lines, 3 to 10 words. Present tense mostly, a bit of passé composé or future is fine. Correct, natural French "
+            "that Lucas would really say.\n"
+            "- These words are there if they help. Use one to three, and only where that person would say it: " + words + "\n"
+            "- No pigeon, no stolen chair, no fun facts, no narrator.\n\n"
+            + ("GOOD ONES, to copy the feel of. Don't reuse their ideas.\n\n" + "\n\n".join(examples) + "\n\n" if examples else "") +
+            "FORM, plain text, no JSON. After your ideas write a line that says FINAL, then:\n"
+            "TITLE: French title | English title\nLucas: French line | English line\n(and so on, one per line)\n"
+            "PHRASE: a phrase from the scene worth stealing | English | when to use it, in a few plain words\n(2 or 3 of those)\n"
+            "QUESTION: one easy question in English about what happened\nANSWER: its answer")
 
 
 TOKEN = re.compile(r"[a-zA-ZÀ-ſœŒ]+(?:['’][a-zA-ZÀ-ſœ]+)?")
@@ -866,7 +1159,7 @@ def gloss_for(word, glossary):
     return ""
 
 
-def take_story(got, unit, picks, is_clean=None):
+def take_story(got, unit, picks, is_clean=None, need_words=True):
     is_clean = is_clean or (lambda *t: True)
     s = (got or {}).get("story")
     if not isinstance(s, dict):
@@ -893,7 +1186,7 @@ def take_story(got, unit, picks, is_clean=None):
     if not tokens:
         return None
     covered = sum(1 for t in tokens if gloss_for(t, glossary))
-    if covered / float(len(tokens)) < GLOSS_COVER:
+    if need_words and covered / float(len(tokens)) < GLOSS_COVER:
         return None
     texts = [ln["fr"] + " " + ln["en"] for ln in lines]
     if not is_clean(*texts):
@@ -910,6 +1203,12 @@ def take_story(got, unit, picks, is_clean=None):
         "unit": unit.get("title", ""), "unit_n": unit.get("n"), "words": [w["fr"] for w in picks],
         "link": "", "comments": [],
     }
+
+
+def make_story(ask, parse, unit, picks, extra, pwa_folder, rng, is_clean=None):
+    """One French story, start to finish, checked, or None."""
+    prompt = story_prompt(unit, picks, extra, good_ones(pwa_folder, "story", True, rng), rng.choice(STORY_TWISTS))
+    return write_in_steps(prompt, lambda got: take_story(got, unit, [], is_clean, need_words=False), ask, parse, "story", True)
 
 
 def note_story_used(conn, unit):
