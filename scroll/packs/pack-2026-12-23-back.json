@@ -1,0 +1,3822 @@
+{
+ "id": "p20261223040000",
+ "made": "2026-12-23T04:00:00",
+ "by": "Salman Kabani",
+ "cards": [
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Biology",
+   "life": false,
+   "title": "Your hand moves before you feel the burn",
+   "hook": "Touch a hot pan and you've already pulled away before your brain even knows it hurts.",
+   "why": "It's why reflexes save you from injuries your thinking brain would be too slow to stop.",
+   "core": "In a reflex arc the signal goes receptor, sensory neurone, relay neurone in the spinal cord, motor neurone, muscle. The brain gets told afterwards. Cutting the brain out of the loop is what makes it fast.",
+   "example": "Doctors tap below your knee to check this exact pathway. No kick can mean nerve or spinal cord damage.",
+   "try": "Next time you flinch from something, notice the 'ouch' arrives a beat after the move.",
+   "practice": "In the exam: draw the reflex arc for a hand on a pin from memory, all five steps.",
+   "rabbit": "reflex arc",
+   "keyword": "reflex arc",
+   "headline": "Your hand moves before you feel the burn",
+   "link": "https://en.wikipedia.org/w/index.php?search=reflex%20arc",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-01",
+   "also": [
+    "Physics"
+   ],
+   "joins": "The signal only travels to your spinal cord and straight back out, which is a much shorter trip than going up to your brain. Shorter trip, so faster reaction, so your hand is already moving before your brain even knows it hurts."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Biology",
+   "life": false,
+   "title": "The man whose personality left with his frontal lobe",
+   "hook": "In 1848 an iron rod shot through Phineas Gage's head. He lived, but his friends said he wasn't Gage any more.",
+   "why": "It was one of the first big clues that different parts of the brain do different jobs, including who you are.",
+   "core": "The cerebral cortex handles thinking, memory and personality. The frontal part is linked to planning and self-control. The cerebellum handles balance and coordination, and the medulla runs things you never think about, like breathing and heart rate.",
+   "example": "That's why a hit to the back of the head can wreck your balance, while frontal damage can change behaviour.",
+   "try": "",
+   "practice": "Match cortex, cerebellum and medulla to one job each, then check your notes.",
+   "rabbit": "Phineas Gage",
+   "keyword": "parts of the brain",
+   "headline": "The man whose personality left with his frontal lobe",
+   "link": "https://en.wikipedia.org/w/index.php?search=Phineas%20Gage",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-02",
+   "joins": "Each part of the brain does a different job, so damage to one part only breaks that one job. Gage's damage was in the frontal lobe, which handles self-control, so his self-control went while his memory and balance were fine."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Biology",
+   "life": false,
+   "title": "Why nerve signals have their own fast lane",
+   "hook": "Some of your nerve signals move at around 100 metres a second. Others crawl at about 1.",
+   "why": "The difference is the fatty coat around a neurone, and losing it is what goes wrong in multiple sclerosis.",
+   "core": "The myelin sheath insulates the axon, so the impulse jumps along instead of creeping. Long axons with myelin mean faster messages between receptors, the CNS and effectors.",
+   "example": "Pulling your foot off a Lego brick needs the fast lane. A slow dull ache after a bump uses slower fibres.",
+   "try": "",
+   "practice": "",
+   "rabbit": "myelin sheath",
+   "keyword": "myelin",
+   "headline": "Why nerve signals have their own fast lane",
+   "link": "https://en.wikipedia.org/w/index.php?search=myelin%20sheath",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-03",
+   "also": [
+    "Physics"
+   ],
+   "joins": "Myelin doesn't let the signal leak out along the axon, so it only has to jump from gap to gap. Fewer stops means it gets there faster, so anything urgent, like pain from a Lego brick, travels on myelinated nerves."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Biology",
+   "life": false,
+   "title": "Every Cavendish banana is basically the same plant",
+   "hook": "The bananas in shops are clones, grown from cuttings, not seeds.",
+   "why": "Clones are cheap and identical, but one disease can wipe out the lot. That nearly happened to the banana people ate before the Cavendish.",
+   "core": "Plants keep meristem tissue at root and shoot tips. Those cells can still divide by mitosis and turn into any type of plant cell, which is why a cutting can grow a whole new plant.",
+   "example": "Gardeners clone a favourite plant by snipping a shoot and putting it in water or compost.",
+   "try": "Put a cutting from a houseplant in a glass of water and watch roots appear in a week or two.",
+   "practice": "",
+   "rabbit": "Gros Michel banana",
+   "keyword": "meristem",
+   "headline": "Every Cavendish banana is basically the same plant",
+   "link": "https://en.wikipedia.org/w/index.php?search=Gros%20Michel%20banana",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-04",
+   "also": [
+    "Business"
+   ],
+   "joins": "A Cavendish banana has no seeds, so every new plant is grown from a piece of an old one. That piece is made by mitosis, which copies DNA exactly, so every Cavendish in the world is a clone of the same plant."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Biology",
+   "life": false,
+   "title": "Cancer is mitosis that forgot how to stop",
+   "hook": "Your body makes millions of new cells every second. Cancer is what happens when the brakes fail.",
+   "why": "Knowing this makes sense of why sun damage and smoking matter: they damage the genes that control division.",
+   "core": "Mitosis makes two identical cells for growth and repair. The cell cycle has checkpoints. A mutation that breaks them lets cells divide out of control and form a tumour.",
+   "example": "Many cancer drugs target dividing cells, which is why hair, which grows fast, often falls out during treatment.",
+   "try": "",
+   "practice": "Explain to someone in two lines why chemo makes hair fall out.",
+   "rabbit": "cell cycle checkpoint",
+   "keyword": "mitosis",
+   "headline": "Cancer is mitosis that forgot how to stop",
+   "link": "https://en.wikipedia.org/w/index.php?search=cell%20cycle%20checkpoint",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-05",
+   "also": [
+    "Maths"
+   ],
+   "joins": "Mitosis is meant to be switched on and off by checkpoints. If a mutation breaks the off switch, the cell keeps dividing, and so do all its copies. That pile of cells that won't stop is a tumour."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Chemistry",
+   "life": false,
+   "title": "Why chlorine's mass is 35.5, not a whole number",
+   "hook": "No chlorine atom weighs 35.5. It's an average, like a class's average height.",
+   "why": "Relative atomic mass is a weighted mean, and once you see that, the maths questions get easy.",
+   "core": "Chlorine comes as two isotopes, about 75% chlorine-35 and 25% chlorine-37. (75 x 35 + 25 x 37) / 100 = 35.5.",
+   "example": "Scientists use isotope ratios to tell where food or even ancient bones came from.",
+   "try": "",
+   "practice": "Work out Ar for an element that's 80% mass 10 and 20% mass 11. (Answer: 10.2)",
+   "rabbit": "isotope abundance",
+   "keyword": "relative atomic mass",
+   "headline": "Why chlorine's mass is 35.5, not a whole number",
+   "link": "https://en.wikipedia.org/w/index.php?search=isotope%20abundance",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-06",
+   "also": [
+    "Maths"
+   ],
+   "joins": "Relative atomic mass is an average of every atom in a real sample, not the mass of one atom. Three in every four chlorine atoms weigh 35 and one weighs 37, so the average lands at 35.5."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Chemistry",
+   "life": false,
+   "title": "The Nobel Prize that started with sticky tape",
+   "hook": "Two scientists peeled layers off graphite with Scotch tape and found graphene. It won the 2010 Nobel Prize.",
+   "why": "Huge discoveries can come from cheap, playful experiments, and graphene is a bridge between Chemistry and DT smart materials.",
+   "core": "Graphene is one layer of carbon atoms in hexagons. Each carbon bonds to three others, leaving a delocalised electron, so it conducts electricity and is extremely strong for its thickness.",
+   "example": "Graphite in your pencil is millions of graphene layers stacked loosely, which is why it slides onto paper.",
+   "try": "",
+   "practice": "",
+   "rabbit": "graphene Scotch tape",
+   "keyword": "graphene",
+   "headline": "The Nobel Prize that started with sticky tape",
+   "link": "https://en.wikipedia.org/w/index.php?search=graphene%20Scotch%20tape",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-07",
+   "also": [
+    "Physics",
+    "Design Technology"
+   ],
+   "joins": "Every carbon is locked to three others in a flat sheet, so it's very hard to pull apart, which makes it strong. Each carbon has one electron left over that can move, so it conducts. Tape could peel off one layer because the forces between layers are weak."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Chemistry",
+   "life": false,
+   "title": "Diamond and pencil lead are the same stuff",
+   "hook": "A diamond ring and a pencil are both pure carbon. Only the bonding is different.",
+   "why": "Structure decides properties. That one idea answers loads of 6 mark questions.",
+   "core": "In diamond every carbon makes four strong covalent bonds, so it's super hard and doesn't conduct. In graphite each carbon makes three, the layers slide, and spare electrons let it conduct.",
+   "example": "Diamond-tipped saws cut stone. Graphite is used in electrodes and as a dry lubricant.",
+   "try": "",
+   "practice": "Cover your notes and list 3 differences between diamond and graphite, with the reason for each.",
+   "rabbit": "allotropes of carbon",
+   "keyword": "giant covalent structure",
+   "headline": "Diamond and pencil lead are the same stuff",
+   "link": "https://en.wikipedia.org/w/index.php?search=allotropes%20of%20carbon",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-08",
+   "also": [
+    "Physics"
+   ],
+   "joins": "Same atom, but how many bonds each carbon makes changes everything. Four bonds lock diamond in all directions and use up every electron, so it's hard and doesn't conduct. Three bonds leave layers that slide and a spare electron, so graphite is soft and conducts."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Chemistry",
+   "life": false,
+   "title": "Why salt needs a furnace to melt",
+   "hook": "Table salt melts at about 800 degrees. Sugar, which looks similar, goes gooey in a pan.",
+   "why": "It's the quickest way to remember ionic vs covalent: look at what holds the particles together.",
+   "core": "Salt is a giant ionic lattice. Billions of strong attractions between Na+ and Cl- ions need loads of energy to break. Simple molecular substances only need weak forces between molecules overcome.",
+   "example": "Melted salt conducts electricity because the ions can move. That's how sodium is made, by electrolysis.",
+   "try": "",
+   "practice": "",
+   "rabbit": "ionic lattice melting point",
+   "keyword": "ionic bonding",
+   "headline": "Why salt needs a furnace to melt",
+   "link": "https://en.wikipedia.org/w/index.php?search=ionic%20lattice%20melting%20point",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-09",
+   "joins": "Melting means pulling particles apart. In salt every ion is held by strong attractions in every direction, so you need a huge amount of heat to break them, which means a very high melting point."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Physics",
+   "life": false,
+   "title": "Electrons in a wire are slower than a snail",
+   "hook": "When you flick a switch, the electrons themselves drift along at well under a millimetre a second.",
+   "why": "So why does the light come on instantly? Answering that properly is what 'current' really means.",
+   "core": "Current is the rate of flow of charge, I = Q / t. The wire is already full of electrons, so when the push starts they all start moving at once, like a hose that's already full of water.",
+   "example": "Turn on a full hose and water comes out the end straight away, even though the water from the tap takes ages to get there.",
+   "try": "",
+   "practice": "Use I = Q / t: 30 C flows in 10 s. What's the current? (3 A)",
+   "rabbit": "drift velocity",
+   "keyword": "current",
+   "headline": "Electrons in a wire are slower than a snail",
+   "link": "https://en.wikipedia.org/w/index.php?search=drift%20velocity",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-10",
+   "also": [
+    "Maths"
+   ],
+   "joins": "The wire is already packed with electrons. Flip the switch and every one gets pushed at the same time, so the bulb lights straight away even though each electron only shuffles along slowly."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Physics",
+   "life": false,
+   "title": "Why birds can sit on power lines",
+   "hook": "A bird can perch on a cable carrying thousands of volts and be totally fine.",
+   "why": "It shows current needs a potential difference to flow, which is the key idea behind electric shocks.",
+   "core": "Both of the bird's feet are on the same wire at the same voltage, so there's no potential difference across its body and no current goes through it. Touch the wire and the ground, and there is.",
+   "example": "That's why the earth wire in a plug matters: it gives current an easy path that isn't you.",
+   "try": "",
+   "practice": "",
+   "rabbit": "bird on a power line potential difference",
+   "keyword": "potential difference",
+   "headline": "Why birds can sit on power lines",
+   "link": "https://en.wikipedia.org/w/index.php?search=bird%20on%20a%20power%20line%20potential%20difference",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-11",
+   "also": [
+    "Biology"
+   ],
+   "joins": "Current only flows when there's a difference in voltage between two points. Both feet touch the same wire at the same voltage, so there's no difference across the bird, so no current goes through it."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Physics",
+   "life": false,
+   "title": "Your house is wired in parallel for a reason",
+   "hook": "Old Christmas lights would all go out if one bulb died. Your house lights don't.",
+   "why": "Series vs parallel is the difference between one fault killing everything and only one thing stopping.",
+   "core": "In series the current goes through everything one after another, so one break stops it all. In parallel each branch gets the full voltage and works on its own.",
+   "example": "Every socket in your home is a separate parallel branch, so unplugging the toaster doesn't switch off the fridge.",
+   "try": "",
+   "practice": "Draw a circuit with two bulbs in parallel and one switch that only controls one of them.",
+   "rabbit": "series and parallel circuits",
+   "keyword": "parallel circuit",
+   "headline": "Your house is wired in parallel for a reason",
+   "link": "https://en.wikipedia.org/w/index.php?search=series%20and%20parallel%20circuits",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-12",
+   "joins": "In parallel each device has its own loop back to the supply. A break in one loop doesn't touch the others, so one thing switching off can't switch everything off. Each one also gets the full voltage, so it works properly."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Physics",
+   "life": false,
+   "title": "Thin wires get hot, and that's how a toaster works",
+   "hook": "The glowing wires in a toaster are doing exactly what a fuse does, just on purpose.",
+   "why": "Resistance turns electrical energy into heat. Useful in a kettle, wasted in a phone charger.",
+   "core": "More resistance means more energy transferred as heat for the same current. Power = I squared x R, so doubling the current gives four times the heating.",
+   "example": "A fuse is a thin wire that melts if the current gets too big, breaking the circuit before the cable catches fire.",
+   "try": "Feel your phone charger after an hour. That warmth is wasted energy from resistance.",
+   "practice": "",
+   "rabbit": "Joule heating",
+   "keyword": "resistance",
+   "headline": "Thin wires get hot, and that's how a toaster works",
+   "link": "https://en.wikipedia.org/w/index.php?search=Joule%20heating",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-13",
+   "also": [
+    "Design Technology"
+   ],
+   "joins": "Electrons bump into the metal as they flow, and each bump turns some energy into heat. A thin wire has more resistance, so more bumping, so more heat, which is how a toaster element glows."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Physics",
+   "life": false,
+   "title": "The shock off a car door is static",
+   "hook": "That zap when you touch a car door is charge that built up from sliding across the seat.",
+   "why": "It's the same physics as lightning, just tiny.",
+   "core": "Rubbing two insulators moves electrons from one to the other. One gets a negative charge, the other positive. When the difference is big enough, charge jumps across the air as a spark.",
+   "example": "Petrol stations warn about static because a spark near fuel vapour could start a fire.",
+   "try": "Touch the metal door frame with your key first. The spark jumps to the key, not your finger.",
+   "practice": "",
+   "rabbit": "triboelectric effect",
+   "keyword": "static electricity",
+   "headline": "The shock off a car door is static",
+   "link": "https://en.wikipedia.org/w/index.php?search=triboelectric%20effect",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-14",
+   "also": [
+    "Chemistry"
+   ],
+   "joins": "Your body picks up extra electrons rubbing against the car seat. They can't leave through rubber shoes or insulating seats, so the charge builds up. Touching the metal door gives them a way out all at once, so you get a spark."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Design Technology",
+   "life": false,
+   "title": "One wedding dress, a tray of buns, a million cars",
+   "hook": "The same factory skills get used in totally different ways depending on how many you make.",
+   "why": "Scale of production decides the price, the machines and even the jobs. It's a classic DT exam question.",
+   "core": "One-off: made to order, skilled and pricey. Batch: a set number, then switch, like a bakery. Mass: huge numbers on a production line. Continuous: runs 24/7, like oil refining or making steel.",
+   "example": "A tailored suit is one-off, a limited edition trainer drop is batch, phone cases are mass.",
+   "try": "Pick 3 things in your room and guess the scale of production for each.",
+   "practice": "",
+   "rabbit": "scales of production",
+   "keyword": "batch production",
+   "headline": "One wedding dress, a tray of buns, a million cars",
+   "link": "https://en.wikipedia.org/w/index.php?search=scales%20of%20production",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-15",
+   "also": [
+    "Business"
+   ],
+   "joins": "The more of something you make, the more it's worth spending on machines and set-up. So a one-off dress is made by hand, buns are made in batches, and cars get a whole production line. How many you need decides the method."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Design Technology",
+   "life": false,
+   "title": "Why you don't put plain steel screws in oak",
+   "hook": "Put a steel screw in oak, get it wet, and a black stain spreads round it.",
+   "why": "Picking the right fixing for a material is a detail examiners love and real makers learn the hard way.",
+   "core": "Oak is full of tannins, which react with iron and water to make dark stains and corrode the screw. That's why oak gets brass or stainless steel fixings. Oak is a hardwood: strong, durable, heavy and slow-growing.",
+   "example": "Old oak gates often have black streaks under their nails. That's this reaction.",
+   "try": "",
+   "practice": "",
+   "rabbit": "oak tannin iron stain",
+   "keyword": "hardwood",
+   "headline": "Why you don't put plain steel screws in oak",
+   "link": "https://en.wikipedia.org/w/index.php?search=oak%20tannin%20iron%20stain",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-16",
+   "also": [
+    "Chemistry"
+   ],
+   "joins": "Oak has acids called tannins in it. Add iron from the screw and moisture from the air, and they react. That reaction eats the screw and leaves black stains, so you use fixings that don't rust."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Design Technology",
+   "life": false,
+   "title": "Dyson made over 5,000 prototypes",
+   "hook": "James Dyson says he built 5,127 prototypes of his bagless vacuum before it worked.",
+   "why": "Prototypes are cheap ways to fail early. Each one answers one question about the design.",
+   "core": "In iterative design you make a model, test it, get feedback, change it, and repeat. Early prototypes can be card or foam. Later ones look and work like the real thing.",
+   "example": "Car makers still sculpt clay models full size before they spend millions on tooling.",
+   "try": "Make a 5 minute card model of your current DT idea before drawing it neatly.",
+   "practice": "",
+   "rabbit": "Dyson prototype",
+   "keyword": "iterative design",
+   "headline": "Dyson made over 5,000 prototypes",
+   "link": "https://en.wikipedia.org/w/index.php?search=Dyson%20prototype",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-17",
+   "also": [
+    "Business"
+   ],
+   "joins": "Each prototype shows one more thing that doesn't work. Fixing that and testing again means the next one is a bit better. After 5,000 rounds of that, most of the faults are gone, which is how the final product got so good."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Design Technology",
+   "life": false,
+   "title": "Products designed to die on purpose",
+   "hook": "Some products are built to break or go out of date so you buy a new one.",
+   "why": "It's called planned obsolescence, and it's why the 6 Rs and repairable design matter.",
+   "core": "Designers can choose glued cases, non-replaceable batteries or yearly style changes. The 6 Rs (reduce, reuse, recycle, repair, rethink, refuse) push the other way.",
+   "example": "Some countries are bringing in right to repair laws so people can get parts and fix their own devices.",
+   "try": "",
+   "practice": "Pick one thing you own. How could the designer have made it easier to repair?",
+   "rabbit": "planned obsolescence",
+   "keyword": "6 Rs",
+   "headline": "Products designed to die on purpose",
+   "link": "https://en.wikipedia.org/w/index.php?search=planned%20obsolescence",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-18",
+   "also": [
+    "Business",
+    "Geography"
+   ],
+   "joins": "If a product is easy to fix, people fix it instead of buying a new one, so the company sells less. Gluing it shut or making parts hard to get pushes people to replace it, which is why right to repair laws exist."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Design Technology",
+   "life": false,
+   "title": "Why technical drawings show three flat views",
+   "hook": "A good orthographic drawing lets someone who's never met you make your product exactly.",
+   "why": "Clear drawings are how designers talk to manufacturers. Vague sketches cost money.",
+   "core": "Third angle orthographic projection shows the front, side and plan views lined up, with dimensions in millimetres and hidden edges as dashed lines.",
+   "example": "IKEA instructions do a similar job with 3D pictures. They hardly use any words and still work across the world.",
+   "try": "",
+   "practice": "Draw your pencil case in three views with 3 dimensions in mm.",
+   "rabbit": "third angle orthographic projection",
+   "keyword": "orthographic projection",
+   "headline": "Why technical drawings show three flat views",
+   "link": "https://en.wikipedia.org/w/index.php?search=third%20angle%20orthographic%20projection",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-19",
+   "also": [
+    "Maths"
+   ],
+   "joins": "One picture of a 3D object hides some of its sides. Three flat views each show one face exactly, with true measurements, so anyone can make it without guessing, whatever language they speak."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Business",
+   "life": false,
+   "title": "A firm can make a profit and still go bust",
+   "hook": "Lots of businesses that fail were actually profitable on paper.",
+   "why": "Cash flow is about when money comes in and out, not just how much. Running out of cash kills firms faster than losses.",
+   "core": "Profit is revenue minus costs over a period. Cash flow is the timing. If customers pay in 60 days but suppliers want paying in 30, you can run dry even with great sales.",
+   "example": "Big building firms have collapsed while holding contracts worth millions, because the cash wasn't there in time.",
+   "try": "",
+   "practice": "Explain profit vs cash flow to a friend using a lemonade stand.",
+   "rabbit": "cash flow vs profit",
+   "keyword": "cash flow",
+   "headline": "A firm can make a profit and still go bust",
+   "link": "https://en.wikipedia.org/w/index.php?search=cash%20flow%20vs%20profit",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-20",
+   "also": [
+    "Maths"
+   ],
+   "joins": "Profit counts sales when they're made. Cash counts money when it actually arrives. If bills are due before customers pay, the bank account runs out first, and a business that can't pay its bills goes bust, even if it's profitable on paper."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Business",
+   "life": false,
+   "title": "The real price of a loan",
+   "hook": "Borrow 1,000 at 20% a year and pay only the minimum, and you can end up paying back far more than you borrowed.",
+   "why": "Debt is a tool. Used for something that earns money it can be smart, used for treats it gets expensive.",
+   "core": "Interest is the cost of borrowing. Compound interest charges interest on the interest. Businesses compare loans, overdrafts and retained profit by cost and risk, and a loan has to be repaid even if sales drop.",
+   "example": "A cafe borrowing for a coffee machine that brings in more sales is very different to borrowing for a fancy sign.",
+   "try": "",
+   "practice": "If a business can't repay a loan, what could happen? Give two outcomes.",
+   "rabbit": "compound interest debt",
+   "keyword": "sources of finance",
+   "headline": "The real price of a loan",
+   "link": "https://en.wikipedia.org/w/index.php?search=compound%20interest%20debt",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-21",
+   "also": [
+    "Maths"
+   ],
+   "joins": "Interest gets added to the debt, then the next lot of interest is worked out on that bigger amount. So the cost grows faster the longer you take to repay, which is why a loan is only worth it if it earns back more than it costs."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Business",
+   "life": false,
+   "title": "New Coke won the taste test and still flopped",
+   "hook": "In 1985 Coca-Cola changed its recipe after huge blind taste tests said people liked the new one more. Fans revolted.",
+   "why": "Market research can answer the wrong question. People don't just buy taste, they buy feelings.",
+   "core": "Primary research (surveys, tests, interviews) is yours and specific, but can be biased. Secondary research is cheaper but not made for your question. Good research asks what customers really value.",
+   "example": "The original recipe was back within about three months as Coca-Cola Classic.",
+   "try": "",
+   "practice": "Write one survey question that might have warned Coca-Cola.",
+   "rabbit": "New Coke",
+   "keyword": "market research",
+   "headline": "New Coke won the taste test and still flopped",
+   "link": "https://en.wikipedia.org/w/index.php?search=New%20Coke",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-22",
+   "also": [
+    "Design Technology"
+   ],
+   "joins": "The taste test asked people about one sip, not about the drink they'd grown up with. What customers actually valued was the original and what it meant to them, so the research measured the wrong thing."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Business",
+   "life": false,
+   "title": "Why bottled water costs more than tap water",
+   "hook": "Bottled water can cost hundreds of times more than tap water and people happily pay.",
+   "why": "Adding value is how businesses charge more than their costs, and it's in nearly every Business paper.",
+   "core": "Added value is the price minus the cost of bought-in materials. Ways to add it: branding, convenience, quality, design and a unique selling point.",
+   "example": "A plain coffee and a branded coffee in a nice cup use similar beans. The brand and experience add the value.",
+   "try": "Find one thing at home with a strong brand. What's it really charging you for?",
+   "practice": "",
+   "rabbit": "added value",
+   "keyword": "adding value",
+   "headline": "Why bottled water costs more than tap water",
+   "link": "https://en.wikipedia.org/w/index.php?search=added%20value",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-23",
+   "also": [
+    "Geography"
+   ],
+   "joins": "People don't just pay for what something is made of. They pay for convenience, branding and how it feels. So the extra things wrapped around cheap water are what let the price climb way above its cost."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Business",
+   "life": false,
+   "title": "Entrepreneurs aren't fearless, they size the risk",
+   "hook": "Lots of successful founders don't bet everything. They try small tests first.",
+   "why": "Risk and reward go together. Shrinking the risk is a skill, not luck.",
+   "core": "Risk is the chance of failure: losing money, security or reputation. Reward is profit, independence and satisfaction. A cheap test of an idea before investing big lowers the risk.",
+   "example": "Selling a few handmade items online before renting a shop is a small-scale test.",
+   "try": "",
+   "practice": "Think of one business idea and the cheapest way to test it this week.",
+   "rabbit": "minimum viable product",
+   "keyword": "risk and reward",
+   "headline": "Entrepreneurs aren't fearless, they size the risk",
+   "link": "https://en.wikipedia.org/w/index.php?search=minimum%20viable%20product",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-24",
+   "joins": "Risk is a chance of losing, not a feeling. A small cheap test shows whether people will actually buy before you've spent much. Less money at stake means less to lose, so a smart entrepreneur shrinks the risk first, then goes big."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Maths",
+   "life": false,
+   "title": "Why bridges are full of triangles",
+   "hook": "Push the corner of a square frame and it squashes. A triangle won't budge.",
+   "why": "It's why bridges, cranes and roofs stay up, and it's congruence (SSS) doing real work.",
+   "core": "A square's sides can stay the same length while its corner angles change, so it folds into a diamond. A triangle can't do that: once the three side lengths are fixed, the three angles are fixed too, because only one triangle can be made from those lengths. That's the SSS rule. No angle can change, so the shape can't change, so it's rigid.",
+   "example": "Pylons, roof trusses and bike frames are built from triangles. Builders even nail one diagonal across a square frame to split it into two triangles and stop it wobbling.",
+   "try": "Make a square and a triangle out of straws and pins. Push the corners. Only the square moves.",
+   "practice": "Prove two triangles are congruent using RHS: what three facts do you need? (Right angle, hypotenuse, one other side)",
+   "rabbit": "triangle rigidity truss",
+   "keyword": "congruent triangles",
+   "headline": "Why bridges are full of triangles",
+   "link": "https://en.wikipedia.org/w/index.php?search=triangle%20rigidity%20truss",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-25",
+   "also": [
+    "Design Technology",
+    "Physics"
+   ],
+   "joins": "Three fixed side lengths only fit together one way (SSS), so the angles are locked. Angles can't change, so the shape can't change, so a triangle stays rigid. A square's angles can change, so it squashes."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Maths",
+   "life": false,
+   "title": "Find the centre of any circle with a book corner",
+   "hook": "Put the corner of a book on a circle's edge, mark where the sides cross it, and you've got a diameter.",
+   "why": "It's the 'angle in a semicircle is 90 degrees' theorem turned into a trick carpenters actually use.",
+   "core": "Any triangle drawn from the two ends of a diameter to a point on the circle has a right angle at that point. Flip it round: a right angle touching the edge always cuts off a diameter. Two diameters cross at the centre.",
+   "example": "Woodworkers find the centre of a round table top or log end this way.",
+   "try": "Try it on a plate with a sheet of paper. Do it twice and the lines cross at the centre.",
+   "practice": "",
+   "rabbit": "Thales's theorem",
+   "keyword": "circle theorems",
+   "headline": "Find the centre of any circle with a book corner",
+   "link": "https://en.wikipedia.org/w/index.php?search=Thales%27s%20theorem",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-26",
+   "also": [
+    "Design Technology"
+   ],
+   "joins": "The angle in a semicircle is always 90 degrees. So if a 90 degree corner touches the edge, the two points where its sides cross the circle must be the ends of a diameter. Do it twice and the two diameters cross at the centre."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Maths",
+   "life": false,
+   "title": "2.5 metres might really be 2.45",
+   "hook": "If something's 2.5 m to the nearest 10 cm, it could be anything from 2.45 up to (not including) 2.55.",
+   "why": "Error intervals are why things fit, or don't. Engineers design around them every day.",
+   "core": "The lower bound is half a unit below, the upper bound half a unit above. Written 2.45 <= x < 2.55. For the biggest possible answer in a calculation, think about which bounds push it up.",
+   "example": "If a sofa is 2.5 m to the nearest 10 cm and your doorway is 2.5 m, it might not fit.",
+   "try": "",
+   "practice": "A length is 8 cm to the nearest cm. Write its error interval. (7.5 <= x < 8.5)",
+   "rabbit": "tolerance engineering",
+   "keyword": "error intervals",
+   "headline": "2.5 metres might really be 2.45",
+   "link": "https://en.wikipedia.org/w/index.php?search=tolerance%20engineering",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-27",
+   "also": [
+    "Physics"
+   ],
+   "joins": "Rounding throws away detail, so a measurement could have been anything that rounds to it. 2.5 to the nearest 0.1 could be as low as 2.45, so a calculation using it could be off by that much too."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Maths",
+   "life": false,
+   "title": "The average person has fewer than two legs",
+   "hook": "Because a few people have fewer, the mean number of legs is just under two. Almost everyone is 'above average'.",
+   "why": "Averages can mislead. Comparing distributions properly means using an average AND a spread.",
+   "core": "Use the median when there are extreme values, the mean when there aren't. Compare spread with the range or interquartile range. Always say what the numbers mean in context.",
+   "example": "House prices in news reports use the median, because a few mansions would drag the mean way up.",
+   "try": "",
+   "practice": "Compare two sets of test scores: one sentence on average, one on spread.",
+   "rabbit": "mean median outliers",
+   "keyword": "comparing distributions",
+   "headline": "The average person has fewer than two legs",
+   "link": "https://en.wikipedia.org/w/index.php?search=mean%20median%20outliers",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-28",
+   "also": [
+    "Biology"
+   ],
+   "joins": "The mean adds everyone up and shares it out. A few people with fewer than two legs pull the total down, and nobody has more than two to balance it out, so the mean ends up just under 2. The median ignores those few and stays at 2."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Maths",
+   "life": false,
+   "title": "Why a calculator answer can be too precise",
+   "hook": "If your inputs are only accurate to 2 significant figures, an answer to 8 decimal places is pretending.",
+   "why": "Suitable accuracy is about honesty. Your answer can't be more exact than the numbers that went in.",
+   "core": "Round your final answer to match the least accurate data, and only round at the end, not halfway through.",
+   "example": "Weather forecasts say 70% chance of rain, not 69.7413%, because the model isn't that exact.",
+   "try": "",
+   "practice": "",
+   "rabbit": "significant figures precision",
+   "keyword": "suitable accuracy",
+   "headline": "Why a calculator answer can be too precise",
+   "link": "https://en.wikipedia.org/w/index.php?search=significant%20figures%20precision",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-29",
+   "also": [
+    "Physics",
+    "Chemistry"
+   ],
+   "joins": "An answer can't be more exact than the numbers you put in. If you measured to 1 decimal place, the extra digits on the calculator are made up, so you round to match your least accurate measurement."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Geography",
+   "life": false,
+   "title": "Rivers move sideways over time",
+   "hook": "Meanders slowly wander across their floodplain, and sometimes cut themselves off into a lake.",
+   "why": "Knowing how rivers move explains why building on floodplains is risky.",
+   "core": "Water flows fastest on the outside of a bend, eroding a river cliff, and slowest on the inside, depositing a slip-off slope. Over time the neck of a meander narrows until the river cuts through, leaving an oxbow lake.",
+   "example": "Some country borders drawn along rivers have had to be argued over after the river moved.",
+   "try": "",
+   "practice": "Draw a meander with fast and slow flow labelled, then add where an oxbow lake would form.",
+   "rabbit": "oxbow lake formation",
+   "keyword": "meander",
+   "headline": "Rivers move sideways over time",
+   "link": "https://en.wikipedia.org/w/index.php?search=oxbow%20lake%20formation",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-30",
+   "also": [
+    "Physics"
+   ],
+   "joins": "Faster water has more energy, so it erodes the outside of a bend while slower water drops sand on the inside. One side wears away and the other builds up, so the whole bend shifts sideways a bit every year."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Geography",
+   "life": false,
+   "title": "Concrete walls can make floods worse downstream",
+   "hook": "Making a river flow faster through your town can push the flood onto the next one.",
+   "why": "Flood management always has winners and losers, which is why 'evaluate' questions want both sides.",
+   "core": "Hard engineering (dams, embankments, straightening) controls the river but is costly and can shift the problem. Soft engineering (planting trees, letting floodplains flood, zoning) works with the river and is often cheaper long term.",
+   "example": "Some UK towns now let certain fields flood on purpose to protect homes further down.",
+   "try": "",
+   "practice": "",
+   "rabbit": "soft engineering flood management",
+   "keyword": "hard and soft engineering",
+   "headline": "Concrete walls can make floods worse downstream",
+   "link": "https://en.wikipedia.org/w/index.php?search=soft%20engineering%20flood%20management",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-31",
+   "also": [
+    "Business"
+   ],
+   "joins": "A wall stops water spreading out here, so more water rushes downstream instead. The flood doesn't vanish, it moves, so the town further down can end up worse off."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "life": true,
+   "title": "Work expands to fill the time you give it",
+   "hook": "Give yourself a week for homework and it takes a week. Give yourself an evening and somehow it fits.",
+   "why": "It's called Parkinson's law, and setting your own tighter deadlines is one of the easiest productivity wins.",
+   "core": "We tend to stretch tasks to use the time available, adding polish nobody asked for or putting off the start.",
+   "example": "A project due on Friday tends to get finished on Friday, whether you started it on Monday or on Thursday.",
+   "try": "Pick one task tonight and give it a timer half as long as you'd normally allow.",
+   "practice": "You've got a free Saturday. Before starting revision, set two timed blocks with a hard stop.",
+   "rabbit": "Parkinson's law",
+   "keyword": "Parkinson's law",
+   "headline": "Work expands to fill the time you give it",
+   "link": "https://en.wikipedia.org/w/index.php?search=Parkinson%27s%20law",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-32",
+   "joins": "With a far-off deadline there's no pressure to decide or finish, so you fiddle and put off starting. A short deadline forces those decisions, so the same work often gets done in less time."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "life": true,
+   "title": "Testing yourself beats re-reading, by a lot",
+   "hook": "Students who quiz themselves remember far more a week later than ones who re-read the same notes.",
+   "why": "Re-reading feels productive because it's familiar. Recall feels hard because it's working.",
+   "core": "Pulling information out of your memory strengthens it more than putting it in again. That's the testing effect. It works even if you get answers wrong, as long as you check after.",
+   "example": "Flashcards, blurting a topic onto blank paper, and past paper questions all use it.",
+   "try": "Close this app and write down everything you remember about one topic from today. Then check.",
+   "practice": "",
+   "rabbit": "testing effect",
+   "keyword": "active recall",
+   "headline": "Testing yourself beats re-reading, by a lot",
+   "link": "https://en.wikipedia.org/w/index.php?search=testing%20effect",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-33",
+   "joins": "Every time you pull something out of memory, the route to it gets stronger. Re-reading only puts it in front of your eyes, it doesn't make you pull it out. So testing builds the route and re-reading mostly doesn't."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "life": true,
+   "title": "Why your plans always take longer than you think",
+   "hook": "Even when you know you underestimated last time, you'll probably underestimate again.",
+   "why": "The planning fallacy wrecks revision timetables. Knowing it means you plan with a buffer.",
+   "core": "We picture the best case and forget interruptions, tiredness and surprises. A fix: look at how long similar tasks actually took you before, and plan from that, not from hope.",
+   "example": "The Sydney Opera House was meant to take about four years and took around fourteen.",
+   "try": "Time one homework task tonight. Write the guess down first and compare.",
+   "practice": "",
+   "rabbit": "planning fallacy",
+   "keyword": "planning fallacy",
+   "headline": "Why your plans always take longer than you think",
+   "link": "https://en.wikipedia.org/w/index.php?search=planning%20fallacy",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-34",
+   "also": [
+    "Business"
+   ],
+   "joins": "When you plan, you imagine it going smoothly, but real life adds interruptions you didn't picture. So the plan is always the best case, which means the real thing almost always takes longer."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "life": true,
+   "title": "The bullet holes that were in the wrong place",
+   "hook": "In WW2 engineers wanted to armour the parts of returning planes covered in bullet holes. A statistician said armour the clean parts.",
+   "why": "Survivorship bias makes you learn from winners and ignore the ones you never see.",
+   "core": "Planes hit in the engine didn't come back, so the missing holes showed where hits were deadly. Abraham Wald spotted it. When you only see survivors, ask what happened to the rest.",
+   "example": "'He dropped out and became a billionaire' ignores the thousands who dropped out and didn't.",
+   "try": "Next time you hear a success story, ask: how many tried the same and failed?",
+   "practice": "",
+   "rabbit": "Abraham Wald survivorship bias",
+   "keyword": "survivorship bias",
+   "headline": "The bullet holes that were in the wrong place",
+   "link": "https://en.wikipedia.org/w/index.php?search=Abraham%20Wald%20survivorship%20bias",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-35",
+   "also": [
+    "Maths"
+   ],
+   "joins": "The only planes they could study were the ones that made it home. Holes in those planes were in places a plane could survive being hit. So the places with no holes were where a hit brought a plane down, and those needed the armour."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "life": true,
+   "title": "Nobody's watching you as much as you think",
+   "hook": "People notice your embarrassing moments far less than you'd guess, often about half as much.",
+   "why": "The spotlight effect stops people speaking up, trying new things and asking questions in class.",
+   "core": "We're the centre of our own attention, so we assume we're the centre of everyone else's. Studies where students wore an embarrassing T-shirt found they hugely overestimated how many people noticed.",
+   "example": "That wrong answer you gave in class last week? Most people have already forgotten it.",
+   "try": "Ask one question in class this week that you'd normally keep to yourself.",
+   "practice": "",
+   "rabbit": "spotlight effect",
+   "keyword": "spotlight effect",
+   "headline": "Nobody's watching you as much as you think",
+   "link": "https://en.wikipedia.org/w/index.php?search=spotlight%20effect",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-36",
+   "joins": "You see every moment of your own life, so your slip-up feels huge to you. Everyone else is busy being the centre of their own day, so they barely notice it, and forget it fast."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "life": true,
+   "title": "Unfinished things nag at you, so use it",
+   "hook": "Stop in the middle of a task and your brain keeps poking you about it. Finish it and it lets go.",
+   "why": "People tend to go back to things they've started, even when nobody asks them to. It's called the Ovsiankina effect, and it's why a 2 minute start can pull you in.",
+   "core": "Once you've started something, you want to finish it. You can use that: do two minutes of a task and it's easier to come back to than one you never began.",
+   "example": "TV shows use the same pull when they stop on a cliffhanger.",
+   "try": "Start the task you're avoiding for 2 minutes only, then decide whether to carry on.",
+   "practice": "",
+   "rabbit": "Zeigarnik effect",
+   "keyword": "Zeigarnik effect",
+   "headline": "Unfinished things nag at you, so use it",
+   "link": "https://en.wikipedia.org/w/index.php?search=Zeigarnik%20effect",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-37",
+   "joins": "A task you haven't started doesn't bother you much. Start it and it's unfinished, so you feel the pull to go back. That's why two minutes now makes the rest easier to pick up later."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "life": true,
+   "title": "Ask 'and then what?' before you decide",
+   "hook": "Most bad decisions look good for the first step. The trouble shows up on the second.",
+   "why": "Second-order thinking is a habit that makes you look wise, because you've seen what's coming.",
+   "core": "First-order: what happens now. Second-order: what happens because of that. Skipping homework gives you a free evening (first order) and a panicked morning plus a detention (second).",
+   "example": "Cities that built more roads to fix traffic often got more traffic, because easier driving brought more drivers.",
+   "try": "Before one choice today, ask 'and then what?' twice.",
+   "practice": "",
+   "rabbit": "second-order thinking",
+   "keyword": "second-order thinking",
+   "headline": "Ask 'and then what?' before you decide",
+   "link": "https://en.wikipedia.org/w/index.php?search=second-order%20thinking",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-38",
+   "joins": "Every choice sets off a next step. If you only look at the first step you miss the ones that cost you later. Asking 'and then what?' makes you see the second step before you commit."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Chemistry",
+   "life": false,
+   "title": "A tablespoon of water holds an impossible number of molecules",
+   "hook": "18 grams of water, about a big spoonful, contains around 602,000,000,000,000,000,000,000 molecules.",
+   "why": "The mole lets chemists count particles by weighing them, which is how every recipe in a lab works.",
+   "core": "One mole of any substance has 6.02 x 10^23 particles. Its mass in grams equals its relative formula mass. So moles = mass / Mr. Water's Mr is 18, so 18 g is one mole.",
+   "example": "Medicine doses are worked out in moles so the right number of drug molecules reaches the body.",
+   "try": "",
+   "practice": "How many moles in 36 g of water? (2) And in 9 g? (0.5)",
+   "rabbit": "Avogadro constant",
+   "keyword": "moles",
+   "headline": "A tablespoon of water holds an impossible number of molecules",
+   "link": "https://en.wikipedia.org/w/index.php?search=Avogadro%20constant",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-39",
+   "also": [
+    "Maths"
+   ],
+   "joins": "Molecules are unbelievably tiny, so even a spoonful contains an enormous number of them. A mole is just a fixed number of them, so weighing a substance tells you how many molecules are there without counting them."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Chemistry",
+   "life": false,
+   "title": "Burning wood doesn't destroy anything",
+   "hook": "A log burns down to a small pile of ash, yet no mass is lost at all.",
+   "why": "Conservation of mass is why equations must balance, and why 'mass went down' questions always mean a gas escaped.",
+   "core": "In a reaction atoms are rearranged, never made or destroyed. If mass seems to drop, a gas left. If it goes up, something from the air, like oxygen, joined in.",
+   "example": "Lavoisier proved this by doing reactions in sealed containers and weighing them before and after.",
+   "try": "",
+   "practice": "Magnesium gets heavier when it burns. Explain why in one sentence.",
+   "rabbit": "Lavoisier conservation of mass",
+   "keyword": "conservation of mass",
+   "headline": "Burning wood doesn't destroy anything",
+   "link": "https://en.wikipedia.org/w/index.php?search=Lavoisier%20conservation%20of%20mass",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-40",
+   "also": [
+    "Biology"
+   ],
+   "joins": "Atoms can't be destroyed, only rearranged. Burning turns the wood's atoms into gases like carbon dioxide and water vapour that float away, so the wood seems to vanish but every atom is still out there."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Chemistry",
+   "life": false,
+   "title": "Group 1 and Group 7 get reactive in opposite directions",
+   "hook": "Alkali metals get more violent going down the group. Halogens get less reactive going down.",
+   "why": "One idea explains both, and it's a favourite 6 marker.",
+   "core": "Alkali metals react by losing their outer electron, which is easier when it's further from the nucleus. Halogens react by gaining one, which is harder when the outer shell is further away and more shielded.",
+   "example": "Fluorine is so reactive it attacks glass. Iodine is gentle enough to use as an antiseptic.",
+   "try": "",
+   "practice": "Explain why potassium is more reactive than sodium, using shells and shielding.",
+   "rabbit": "periodic trends reactivity",
+   "keyword": "group trends",
+   "headline": "Group 1 and Group 7 get reactive in opposite directions",
+   "link": "https://en.wikipedia.org/w/index.php?search=periodic%20trends%20reactivity",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-41",
+   "also": [
+    "Physics"
+   ],
+   "joins": "Group 1 wants to lose an electron. Further down, the electron is further from the nucleus, so it's held more weakly and easier to lose, so reactivity goes up. Group 7 wants to gain one, and further down it's harder to pull one in, so reactivity goes down."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Maths",
+   "life": false,
+   "title": "Why giant ants could never exist",
+   "hook": "Double an animal's size and its weight goes up 8 times, but its leg strength only 4 times.",
+   "why": "It's the area and volume scale factor you're doing in Module 28, and it explains biology and engineering.",
+   "core": "If lengths scale by k, areas scale by k squared and volumes by k cubed. Strength depends on cross-section area, weight on volume. So bigger things get weaker for their size.",
+   "example": "Elephants have thick legs and huge ears: thick legs for the weight, big ears for extra skin area to lose heat.",
+   "try": "",
+   "practice": "A model is scale factor 3. How many times more paint (area) and how much more clay (volume)? (9 and 27)",
+   "rabbit": "square-cube law",
+   "keyword": "area and volume scale factors",
+   "headline": "Why giant ants could never exist",
+   "link": "https://en.wikipedia.org/w/index.php?search=square-cube%20law",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-42",
+   "also": [
+    "Biology",
+    "Physics"
+   ],
+   "joins": "Double an ant's size and its weight goes up 8 times, but its leg strength only goes up 4 times, because strength depends on area and weight depends on volume. Keep growing it and its legs can't hold its own weight."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Business",
+   "life": false,
+   "title": "The magic number where a business stops losing money",
+   "hook": "Every business has a sales number below which it loses money and above which it profits.",
+   "why": "Break-even tells you if an idea is even worth starting, before you spend a penny.",
+   "core": "Break-even output = fixed costs / (selling price - variable cost per unit). Below it you make a loss, above it a profit. The gap above it is the margin of safety.",
+   "example": "A cake stall with 60 of fixed costs selling cakes for 3 that cost 1 to make breaks even at 30 cakes.",
+   "try": "",
+   "practice": "Fixed costs 200, price 5, variable cost 3. Break-even? (100 units)",
+   "rabbit": "break-even analysis",
+   "keyword": "break-even",
+   "headline": "The magic number where a business stops losing money",
+   "link": "https://en.wikipedia.org/w/index.php?search=break-even%20analysis",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-43",
+   "also": [
+    "Maths"
+   ],
+   "joins": "Each cake sold covers its own cost and gives a bit extra towards fixed costs. Once enough cakes have paid off all the fixed costs, every cake after that adds to your profit. The point where that happens is break-even."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Design Technology",
+   "life": false,
+   "title": "Why your lamp project uses an LED, not a bulb",
+   "hook": "An old filament bulb turns most of its energy into heat. An LED gives the same light for a fraction of the power.",
+   "why": "Energy efficiency is a design decision, and it's why your Illumination project uses LEDs.",
+   "core": "A filament glows because it's white hot, so most energy is wasted as heat. An LED is a diode that emits light when current flows the right way, so it needs a resistor and the right polarity.",
+   "example": "Many countries phased out filament bulbs to cut energy use.",
+   "try": "Hold your hand near an old bulb and then an LED one, without touching them. The heat you feel is the wasted energy.",
+   "practice": "",
+   "rabbit": "LED efficiency",
+   "keyword": "LED",
+   "headline": "Why your lamp project uses an LED, not a bulb",
+   "link": "https://en.wikipedia.org/w/index.php?search=LED%20efficiency",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-44",
+   "also": [
+    "Physics"
+   ],
+   "joins": "A bulb makes light by getting white hot, so most of the energy turns into heat. An LED makes light directly from the current, so far less is wasted. That's why it uses less power and stays much cooler in your lamp."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Design Technology",
+   "life": false,
+   "title": "Less, but better",
+   "hook": "Designer Dieter Rams summed up good design in three words, and they shaped how phones and laptops look today.",
+   "why": "Iconic designers come up in the exam, and his rules are a quick way to judge any product.",
+   "core": "Rams worked for Braun and set out ten principles, like good design is honest, useful and as little design as possible. Every feature has to earn its place.",
+   "example": "Apple's designers have openly said Rams' Braun products inspired them.",
+   "try": "Pick one product near you. What would you remove to make it 'less, but better'?",
+   "practice": "",
+   "rabbit": "Dieter Rams ten principles",
+   "keyword": "iconic designers",
+   "headline": "Less, but better",
+   "link": "https://en.wikipedia.org/w/index.php?search=Dieter%20Rams%20ten%20principles",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-45",
+   "also": [
+    "Business"
+   ],
+   "joins": "Every extra feature makes something harder to use and more likely to break. Cutting anything that doesn't earn its place leaves only what matters, so the product is simpler, works better and lasts."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Geography",
+   "life": false,
+   "title": "Sea walls can steal another town's beach",
+   "hook": "Build groynes to keep your beach and the beach down the coast can start to disappear.",
+   "why": "Coastal management always moves the problem somewhere, which is exactly what evaluate questions want.",
+   "core": "Waves hit the shore at an angle and wash back straight down, zigzagging sand along the coast. That's longshore drift. Groynes trap the sand on one side, so less reaches places further along.",
+   "example": "Villages on parts of the English east coast have lost homes partly because sediment was trapped up the coast.",
+   "try": "",
+   "practice": "Draw longshore drift with arrows for swash and backwash.",
+   "rabbit": "longshore drift groynes",
+   "keyword": "longshore drift",
+   "headline": "Sea walls can steal another town's beach",
+   "link": "https://en.wikipedia.org/w/index.php?search=longshore%20drift%20groynes",
+   "src_kind": "wiki",
+   "source": "",
+   "id": "p20261216-46",
+   "also": [
+    "Business"
+   ],
+   "joins": "Sand travels along the coast with longshore drift. A groyne traps that sand, and a sea wall stops the cliffs from adding any more. So the town that built them is protected. But the towns further along stop getting new sand, so their beach gets washed away."
+  },
+  {
+   "kind": "story",
+   "cat": "story",
+   "subject": "French",
+   "title": "L'aspirateur mystère",
+   "title_en": "The mystery vacuum cleaner",
+   "headline": "L'aspirateur mystère",
+   "unit": "Unité 5: Les tâches ménagères",
+   "unit_n": 7,
+   "lines": [
+    {
+     "who": "Maman",
+     "fr": "Léo, tu as rangé ta chambre?",
+     "en": "Léo, have you tidied your bedroom?"
+    },
+    {
+     "who": "Léo",
+     "fr": "Oui, maman! J'ai fait mon lit et j'ai passé l'aspirateur.",
+     "en": "Yes, mum! I made my bed and I vacuumed."
+    },
+    {
+     "who": "Maman",
+     "fr": "Vraiment? Mais l'aspirateur est dans le placard.",
+     "en": "Really? But the vacuum cleaner is in the cupboard."
+    },
+    {
+     "who": "Léo",
+     "fr": "Euh... c'est un nouvel aspirateur. Il est invisible.",
+     "en": "Er... it's a new vacuum cleaner. It's invisible."
+    },
+    {
+     "who": "",
+     "fr": "Maman ouvre la porte de la chambre.",
+     "en": "Mum opens the bedroom door."
+    },
+    {
+     "who": "Maman",
+     "fr": "Léo! Il y a des vêtements partout!",
+     "en": "Léo! There are clothes everywhere!"
+    },
+    {
+     "who": "Léo",
+     "fr": "Ce sont des vêtements invisibles aussi.",
+     "en": "They're invisible clothes too."
+    },
+    {
+     "who": "Maman",
+     "fr": "Bon. Ce soir, tu fais la vaisselle et tu sors la poubelle.",
+     "en": "Right. Tonight you're doing the washing-up and taking out the bin."
+    },
+    {
+     "who": "Léo",
+     "fr": "Et le chien? Il peut m'aider?",
+     "en": "And the dog? Can he help me?"
+    },
+    {
+     "who": "Maman",
+     "fr": "Oui, il peut. Il est invisible lui aussi.",
+     "en": "Yes, he can. He's invisible too."
+    }
+   ],
+   "glossary": {
+    "léo": "Léo (a name)",
+    "tu": "you",
+    "as": "have",
+    "rangé": "tidied",
+    "ta": "your",
+    "chambre": "bedroom",
+    "oui": "yes",
+    "maman": "mum",
+    "j'ai": "I have",
+    "j'": "I",
+    "ai": "have",
+    "fait": "made, done",
+    "mon": "my",
+    "lit": "bed",
+    "et": "and",
+    "passé": "passed (passer l'aspirateur = to vacuum)",
+    "l'": "the",
+    "aspirateur": "vacuum cleaner",
+    "vraiment": "really",
+    "mais": "but",
+    "est": "is",
+    "dans": "in",
+    "le": "the",
+    "placard": "cupboard",
+    "euh": "er, um",
+    "c'est": "it is",
+    "c'": "it",
+    "un": "a",
+    "nouvel": "new (before a vowel)",
+    "il": "he, it",
+    "invisible": "invisible",
+    "ouvre": "opens",
+    "la": "the",
+    "porte": "door",
+    "de": "of",
+    "y": "there",
+    "a": "has (il y a = there is / there are)",
+    "des": "some",
+    "vêtements": "clothes",
+    "partout": "everywhere",
+    "ce": "this, it",
+    "sont": "are",
+    "invisibles": "invisible",
+    "aussi": "too, also",
+    "bon": "right, okay (also: good)",
+    "soir": "evening",
+    "fais": "do, make",
+    "vaisselle": "washing-up, dishes",
+    "sors": "take out",
+    "poubelle": "bin",
+    "chien": "dog",
+    "peut": "can",
+    "m'aider": "help me",
+    "m'": "me",
+    "aider": "to help",
+    "lui": "him"
+   },
+   "phrases": [
+    {
+     "fr": "Il y a des vêtements partout",
+     "en": "There are clothes everywhere",
+     "why": "Easy to bend: il y a ... partout works for anything."
+    },
+    {
+     "fr": "Il peut m'aider?",
+     "en": "Can he help me?",
+     "why": "Pouvoir + infinitive, the most useful pattern there is."
+    },
+    {
+     "fr": "Ce soir, je fais la vaisselle",
+     "en": "Tonight I'm doing the washing-up",
+     "why": "Ce soir + present tense = what you're doing tonight."
+    }
+   ],
+   "question": "What's Léo's excuse for the vacuum cleaner?",
+   "answer": "He says it's a new one and it's invisible.",
+   "link": "",
+   "comments": [],
+   "id": "p20261216-47"
+  },
+  {
+   "kind": "story",
+   "cat": "story",
+   "subject": "French",
+   "title": "La photo de famille",
+   "title_en": "The family photo",
+   "headline": "La photo de famille",
+   "unit": "Unité 2: C'est de famille!",
+   "unit_n": 4,
+   "lines": [
+    {
+     "who": "Inès",
+     "fr": "Regarde, c'est une photo de ma famille.",
+     "en": "Look, it's a photo of my family."
+    },
+    {
+     "who": "Tom",
+     "fr": "Qui est l'homme grand avec la barbe?",
+     "en": "Who's the tall man with the beard?"
+    },
+    {
+     "who": "Inès",
+     "fr": "C'est mon oncle. Il est drôle mais un peu bavard.",
+     "en": "That's my uncle. He's funny but a bit chatty."
+    },
+    {
+     "who": "Tom",
+     "fr": "Et la fille aux cheveux roux?",
+     "en": "And the girl with the red hair?"
+    },
+    {
+     "who": "Inès",
+     "fr": "C'est ma cousine. Je m'entends bien avec elle.",
+     "en": "That's my cousin. I get on well with her."
+    },
+    {
+     "who": "Tom",
+     "fr": "Et le petit chat sur la tête de ton grand-père?",
+     "en": "And the little cat on your grandad's head?"
+    },
+    {
+     "who": "Inès",
+     "fr": "Ah, ça, c'est Minou. Il pense qu'il est le chef de la famille.",
+     "en": "Ah, that's Minou. He thinks he's the head of the family."
+    },
+    {
+     "who": "Tom",
+     "fr": "Il a raison, je crois.",
+     "en": "He's right, I think."
+    }
+   ],
+   "glossary": {
+    "regarde": "look",
+    "c'est": "it is, this is",
+    "c'": "it",
+    "une": "a",
+    "photo": "photo",
+    "de": "of",
+    "ma": "my",
+    "famille": "family",
+    "qui": "who",
+    "est": "is",
+    "le": "the",
+    "grand": "tall, big",
+    "homme": "man",
+    "avec": "with",
+    "la": "the",
+    "barbe": "beard",
+    "mon": "my",
+    "oncle": "uncle",
+    "il": "he, it",
+    "drôle": "funny",
+    "mais": "but",
+    "un": "a",
+    "peu": "little (un peu = a bit)",
+    "bavard": "chatty",
+    "et": "and",
+    "fille": "girl",
+    "aux": "with the",
+    "cheveux": "hair",
+    "roux": "red, ginger",
+    "cousine": "cousin (girl)",
+    "je": "I",
+    "m'entends": "get on (je m'entends bien avec = I get on well with)",
+    "m'": "myself",
+    "entends": "hear, get on",
+    "bien": "well",
+    "elle": "her, she",
+    "petit": "little, small",
+    "chat": "cat",
+    "sur": "on",
+    "tête": "head",
+    "ton": "your",
+    "grand-père": "grandad",
+    "père": "father",
+    "ah": "ah",
+    "ça": "that",
+    "minou": "Minou (a cat's name, like Kitty)",
+    "pense": "thinks",
+    "qu'il": "that he",
+    "qu'": "that",
+    "chef": "boss, head",
+    "a": "has",
+    "raison": "reason (avoir raison = to be right)",
+    "crois": "think, believe",
+    "inès": "Inès (a name)",
+    "tom": "Tom",
+    "l'homme": "the man"
+   },
+   "phrases": [
+    {
+     "fr": "Je m'entends bien avec elle",
+     "en": "I get on well with her",
+     "why": "Gold for any speaking question about family or friends."
+    },
+    {
+     "fr": "Il est drôle mais un peu bavard",
+     "en": "He's funny but a bit chatty",
+     "why": "Adjective + mais + un peu + adjective sounds natural and earns marks."
+    },
+    {
+     "fr": "Il a raison",
+     "en": "He's right",
+     "why": "Avoir raison, not être. A classic trap."
+    }
+   ],
+   "question": "Who does the cat think is head of the family?",
+   "answer": "Himself, Minou.",
+   "link": "",
+   "comments": [],
+   "id": "p20261216-48"
+  },
+  {
+   "kind": "story",
+   "cat": "story",
+   "subject": "French",
+   "title": "Le nouvel ami",
+   "title_en": "The new friend",
+   "headline": "Le nouvel ami",
+   "unit": "Unité 1: A comme amitié",
+   "unit_n": 3,
+   "lines": [
+    {
+     "who": "Sami",
+     "fr": "Salut! Tu es nouveau ici?",
+     "en": "Hi! Are you new here?"
+    },
+    {
+     "who": "Hugo",
+     "fr": "Oui, je m'appelle Hugo. Je ne connais personne.",
+     "en": "Yes, my name's Hugo. I don't know anyone."
+    },
+    {
+     "who": "Sami",
+     "fr": "Moi, c'est Sami. Tu aimes le foot?",
+     "en": "I'm Sami. Do you like football?"
+    },
+    {
+     "who": "Hugo",
+     "fr": "Non, je préfère les jeux vidéo.",
+     "en": "No, I prefer video games."
+    },
+    {
+     "who": "Sami",
+     "fr": "Moi aussi! Un bon ami doit être patient quand je perds.",
+     "en": "Me too! A good friend has to be patient when I lose."
+    },
+    {
+     "who": "Hugo",
+     "fr": "Et un bon ami doit partager ses frites.",
+     "en": "And a good friend has to share his chips."
+    },
+    {
+     "who": "Sami",
+     "fr": "D'accord. Mais seulement le vendredi.",
+     "en": "Okay. But only on Fridays."
+    },
+    {
+     "who": "Hugo",
+     "fr": "Le vendredi? Parfait. On commence demain?",
+     "en": "On Fridays? Perfect. Shall we start tomorrow?"
+    },
+    {
+     "who": "Sami",
+     "fr": "Demain, c'est jeudi...",
+     "en": "Tomorrow is Thursday..."
+    }
+   ],
+   "glossary": {
+    "salut": "hi",
+    "tu": "you",
+    "es": "are",
+    "nouveau": "new",
+    "ici": "here",
+    "oui": "yes",
+    "je": "I",
+    "m'appelle": "am called (je m'appelle = my name is)",
+    "m'": "myself",
+    "appelle": "call",
+    "ne": "not (ne ... personne = nobody)",
+    "connais": "know (a person)",
+    "personne": "nobody, person",
+    "moi": "me",
+    "c'est": "it is",
+    "c'": "it",
+    "aimes": "like, love",
+    "le": "the",
+    "foot": "football",
+    "non": "no",
+    "préfère": "prefer",
+    "les": "the",
+    "jeux": "games",
+    "vidéo": "video",
+    "aussi": "too",
+    "un": "a",
+    "bon": "good",
+    "ami": "friend",
+    "doit": "must, has to",
+    "être": "to be",
+    "patient": "patient",
+    "quand": "when",
+    "perds": "lose",
+    "et": "and",
+    "partager": "to share",
+    "ses": "his, her",
+    "frites": "chips",
+    "d'accord": "okay, agreed",
+    "d'": "of",
+    "accord": "agreement",
+    "mais": "but",
+    "seulement": "only",
+    "vendredi": "Friday",
+    "parfait": "perfect",
+    "on": "we (informal), one",
+    "commence": "start, begin",
+    "demain": "tomorrow",
+    "jeudi": "Thursday",
+    "sami": "Sami (a name)",
+    "hugo": "Hugo (a name)"
+   },
+   "phrases": [
+    {
+     "fr": "Un bon ami doit être patient",
+     "en": "A good friend has to be patient",
+     "why": "Un bon ami doit + infinitive answers 'what makes a good friend?' in one go."
+    },
+    {
+     "fr": "Je ne connais personne",
+     "en": "I don't know anyone",
+     "why": "Ne ... personne is a negative examiners love to see."
+    },
+    {
+     "fr": "On commence demain?",
+     "en": "Shall we start tomorrow?",
+     "why": "On + verb is how French teens actually say 'we'."
+    }
+   ],
+   "question": "When will Sami share his chips?",
+   "answer": "Only on Fridays, and tomorrow is Thursday.",
+   "link": "",
+   "comments": [],
+   "id": "p20261216-49"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Physics",
+   "life": false,
+   "topic": "SP8/9 Forces doing work",
+   "title": "Carrying a box across a room does zero work",
+   "hook": "In physics, holding a heavy box and walking sideways does no work on it. Your arms disagree.",
+   "why": "Work done shows up in energy questions all the time, and this catches people out.",
+   "core": "Work done = force x distance moved IN THE DIRECTION of the force. Lifting a box: force up, moves up, work done. Walking flat holding it: force up, moves sideways, no work on the box.",
+   "example": "Lift a 50 N bag 2 m onto a shelf: 100 J. Carry it 10 m along a flat corridor: 0 J on the bag.",
+   "try": "Spot the direction of the force before multiplying anything.",
+   "practice": "A 20 N force pushes a trolley 5 m. Work done? Answer: 100 J.",
+   "rabbit": "Work (physics)",
+   "keyword": "",
+   "headline": "Carrying a box across a room does zero work",
+   "link": "https://en.wikipedia.org/w/index.php?search=Work%20%28physics%29",
+   "src_kind": "wiki",
+   "source": "Classroom: SP8/9 Forces doing work",
+   "id": "p20261216b-04",
+   "also": [
+    "Maths"
+   ],
+   "joins": "Work only counts when the force and the movement go the same way. Holding a box pushes it up, but carrying it moves it sideways, so the force isn't doing anything to move it. No movement in the direction of the force means no work."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Biology",
+   "life": false,
+   "topic": "Growth in plants",
+   "title": "Plants bend towards light by growing lopsided",
+   "hook": "A plant on a windowsill leans towards the glass. It's not reaching. One side is literally growing faster.",
+   "why": "Tropisms and auxin are classic 4 to 6 mark explain questions.",
+   "core": "Auxin is a growth hormone made in the shoot tip. Light pushes it to the shady side. More auxin there means those cells stretch more, so the shoot bends towards the light.",
+   "example": "Gardeners use synthetic auxin as rooting powder to make cuttings grow roots.",
+   "try": "Explain it in three beats: light, auxin moves to shade, shady side grows more.",
+   "practice": "Why does a shoot with its tip cut off not bend to light? Answer: no tip means no auxin.",
+   "rabbit": "Auxin",
+   "keyword": "phototropism",
+   "headline": "Plants bend towards light by growing lopsided",
+   "link": "https://en.wikipedia.org/w/index.php?search=Auxin",
+   "src_kind": "wiki",
+   "source": "Classroom: Growth in plants",
+   "id": "p20261216b-05",
+   "also": [
+    "Chemistry"
+   ],
+   "joins": "Light pushes auxin over to the shady side, so cells there stretch more. One side grows longer than the other, so the stem curves round towards the light."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Maths",
+   "life": false,
+   "topic": "27 Circle theorems",
+   "title": "The angle at the centre is always double",
+   "hook": "There are only about eight circle theorems, and most exam questions use two of them at once.",
+   "why": "Circle theorem questions want the REASON written, not just the number. That's where marks go.",
+   "core": "Angle at the centre is twice the angle at the circumference from the same arc. Angle in a semicircle is 90. Opposite angles in a cyclic quadrilateral add to 180.",
+   "example": "Most exam circle questions are two of these rules stacked together, and the reason line is what gets the mark.",
+   "try": "Learn the exact wording of each reason, because the mark scheme checks it.",
+   "practice": "Angle at circumference is 35. Angle at centre on the same arc? Answer: 70, angle at centre is twice angle at circumference.",
+   "rabbit": "Inscribed angle theorem",
+   "keyword": "",
+   "headline": "The angle at the centre is always double",
+   "link": "https://en.wikipedia.org/w/index.php?search=Inscribed%20angle%20theorem",
+   "src_kind": "wiki",
+   "source": "Classroom: 27 Circle theorems",
+   "id": "p20261216b-07",
+   "also": [
+    "Design Technology"
+   ],
+   "joins": "The two lines from the ends of an arc to the centre make an isosceles triangle with each line to a point on the edge. Working the angles through those triangles always gives the centre angle as exactly twice the edge one. That's why the rule never fails."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Maths",
+   "life": false,
+   "topic": "25 Box plots and histograms",
+   "title": "Histograms lie if you read the height",
+   "hook": "In a histogram with uneven bars, a tall bar can hold fewer people than a short, wide one.",
+   "why": "Frequency density questions trip up loads of people, and they're worth several marks.",
+   "core": "In a histogram the AREA is the frequency, not the height. Height is frequency density = frequency / class width.",
+   "example": "A bar 10 wide with density 2 holds 20 people. A bar 2 wide with density 5 holds only 10.",
+   "try": "Always multiply height by width before comparing bars.",
+   "practice": "Class width 5, frequency 30. Frequency density? Answer: 6.",
+   "rabbit": "Histogram",
+   "keyword": "",
+   "headline": "Histograms lie if you read the height",
+   "link": "https://en.wikipedia.org/w/index.php?search=Histogram",
+   "src_kind": "wiki",
+   "source": "Classroom: 25 Box plots and histograms",
+   "id": "p20261216b-08",
+   "also": [
+    "Geography",
+    "Business"
+   ],
+   "joins": "Bars can be different widths. A wide, short bar can hold more people than a narrow, tall one, so height on its own lies. Area = width x height = frequency, so you read the area."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Business",
+   "life": false,
+   "topic": "Market mapping",
+   "title": "A market map shows the gap nobody is filling",
+   "hook": "Plot brands on two axes, like price and quality, and the empty corner is where a new business could live.",
+   "why": "Market mapping questions ask you to spot gaps and say why a gap might be empty on purpose.",
+   "core": "Pick two features customers care about. Place competitors. An empty space is a possible gap, but check there's actual demand there.",
+   "example": "Cheap but high quality is empty in most markets because it's hard to make money there.",
+   "try": "Sketch a quick map for snacks at your school: price vs healthy.",
+   "practice": "Why might a gap in the market be a bad idea? Answer: there may be no customers who want it.",
+   "rabbit": "Perceptual map",
+   "keyword": "",
+   "headline": "A market map shows the gap nobody is filling",
+   "link": "https://en.wikipedia.org/w/index.php?search=Perceptual%20map",
+   "src_kind": "wiki",
+   "source": "Classroom: Market mapping",
+   "id": "p20261216b-10",
+   "also": [
+    "Maths"
+   ],
+   "joins": "Competitors usually cluster where they know customers are. An empty space could be an opportunity, or it could be empty because no one wants it. So a gap only means something once you've checked there's real demand."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Geography",
+   "life": false,
+   "topic": "Unit 2 Coasts: waves",
+   "title": "Some waves build beaches and some steal them",
+   "hook": "The same beach can look totally different after a stormy winter, because the waves changed type.",
+   "why": "Constructive vs destructive waves is a classic compare question in coasts.",
+   "core": "Constructive waves are low and gentle with a strong swash, so they drop sand and build beaches. Destructive waves are tall and frequent with a strong backwash, so they drag material away.",
+   "example": "Winter storms bring destructive waves that strip sand. Summer constructive waves bring it back.",
+   "try": "Remember: swash builds, backwash steals.",
+   "practice": "Which wave has a stronger backwash? Answer: destructive.",
+   "rabbit": "Wave-cut platform",
+   "keyword": "constructive and destructive waves",
+   "headline": "Some waves build beaches and some steal them",
+   "link": "https://en.wikipedia.org/w/index.php?search=Wave-cut%20platform",
+   "src_kind": "wiki",
+   "source": "Classroom: Unit 2 Coasts: waves",
+   "id": "p20261216b-11",
+   "also": [
+    "Physics"
+   ],
+   "joins": "Strong swash pushes sand up the beach while weak backwash leaves it there, so the beach builds. Strong backwash drags sand down faster than the swash brings it, so the beach shrinks."
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Design Technology",
+   "life": false,
+   "topic": "Illumination project: soldering",
+   "title": "A good solder joint looks like a tiny volcano",
+   "hook": "A blob of shiny, cone-shaped solder means a good joint. A dull ball means it will probably fail.",
+   "why": "Your LED lamp only works if every joint is solid, and the exam asks about soldering safety and quality.",
+   "core": "Heat the pad and the leg together for a second or two, then feed solder in so it flows. Don't carry solder on the iron. Wipe the tip on a damp sponge. Lead-free solder looks a bit duller, so go by the shape.",
+   "example": "Most broken circuits in school projects are 'dry joints', where the solder never really stuck.",
+   "try": "Check every joint against the volcano shape before you test the circuit.",
+   "practice": "Why should you not touch the joint straight after soldering? Answer: it is still hot and the solder may not have set.",
+   "rabbit": "Soldering",
+   "keyword": "",
+   "headline": "A good solder joint looks like a tiny volcano",
+   "link": "https://en.wikipedia.org/w/index.php?search=Soldering",
+   "src_kind": "wiki",
+   "source": "Classroom: Illumination project: soldering",
+   "id": "p20261216b-12",
+   "also": [
+    "Physics"
+   ],
+   "joins": "Solder only sticks to metal that's hot enough. Heat both the pad and the leg so the solder flows onto both, and it sets in a cone that grips them together. If either is too cold, it sits on top as a dull blob, so the circuit isn't really joined."
+  },
+  {
+   "kind": "story",
+   "cat": "story",
+   "subject": "French",
+   "title": "Quand papi était petit",
+   "title_en": "When Grandpa was little",
+   "headline": "Quand papi était petit",
+   "unit": "Unité 6: Il était une fois",
+   "unit_n": 8,
+   "lines": [
+    {
+     "who": "Zoé",
+     "fr": "Papi, qu'est-ce que tu faisais quand tu étais petit?",
+     "en": "Grandpa, what did you use to do when you were little?"
+    },
+    {
+     "who": "Papi",
+     "fr": "Autrefois, on n'avait pas de télé. Je grimpais aux arbres tous les jours.",
+     "en": "In the old days we didn't have a TV. I used to climb trees every day."
+    },
+    {
+     "who": "Zoé",
+     "fr": "Tous les jours? Tu n'avais pas peur?",
+     "en": "Every day? Weren't you scared?"
+    },
+    {
+     "who": "Papi",
+     "fr": "Non. Mais un jour, je suis tombé et j'ai pleuré comme un bébé.",
+     "en": "No. But one day I fell and I cried like a baby."
+    },
+    {
+     "who": "Zoé",
+     "fr": "Et tu étais sage à l'école primaire?",
+     "en": "And were you well behaved at primary school?"
+    },
+    {
+     "who": "Papi",
+     "fr": "Très sage. Enfin, presque. Je dessinais des moustaches dans les livres.",
+     "en": "Very good. Well, almost. I used to draw moustaches in the books."
+    },
+    {
+     "who": "Zoé",
+     "fr": "Papi! C'est pas sage, ça!",
+     "en": "Grandpa! That's not good!"
+    },
+    {
+     "who": "Papi",
+     "fr": "Ta mamie faisait la même chose. C'est comme ça qu'on s'est rencontrés.",
+     "en": "Your grandma used to do the same thing. That's how we met."
+    }
+   ],
+   "glossary": {
+    "je": "I",
+    "j'": "I",
+    "tu": "you",
+    "il": "he, it",
+    "elle": "she",
+    "on": "we (informal)",
+    "nous": "we",
+    "et": "and",
+    "mais": "but",
+    "le": "the",
+    "la": "the",
+    "les": "the",
+    "l'": "the",
+    "un": "a",
+    "une": "a",
+    "de": "of",
+    "d'": "of",
+    "du": "of the",
+    "des": "some, of the",
+    "à": "to, at",
+    "au": "to the, at the",
+    "aux": "to the, at the",
+    "en": "in",
+    "dans": "in",
+    "avec": "with",
+    "mon": "my",
+    "ma": "my",
+    "mes": "my",
+    "ton": "your",
+    "ta": "your",
+    "tes": "your",
+    "son": "his, her",
+    "sa": "his, her",
+    "ses": "his, her",
+    "c'": "it",
+    "c'est": "it is",
+    "qu'": "that",
+    "que": "that, what",
+    "ne": "not",
+    "pas": "not",
+    "très": "very",
+    "oui": "yes",
+    "non": "no",
+    "quand": "when",
+    "toujours": "always",
+    "n'": "not",
+    "y": "there",
+    "a": "has",
+    "est": "is",
+    "était": "was",
+    "étais": "was (I/you)",
+    "avait": "had",
+    "avais": "had (I/you)",
+    "m'": "me, myself",
+    "s'": "himself, herself",
+    "se": "oneself",
+    "me": "me, myself",
+    "te": "you, yourself",
+    "tout": "all, everything",
+    "ça": "that",
+    "pourquoi": "why",
+    "parce": "because (parce que)",
+    "qui": "who",
+    "ce": "this, that",
+    "moi": "me",
+    "toi": "you",
+    "lui": "him",
+    "aussi": "too, also",
+    "beaucoup": "a lot",
+    "petit": "little, small",
+    "petite": "little, small (girl)",
+    "plus": "more",
+    "encore": "still, again",
+    "là": "there",
+    "fois": "time (une fois = once)",
+    "papi": "grandpa",
+    "qu'est-ce": "what (qu'est-ce que = what)",
+    "est-ce": "is it",
+    "faisais": "used to do (faire, imperfect)",
+    "autrefois": "in the old days, in the past",
+    "télé": "TV",
+    "grimpais": "used to climb (grimper)",
+    "arbres": "trees",
+    "tous": "every, all",
+    "jours": "days",
+    "jour": "day",
+    "peur": "fear (avoir peur = to be scared)",
+    "suis": "am (je suis tombé = I fell)",
+    "tombé": "fallen",
+    "j'ai": "I have",
+    "ai": "have",
+    "pleuré": "cried (pleurer)",
+    "comme": "like, as",
+    "bébé": "baby",
+    "sage": "well behaved, good",
+    "l'école": "the school",
+    "école": "school",
+    "primaire": "primary",
+    "enfin": "well, finally",
+    "presque": "almost",
+    "dessinais": "used to draw (dessiner)",
+    "moustaches": "moustaches",
+    "sur": "on",
+    "livres": "books",
+    "mamie": "grandma",
+    "fait": "did, made",
+    "même": "same",
+    "chose": "thing",
+    "rencontrés": "met (se rencontrer)",
+    "zoé": "Zoé (a name)",
+    "faisait": "used to do"
+   },
+   "phrases": [
+    {
+     "fr": "Quand j'étais petit(e), je grimpais aux arbres",
+     "en": "When I was little I used to climb trees",
+     "why": "Quand j'étais petit + imperfect is the way into any childhood question."
+    },
+    {
+     "fr": "Autrefois, on n'avait pas de...",
+     "en": "In the old days we didn't have...",
+     "why": "Autrefois + imperfect shows the examiner you can compare past and present."
+    },
+    {
+     "fr": "Un jour, je suis tombé",
+     "en": "One day I fell",
+     "why": "Un jour + passé composé = one event that broke the routine. That switch is what top grades look for."
+    }
+   ],
+   "question": "How did Grandpa and Grandma meet?",
+   "answer": "They both drew moustaches in the books.",
+   "link": "",
+   "comments": [],
+   "id": "p20261216b-13"
+  },
+  {
+   "kind": "story",
+   "cat": "story",
+   "subject": "French",
+   "title": "Cache-cache dans la cour",
+   "title_en": "Hide-and-seek in the playground",
+   "headline": "Cache-cache dans la cour",
+   "unit": "Unité 6: Il était une fois",
+   "unit_n": 8,
+   "lines": [
+    {
+     "who": "Rayan",
+     "fr": "Tu te souviens de la cour de récréation à l'école primaire?",
+     "en": "Do you remember the playground at primary school?"
+    },
+    {
+     "who": "Lina",
+     "fr": "Oui! On jouait à cache-cache tous les midis.",
+     "en": "Yes! We used to play hide-and-seek every lunchtime."
+    },
+    {
+     "who": "Rayan",
+     "fr": "Et toi, tu te cachais toujours derrière le même arbre.",
+     "en": "And you always used to hide behind the same tree."
+    },
+    {
+     "who": "Lina",
+     "fr": "C'est faux! J'étais très douée.",
+     "en": "That's not true! I was really good at it."
+    },
+    {
+     "who": "Rayan",
+     "fr": "Lina, tu étais mignonne mais pas douée. On te voyait tout de suite.",
+     "en": "Lina, you were cute but not good at it. We could see you straight away."
+    },
+    {
+     "who": "Lina",
+     "fr": "Et toi, tu sautais à la corde avec les filles.",
+     "en": "And you used to skip rope with the girls."
+    },
+    {
+     "who": "Rayan",
+     "fr": "Parce que j'étais le champion de l'école!",
+     "en": "Because I was the school champion!"
+    },
+    {
+     "who": "Lina",
+     "fr": "Le champion? Une fois, tu es tombé et tu as pleuré pendant une heure.",
+     "en": "The champion? Once you fell over and cried for an hour."
+    },
+    {
+     "who": "Rayan",
+     "fr": "Bon. On ne parle plus de l'enfance.",
+     "en": "Right. We're not talking about childhood any more."
+    }
+   ],
+   "glossary": {
+    "je": "I",
+    "j'": "I",
+    "tu": "you",
+    "il": "he, it",
+    "elle": "she",
+    "on": "we (informal)",
+    "nous": "we",
+    "et": "and",
+    "mais": "but",
+    "le": "the",
+    "la": "the",
+    "les": "the",
+    "l'": "the",
+    "un": "a",
+    "une": "a",
+    "de": "of",
+    "d'": "of",
+    "du": "of the",
+    "des": "some, of the",
+    "à": "to, at",
+    "au": "to the, at the",
+    "aux": "to the, at the",
+    "en": "in",
+    "dans": "in",
+    "avec": "with",
+    "mon": "my",
+    "ma": "my",
+    "mes": "my",
+    "ton": "your",
+    "ta": "your",
+    "tes": "your",
+    "son": "his, her",
+    "sa": "his, her",
+    "ses": "his, her",
+    "c'": "it",
+    "c'est": "it is",
+    "qu'": "that",
+    "que": "that, what",
+    "ne": "not",
+    "pas": "not",
+    "très": "very",
+    "oui": "yes",
+    "non": "no",
+    "quand": "when",
+    "toujours": "always",
+    "n'": "not",
+    "y": "there",
+    "a": "has",
+    "est": "is",
+    "était": "was",
+    "étais": "was (I/you)",
+    "avait": "had",
+    "avais": "had (I/you)",
+    "m'": "me, myself",
+    "s'": "himself, herself",
+    "se": "oneself",
+    "me": "me, myself",
+    "te": "you, yourself",
+    "tout": "all, everything",
+    "ça": "that",
+    "pourquoi": "why",
+    "parce": "because (parce que)",
+    "qui": "who",
+    "ce": "this, that",
+    "moi": "me",
+    "toi": "you",
+    "lui": "him",
+    "aussi": "too, also",
+    "beaucoup": "a lot",
+    "petit": "little, small",
+    "petite": "little, small (girl)",
+    "plus": "more",
+    "encore": "still, again",
+    "là": "there",
+    "fois": "time (une fois = once)",
+    "souviens": "remember (se souvenir de)",
+    "cour": "yard (cour de récréation = playground)",
+    "récréation": "break time",
+    "l'école": "the school",
+    "école": "school",
+    "primaire": "primary",
+    "jouait": "used to play (jouer)",
+    "cache-cache": "hide-and-seek",
+    "cache": "hide (cache-cache = hide-and-seek)",
+    "tous": "every, all",
+    "midis": "lunchtimes",
+    "cachais": "used to hide (se cacher)",
+    "derrière": "behind",
+    "même": "same",
+    "arbre": "tree",
+    "faux": "false, not true",
+    "douée": "good at it, gifted",
+    "mignonne": "cute (girl)",
+    "voyait": "used to see (voir)",
+    "tout de suite": "straight away",
+    "de suite": "in a row",
+    "suite": "follow-on (tout de suite = straight away)",
+    "sautais": "used to jump (sauter à la corde = to skip)",
+    "corde": "rope",
+    "filles": "girls",
+    "champion": "champion",
+    "es": "are (tu es tombé = you fell)",
+    "tombé": "fallen",
+    "as": "have",
+    "pleuré": "cried",
+    "pendant": "for, during",
+    "heure": "hour",
+    "bon": "right, okay",
+    "parle": "talk, speak",
+    "l'enfance": "childhood",
+    "enfance": "childhood",
+    "rayan": "Rayan (a name)",
+    "lina": "Lina (a name)"
+   },
+   "phrases": [
+    {
+     "fr": "Tu te souviens de...?",
+     "en": "Do you remember...?",
+     "why": "Se souvenir de is on your Unit 6 list. Perfect opener for a role play."
+    },
+    {
+     "fr": "On jouait à cache-cache tous les midis",
+     "en": "We used to play hide-and-seek every lunchtime",
+     "why": "Imperfect + tous les + time = a habit. Swap in any game."
+    },
+    {
+     "fr": "Tu étais mignonne mais pas douée",
+     "en": "You were cute but not good at it",
+     "why": "Imperfect for describing what someone was like back then."
+    }
+   ],
+   "question": "Why does Rayan say he skipped rope with the girls?",
+   "answer": "He says he was the school champion.",
+   "link": "",
+   "comments": [],
+   "id": "p20261216b-14"
+  },
+  {
+   "kind": "story",
+   "cat": "story",
+   "subject": "French",
+   "title": "La boîte de bandes dessinées",
+   "title_en": "The box of comics",
+   "headline": "La boîte de bandes dessinées",
+   "unit": "Unité 6: Il était une fois",
+   "unit_n": 8,
+   "lines": [
+    {
+     "who": "Maman",
+     "fr": "Regarde ce que j'ai trouvé dans le grenier!",
+     "en": "Look what I found in the attic!"
+    },
+    {
+     "who": "Adam",
+     "fr": "Qu'est-ce que c'est? Des bandes dessinées?",
+     "en": "What is it? Comics?"
+    },
+    {
+     "who": "Maman",
+     "fr": "Oui. Quand j'étais petite, je collectionnais les bandes dessinées.",
+     "en": "Yes. When I was little, I used to collect comics."
+    },
+    {
+     "who": "Adam",
+     "fr": "Toi? Je croyais que tu jouais à la poupée.",
+     "en": "You? I thought you played with dolls."
+    },
+    {
+     "who": "Maman",
+     "fr": "Non, les poupées me faisaient peur. Je rêvais d'être une super-héroïne.",
+     "en": "No, dolls used to scare me. I dreamed of being a superhero."
+    },
+    {
+     "who": "Adam",
+     "fr": "Et ton jouet préféré, c'était quoi?",
+     "en": "And what was your favourite toy?"
+    },
+    {
+     "who": "Maman",
+     "fr": "Un vieux robot. Il ne marchait pas, mais je l'adorais.",
+     "en": "An old robot. It didn't work, but I loved it."
+    },
+    {
+     "who": "Adam",
+     "fr": "Il est où maintenant?",
+     "en": "Where is it now?"
+    },
+    {
+     "who": "Maman",
+     "fr": "Il est dans ta chambre. Tu l'as pris hier, je crois.",
+     "en": "It's in your room. You took it yesterday, I think."
+    }
+   ],
+   "glossary": {
+    "je": "I",
+    "j'": "I",
+    "tu": "you",
+    "il": "he, it",
+    "elle": "she",
+    "on": "we (informal)",
+    "nous": "we",
+    "et": "and",
+    "mais": "but",
+    "le": "the",
+    "la": "the",
+    "les": "the",
+    "l'": "it, the",
+    "un": "a",
+    "une": "a",
+    "de": "of",
+    "d'": "of",
+    "du": "of the",
+    "des": "some, of the",
+    "à": "to, at",
+    "au": "to the, at the",
+    "aux": "to the, at the",
+    "en": "in",
+    "dans": "in",
+    "avec": "with",
+    "mon": "my",
+    "ma": "my",
+    "mes": "my",
+    "ton": "your",
+    "ta": "your",
+    "tes": "your",
+    "son": "his, her",
+    "sa": "his, her",
+    "ses": "his, her",
+    "c'": "it",
+    "c'est": "it is",
+    "qu'": "that",
+    "que": "that, what",
+    "ne": "not",
+    "pas": "not",
+    "très": "very",
+    "oui": "yes",
+    "non": "no",
+    "quand": "when",
+    "toujours": "always",
+    "n'": "not",
+    "y": "there",
+    "a": "has",
+    "est": "is",
+    "était": "was",
+    "étais": "was (I/you)",
+    "avait": "had",
+    "avais": "had (I/you)",
+    "m'": "me, myself",
+    "s'": "himself, herself",
+    "se": "oneself",
+    "me": "me, myself",
+    "te": "you, yourself",
+    "tout": "all, everything",
+    "ça": "that",
+    "pourquoi": "why",
+    "parce": "because (parce que)",
+    "qui": "who",
+    "ce": "this, that",
+    "moi": "me",
+    "toi": "you",
+    "lui": "him",
+    "aussi": "too, also",
+    "beaucoup": "a lot",
+    "petit": "little, small",
+    "petite": "little, small (girl)",
+    "plus": "more",
+    "encore": "still, again",
+    "là": "there",
+    "fois": "time (une fois = once)",
+    "regarde": "look",
+    "j'ai": "I have",
+    "ai": "have",
+    "trouvé": "found (trouver)",
+    "grenier": "attic",
+    "qu'est-ce": "what (qu'est-ce que = what)",
+    "est-ce": "is it",
+    "bandes": "strips (bande dessinée = comic)",
+    "dessinées": "drawn (bande dessinée = comic)",
+    "collectionnais": "used to collect (collectionner)",
+    "croyais": "used to think, thought (croire)",
+    "jouais": "used to play (jouer)",
+    "poupée": "doll",
+    "poupées": "dolls",
+    "faisaient": "used to make (faire peur = to scare)",
+    "peur": "fear",
+    "rêvais": "used to dream (rêver)",
+    "être": "to be",
+    "super-héroïne": "superhero (woman)",
+    "super": "super",
+    "héroïne": "heroine",
+    "jouet": "toy",
+    "préféré": "favourite",
+    "c'était": "it was",
+    "quoi": "what",
+    "vieux": "old",
+    "robot": "robot",
+    "marchait": "worked, walked (marcher)",
+    "l'adorais": "loved it",
+    "adorais": "used to love",
+    "où": "where",
+    "maintenant": "now",
+    "chambre": "bedroom",
+    "l'as": "have it",
+    "as": "have",
+    "pris": "taken (prendre)",
+    "hier": "yesterday",
+    "crois": "think, believe",
+    "maman": "mum",
+    "adam": "Adam (a name)"
+   },
+   "phrases": [
+    {
+     "fr": "Je collectionnais les bandes dessinées",
+     "en": "I used to collect comics",
+     "why": "Collectionner is on your list. Imperfect + hobby = an easy childhood sentence."
+    },
+    {
+     "fr": "Mon jouet préféré, c'était...",
+     "en": "My favourite toy was...",
+     "why": "C'était is the imperfect of c'est. Use it for any 'what was it like' answer."
+    },
+    {
+     "fr": "Les poupées me faisaient peur",
+     "en": "Dolls used to scare me",
+     "why": "Faire peur à = to scare. Sounds way more natural than avoir peur every time."
+    }
+   ],
+   "question": "Where is Mum's old robot now?",
+   "answer": "In Adam's bedroom. He took it yesterday.",
+   "link": "",
+   "comments": [],
+   "id": "p20261216b-15"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "se souvenir de",
+   "headline": "se souvenir de",
+   "ask": "What do people bring home from a holiday, and what's it for?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to remember"
+    },
+    {
+     "h": "One way to link it",
+     "p": "A souvenir. You buy it so the trip stays in your head, and that's the verb: se souvenir de."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je me souviens de mon école primaire. (I remember my primary school.)"
+    }
+   ],
+   "vocab": {
+    "fr": "se souvenir de",
+    "en": "to remember",
+    "line": "Je me souviens de mon école primaire."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-01"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "débarrasser la table",
+   "headline": "débarrasser la table",
+   "ask": "What do you do with the plates once everyone's finished eating?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to clear the table"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Swap the em- of embarrass for dé-. Something embarrassing gets in your way. Débarrasser gets it out of the way."
+    },
+    {
+     "h": "Spelling",
+     "p": "Double r, double s, exactly like embarrass. Or de-harass the table: get rid of everything that's bothering it."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je débarrasse la table après le dîner. (I clear the table after dinner.)"
+    }
+   ],
+   "vocab": {
+    "fr": "débarrasser la table",
+    "en": "to clear the table",
+    "line": "Je débarrasse la table après le dîner."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-02"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "tondre la pelouse",
+   "headline": "tondre la pelouse",
+   "ask": "Monks used to shave the top of their heads. Do you know what that haircut's called?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to mow the lawn"
+    },
+    {
+     "h": "One way to link it",
+     "p": "A tonsure. Same root as tondre, to shear. So you're giving the garden a monk's haircut."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Mon père tond la pelouse le samedi. (My dad mows the lawn on Saturdays.)"
+    }
+   ],
+   "vocab": {
+    "fr": "tondre la pelouse",
+    "en": "to mow the lawn",
+    "line": "Mon père tond la pelouse le samedi."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-03"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "sortir la poubelle",
+   "headline": "sortir la poubelle",
+   "ask": "What if your surname became the word for something everybody has in their kitchen?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to take out the rubbish bin"
+    },
+    {
+     "h": "One way to link it",
+     "p": "It happened to Eugène Poubelle. He ran Paris in the 1880s and made every building put out containers. People named them after him."
+    },
+    {
+     "h": "In a sentence",
+     "p": "C'est ton tour de sortir la poubelle. (It's your turn to take the bin out.)"
+    }
+   ],
+   "vocab": {
+    "fr": "sortir la poubelle",
+    "en": "to take out the rubbish bin",
+    "line": "C'est ton tour de sortir la poubelle."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-04"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "passer l'aspirateur",
+   "headline": "passer l'aspirateur",
+   "ask": "What's the -spir- in respiration got to do with?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to vacuum, hoover"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Breathing. Aspirer is to breathe in, so an aspirateur is a machine that breathes your floor in."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je passe l'aspirateur dans le salon. (I hoover the living room.)"
+    }
+   ],
+   "vocab": {
+    "fr": "passer l'aspirateur",
+    "en": "to vacuum, hoover",
+    "line": "Je passe l'aspirateur dans le salon."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-05"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "se lever",
+   "headline": "se lever",
+   "ask": "What does a lever do to something heavy? What about an elevator?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to get up"
+    },
+    {
+     "h": "One way to link it",
+     "p": "They raise it. Se lever is to raise yourself, out of bed."
+    },
+    {
+     "h": "Spelling",
+     "p": "It's je me lève with an accent, but nous nous levons without one. The accent turns up when the ending goes silent."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je me lève à sept heures. (I get up at seven.)"
+    }
+   ],
+   "vocab": {
+    "fr": "se lever",
+    "en": "to get up",
+    "line": "Je me lève à sept heures."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-06"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "se coucher",
+   "headline": "se coucher",
+   "ask": "What piece of furniture is hiding in this word?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to go to bed"
+    },
+    {
+     "h": "One way to link it",
+     "p": "A couch. Se coucher is to lay yourself down, just on something comfier."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je me couche tard le week-end. (I go to bed late at the weekend.)"
+    }
+   ],
+   "vocab": {
+    "fr": "se coucher",
+    "en": "to go to bed",
+    "line": "Je me couche tard le week-end."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-07"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "se réveiller",
+   "headline": "se réveiller",
+   "ask": "In army films, what's the bugle call at sunrise for?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to wake up"
+    },
+    {
+     "h": "One way to link it",
+     "p": "It's called the reveille, straight from this verb. It's there to get everyone's eyes open."
+    },
+    {
+     "h": "Spelling",
+     "p": "Double l, and é near the start: ré-ve-iller."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je me réveille avant mon alarme. (I wake up before my alarm.)"
+    }
+   ],
+   "vocab": {
+    "fr": "se réveiller",
+    "en": "to wake up",
+    "line": "Je me réveille avant mon alarme."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-08"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "repasser",
+   "headline": "repasser",
+   "ask": "Split it up: re + passer. What are you doing over and over to a creased shirt?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to iron"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Passing over it again. That's the whole job."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je déteste repasser mes chemises. (I hate ironing my shirts.)"
+    }
+   ],
+   "vocab": {
+    "fr": "repasser",
+    "en": "to iron",
+    "line": "Je déteste repasser mes chemises."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-09"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "têtu / têtue",
+   "headline": "têtu / têtue",
+   "ask": "You know la tête. What would you call someone who's all head and won't budge?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "stubborn"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Headstrong. Têtu is basically heady: your head's made up and that's that."
+    },
+    {
+     "h": "Spelling",
+     "p": "Keep the little hat on the ê. It's a head, so it wears a hat."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Mon frère est trop têtu. (My brother is too stubborn.)"
+    }
+   ],
+   "vocab": {
+    "fr": "têtu / têtue",
+    "en": "stubborn",
+    "line": "Mon frère est trop têtu."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-10"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "la fenêtre",
+   "headline": "la fenêtre",
+   "ask": "There's a silly English word, defenestrate. What do you throw someone out of?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "window"
+    },
+    {
+     "h": "One way to link it",
+     "p": "A window. De-fenestr-ate: out of the fenêtre."
+    },
+    {
+     "h": "Spelling",
+     "p": "The ê marks a letter that dropped out. It used to be fenestre, with an s."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Ouvre la fenêtre, il fait chaud. (Open the window, it's hot.)"
+    }
+   ],
+   "vocab": {
+    "fr": "la fenêtre",
+    "en": "window",
+    "line": "Ouvre la fenêtre, il fait chaud."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-11"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "le cauchemar",
+   "headline": "le cauchemar",
+   "ask": "Look at the last three letters. Which English word for a bad night ends nearly the same?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "nightmare"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Nightmare. The mar in both is an old word for a spirit that sat on your chest while you slept."
+    },
+    {
+     "h": "Spelling",
+     "p": "Cauche + mar, and no e on the end even though the English one has it."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Cet examen, quel cauchemar! (That exam, what a nightmare!)"
+    }
+   ],
+   "vocab": {
+    "fr": "le cauchemar",
+    "en": "nightmare",
+    "line": "Cet examen, quel cauchemar!"
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-12"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "l'écran",
+   "headline": "l'écran",
+   "ask": "École is school. Étudiant is student. So what happens if you swap the é for an s here?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "screen"
+    },
+    {
+     "h": "One way to link it",
+     "p": "You get scran, which is close enough to screen. An é at the start is often a lost s: étrange, épice, état."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je passe trop de temps devant un écran. (I spend too much time in front of a screen.)"
+    }
+   ],
+   "vocab": {
+    "fr": "l'écran",
+    "en": "screen",
+    "line": "Je passe trop de temps devant un écran."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-13"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "mâcher",
+   "headline": "mâcher",
+   "ask": "What are you doing with your food if it's mastication?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to chew"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Chewing. Mâcher is the same word after a thousand years of being chewed itself."
+    },
+    {
+     "h": "Spelling",
+     "p": "The â is where the s in mastication used to be."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Il est interdit de mâcher du chewing-gum. (Chewing gum isn't allowed.)"
+    }
+   ],
+   "vocab": {
+    "fr": "mâcher",
+    "en": "to chew",
+    "line": "Il est interdit de mâcher du chewing-gum."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-14"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "la librairie",
+   "headline": "la librairie",
+   "ask": "It looks like library. But what if you had to pay before you left?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "bookshop"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Then it's a bookshop. The place you borrow from is la bibliothèque, like the bibliography at the back of an essay."
+    },
+    {
+     "h": "Spelling",
+     "p": "It ends in -airie, not -erie like boulangerie."
+    },
+    {
+     "h": "In a sentence",
+     "p": "J'achète un roman à la librairie. (I'm buying a novel at the bookshop.)"
+    }
+   ],
+   "vocab": {
+    "fr": "la librairie",
+    "en": "bookshop",
+    "line": "J'achète un roman à la librairie."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-15"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "voler",
+   "headline": "voler",
+   "ask": "This verb also means to fly. What's happened to your phone if it's flown off without you?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to steal"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Someone's nicked it. One verb, two meanings: birds do it, and so do thieves."
+    },
+    {
+     "h": "In a sentence",
+     "p": "On a volé mon vélo! (Someone stole my bike!)"
+    }
+   ],
+   "vocab": {
+    "fr": "voler",
+    "en": "to steal",
+    "line": "On a volé mon vélo!"
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-16"
+  },
+  {
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "pleurer",
+   "headline": "pleurer",
+   "ask": "If you implore someone, how do you sound?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to cry"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Close to tears. Implore and pleurer come from the same Latin verb, plorare, to weep."
+    },
+    {
+     "h": "Spelling",
+     "p": "It's eu in the middle: pl-eu-rer. Think of someone going euuuh."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Le bébé pleure toute la nuit. (The baby cries all night.)"
+    }
+   ],
+   "vocab": {
+    "fr": "pleurer",
+    "en": "to cry",
+    "line": "Le bébé pleure toute la nuit."
+   },
+   "link": "",
+   "comments": [],
+   "id": "p20261222-17"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "George wins big",
+   "headline": "George wins big",
+   "about": "Of Mice and Men",
+   "scene": "Friday night, bunkhouse card game. George ends up with six hundred dollars, enough for the farm on his own. Lennie's asleep.",
+   "ask": "Does George slip out before he wakes up?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "He says more than once how easy life would be alone. No running, no losing jobs. He's tired, and half the time he only tells the farm story because Lennie begs for it."
+    },
+    {
+     "h": "The case for no",
+     "p": "He's had chances every single day and never gone. He stayed after Weed. He told Slim he stopped playing tricks on Lennie after one nearly drowned him, and he's ashamed of it."
+    },
+    {
+     "h": "The big idea",
+     "p": "Friendship against freedom. Everyone on that ranch is free to go anywhere, and that's exactly what makes them lonely."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Although George complains that Lennie holds him back, Steinbeck suggests that being needed is what stops him becoming like every other man on the ranch."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-18"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "One rabbit, one night",
+   "headline": "One rabbit, one night",
+   "about": "Of Mice and Men",
+   "scene": "Slim finds a wild rabbit with a hurt leg and hands it to Lennie till morning. George says: look, don't stroke.",
+   "ask": "Is the rabbit alright in the morning?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "A promise to George is the one thing Lennie takes seriously. The threat of not tending rabbits works on him better than anything else."
+    },
+    {
+     "h": "The case for no",
+     "p": "The mouse, the puppy, the girl's dress in Weed. He never means harm. He just can't stop once something's soft, and panic makes him grip harder."
+    },
+    {
+     "h": "The big idea",
+     "p": "Innocence isn't the same as being safe. Steinbeck keeps making the small deaths bigger, so you see the last one coming."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Steinbeck repeats the pattern of Lennie harming what he loves, so the ending feels unavoidable and not simply unlucky."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-19"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "Crooks and the book",
+   "headline": "Crooks and the book",
+   "about": "Of Mice and Men",
+   "scene": "Say nothing bad ever happens in the barn. A week after that night in the harness room, Lennie knocks and asks Crooks to read him one of his books.",
+   "ask": "Does Crooks let him in?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "He's lonely enough that he let him in the first time. He even asked about joining the farm, for about ten minutes, and that hope was real."
+    },
+    {
+     "h": "The case for no",
+     "p": "Curley's wife reminded him what she could have done to him with one sentence. After that he took it all back and said he never meant it. Hoping cost him too much."
+    },
+    {
+     "h": "The big idea",
+     "p": "Prejudice doesn't only keep people out. It teaches them to shut the door themselves."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "By having Crooks withdraw his offer to help, Steinbeck shows racism forcing him to give up hope before anyone can take it from him."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-20"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "The letter from Hollywood",
+   "headline": "The letter from Hollywood",
+   "about": "Of Mice and Men",
+   "scene": "A letter turns up with Curley's wife's name on it. The man who said he'd put her in films meant it after all.",
+   "ask": "Does she go?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "She's miserable. She tells Lennie she doesn't even like Curley, and that she only married him after the letter never came. This is the life she thinks was stolen from her."
+    },
+    {
+     "h": "The case for no",
+     "p": "She's got no money, no friends and a husband who'd come after her. And part of her might know the dream works better as something to blame."
+    },
+    {
+     "h": "The big idea",
+     "p": "Everyone's dream here is about escaping. Hers is the one nobody listens to. She tells Lennie all of it, and he just carries on about his rabbits."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Steinbeck gives Curley's wife a dream as real as George's, which makes it harder to see her as only the trouble the men say she is."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-21"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "A puppy for Candy",
+   "headline": "A puppy for Candy",
+   "about": "Of Mice and Men",
+   "scene": "The day after Carlson shoots the old dog, Slim puts one of the new pups on Candy's bunk and walks off.",
+   "ask": "Does Candy keep it?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "He's lost the only company he had. Slim is the one man whose word nobody argues with, and it's meant kindly."
+    },
+    {
+     "h": "The case for no",
+     "p": "He lay facing the wall and couldn't look at anyone. Taking a new dog means agreeing the old one could be swapped. He's scared the same thing's coming for him."
+    },
+    {
+     "h": "The big idea",
+     "p": "What are you worth once you stop being useful? The dog is Candy's future, and he knows it."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "The shooting of Candy's dog works as a warning: on this ranch, age and weakness are dealt with, not looked after."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-22"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "Slim and the sheriff",
+   "headline": "Slim and the sheriff",
+   "about": "Of Mice and Men",
+   "scene": "The sheriff asks Slim straight out: did Lennie really have the gun, and did George have to get it off him?",
+   "ask": "Does Slim tell him the truth?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "He's the one everybody trusts, and that comes from being fair. Lying to the law could cost him all of it."
+    },
+    {
+     "h": "The case for no",
+     "p": "He's the only one who understands what George did. He told him he had to, and took him off for a drink. He'd see the truth as doing more harm."
+    },
+    {
+     "h": "The big idea",
+     "p": "Mercy and the law aren't the same thing. Slim gets that. Carlson, asking what's wrong with them, doesn't."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Slim is Steinbeck's moral measure, so his quiet support tells the reader to see George's act as mercy, even though the law would call it murder."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-23"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "Carlson says sorry",
+   "headline": "Carlson says sorry",
+   "about": "Of Mice and Men",
+   "scene": "It's a week later. Carlson notices Candy still leaves a space on the floor by his bunk.",
+   "ask": "Does he apologise?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "He wasn't being cruel, in his own head. He offered to do it so the dog wouldn't feel it, and he thought he was solving a problem."
+    },
+    {
+     "h": "The case for no",
+     "p": "He cleaned the gun in front of Candy that same night. He doesn't notice feelings, and he gets the very last line of the book to prove it."
+    },
+    {
+     "h": "The big idea",
+     "p": "Not all harm comes from hate. A lot of it comes from not noticing."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Through Carlson, Steinbeck presents a world so used to hardship that nobody recognises grief even when it's sitting in front of them."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-24"
+  },
+  {
+   "kind": "think",
+   "form": "scenario",
+   "cat": "think",
+   "subject": "English",
+   "title": "Curley gets a choice",
+   "headline": "Curley gets a choice",
+   "about": "Of Mice and Men",
+   "scene": "Suppose they'd found Lennie alive, sat by the river, not running. The others want to take him in to the police.",
+   "ask": "Does Curley let them?",
+   "choices": [
+    "They would",
+    "No chance",
+    "Depends"
+   ],
+   "reveal": [
+    {
+     "h": "The case for yes",
+     "p": "In front of a crowd with Slim in it, he might. He already backed down over his crushed hand because he couldn't bear being laughed at."
+    },
+    {
+     "h": "The case for no",
+     "p": "He says he'll shoot him in the guts. He barely stops to look at his wife. It's about his hand and his pride, and he finally has an excuse."
+    },
+    {
+     "h": "The big idea",
+     "p": "Power in the wrong hands. Curley's got plenty of it and hardly any respect, and he spends the book trying to fix that with his fists."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Curley's reaction to his wife's death exposes him: he talks about revenge before he shows any grief."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-25"
+  },
+  {
+   "kind": "think",
+   "form": "poem",
+   "cat": "think",
+   "subject": "English",
+   "title": "Who's laughing now?",
+   "headline": "Who's laughing now?",
+   "about": "Ozymandias, Percy Bysshe Shelley",
+   "verse": [
+    "My name is Ozymandias, king of kings:",
+    "Look on my works, ye Mighty, and despair!",
+    "Nothing beside remains."
+   ],
+   "ask": "There's a joke in the gap between line two and line three. What is it?",
+   "reveal": [
+    {
+     "h": "What to notice",
+     "p": "He orders you to look at his works, and there aren't any. Three words flatten him. The short, plain sentence does it after all that shouting."
+    },
+    {
+     "h": "What it does",
+     "p": "You end up despairing after all, just not for the reason he wanted: if his empire went, so will everyone's."
+    },
+    {
+     "h": "The big idea",
+     "p": "Power doesn't last. Time wins, and the only thing left of the king is what an artist made."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Shelley undercuts the king's boast with a blunt short sentence, so the ruined statue mocks the power it was built to celebrate."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-26"
+  },
+  {
+   "kind": "think",
+   "form": "poem",
+   "cat": "think",
+   "subject": "English",
+   "title": "Why keep asking the tiger questions?",
+   "headline": "Why keep asking the tiger questions?",
+   "about": "The Tyger, William Blake",
+   "verse": [
+    "Tyger Tyger, burning bright,",
+    "In the forests of the night;",
+    "What immortal hand or eye,",
+    "Could frame thy fearful symmetry?"
+   ],
+   "ask": "The poem asks question after question and never answers one. Why would a poet do that?",
+   "reveal": [
+    {
+     "h": "What to notice",
+     "p": "Fearful symmetry puts two feelings side by side: beautiful pattern, terrifying animal. And the beat thumps like a hammer, or a heart."
+    },
+    {
+     "h": "What it does",
+     "p": "You're left as stuck as the speaker. You can't decide if you're impressed or scared."
+    },
+    {
+     "h": "The big idea",
+     "p": "If something made the lamb, did the same thing make this? It's about whether good and evil share a maker."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Blake's unanswered questions leave the reader in awe and doubt, as though the tiger is proof of a creator too dangerous to understand."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-27"
+  },
+  {
+   "kind": "think",
+   "form": "poem",
+   "cat": "think",
+   "subject": "English",
+   "title": "Forget me. No, really.",
+   "headline": "Forget me. No, really.",
+   "about": "Remember, Christina Rossetti",
+   "verse": [
+    "Better by far you should forget and smile",
+    "Than that you should remember and be sad."
+   ],
+   "ask": "The poem's called Remember and it says that word again and again. So why does it end by letting the other person off?",
+   "reveal": [
+    {
+     "h": "What to notice",
+     "p": "It's the turn near the end of a sonnet. She's been asking for one thing, then swaps it for its opposite."
+    },
+    {
+     "h": "What it does",
+     "p": "It lands as love, because she puts their happiness above being missed. Some people also hear a bit of guilt being handed over. Both work."
+    },
+    {
+     "h": "The big idea",
+     "p": "What do the dead want from us? Maybe less than we think."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Rossetti's change of heart turns a request into a gift, suggesting that real love cares more about the other person's peace than about being remembered."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-28"
+  },
+  {
+   "kind": "think",
+   "form": "poem",
+   "cat": "think",
+   "subject": "English",
+   "title": "The thing you don't say",
+   "headline": "The thing you don't say",
+   "about": "A Poison Tree, William Blake",
+   "verse": [
+    "I was angry with my friend:",
+    "I told my wrath, my wrath did end.",
+    "I was angry with my foe:",
+    "I told it not, my wrath did grow."
+   ],
+   "ask": "Two pairs of lines, nearly identical. What's the one difference, and what does it cause?",
+   "reveal": [
+    {
+     "h": "What to notice",
+     "p": "Told against told it not. Everything else matches, so your eye goes to the only thing that changed. It sounds like a nursery rhyme too, which makes it creepier."
+    },
+    {
+     "h": "What it does",
+     "p": "Simple words, nasty idea. You nod along, then notice you've agreed with something dark."
+    },
+    {
+     "h": "The big idea",
+     "p": "Anger is something you grow. Say it and it dies. Hide it and you're watering it."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "The childlike rhythm hides a warning: Blake shows that it's the silence, not the anger, that turns poisonous."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-29"
+  },
+  {
+   "kind": "think",
+   "form": "poem",
+   "cat": "think",
+   "subject": "English",
+   "title": "Love that doesn't flinch",
+   "headline": "Love that doesn't flinch",
+   "about": "Sonnet 116, William Shakespeare",
+   "verse": [
+    "Let me not to the marriage of true minds",
+    "Admit impediments. Love is not love",
+    "Which alters when it alteration finds,"
+   ],
+   "ask": "He uses alter and alteration in the same line. Sloppy, or on purpose?",
+   "reveal": [
+    {
+     "h": "What to notice",
+     "p": "On purpose. The word itself changes shape while he's telling you love shouldn't. And he defines love by saying what it isn't."
+    },
+    {
+     "h": "What it does",
+     "p": "It sounds certain, like someone in court. Whether you believe him is up to you."
+    },
+    {
+     "h": "The big idea",
+     "p": "Is love a feeling or a decision? He's saying the second one: it stays put when things change."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "By defining love through what it is not, Shakespeare makes constancy sound like the only version that counts."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-30"
+  },
+  {
+   "kind": "think",
+   "form": "poem",
+   "cat": "think",
+   "subject": "English",
+   "title": "Still, still, still, gone",
+   "headline": "Still, still, still, gone",
+   "about": "The Eagle, Alfred, Lord Tennyson",
+   "verse": [
+    "The wrinkled sea beneath him crawls;",
+    "He watches from his mountain walls,",
+    "And like a thunderbolt he falls."
+   ],
+   "ask": "Where does the speed change, and how can you tell without anyone saying so?",
+   "reveal": [
+    {
+     "h": "What to notice",
+     "p": "Crawls, watches, then a thunderbolt. Two slow verbs, then the whole drop in one line. And the sea is wrinkled, because that's how it looks from very high up."
+    },
+    {
+     "h": "What it does",
+     "p": "You wait with him, then your stomach drops. The poem stops the second he does it."
+    },
+    {
+     "h": "The big idea",
+     "p": "Power is partly patience. Or: even the highest thing comes down. Falls can mean either."
+    },
+    {
+     "h": "Say it in an essay",
+     "p": "Tennyson contrasts stillness with one sudden simile, so the reader feels the eagle's power at the moment it's released."
+    }
+   ],
+   "link": "",
+   "comments": [],
+   "id": "p20261222-31"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "English",
+   "practice": "Finish this out loud: Steinbeck returns to the pool in order to...",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Why the book ends where it started",
+   "topic": "cyclical structure",
+   "link": "https://en.wikipedia.org/w/index.php?search=circular%20narrative",
+   "comments": [],
+   "title": "Why the book ends where it started",
+   "keyword": "cyclical structure",
+   "rabbit": "circular narrative",
+   "hook": "Of Mice and Men opens at a pool by a river. It closes at the same pool. That's a choice, and it's worth marks.",
+   "why": "Structure is the bit most people forget in essays. One sentence on it lifts the whole paragraph.",
+   "core": "A cyclical structure ends where it began. The place is the same, so you notice what isn't. The first time, the pool's a rest stop with a plan. The last time, it's where the plan dies.",
+   "joins": "Steinbeck takes us back to the same spot, so we remember the hope we had there. Because nothing in the setting has changed, the only thing missing is the future they talked about. So the shape of the book makes the point: these men go round and end up nowhere.",
+   "example": "At the start a heron flies off, and a water snake slips across the pool safely. In the last chapter there's a heron at the pool again, and this time it eats the snake. Same place, but now something dies.",
+   "try": "Think of a film that starts and ends in the same place. What's different the second time?",
+   "id": "p20261222-32"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "English",
+   "practice": "Curley wears high-heeled boots. Say what that does, using exposes or undercuts.",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Stop writing 'shows'",
+   "topic": "analytical verbs",
+   "link": "https://en.wikipedia.org/w/index.php?search=analytical%20verbs%20essay",
+   "comments": [],
+   "title": "Stop writing 'shows'",
+   "keyword": "analytical verbs",
+   "rabbit": "analytical verbs essay",
+   "hook": "'This shows Crooks is lonely.' True, and a bit flat. Swap one word and it sounds like you've had a thought.",
+   "why": "It's the cheapest upgrade in any essay. No extra reading, no extra time.",
+   "core": "Shows is neutral. Better verbs carry an opinion. Implies means it's hinted at. Exposes means it was hidden. Undercuts means it weakens something. Exaggerates, dismisses, reinforces, challenges.",
+   "joins": "To pick between implies and exposes you have to decide whether the writer is hinting or revealing. So choosing the verb makes you do the analysis. That's why the sentence sounds smarter: it is.",
+   "example": "'Crooks's room exposes how the ranch treats him' already says the ranch was hiding something. 'Shows' says nothing.",
+   "try": "Find one 'shows' in your last English essay and replace it.",
+   "id": "p20261222-33"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "English",
+   "practice": "Argue the other side: could it just be realistic for how ranch men talked?",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "She never gets a name",
+   "topic": "naming",
+   "link": "https://en.wikipedia.org/w/index.php?search=Curley%27s%20wife%20character%20analysis",
+   "comments": [],
+   "title": "She never gets a name",
+   "keyword": "naming",
+   "rabbit": "Curley's wife character analysis",
+   "hook": "Nearly everyone on the ranch has a name. Even Slim's dog has one, Lulu. She's 'Curley's wife', cover to cover.",
+   "why": "What a writer leaves out counts as evidence too. You can write about a gap.",
+   "core": "Leaving her nameless makes her a possession: she belongs to Curley, grammatically and in real life. Steinbeck is showing how the men see her, and it doesn't have to be what he thinks himself.",
+   "joins": "Names make people individuals. She hasn't got one, so the men can treat her as a type: trouble. Because we only hear their version first, we fall for it too, and then she tells Lennie her story and we feel a bit guilty.",
+   "example": "Think about how people say 'so-and-so's little sister'. You've put her in a box before she's said a word.",
+   "try": "Next time you read a story, ask who doesn't get named and why.",
+   "id": "p20261222-34"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "practice": "",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Hot water sounds different when you pour it",
+   "topic": "viscosity",
+   "link": "https://en.wikipedia.org/w/index.php?search=sound%20of%20pouring%20hot%20water",
+   "comments": [],
+   "title": "Hot water sounds different when you pour it",
+   "keyword": "viscosity",
+   "rabbit": "sound of pouring hot water",
+   "hook": "Shut your eyes and most people can tell a kettle being poured from a cold tap. They just don't know they can.",
+   "why": "You've got senses doing sums in the background that nobody's told you about.",
+   "core": "Hot water is runnier than cold, so it splashes and bubbles differently. Cold sounds a bit brighter and hot sounds a bit duller.",
+   "joins": "Heat makes the water less sticky, so the splashes and bubbles change, so the sound changes. You've heard both thousands of times, so your brain learnt the difference without bothering to mention it.",
+   "example": "Drinks adverts care about the pouring sound because you can tell when it's wrong.",
+   "try": "Shut your eyes while someone pours a hot drink and then a cold one. Stay well away from the kettle. Can you tell which is which?",
+   "curious": true,
+   "id": "p20261222-35"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "practice": "",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Your fingers wrinkle on purpose",
+   "topic": "autonomic nervous system",
+   "link": "https://en.wikipedia.org/w/index.php?search=wrinkled%20fingers%20grip",
+   "comments": [],
+   "title": "Your fingers wrinkle on purpose",
+   "keyword": "autonomic nervous system",
+   "rabbit": "wrinkled fingers grip",
+   "hook": "Pruney bath fingers aren't soggy skin. Doctors noticed that fingers with cut nerves don't do it.",
+   "why": "It's your body making a decision and not asking you.",
+   "core": "Nerves tell the blood vessels in your fingertips to narrow. The flesh underneath shrinks a bit and the skin on top folds. Some experiments found wrinkled fingers pick up wet things faster, though not every study agrees.",
+   "joins": "If it was just skin soaking up water, damaged nerves wouldn't matter. They do, so your nervous system must be running it. And if the body bothers to do it, it probably helped with something, like gripping in the wet.",
+   "example": "Think of tyre treads: the grooves give the water somewhere to go.",
+   "try": "Next shower, pick up the wet shampoo bottle at the start and at the end. Any easier?",
+   "curious": true,
+   "id": "p20261222-36"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "practice": "",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Nobody fully agrees why ice is slippery",
+   "topic": "friction",
+   "link": "https://en.wikipedia.org/w/index.php?search=why%20is%20ice%20slippery",
+   "comments": [],
+   "title": "Nobody fully agrees why ice is slippery",
+   "keyword": "friction",
+   "rabbit": "why is ice slippery",
+   "hook": "You might've been told skates melt the ice by pressing on it. That can't be the whole story, because you slip in flat shoes too.",
+   "why": "Good reminder that 'everyone knows' and 'someone checked' are different things.",
+   "core": "The top layer of ice acts almost like a liquid even below freezing, because surface molecules have fewer neighbours holding them still. Rubbing across it adds heat too. Scientists still argue about how much each part matters.",
+   "joins": "Inside the ice every molecule is locked in by the ones around it. At the surface there's nothing above, so those ones are loose. So your shoe slides on a thin wobbly layer and has nothing solid to grip.",
+   "example": "Really, really cold ice gets less slippery, because that loose layer thins out.",
+   "try": "Slide an ice cube straight from the freezer, then again after a minute.",
+   "curious": true,
+   "id": "p20261222-37"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "practice": "",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Why pigeons walk like that",
+   "topic": "stabilised vision",
+   "link": "https://en.wikipedia.org/w/index.php?search=pigeon%20head%20bobbing",
+   "comments": [],
+   "title": "Why pigeons walk like that",
+   "keyword": "stabilised vision",
+   "rabbit": "pigeon head bobbing",
+   "hook": "Gérard isn't nodding. His head goes forward, then stays dead still while his body catches up.",
+   "why": "You do the same thing with your eyes and never notice.",
+   "core": "Pigeons can't move their eyes much. So they hold the whole head still to get a steady picture, then shove it forward to the next spot.",
+   "joins": "A moving eye gives a blurry picture, so the head has to stop for a moment. But the bird's still walking, so the body slides forward underneath. Stop, shove, stop, shove, and from outside it looks like bobbing.",
+   "example": "When pigeons were put on a treadmill, so the view didn't move past them, the bobbing mostly stopped.",
+   "try": "Read this line while shaking your head. Easy, because your eyes cancel it out. A pigeon can't.",
+   "curious": true,
+   "id": "p20261222-38"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "practice": "",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Why your voice sounds wrong on a recording",
+   "topic": "bone conduction",
+   "link": "https://en.wikipedia.org/w/index.php?search=bone%20conduction%20voice",
+   "comments": [],
+   "title": "Why your voice sounds wrong on a recording",
+   "keyword": "bone conduction",
+   "rabbit": "bone conduction voice",
+   "hook": "The recording is right. The voice you hear in your head all day is the one that's off.",
+   "why": "Everyone cringes at theirs, so you can stop thinking it's just you.",
+   "core": "You hear yourself two ways: through the air, and through the bones of your skull. Bone carries low sounds well, so you sound deeper to yourself. A recording only has the air part.",
+   "joins": "Take away the bone part and the low notes go with it, so your voice comes out thinner and higher. It isn't worse, just unfamiliar, and we tend to like what we're used to.",
+   "example": "Everyone else has only ever heard the recording version, and they're fine with it.",
+   "try": "Put your fingers in your ears and hum. That's the bone version.",
+   "curious": true,
+   "id": "p20261222-39"
+  },
+  {
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "",
+   "practice": "",
+   "also": [],
+   "source": "",
+   "src_kind": "wiki",
+   "headline": "Why it's a pair of trousers when there's one",
+   "topic": "plural-only nouns",
+   "link": "https://en.wikipedia.org/w/index.php?search=plurale%20tantum",
+   "comments": [],
+   "title": "Why it's a pair of trousers when there's one",
+   "keyword": "plural-only nouns",
+   "rabbit": "plurale tantum",
+   "hook": "One jumper. One shirt. One pair of trousers, with nothing to pair it with.",
+   "why": "English is full of leftovers like this, and French gives it away.",
+   "core": "Things with two matching halves joined together often stay plural in English: trousers, scissors, glasses, tweezers. One idea for trousers is that the legs used to be separate pieces you put on one at a time.",
+   "joins": "Two halves make us think two things, so the word goes plural and stays there. To count them you need a helper word, so you get 'a pair of'. French looked at the same clothes and saw one object: un pantalon.",
+   "example": "Nobody says 'a scissor'. But a French person says un pantalon and that's that.",
+   "try": "Find three more things you can only say in the plural.",
+   "curious": true,
+   "id": "p20261222-40"
+  },
+  {
+   "kind": "convo",
+   "cat": "convo",
+   "headline": "Lucas is technically rich",
+   "link": "",
+   "comments": [],
+   "subject": "Business",
+   "title": "Lucas is technically rich",
+   "keyword": "cash flow",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "My crêpe stand made a profit! I am a businessman."
+    },
+    {
+     "who": "Zayd",
+     "text": "fun fact, plenty of businesses that make a profit still run out of money"
+    },
+    {
+     "who": "Noor",
+     "text": "uhh ok why are you telling us this"
+    },
+    {
+     "who": "Zayd",
+     "text": "because lucas asked me to lend him money for eggs this morning"
+    },
+    {
+     "who": "Lucas",
+     "text": "I CAN pay. The wedding owes me 400 euros. They pay in March."
+    },
+    {
+     "who": "Noor",
+     "text": "it's december"
+    },
+    {
+     "who": "Lucas",
+     "text": "Yes."
+    },
+    {
+     "who": "Noor",
+     "text": "so on paper you're rich, and in real life you've got no eggs"
+    },
+    {
+     "who": "Zayd",
+     "text": "that's cash flow. profit counts the 400 already. cash is only what you've actually got today"
+    },
+    {
+     "who": "Lucas",
+     "text": "So next time I ask the wedding for a deposit first."
+    },
+    {
+     "who": "Noor",
+     "text": "look at you. learning"
+    }
+   ],
+   "point": "Profit counts money you've earned even if nobody's paid you yet. Cash flow is money actually coming in and going out. You can be profitable and still not be able to pay for eggs, which is why businesses ask for deposits.",
+   "id": "p20261222-41"
+  },
+  {
+   "kind": "convo",
+   "cat": "convo",
+   "headline": "Mamie's chair sinks",
+   "link": "",
+   "comments": [],
+   "subject": "Physics",
+   "title": "Mamie's chair sinks",
+   "keyword": "pressure",
+   "lines": [
+    {
+     "who": "Mamie",
+     "text": "My chair has gone through the lawn."
+    },
+    {
+     "who": "Noor",
+     "text": "through it?? are you ok?"
+    },
+    {
+     "who": "Mamie",
+     "text": "I'm fine. I sat, it sank. All four legs."
+    },
+    {
+     "who": "Lucas",
+     "text": "Mamie, you're not that heavy!"
+    },
+    {
+     "who": "Zayd",
+     "text": "it's not about heavy. it's how small the legs are"
+    },
+    {
+     "who": "Noor",
+     "text": "how come?"
+    },
+    {
+     "who": "Zayd",
+     "text": "pressure is force divided by area. your weight's all going through four tiny points, so the pressure's huge"
+    },
+    {
+     "who": "Noor",
+     "text": "is that why high heels wreck floors?"
+    },
+    {
+     "who": "Zayd",
+     "text": "exactly that. and why snowshoes work, just the other way round"
+    },
+    {
+     "who": "Lucas",
+     "text": "So the chair needs bigger feet."
+    },
+    {
+     "who": "Noor",
+     "text": "or put a plank under the legs. same weight, more area, less pressure"
+    },
+    {
+     "who": "Mamie",
+     "text": "I did it. It holds. Thank you."
+    }
+   ],
+   "point": "Pressure = force ÷ area. Mamie's weight didn't change. Thin legs squeeze it into a tiny area, so the pressure on the ground is huge. A plank spreads the same force out, like snowshoes do.",
+   "id": "p20261222-43"
+  },
+  {
+   "kind": "convo",
+   "cat": "convo",
+   "headline": "Lucas has a system",
+   "link": "",
+   "comments": [],
+   "subject": "Maths",
+   "title": "Lucas has a system",
+   "keyword": "independent events",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "The coin landed on heads five times in a row. I bet Noor's brother my pocket money on tails."
+    },
+    {
+     "who": "Noor",
+     "text": "why would you do that"
+    },
+    {
+     "who": "Lucas",
+     "text": "Because tails is due!"
+    },
+    {
+     "who": "Zayd",
+     "text": "it isn't though. the coin doesn't remember what it did. it's still a half"
+    },
+    {
+     "who": "Lucas",
+     "text": "But six heads in a row is 1 in 64!"
+    },
+    {
+     "who": "Noor",
+     "text": "before you start flipping, yeah. but five of them have already happened"
+    },
+    {
+     "who": "Zayd",
+     "text": "so the only thing left is one flip. and one flip is 1 in 2"
+    },
+    {
+     "who": "Lucas",
+     "text": "Oh. So my system is..."
+    },
+    {
+     "who": "Noor",
+     "text": "a coin flip"
+    },
+    {
+     "who": "Lucas",
+     "text": "It was heads."
+    },
+    {
+     "who": "Noor",
+     "text": "could've been tails and your system would still be wrong. you'd just have been lucky"
+    }
+   ],
+   "point": "Each flip is independent, so past flips don't change the next one: it's still 1/2. Six heads in a row is 1/64 only before any flips have happened. Thinking a result is 'due' is called the gambler's fallacy.",
+   "id": "p20261222-44"
+  },
+  {
+   "kind": "convo",
+   "cat": "convo",
+   "headline": "Lucas cleans the kettle",
+   "link": "",
+   "comments": [],
+   "subject": "Chemistry",
+   "title": "Lucas cleans the kettle",
+   "keyword": "acid and carbonate",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "The kettle is fizzing! I only put vinegar in it. Is it going to blow up?"
+    },
+    {
+     "who": "Noor",
+     "text": "no, calm down. was there white crusty stuff in it?"
+    },
+    {
+     "who": "Lucas",
+     "text": "Yes, lots. Mamie says it's always been there."
+    },
+    {
+     "who": "Zayd",
+     "text": "that's limescale. it's calcium carbonate, same stuff as chalk"
+    },
+    {
+     "who": "Noor",
+     "text": "so where does it come from?"
+    },
+    {
+     "who": "Zayd",
+     "text": "hard water. some of what's dissolved in it gets left behind every time you boil it"
+    },
+    {
+     "who": "Lucas",
+     "text": "And why does it fizz?"
+    },
+    {
+     "who": "Zayd",
+     "text": "vinegar's an acid. acid plus a carbonate gives you a salt, water and carbon dioxide. the fizz is the carbon dioxide"
+    },
+    {
+     "who": "Lucas",
+     "text": "Like the bubbles in cola!"
+    },
+    {
+     "who": "Noor",
+     "text": "yep, same gas. now rinse it out before you make tea"
+    },
+    {
+     "who": "Lucas",
+     "text": "Too late. Mamie says it tastes like salad."
+    }
+   ],
+   "point": "Limescale is calcium carbonate left behind by hard water. Acid + carbonate makes a salt, water and carbon dioxide. The fizz is the carbon dioxide leaving, and the crust goes because it's been turned into something that dissolves.",
+   "id": "p20261222-45"
+  },
+  {
+   "kind": "convo",
+   "cat": "convo",
+   "headline": "Eight persons in a lift",
+   "link": "",
+   "comments": [],
+   "subject": "",
+   "title": "Eight persons in a lift",
+   "keyword": "people and persons",
+   "lines": [
+    {
+     "who": "Zayd",
+     "text": "why does this lift say max 8 persons and not 8 people"
+    },
+    {
+     "who": "Lucas",
+     "text": "Because it's a fancy lift?"
+    },
+    {
+     "who": "Zayd",
+     "text": "sort of. persons is the old, official one. laws and safety signs still use it"
+    },
+    {
+     "who": "Noor",
+     "text": "but what's the difference?"
+    },
+    {
+     "who": "Zayd",
+     "text": "people sounds like a group. persons counts them one at a time"
+    },
+    {
+     "who": "Noor",
+     "text": "ok so in a lift it matters because they're counting bodies"
+    },
+    {
+     "who": "Zayd",
+     "text": "yep. and in a law, any person or persons means every single one, so nobody can wriggle out of it"
+    },
+    {
+     "who": "Lucas",
+     "text": "So I should say I met some nice persons today?"
+    },
+    {
+     "who": "Noor",
+     "text": "please don't. you'd sound like a police report"
+    }
+   ],
+   "point": "Both are plurals of person. People is the everyday one. Persons hangs on in law, police reports and safety signs, where it matters that each individual is counted separately.",
+   "id": "p20261222-46"
+  }
+ ]
+}
