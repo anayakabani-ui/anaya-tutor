@@ -638,7 +638,7 @@ const TOPICS=[
  {sub:'Chemistry',land:'sci',site:'mine',done:['States of matter + separating','Atomic structure, isotopes','Ionic, covalent, metallic bonding','Groups 1, 7 and 0','Moles, empirical formula, conservation of mass'],next:[['Jan','Acids, alkalis, indicators'],['Feb','Assessment 2 (SC8-9)'],['Feb-Mar','Electrolysis + CuSO4 core practical'],['Mar-Apr','Metals: reactivity, ores, redox']]},
  {sub:'Physics',land:'sci',site:'spark',done:['Motion','Forces and motion','Conservation of energy','Forces doing work'],next:[['Now','Electricity and circuits'],['Next','Static electricity']]},
  {sub:'Biology',land:'sci',site:'cell',done:['Cells + specialised cells','Microscopy + magnification','Enzymes (core prac)','Osmosis (core prac)','Mitosis + growth'],next:[['Next','Stem cells'],['Then','Nervous system + reflexes']]},
- {sub:'Maths',land:'math',site:'forge',sites:['forge','trig','circ','spot'],here:[['kitchen','Ratio Kitchen (ratio)']],done:['Surds','Indices + standard form','Fractional algebra','Sine + cosine rule','Bounds','Cumulative frequency + histograms','Proof','Circle theorems','Similarity + congruence'],next:[['Soon','GCSE mock exams']]},
+ {sub:'Maths',land:'math',site:'forge',sites:['forge','trig','circ','spot'],here:[['prep','Prep counter (ratio + weighing)'],['jar','Problem jar (harder ratio)'],['kitchen','Ratio Kitchen (ratio)']],done:['Surds','Indices + standard form','Fractional algebra','Sine + cosine rule','Bounds','Cumulative frequency + histograms','Proof','Circle theorems','Similarity + congruence'],next:[['Soon','GCSE mock exams']]},
  {sub:'English Lit',land:'eng',site:'ranch',sites:['ranch','pier','mill'],here:[['farm','The Farm (Of Mice and Men)']],done:['Of Mice and Men: Crooks, Curley\'s wife, ch 6 structure','The Tyger','War Photographer','Half-caste','Search For My Tongue','Prayer Before Birth'],next:[['Dec','Year 10 Lit mock'],['Next','More anthology poems']]},
  {sub:'Geography',land:'magic',site:'star',here:[['fizz','Dr Fizz (coasts)']],done:['Rivers (all of Unit 1)','Map skills: grid refs, scale, bearings, gradient','Coursework methodology'],next:[['Now','Coasts: waves, erosion, landforms']]},
  {sub:'Business',land:'magic',site:'potion',done:['Enterprise, risk and reward','Customer needs + market research','Revenue, costs, profit, break-even','Cash flow + sources of finance'],next:[['Next','Theme 1.4 and 1.5']]},
@@ -738,6 +738,8 @@ function vecIsland(c,cx,cy,rx,ry,dep,tint){const I=islandPaths(cx,cy,rx,ry,dep);
  c.strokeStyle='rgba(205,230,140,.8)';c.lineWidth=5;c.stroke(I.top);if(tint){c.fillStyle=tint;c.fill(I.top)}}
 // ===== noticeboard: what's new + notes from Mom =====
 const NEWS=[
+ {id:9,d:'23 Dec',h:"Pip's prep counter",t:'Work out the ratio, then cut it, weigh it and trim the extra off.',go:['Start cooking','prep']},
+ {id:9,d:'23 Dec',h:'The problem jar',t:"Pip's sister is visiting. Harder ratio problems, up to 15 gems each.",go:['Try one','jar']},
  {id:8,d:'22 Dec',h:'One save, phone and laptop',t:'Tap the little cloud button and sign in once on each. On school days mPower does your warm-up too, then goes quiet while you work.'},
  {id:7,d:'22 Dec',h:'Step into Of Mice and Men',t:"There's a farm past Englishland. Act out scenes as George, Lennie, Crooks, Candy or Curley's wife, find the tiny details, then write about them.",go:['Take me there','farm']},
  {id:7,d:'22 Dec',h:'Make things with Bram',t:'Test the wood, measure it, saw it, sand it, finish it. Three jobs on the workbench.',go:['To the bench','bench']},
