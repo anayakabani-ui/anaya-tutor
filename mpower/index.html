@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>mPower (private prototype)</title>
 <meta name="claude:search" content="mPower, a private cosy island game prototype. Walk and zoom around a floating sky island, go inside shops and workshops, talk to characters with multiple-choice replies, fish in the lake, bake recipes in the kitchen by solving ratio questions, practise quick French replies, and watch builders finish plots before new neighbours move in. Flat cartoon vector art.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-full-512.png"><meta name="theme-color" content="#7CC8F2"><link rel="stylesheet" href="ui.css?v=25"></head><body>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-full-512.png"><meta name="theme-color" content="#7CC8F2"><link rel="stylesheet" href="ui.css?v=26"></head><body>
 <canvas id="c"></canvas>
 <div id="dlg" class="panel"><canvas id="face" width="240" height="240"></canvas><div class="who"></div><div class="txt"></div><div class="chs"></div></div>
 <div id="over" class="panel"></div><div id="toast"></div>
@@ -139,7 +139,7 @@ const B=[
 const PLOTS=[
  {id:'geo',x:1500,y:430,w:220,h:150,label:'Geo Lookout',cost:60,what:'A lookout tower over the cliffs. Perfect for watching the waves eat the coastline.',builder:'bo',res:'fizz'},
  {id:'garden',x:250,y:740,w:180,h:130,label:'Your Garden',cost:30,what:'Flower beds and veg. Grandpa Wil is dying to move in.',builder:'ken',res:'wil'},
- {id:'arcade',x:1300,y:1170,w:200,h:120,label:'Arcade',cost:80,what:'Versus games with your sister. Siege, races, quiz duels.',builder:'rosa',res:'jingle'},
+ {id:'arcade',x:1300,y:1170,w:200,h:120,label:'Arcade',cost:80,what:'Mr Jingle\'s arcade. A whole room of game machines, if he can find anyone to run them.',builder:'rosa',res:'jingle'},
 ];
 const DEC=[['tree1',250,600],['tree4',345,1105],['tree2',735,1330],['tree5',1900,560],['tree3',190,900],['tree6',2000,1050],['tree1',1760,1260],['tree4',700,380],['tree2',1690,330],['tree3',1010,330],['tree5',1960,860],
  ['bush1',420,640],['bush2',1060,620],['bush3',780,1060],['bush1',1880,1160],['bush2',300,1000],['flowers1',960,700],['flowers2',1500,720],['flowers1',600,760],['flowers2',1820,640],['rocks',2080,1120],['shrooms',460,1180],['fern',1700,1300],['stump',1150,1290],['log',1980,700],
@@ -160,6 +160,7 @@ const ROOMS={
  shop:room('shop',"Mo's Shop",'#efe2c9','#f7e1a0',[F_('jarshelf',140,280,130,70,40),F_('wardrobe',300,270,140,55,40),F_('hatstand',150,500,120,25,20),F_('jarshelf',680,280,130,70,40,'momshelf','Real-life shelf (your tutor rewards)'),F_('shopcounter',450,380,90,90,40),F_('plant',820,560,80,20,20)],[{id:'mo',x:575,y:395}]),
  wood:room('wood',"Bram's Woodshop",'#cfa16b','#8a5a3b',[F_('rack',90,280,110,40,30),F_('toolbench',260,280,100,70,40),F_('tablesaw',680,290,90,60,40),F_('rack',820,280,110,40,30),F_('workbench',450,420,90,80,45),F_('logs',130,540,60,45,30),F_('stool',600,500,55,20,20),F_('toolbox',760,540,50,30,20)],[{id:'bram',x:450,y:330}]),
  cafe:room('cafe','Café Coco','#f3e6d8','#3a3a4a',[F_('chalk',110,300,90,35,25),F_('display',330,290,110,80,40),F_('coffee',520,250,80,40,40),F_('cplant',820,300,80,25,25),F_('ctable',230,470,70,40,30),F_('chair',160,480,70,18,18),F_('ctable',680,470,70,40,30),F_('chair',750,480,70,18,18),{...F_('stand',230,472,34,0,0),lift:54}],[{id:'coco',x:400,y:345},{id:'pierre',x:600,y:400}]),
+ /*ARCADE*/arcade:room('arcade','Arcade','#4a3a78','#3a2b63',[['inv',125,225],['claw',272,232],['blitz',425,225],['snake',565,225],['sing',705,225],['whack',255,520],['pin',70,450],['two',745,475]].map(([a,x,y])=>({k:'arc',arc:a,x,y,cw:a==='two'||a==='whack'?72:52,cd:a==='two'||a==='whack'||a==='pin'?62:40,use:'arc:'+a,useName:a})),[{id:'jingle',x:500,y:375}]),
  kitchen:room('kitchen','Ratio Kitchen','#f7eef2','#f2b5c8',[{k:'oven',x:160,y:290,cw:70,cd:60,use:'oven',useName:'Oven'},F_('kcounter',450,330,72,60,40,'bowl','Mixing bowl'),F_('fridge',690,270,110,40,35),F_('sink',820,280,80,50,35)],[{id:'pip',x:560,y:340}]),
 };
 const STN=[['chocolate','i_choc',100,380],['butter','i_butter',100,470],['eggs','i_egg',100,560],['flour','i_flour',800,380],['sugar','i_sugar',800,470],['milk','i_milk',800,560],['choc chips','i_chips',310,250]];
@@ -637,7 +638,7 @@ function labFeedback(ok,msg,why){if(!LG)return;{const q=LG.Q[LG.i];if(q.frp)frLe
  o.querySelector('#lf').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?pick(['Nailed it!','Yes!','Spot on.','Correct!']):pick(['Not quite.','Nope.','Close, but no.'])}</b> ${msg||''}<div class="why"><b>How:</b> ${why}</div>${(()=>{const qq=LG.Q[LG.i];const c=qq.card!==undefined?(LESSONS[LG.b.id]||[]).find(x=>x.h===qq.card):findCard(LESSONS[LG.b.id]||[],qq.q);if(!c)return '';return ok?`<details class="why" style="margin-top:6px"><summary style="cursor:pointer;color:#6E2585;font-weight:700">Why does that work?</summary>${c.why}</details>`:`<div class="why" style="margin-top:8px"><b>Why:</b> ${c.why}</div>`})()}</div><button class="next" id="lnx">${LG.i+1<LG.Q.length?'Next<span>&#10140;</span>':'Finish<span>&#10140;</span>'}</button>`;
  const nx=o.querySelector('#lnx');nx.focus();nx.onclick=()=>{LG.i++;labShow()}}
 function labEnd(){const b=LG.b,r=LG.right,n=LG.Q.length;S.sci=S.sci||{};const before=sciLvl(b.id);const add=LG.log.reduce((t,ok,i)=>t+(ok?(LG.taught[i]?4:7):0),0)+(r===n?6:0);S.sci[b.id]=Math.min(100,before+add);const g=r*2+(r===n?5:0);S.gems+=g;save();
- const built=before<100&&S.sci[b.id]>=100;LG=null;if(built)sfx('build');
+ const built=before<100&&S.sci[b.id]>=100;LG=null;if(b.land==='sci'&&window.ARC)ARC.did('lab');if(built)sfx('build');
  over(`<h2>${b.name}: ${r}/${n}</h2><p>+${g} gems${r===n?' (perfect bonus!)':''}. Build progress ${before}% → <b>${S.sci[b.id]}%</b>.</p>${built?`<p style="font-size:20px;color:#6E2585"><b>${b.name} is BUILT!</b></p>`:'<p>Every right answer is materials for '+LANDS[b.land].crew+'. Play again any time, questions change each go.</p>'}<p><button class="btn" id="la2">Go again</button> <button class="btn alt" id="lx2">Done</button></p>`);
  $('#la2').onclick=()=>labGame(b.id);$('#lx2').onclick=()=>{close();WSC[b.land].spots=landScene(b.land).spots;if(built){confetti(b.x,b.y-100);pop(npc(LANDS[b.land].b),b.name+' is done! Amazing!',4);toast(b.name+' built!')}}}
 
@@ -673,7 +674,8 @@ function vecIsland(c,cx,cy,rx,ry,dep,tint){const I=islandPaths(cx,cy,rx,ry,dep);
  c.fillStyle=G.top;c.fill(I.top);c.fillStyle=G.patch;for(const [x,y,a,b] of I.patches){c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill()}
  c.strokeStyle=G.edge;c.lineWidth=5;c.stroke(I.top);if(tint){c.fillStyle=tint;c.fill(I.top)}}
 // ===== noticeboard: what's new + notes from Mom =====
-const NEWS=[{id:12,d:'23 Dec',h:'mPower is an app now',t:'Put it on your phone and laptop and play with no internet. It is in Settings, right at the top.'},
+const NEWS=[{id:13,d:'23 Dec',h:'The arcade opens. Sort of',t:"Mr Jingle finally has a room full of machines and nobody to run them. Only the times tables work for now. Beat him three times and see what happens.",go:['Go to the arcade','arcade']},
+ {id:12,d:'23 Dec',h:'mPower is an app now',t:'Put it on your phone and laptop and play with no internet. It is in Settings, right at the top.'},
  {id:12,d:'23 Dec',h:'Fresh coat of paint',t:'Sharper buildings, furniture and faces, new walls in every room, and each island has its own colour. The quiz answers are sneakier now too.'},
  {id:11,d:'23 Dec',h:'New look',t:"Tidier buttons, proper on and off switches, and a cross on every panel. On a laptop you can click to walk, press 1 to 6 to answer, and Esc opens settings. F is full screen."},
  {id:10,d:'23 Dec',h:"George and Lennie's dream",t:'Follow their farm through the book, then practise the question. Picking the best macro point is harder now too, and it tells you why.',go:['Go to the farm','farm']},
@@ -714,7 +716,7 @@ function hashNotes(){const h=location.hash;if(h==='#mom'){noteForm(true)}else if
 addEventListener('hashchange',hashNotes);
 // ===== "Go here": jump straight to a place, flying first if it's on another island =====
 let GO=null;
-function goHere(id){close();if(id==='speak'&&window.SPEAK){if(scene!==ISL&&!scene.wip)leave();return SPEAK.open()}if(window.HO&&HO.go&&HO.go[id])return HO.go[id]();/*HANDSON*/const b=ALLSITES().find(q=>q.id===id);
+function goHere(id){close();if(id==='arcade'&&window.ARC)return ARC.visit();if(id==='speak'&&window.SPEAK){if(scene!==ISL&&!scene.wip)leave();return SPEAK.open()}if(window.HO&&HO.go&&HO.go[id])return HO.go[id]();/*HANDSON*/const b=ALLSITES().find(q=>q.id===id);
  const there=()=>{if(b){P.x=b.spot.x;P.y=b.spot.y+4;cam.x=P.x;cam.y=P.y;cam.free=false;return labGame(id)}
   if(ROOMS[id]){const d=ISL.doors.find(q=>q.id===id);P.x=d.x;P.y=d.y+14;enter(id);if(id==='cafe')toast('Talk to Pierre to order');return}
   const n=npc(id);if(n){P.x=n.x+46;P.y=n.y+24;if(scene.blocked(P.x,P.y)){P.x=n.x;P.y=n.y+34}cam.x=P.x;cam.y=P.y;cam.free=false;return talk(n)}
@@ -738,7 +740,7 @@ function drawTravel(c,t){const k=devicePixelRatio,p=TRAV.t/150;const sky=c.creat
  rr(c,W/2-120,H/2+160,240,12,6,'rgba(110,37,133,.25)');rr(c,W/2-120,H/2+160,240*Math.min(1,p),12,6,'#FFCB05');c.setTransform(1,0,0,1,0,0)}
 let scene=ISL;const P={x:1200,y:720,dir:1,t:0};const cam={x:1200,y:720,z:1,free:false};let lastOut=null;
 const roomY=()=>325-30/cam.z;
-function enter(id){WALK=null;lastOut={x:P.x,y:P.y+24};scene=ROOMS[id];[P.x,P.y]=RP(.5,.88);cam.free=false;cam.z=Math.min(1.5,Math.min(innerWidth/1000,(innerHeight-70)/670));cam.x=460;cam.y=roomY();ticket()}
+function enter(id){WALK=null;lastOut={x:P.x,y:P.y+24};scene=ROOMS[id];[P.x,P.y]=RP(.5,.88);cam.free=false;cam.z=Math.min(1.5,Math.min(innerWidth/1000,(innerHeight-70)/670));if(document.body.classList.contains('touch'))cam.z=Math.max(cam.z,Math.min(.7,innerWidth>innerHeight?innerHeight/610:innerHeight/950));cam.x=460;cam.y=roomY();ticket()}
 function leave(){WALK=null;scene=ISL;P.x=lastOut.x;P.y=lastOut.y;cam.free=false;cam.z=1;ticket()}
 // ===== input =====
 const keys={};let mode='walk';
@@ -779,7 +781,7 @@ function targets(){return [...(scene.npcs||[]).filter(n=>!n.leaving&&!(n.path&&n
 function near(){let best=null,bd=72;for(const x of targets()){const d=Math.hypot(x.o.x-P.x,x.o.y-P.y);if(d<bd){bd=d;best=x}}return best}
 function interact(){const n=near();if(!n)return;if(n.o.go)return n.o.go();/*HANDSON*/
  if(n.t==='door'){return n.o.id==='out'?leave():enter(n.o.id)}
- if(n.t==='spot'){const id=n.o.id;if(id.startsWith('sci:'))return labGame(id.slice(4));if(id==='dock')return startFish();if(id==='notice')return openNotice();if(id==='mirror')return openMirror();if(id==='momshelf')return openShop('mom');if(id==='oven')return useOven();if(id==='bowl')return useBowl();if(id.startsWith('stn:'))return useStation(id.slice(4))}
+ if(n.t==='spot'){const id=n.o.id;if(id.startsWith('sci:'))return labGame(id.slice(4));if(id.startsWith('arc:'))return ARC.use(id.slice(4));if(id==='dock')return startFish();if(id==='notice')return openNotice();if(id==='mirror')return openMirror();if(id==='momshelf')return openShop('mom');if(id==='oven')return useOven();if(id==='bowl')return useBowl();if(id.startsWith('stn:'))return useStation(id.slice(4))}
  talk(n.o)}
 // ===== click to walk =====
 let WALK=null;
@@ -835,7 +837,7 @@ const WALLD={house:[['wd_plants','m',.44,100,58],['wd_clock','m',.55,112,50],['w
  wood:[['wd_tools','m',.5,92,72],['wd_paint','m',.67,92,66],['wd_blueprint','s',.18,92,64],['wd_clock','s',.82,110,48]],
  cafe:[['wd_cups','m',.48,96,56],['wd_eiffel','m',.64,86,80],['wd_boat','s',.2,92,72],['wd_clock','s',.82,110,48]],
  kitchen:[['wd_pans','m',.66,82,74],['wd_cups','s',.2,96,56],['wd_plants','s',.82,100,56]]};
-const FLOORS={house:{y:197,kind:'wood',a:'#d39250',b:'#c98544',ln:'#a8692f'},wood:{y:185,kind:'wood',a:'#d8964f',b:'#cc8a45',ln:'#9c6230',dust:1},
+const FLOORS={arcade:{y:185,kind:'tile',a:'#57458c',b:'#4c3b7e',ln:'rgba(0,0,0,.05)'},house:{y:197,kind:'wood',a:'#d39250',b:'#c98544',ln:'#a8692f'},wood:{y:185,kind:'wood',a:'#d8964f',b:'#cc8a45',ln:'#9c6230',dust:1},
  shop:{y:185,kind:'tile',a:'#f8ead0',b:'#f1dfbe',ln:'#e0c79c'},cafe:{y:185,kind:'tile',a:'#f6e4c4',b:'#c8705a',ln:'rgba(0,0,0,.06)'},kitchen:{y:185,kind:'tile',a:'#fbf5f1',b:'#f3bfc6',ln:'rgba(0,0,0,.05)'}};
 function isoFloor(c,r){const F=FLOORS[r.id]||{kind:'tile',a:r.floor||'#f3e6d8',b:'rgba(0,0,0,.07)',ln:'rgba(0,0,0,.06)'};
  const q=(u0,v0,u1,v1)=>{const a=RP(u0,v0),b=RP(u1,v0),d=RP(u1,v1),e=RP(u0,v1);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(d[0],d[1]);c.lineTo(e[0],e[1]);c.closePath()};
@@ -855,7 +857,7 @@ function wallWin(c,wall,t,w){const wp=(a,h)=>{const b=wall==='m'?RP(a,0):RP(0,a)
  quad((a0+a1)/2-fw*.35,(a0+a1)/2+fw*.35,lo+8,hi-8,'#b97a45');quad(a0+fw,a1-fw,(lo+hi)/2-3,(lo+hi)/2+3,'#b97a45');
  quad(a0-fw*.6,a1+fw*.6,lo-8,lo,'#9c6436')}
 function wallH(t,side){return RQ.WH*(1+(side?.15:.1)*t)}
-const WALLS={house:{top:'#e4dcf3',stripe:'#ddd3ef',low:'#f6f2fb',lh:52,panel:'#ebe4f6',rail:'#fff',skirt:'#fff'},shop:{top:'#fbe6a8',stripe:'#f8df97',low:'#d79a5c',lh:52,panel:'#c98a4c',rail:'#b87840',skirt:'#a86c38'},
+const WALLS={arcade:{top:'#43326f',stripe:'#4a3879',low:'#33265a',lh:46,rail:'#FFCB05',skirt:'#2a1f4b'},house:{top:'#e4dcf3',stripe:'#ddd3ef',low:'#f6f2fb',lh:52,panel:'#ebe4f6',rail:'#fff',skirt:'#fff'},shop:{top:'#fbe6a8',stripe:'#f8df97',low:'#d79a5c',lh:52,panel:'#c98a4c',rail:'#b87840',skirt:'#a86c38'},
  wood:{top:'#a86f45',boards:'#955f39',low:'#8f5a36',lh:46,rail:'#7c4c2c',skirt:'#6f4326'},cafe:{top:'#3f5566',stripe:'#3a4f60',low:'#2f4150',lh:58,panel:'#374b5b',rail:'#c98f52',skirt:'#263541'},kitchen:{top:'#f9c9d4',low:'#fff6f3',lh:60,panel:'#fdeae8',rail:'#f3a9ba',skirt:'#f3a9ba'}};
 function drawRoom(c,r,t){c.fillStyle='#2a2238';c.fillRect(-2000,-2000,5000,5000);const {B,R,L,F}=RQ;
  const W=WALLS[r.id]||{top:r.wall};
@@ -877,13 +879,14 @@ function drawRoom(c,r,t){c.fillStyle='#2a2238';c.fillRect(-2000,-2000,5000,5000)
  
  // wall decor, skewed onto each wall
  const m1=(R[1]-B[1])/(R[0]-B[0]),m2=(B[1]-L[1])/(B[0]-L[0]);const on=(u)=>RP(u,0),onL=(v)=>RP(0,v);
- wallWin(c,'m',r.id==='kitchen'?.13:.3,.06);wallWin(c,'m',.82,.06);wallWin(c,'s',.5,.16);
+ if(r.id==='arcade')window.ARC&&ARC.wall(c,on,m1,t);else{wallWin(c,'m',r.id==='kitchen'?.13:.3,.06);wallWin(c,'m',.82,.06);wallWin(c,'s',.5,.16)}
  (WALLD[r.id]||[]).forEach(([n,wall,a,up,h])=>{const p=wall==='m'?on(a):onL(a),k=(wall==='m'?wallH(a,1):wallH(1-a,0))/RQ.WH;wallSpr(c,n,p[0],p[1]-up*k,h*k,wall==='m'?m1:m2,wall==='m'?.95:.52)});
  if(r.id==='cafe'){const p=on(.25),q=on(.7);[p,q].forEach(z=>spr(c,'lamp',z[0],z[1]-120,80))}
  if(r.id==='house'){const [rx,ry]=isoMap(450,470);spr(c,'rug2',rx,ry,70)}
  if(r.id==='kitchen'){const p=RP(.5,0);rr(c,p[0]-130,p[1]-175,260,46,10,'#fff');c.fillStyle='#6E2585';c.font='bold 15px Flex,Segoe UI';c.fillText(K?K.R.name.toUpperCase()+' · order for Pip':'Talk to Pip to start',p[0],p[1]-146)}
  }
 function drawFurn(c,f,t){
+ if(f.k==='arc')return window.ARC&&ARC.draw(c,f,t);
  if(f.s&&f.k!=='stn')spr(c,f.s,f.x,f.y-(f.lift||0),f.sh);
  if(f.k==='bed'){rr(c,f.x-100,f.y-140,200,150,14,'#6E2585');rr(c,f.x-90,f.y-130,60,130,10,'#fff');rr(c,f.x-25,f.y-130,110,130,10,'#BDABCC');c.fillStyle='#a88fc0';for(let i=0;i<3;i++)c.fillRect(f.x-20+i*36,f.y-130,4,130)}
  if(f.k==='mirror'){rr(c,f.x-34,f.y-120,68,120,30,'#c58b55');rr(c,f.x-26,f.y-112,52,104,24,'#dff3ff');c.fillStyle='rgba(255,255,255,.7)';c.fillRect(f.x-10,f.y-100,6,50)}
@@ -945,7 +948,7 @@ const LINTRO={sci:['Three labs. Mole Mine for chemistry, Spark Station for physi
 function wipTalk(id){const Lk=LANDS[id];if(Lk){const n=Lk.sites.length,done=Lk.sites.filter(b=>sciLvl(b.id)>=100).length,f='open_'+id;const first=id==='sci'?!S.flags.sciOpen:!S.flags[f];
   chat(Lk.b,!first?[done===n?'Everything\'s built. You absolute legend.':`Built: ${done} of ${n}. Every right answer is more materials.`]:['Oh hey! Big news. We finally worked out what we\'re working with.',...LINTRO[id],'Deal is: every question you get right at a site is materials for us. Enough right answers and it gets built.'],[{t:'How do I start?',r:['Walk up to a building site and press E. Questions change every go, so keep coming back.']},{t:'Which one first?',r:['Whatever you\'ve got next at school. Press T any time to see your topic board.']},{t:'Bye!'}]);if(id==='sci')S.flags.sciOpen=1;S.flags[f]=1;save();return}
  const w=WIPS.find(q=>q.id===id);chat(w.b,S.flags['met_'+w.b]?['Back again! Still measuring, still not much to see. Good to see you though.']:w.lines,w.says);S.flags['met_'+w.b]=1;save()}
-function talk(n){const f=TALK[n.id];f&&f(n)}
+function talk(n){if(window.ARC&&ARC.talk(n))return;const f=TALK[n.id];f&&f(n)}
 // ===== story talk: lines with Next, then "say" options =====
 let CHAT=null,TYP=null;
 function stopType(){if(TYP){clearInterval(TYP.iv);TYP=null}}
@@ -1307,8 +1310,8 @@ function musStart(){if(MUS.on)return;const AC=window.AudioContext||window.webkit
 function musStop(){MUS.on=false;clearTimeout(MUS.timer);if(MUS.out&&MUS.ctx){const g=MUS.out;g.gain.cancelScheduledValues(MUS.ctx.currentTime);g.gain.setValueAtTime(g.gain.value,MUS.ctx.currentTime);g.gain.linearRampToValueAtTime(0,MUS.ctx.currentTime+.6);setTimeout(()=>g.disconnect(),800)}}
 function musToggle(){S.music=!MUS.on;save();S.music?musStart():musStop();toast(S.music?'Music on':'Music off')}
 const musKick=()=>{if(S.music!==false&&!MUS.on)musStart();removeEventListener('pointerdown',musKick);removeEventListener('keydown',musKick)};addEventListener('pointerdown',musKick);addEventListener('keydown',musKick);
-window.__G=/*HANDSON*/{startFish,fishKey,get F(){return F},labShow,quick,blitz,fizzQuiz,cocoTalk,pierreGame,runCase,CASES,dtLesson,npcTick,drawBlue,musStart,musStop,musToggle,bankMin:()=>BANK?bankHave():null,walkTo,get WALK(){return WALK},toWorld,hitAt,go(sc,x,y){close();scene=sc;P.x=x;P.y=y;cam.free=false;cam.x=x;cam.y=y},IM,CH,TALK,ROOMS,DEC,DECH,say,over,gems,sfx,pop,toast,save,cardHTML,frSay,openNotice,goHere,openShop,vecIsland,setBank:b=>{BANK=b},spotQs,wellQs,proofQ,get CLOUDX(){return CLOUDX},shiftStart,shiftCook,get SC(){return SC},labGame,frOrder,frReply:(t)=>frReply(t,x=>window.__lastP=x),get FO(){return FO},fishKey,drawFishWorld,FISH,P,S,cam,enter,leave,close,get ROOMS_PIP(){return ROOMS.kitchen.npcs[0]},get K(){return K},get F(){return F},get mode(){return mode},get scene(){return scene},ISL,startFish,startBake,useStation,useBowl,useOven,openMirror,openShop,openBook,toggleNotes,talk,finishPlot,PLOTS,T:()=>T,flyTo,chat,MUS,labGame,get LG(){return LG},WSC,SCI,LANDS,GEN,openTopics,ALLSITES};
+window.__G=/*HANDSON*/{confetti,flyTo,drawBlue2:(c,x,y,s,t)=>drawPlayer(c,x,y,s,t,1),startFish,fishKey,get F(){return F},labShow,quick,blitz,fizzQuiz,cocoTalk,pierreGame,runCase,CASES,dtLesson,npcTick,drawBlue,musStart,musStop,musToggle,bankMin:()=>BANK?bankHave():null,walkTo,get WALK(){return WALK},toWorld,hitAt,go(sc,x,y){close();scene=sc;P.x=x;P.y=y;cam.free=false;cam.x=x;cam.y=y},IM,CH,TALK,ROOMS,DEC,DECH,say,over,gems,sfx,pop,toast,save,cardHTML,frSay,openNotice,goHere,openShop,vecIsland,setBank:b=>{BANK=b},spotQs,wellQs,proofQ,get CLOUDX(){return CLOUDX},shiftStart,shiftCook,get SC(){return SC},labGame,frOrder,frReply:(t)=>frReply(t,x=>window.__lastP=x),get FO(){return FO},fishKey,drawFishWorld,FISH,P,S,cam,enter,leave,close,get ROOMS_PIP(){return ROOMS.kitchen.npcs[0]},get K(){return K},get F(){return F},get mode(){return mode},get scene(){return scene},ISL,startFish,startBake,useStation,useBowl,useOven,openMirror,openShop,openBook,toggleNotes,talk,finishPlot,PLOTS,T:()=>T,flyTo,chat,MUS,labGame,get LG(){return LG},WSC,SCI,LANDS,GEN,openTopics,ALLSITES};
 function boot(){$('#load').style.display='none';if(document.fonts)['400','700'].forEach(w=>document.fonts.load(w+' 16px Flex'));initNpcs();loop();
  if(!S.flags.seenIntro){S.flags.seenIntro=1;save();setTimeout(()=>say('drift',null,"Welcome to mPower! Your house is top-left, there's a mirror inside if you want to be your own person instead of Blue. Builders are working on the orange sites. The lake by the kitchen has fish. Off you go!",[{t:'Thanks!',f:close}]),400)}}
 }
-</script><script src="handson.js"></script><!--HANDSON--><script src="cloud.js?v=23"></script><script src="speak.js?v=23"></script><script src="version.js"></script><script src="ui.js?v=24"></script></body></html>
+</script><script src="handson.js"></script><!--HANDSON--><script src="cloud.js?v=23"></script><script src="speak.js?v=23"></script><script src="arcade.js"></script><script src="version.js"></script><script src="ui.js?v=24"></script></body></html>
