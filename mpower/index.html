@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>mPower (private prototype)</title>
 <meta name="claude:search" content="mPower, a private cosy island game prototype. Walk and zoom around a floating sky island, go inside shops and workshops, talk to characters with multiple-choice replies, fish in the lake, bake recipes in the kitchen by solving ratio questions, practise quick French replies, and watch builders finish plots before new neighbours move in. Flat cartoon vector art.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#6E2585"><link rel="stylesheet" href="ui.css?v=23"></head><body>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-clear-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#6E2585"><link rel="stylesheet" href="ui.css?v=23"></head><body>
 <canvas id="c"></canvas>
 <div id="dlg" class="panel"><canvas id="face" width="240" height="240"></canvas><div class="who"></div><div class="txt"></div><div class="chs"></div></div>
 <div id="over" class="panel"></div><div id="toast"></div>
@@ -18,7 +18,7 @@
 <script src="lessons.js"></script>
 <script>
 {
-const NAMES='wd_plants wd_island wd_boat wd_clock wd_cork wd_tools wd_paint wd_blueprint wd_cups wd_eiffel wd_pans wd_hats airdock airship arcade archie armchair b_cell b_circ b_forge b_mill b_mine b_pier b_potion b_ranch b_spark b_star b_trig b_well bag bakery barn batter beanbag bed bedside bo board bobber bookshelf bowl bram bram_h0 bram_h1 bram_h2 bridge bush1 bush2 bush3 cactus cafe cake chair chalk clock coco coffee coin cone counter cplant crates ctable cup cupcake desk display dock door drift f_angler f_boot f_chest f_crown f_ember f_gold f_kite f_koi f_minnow f_moss f_pink f_puff f_royal f_stripe fence fern fizz flowerbed flowers1 flowers2 fridge gem hammer hatstand house i_butter i_chips i_choc i_egg i_flour i_milk i_sugar ic_bakery ic_cafe ic_house ic_shop ic_wood isl1 isl2 isl3 isl4 isl5 ivy jarshelf jingle juniper kcounter ken lamp laurent log logs lookout mabel macaron mapdesk mirror mo oven p_battery p_cart p_scale p_scope pg2_body pg2_legl pg2_legr pg_eye0 pg_eye1 pg_eye2 pg_fal pg_far pg_front pg_hair pg_head pg_m0 pg_m1 pg_m2 pg_shl pg_shr pg_sll pg_slr pg_tail pg_thl pg_thr pg_torso pier pierre pierre_h0 pierre_h1 pierre_h2 pip plane planks plant plotsite r_brownies r_burnt r_cookie r_mess r_pancakes r_splat rack rocks rod rosa rug rug2 shop shopcounter shrooms sign sink stand stool stump tablesaw till toolbench toolbox tree1 tree2 tree3 tree4 tree5 tree6 trophy tv wallshelf wardrobe whisk wil window workbench'.trim().split(/\s+/);
+const NAMES='wd_plants wd_island wd_boat wd_clock wd_cork wd_tools wd_paint wd_blueprint wd_cups wd_eiffel wd_pans wd_hats airdock airship arcade archie armchair b_cell b_circ b_forge b_mill b_mine b_pier b_potion b_ranch b_spark b_star b_trig b_well bag bakery barn batter beanbag bed bedside bo board bobber bookshelf bowl bram bram_h0 bram_h1 bram_h2 bridge bush1 bush2 bush3 cactus cafe cake chair chalk clock coco coffee coin cone counter cplant crates ctable cup cupcake desk display dock door drift f_angler f_boot f_chest f_crown f_ember f_gold f_kite f_koi f_minnow f_moss f_pink f_puff f_royal f_stripe fence fern fizz flowerbed flowers1 flowers2 fridge gem hammer hatstand house i_butter i_chips i_choc i_egg i_flour i_milk i_sugar isl1 isl2 isl3 isl4 isl5 ivy jarshelf jingle juniper kcounter ken lamp laurent log logs lookout mabel macaron mapdesk mirror mo oven p_battery p_cart p_scale p_scope pg2_body pg2_legl pg2_legr pg_eye0 pg_eye1 pg_eye2 pg_fal pg_far pg_front pg_hair pg_head pg_m0 pg_m1 pg_m2 pg_shl pg_shr pg_sll pg_slr pg_tail pg_thl pg_thr pg_torso pier pierre pierre_h0 pierre_h1 pierre_h2 pip plane planks plant plotsite r_brownies r_burnt r_cookie r_mess r_pancakes r_splat rack rocks rod rosa rug rug2 shop shopcounter shrooms sign sink stand stool stump tablesaw till toolbench toolbox tree1 tree2 tree3 tree4 tree5 tree6 trophy tv wallshelf wardrobe whisk wil window workbench'.trim().split(/\s+/);
 const IM={};let nLoaded=0;
 NAMES.forEach(n=>{const i=new Image();i.onload=i.onerror=()=>{if(++nLoaded===NAMES.length)boot()};i.src='img/'+n+'.webp';IM[n]=i});
 // ===== save =====
@@ -31,7 +31,7 @@ const cv=document.getElementById('c'),g=cv.getContext('2d');const $=s=>document.
 let VW,VH;function fit(){VW=cv.width=innerWidth*devicePixelRatio;VH=cv.height=innerHeight*devicePixelRatio}fit();addEventListener('resize',fit);
 function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2200)}
 function rr(c,x,y,w,h,r,f){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill()}
-function lab(c,x,y,t,bg='#fff',fg='#571a6b',ic){c.font='bold 14px Flex,Segoe UI';c.textAlign='center';const w=c.measureText(t).width+18+(ic?22:0);rr(c,x-w/2,y-16,w,25,9,bg);c.fillStyle=fg;c.fillText(t,x+(ic?11:0),y+1);if(ic)spr(c,ic,x-w/2+13,y+10,24)}
+function lab(c,x,y,t,bg='#fff',fg='#571a6b',ic){c.font='bold 14px Flex,Segoe UI';c.textAlign='center';const w=c.measureText(t).width+18+(ic?25:0);rr(c,x-w/2,y-16,w,25,9,bg);c.fillStyle=fg;c.fillText(t,x+(ic?12.5:0),y+1);if(ic&&IM[ic]&&IM[ic].naturalWidth){const i=IM[ic],k=Math.min(21/i.naturalHeight,23/i.naturalWidth),H=i.naturalHeight*k;spr(c,ic,x-w/2+16,y-3.5+H/2,H)}}
 // real-world sizes (Zara and the NPCs are about 120 tall)
 const DECH={tree1:260,tree2:260,tree3:250,tree4:260,tree5:300,tree6:290,bush1:70,bush2:72,bush3:66,flowers1:40,flowers2:36,rocks:50,shrooms:30,fern:55,stump:45,log:40,sign:115,fence:60,board:140,crates:70};
 function decH(n){return DECH[n]||IM[n].naturalHeight/2}
@@ -129,11 +129,11 @@ const inEl=(o,x,y,m=0)=>((x-o.cx)/(o.rx+m))**2+((y-o.cy)/(o.ry+m))**2<1;
 const AIR={x:2180,y:770};
 // buildings: centre x, base y (front), sprite, height, collision half width & depth
 const B=[
- {id:'house',x:520,y:560,s:'house',h:236,cw:100,cd:84,label:'Home',ic:'ic_house'},
- {id:'shop',x:860,y:540,s:'shop',h:210,cw:110,cd:84,label:"Mo's Shop",ic:'ic_shop'},
- {id:'wood',x:1230,y:530,s:'barn',h:236,cw:118,cd:96,label:"Bram's Woodshop",ic:'ic_wood'},
- {id:'cafe',x:618,y:980,s:'cafe',h:210,cw:118,cd:84,label:'Café Coco',ic:'ic_cafe'},
- {id:'kitchen',x:1060,y:1060,s:'bakery',h:210,cw:104,cd:84,label:'Ratio Kitchen',ic:'ic_bakery'},
+ {id:'house',x:520,y:560,s:'house',h:236,cw:100,cd:84,label:'Home',ic:'house'},
+ {id:'shop',x:860,y:540,s:'shop',h:210,cw:110,cd:84,label:"Mo's Shop",ic:'bag'},
+ {id:'wood',x:1230,y:530,s:'barn',h:236,cw:118,cd:96,label:"Bram's Woodshop",ic:'hammer'},
+ {id:'cafe',x:618,y:980,s:'cafe',h:210,cw:118,cd:84,label:'Café Coco',ic:'cup'},
+ {id:'kitchen',x:1060,y:1060,s:'bakery',h:210,cw:104,cd:84,label:'Ratio Kitchen',ic:'cupcake'},
 ];
 const PLOTS=[
  {id:'geo',x:1500,y:430,w:220,h:150,label:'Geo Lookout',cost:60,what:'A lookout tower over the cliffs. Perfect for watching the waves eat the coastline.',builder:'bo',res:'fizz'},
