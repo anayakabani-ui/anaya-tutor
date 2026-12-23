@@ -1,13 +1,14 @@
 {
- "pin": 205,
- "sig": "30d3a524c3d6",
+ "pin": 206,
+ "sig": "c4b4188601af",
  "code": {
-  "index.html": "03de27ece2",
-  "ui.css": "09220553f0",
+  "index.html": "3ec5587877",
+  "ui.css": "7fbdf98d17",
   "ui.js": "aea128e529",
   "cloud.js": "a64aba9d47",
   "speak.js": "1616d293fc",
   "handson.js": "b795a25c23",
-  "lessons.js": "d31c7ac4cd"
+  "lessons.js": "d31c7ac4cd",
+  "arcade.js": "f48bc71ecf"
  }
 }
