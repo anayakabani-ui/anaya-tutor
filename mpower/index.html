@@ -120,7 +120,7 @@ function bubble(c,x,y,t){c.font='15px Flex,Segoe UI';const words=t.split(' ');co
 function pop(n,t,secs=4){if(n)n.bub={t,until:T+secs*60}}
 let curMood=0;
 function face(id){const cn=$('#face'),c=cn.getContext('2d');c.clearRect(0,0,240,240);if(id==='me')return drawPlayer(c,120,150,5,0,0);
- const i=IM[CH[id].s];if(!i||!i.naturalWidth)return;const sh=i.naturalHeight*.42,sw=Math.min(i.naturalWidth,sh*1.05);const k=Math.min(240/sw,240/sh);c.drawImage(i,(i.naturalWidth-sw)/2,0,sw,sh,(240-sw*k)/2,240-sh*k,sw*k,sh*k)}
+ const i=IM[CH[id].s];if(!i||!i.naturalWidth)return;const fc=CH[id].fc;if(fc){const w=i.naturalWidth;return c.drawImage(i,fc[0]*w,fc[1]*w,fc[2]*w,fc[2]*w,0,0,240,240)}/*PIRATE*/const sh=i.naturalHeight*.42,sw=Math.min(i.naturalWidth,sh*1.05);const k=Math.min(240/sw,240/sh);c.drawImage(i,(i.naturalWidth-sw)/2,0,sw,sh,(240-sw*k)/2,240-sh*k,sw*k,sh*k)}
 // ===== world =====
 const IS={cx:1200,cy:800,rx:1080,ry:620};
 const onIs=(x,y)=>((x-IS.cx)/IS.rx)**2+((y-IS.cy)/IS.ry)**2<.93;
@@ -573,7 +573,7 @@ const TOPICS=[
  {sub:'Chemistry',land:'sci',site:'mine',done:['States of matter + separating','Atomic structure, isotopes','Ionic, covalent, metallic bonding','Groups 1, 7 and 0','Moles, empirical formula, conservation of mass'],next:[['Jan','Acids, alkalis, indicators'],['Feb','Assessment 2 (SC8-9)'],['Feb-Mar','Electrolysis + CuSO4 core practical'],['Mar-Apr','Metals: reactivity, ores, redox']]},
  {sub:'Physics',land:'sci',site:'spark',done:['Motion','Forces and motion','Conservation of energy','Forces doing work'],next:[['Now','Electricity and circuits'],['Next','Static electricity']]},
  {sub:'Biology',land:'sci',site:'cell',done:['Cells + specialised cells','Microscopy + magnification','Enzymes (core prac)','Osmosis (core prac)','Mitosis + growth'],next:[['Next','Stem cells'],['Then','Nervous system + reflexes']]},
- {sub:'Maths',land:'math',site:'forge',sites:['forge','trig','circ','spot'],here:[['prep','Prep counter (ratio + weighing)'],['jar','Problem jar (harder ratio)'],['kitchen','Ratio Kitchen (ratio)']],done:['Surds','Indices + standard form','Fractional algebra','Sine + cosine rule','Bounds','Cumulative frequency + histograms','Proof','Circle theorems','Similarity + congruence'],next:[['Soon','GCSE mock exams']]},
+ {sub:'Maths',land:'math',site:'forge',sites:['forge','trig','circ','spot'],here:[['pirate','Pirate island (Pythagoras, estimating)'],['prep','Prep counter (ratio + weighing)'],['jar','Problem jar (harder ratio)'],['kitchen','Ratio Kitchen (ratio)']],done:['Surds','Indices + standard form','Fractional algebra','Sine + cosine rule','Bounds','Cumulative frequency + histograms','Proof','Circle theorems','Similarity + congruence'],next:[['Soon','GCSE mock exams']]},
  {sub:'English Lit',land:'eng',site:'ranch',sites:['ranch','pier','mill'],here:[['farm','The Farm (Of Mice and Men)']],done:['Of Mice and Men: Crooks, Curley\'s wife, ch 6 structure','The Tyger','War Photographer','Half-caste','Search For My Tongue','Prayer Before Birth'],next:[['Dec','Year 10 Lit mock'],['Next','More anthology poems']]},
  {sub:'Geography',land:'magic',site:'star',here:[['fizz','Dr Fizz (coasts)']],done:['Rivers (all of Unit 1)','Map skills: grid refs, scale, bearings, gradient','Coursework methodology'],next:[['Now','Coasts: waves, erosion, landforms']]},
  {sub:'Business',land:'magic',site:'potion',done:['Enterprise, risk and reward','Customer needs + market research','Revenue, costs, profit, break-even','Cash flow + sources of finance'],next:[['Next','Theme 1.4 and 1.5']]},
@@ -674,7 +674,8 @@ function vecIsland(c,cx,cy,rx,ry,dep,tint){const I=islandPaths(cx,cy,rx,ry,dep);
  c.fillStyle=G.top;c.fill(I.top);c.fillStyle=G.patch;for(const [x,y,a,b] of I.patches){c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill()}
  c.strokeStyle=G.edge;c.lineWidth=5;c.stroke(I.top);if(tint){c.fillStyle=tint;c.fill(I.top)}}
 // ===== noticeboard: what's new + notes from Mom =====
-const NEWS=[{id:13,d:'23 Dec',h:'The arcade opens. Sort of',t:"Mr Jingle finally has a room full of machines and nobody to run them. Only the times tables work for now. Beat him three times and see what happens.",go:['Go to the arcade','arcade']},
+const NEWS=[{id:14,d:'23 Dec',h:'Something past Mathland',t:"Cap'n Drift says there's a pirate island off the edge of Mathland. There used to be a bridge. Then there was a storm. Drift has heard you're good at DT and maths...",go:['Go and see','pirate']},
+ {id:13,d:'23 Dec',h:'The arcade opens. Sort of',t:"Mr Jingle finally has a room full of machines and nobody to run them. Only the times tables work for now. Beat him three times and see what happens.",go:['Go to the arcade','arcade']},
  {id:12,d:'23 Dec',h:'mPower is an app now',t:'Put it on your phone and laptop and play with no internet. It is in Settings, right at the top.'},
  {id:12,d:'23 Dec',h:'Fresh coat of paint',t:'Sharper buildings, furniture and faces, new walls in every room, and each island has its own colour. The quiz answers are sneakier now too.'},
  {id:11,d:'23 Dec',h:'New look',t:"Tidier buttons, proper on and off switches, and a cross on every panel. On a laptop you can click to walk, press 1 to 6 to answer, and Esc opens settings. F is full screen."},
@@ -716,7 +717,7 @@ function hashNotes(){const h=location.hash;if(h==='#mom'){noteForm(true)}else if
 addEventListener('hashchange',hashNotes);
 // ===== "Go here": jump straight to a place, flying first if it's on another island =====
 let GO=null;
-function goHere(id){close();if(id==='arcade'&&window.ARC)return ARC.visit();if(id==='speak'&&window.SPEAK){if(scene!==ISL&&!scene.wip)leave();return SPEAK.open()}if(window.HO&&HO.go&&HO.go[id])return HO.go[id]();/*HANDSON*/const b=ALLSITES().find(q=>q.id===id);
+function goHere(id){close();if(id==='pirate'&&window.PIR)return PIR.visit();/*PIRATE*/if(id==='arcade'&&window.ARC)return ARC.visit();if(id==='speak'&&window.SPEAK){if(scene!==ISL&&!scene.wip)leave();return SPEAK.open()}if(window.HO&&HO.go&&HO.go[id])return HO.go[id]();/*HANDSON*/const b=ALLSITES().find(q=>q.id===id);
  const there=()=>{if(b){P.x=b.spot.x;P.y=b.spot.y+4;cam.x=P.x;cam.y=P.y;cam.free=false;return labGame(id)}
   if(ROOMS[id]){const d=ISL.doors.find(q=>q.id===id);P.x=d.x;P.y=d.y+14;enter(id);if(id==='cafe')toast('Talk to Pierre to order');return}
   const n=npc(id);if(n){P.x=n.x+46;P.y=n.y+24;if(scene.blocked(P.x,P.y)){P.x=n.x;P.y=n.y+34}cam.x=P.x;cam.y=P.y;cam.free=false;return talk(n)}
@@ -725,6 +726,7 @@ function goHere(id){close();if(id==='arcade'&&window.ARC)return ARC.visit();if(i
  if(scene===ISL)return there();if(!scene.wip){leave();return there()}GO=there;flyTo('home')}
 
 function drawWip(c,sc,t){const w=sc.wip;for(const cl of clouds){c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.ellipse(cl.x*.6,cl.y*.6,110*cl.s,30*cl.s,0,0,7);c.ellipse(cl.x*.6+46*cl.s,cl.y*.6-16*cl.s,60*cl.s,36*cl.s,0,0,7);c.fill()}
+ if(sc.pir)return sc.draw(c,t);if(sc.under)sc.under(c,t);/*PIRATE*/
  vecIsland(c,700,518,674,384,225,w.tint);
  if(sc.draw)return sc.draw(c,t);/*HANDSON*/
  if(sc.land){drawSciGround(c,t);if(sc.land==='math'){c.strokeStyle='#e9d29a';c.lineWidth=34;c.lineCap='round';c.beginPath();c.moveTo(860,590);c.quadraticCurveTo(960,640,1010,728);c.stroke();c.strokeStyle='#f3e2b4';c.lineWidth=20;c.stroke()}if(sc.land==='magic'){for(let i=0;i<26;i++){const x=120+((i*397)%1160),y=200+((i*251)%640)-((t*.4+i*37)%120);const a=.35+.35*Math.sin(t/14+i);c.fillStyle=`rgba(255,215,90,${a})`;c.beginPath();c.moveTo(x,y-6);c.lineTo(x+2,y-2);c.lineTo(x+6,y);c.lineTo(x+2,y+2);c.lineTo(x,y+6);c.lineTo(x-2,y+2);c.lineTo(x-6,y);c.lineTo(x-2,y-2);c.fill()}}return}
@@ -904,7 +906,7 @@ function drawScene(c,t){
  const ents=[];
  if(scene===ISL){B.forEach(b=>ents.push({y:b.y,d:()=>drawBuilding(c,b,t)}));PLOTS.forEach(p=>ents.push({y:p.y+p.h,d:()=>drawPlot(c,p,t)}));DEC.forEach(d=>ents.push({y:d.y,d:()=>sprFade(c,d.s,d.x,d.y,decH(d.s))}));
   ents.push({y:DOCK.y1,d:()=>spr(c,'dock',1405,1060,105)});ents.push({y:AIR.y-30,d:()=>{spr(c,'airdock',AIR.x+60,AIR.y+10,90);spr(c,'airship',AIR.x+70,AIR.y-60+Math.sin(t/40)*8,170)}})}
- else if(scene.wip){scene.props.forEach(d=>ents.push({y:d.y,d:()=>sprFade(c,d.s,d.x,d.y,d.h)}));ents.push({y:540,d:()=>{spr(c,'airdock',1250,570,90);spr(c,'airship',1260,500+Math.sin(t/40)*8,170)}});if(scene.land)LANDS[scene.land].sites.forEach(b=>ents.push({y:b.y,d:()=>drawSciSite(c,b,t)}));else ents.push({y:772,d:()=>lab(c,640,700,scene.wip.name[0].toUpperCase()+scene.wip.name.slice(1)+' · under construction','#ff7f2a','#fff')})}
+ else if(scene.wip){scene.props.forEach(d=>ents.push({y:d.y,d:()=>sprFade(c,d.s,d.x,d.y,d.h)}));if(scene.ents)scene.ents(c,t).forEach(e=>ents.push({y:e.y,d:()=>e.d(c)}));if(!scene.pir)/*PIRATE*/ents.push({y:540,d:()=>{spr(c,'airdock',1250,570,90);spr(c,'airship',1260,500+Math.sin(t/40)*8,170)}});if(scene.land)LANDS[scene.land].sites.forEach(b=>ents.push({y:b.y,d:()=>drawSciSite(c,b,t)}));else if(!scene.pir)ents.push({y:772,d:()=>lab(c,640,700,scene.wip.name[0].toUpperCase()+scene.wip.name.slice(1)+' · under construction','#ff7f2a','#fff')})}
  else scene.furn.forEach(f=>ents.push({y:f.y,d:()=>drawFurn(c,f,t)}));
  (scene.npcs||[]).forEach(n=>ents.push({y:n.y,d:()=>drawNPC(c,n,t)}));
  ents.push({y:P.y,d:()=>{drawPlayer(c,P.x,P.y-12,PS,P.t,P.dir);if(K&&K.carry!=null&&scene.id==='kitchen')spr(c,STN.find(s=>s[0]===K.R.ing[K.carry][0])[1],P.x,P.y-70,40,{rot:Math.sin(t/10)*.1})}});
@@ -1314,4 +1316,4 @@ window.__G=/*HANDSON*/{confetti,flyTo,drawBlue2:(c,x,y,s,t)=>drawPlayer(c,x,y,s,
 function boot(){$('#load').style.display='none';if(document.fonts)['400','700'].forEach(w=>document.fonts.load(w+' 16px Flex'));initNpcs();loop();
  if(!S.flags.seenIntro){S.flags.seenIntro=1;save();setTimeout(()=>say('drift',null,"Welcome to mPower! Your house is top-left, there's a mirror inside if you want to be your own person instead of Blue. Builders are working on the orange sites. The lake by the kitchen has fish. Off you go!",[{t:'Thanks!',f:close}]),400)}}
 }
-</script><script src="handson.js"></script><!--HANDSON--><script src="cloud.js?v=23"></script><script src="speak.js?v=23"></script><script src="arcade.js"></script><script src="version.js"></script><script src="ui.js?v=24"></script></body></html>
+</script><script src="handson.js"></script><!--HANDSON--><script src="cloud.js?v=23"></script><script src="speak.js?v=23"></script><script src="arcade.js"></script><script src="pirate.js"></script><script src="version.js"></script><script src="ui.js?v=24"></script></body></html>
