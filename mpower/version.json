@@ -1,15 +1,16 @@
 {
- "pin": 209,
- "sig": "3a03afd424ab",
+ "pin": 210,
+ "sig": "eade5bdaccd5",
  "code": {
-  "index.html": "ec96f502ad",
-  "ui.css": "408c03b216",
+  "index.html": "312e16db24",
+  "ui.css": "f4581f6f88",
   "ui.js": "aea128e529",
   "cloud.js": "a64aba9d47",
   "speak.js": "269e0ad745",
   "handson.js": "b795a25c23",
   "lessons.js": "d31c7ac4cd",
   "arcade.js": "f48bc71ecf",
-  "pirate.js": "4b58156a28"
+  "pirate.js": "799a889e65",
+  "pirate2.js": "2b54f77ec9"
  }
 }
