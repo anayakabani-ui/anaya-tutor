@@ -1,0 +1,13 @@
+{
+ "pin": 201,
+ "sig": "d444ae51cb1f",
+ "code": {
+  "index.html": "51be425b07",
+  "ui.css": "0457c393d0",
+  "ui.js": "aea128e529",
+  "cloud.js": "a64aba9d47",
+  "speak.js": "1616d293fc",
+  "handson.js": "78bbebac01",
+  "lessons.js": "d31c7ac4cd"
+ }
+}
