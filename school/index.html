@@ -8,8 +8,8 @@
   <meta name="author" content="Salman Kabani">
   <title>School at home</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="sky-192.png">
+  <link rel="apple-touch-icon" href="sky-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
@@ -97,6 +97,7 @@
       <div id="report"></div>
       <a class="button" href="../mpower/">Open mPower</a>
       <button id="signout" class="ghost">Sign out</button>
+      <p class="muted small version">Version <span id="version"></span></p>
     </section>
 
     <nav id="tabs">
@@ -118,6 +119,11 @@
         <button id="edit-cancel" class="ghost">Cancel</button>
       </div>
     </div>
+  </div>
+  <div id="latest" class="latest" role="status" hidden>
+    <b id="latest-say"></b>
+    <span id="latest-pin" class="pin"></span>
+    <button id="latest-ok" class="primary">Nice</button>
   </div>
   <div id="toast" role="status" hidden></div>
   <script type="module" src="school.js"></script>
