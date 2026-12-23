@@ -2,7 +2,7 @@
   "name": "School at home",
   "short_name": "School",
   "description": "Your school at home week, lessons and goals, from your laptop tutor.",
-  "id": "./",
+  "id": "/anaya-tutor/school/",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
