@@ -48,6 +48,7 @@
         <select id="more-subject" class="make-subject" aria-label="Which subject" title="Make cards on everything, or just one subject or language"></select>
         <button id="make-more" class="primary" title="Asks your laptop to make this many new cards. Offline? It asks when you're back.">Make more</button>
       </div>
+      <button id="open-speak" title="Say it out loud: tenses, conversations and useful phrases">Speak French</button>
       <button id="open-library" title="Everything you've seen, by subject, plus Kept cards and your French words">Library</button>
       <button id="new-cards" class="ghost" title="Back to new cards after re-scrolling saved ones">New cards only</button>
       <button id="end-now" class="ghost" title="Write down one thing that surprised you. It doesn't stop the feed.">What surprised me</button>
@@ -102,6 +103,7 @@
         <button id="home-go" class="primary big" title="Start the feed">Start scrolling</button>
         <div class="trio">
           <button id="home-learn" title="Pick how many minutes you've got. It teaches you, with Harry Potter shorts in between.">Learn session</button>
+          <button id="home-speak" title="Say it out loud: tenses, conversations and useful phrases">Speak French</button>
           <button id="home-library" title="Everything you've seen, by subject, plus Kept cards and your French words">Library</button>
           <a id="home-mpower" class="button-link" href="../mpower/" title="Open mPower">mPower</a>
         </div>
@@ -141,6 +143,7 @@
         <div id="learn-plans" class="lib-body"></div>
       </div>
     </section>
+    <section id="speak" class="library" data-subject="French" hidden aria-label="Speak French"><div id="speak-body"></div></section><!--SPEAK-->
     <section id="library" class="library" hidden aria-label="Library">
       <header class="lib-top">
         <button id="library-back" class="ghost" title="Back" hidden>Back</button>
@@ -162,6 +165,7 @@
     </section>
     <p id="toast" class="toast" role="status" hidden></p>
   </div>
+  <script src="speak.js"></script>
   <script type="module" src="scroll.js"></script>
 </body>
 </html>
