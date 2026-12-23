@@ -1,0 +1,675 @@
+{
+ "id": "p20261223235000",
+ "made": "2026-12-23T23:50:00",
+ "by": "Salman Kabani",
+ "cards": [
+  {
+   "id": "p20261223235000-01",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "l'araignée",
+   "headline": "l'araignée",
+   "ask": "Ignore the l'. What are the first three letters of each word?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "the spider"
+    },
+    {
+     "h": "In a sentence",
+     "p": "Il y a une araignée dans ma chambre ! (There's a spider in my bedroom!)"
+    },
+    {
+     "h": "Spelling",
+     "p": "It's feminine: une araignée. One g, one n, then -ée."
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "arachnid (uh-RAK-nid): the science word for spiders and their eight-legged relatives, like scorpions and ticks."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "A scorpion isn't an insect, it's an arachnid."
+    },
+    {
+     "h": "One way to link it",
+     "p": "Both start with ara-. Araignée comes from the Latin word for spider and arachnid from the Greek one, and those two are probably the same old word. Think Aragog, the giant spider in Harry Potter. Same start again."
+    }
+   ],
+   "vocab": {
+    "fr": "l'araignée",
+    "en": "the spider",
+    "line": "Il y a une araignée dans ma chambre !"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223235000-02",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "le loup",
+   "headline": "le loup",
+   "ask": "Which Hogwarts teacher has a name that gives his secret away?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "the wolf"
+    },
+    {
+     "h": "In a sentence",
+     "p": "Le loup hurle la nuit. (The wolf howls at night.)"
+    },
+    {
+     "h": "Spelling",
+     "p": "You don't say the p. It sounds like 'loo'."
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "lupine (LOO-pine): like a wolf."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "He gave a lupine grin, all teeth."
+    },
+    {
+     "h": "One way to link it",
+     "p": "Professor Lupin. Loup and lupine both come from lupus, Latin for wolf. The silent p in loup is the one you can hear in lupine."
+    }
+   ],
+   "vocab": {
+    "fr": "le loup",
+    "en": "the wolf",
+    "line": "Le loup hurle la nuit."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223235000-03",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "la lune",
+   "headline": "la lune",
+   "ask": "What do you think Luna Lovegood's first name means?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "the moon"
+    },
+    {
+     "h": "In a sentence",
+     "p": "La lune est pleine ce soir. (The moon is full tonight.)"
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "lunar (LOO-ner): to do with the moon."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "We watched the lunar eclipse from the roof."
+    },
+    {
+     "h": "One way to link it",
+     "p": "Moon. Lune and lunar both come from luna, the Latin for moon. Lunatic does too, because people used to think the moon could send you mad."
+    }
+   ],
+   "vocab": {
+    "fr": "la lune",
+    "en": "the moon",
+    "line": "La lune est pleine ce soir."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223235000-04",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "mordre",
+   "headline": "mordre",
+   "ask": "When you feel guilty, what does it keep doing to you?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to bite"
+    },
+    {
+     "h": "In a sentence",
+     "p": "Attention, le chien peut mordre ! (Careful, the dog might bite!)"
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "remorse (ri-MORSS): feeling really guilty about something you did."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "He broke her phone and he was full of remorse."
+    },
+    {
+     "h": "One way to link it",
+     "p": "It bites you again. Remorse is re- (again) plus the Latin for bite, and mordre comes from that same Latin verb."
+    }
+   ],
+   "vocab": {
+    "fr": "mordre",
+    "en": "to bite",
+    "line": "Attention, le chien peut mordre !"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223235000-05",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "le sang",
+   "headline": "le sang",
+   "ask": "Why would a word about blood end up meaning cheerful?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "the blood"
+    },
+    {
+     "h": "In a sentence",
+     "p": "Il y a du sang sur ta main. (There's blood on your hand.)"
+    },
+    {
+     "h": "Spelling",
+     "p": "You don't say the g."
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "sanguine (SANG-gwin): cheerful and hopeful, even when things look bad."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "She was sanguine about the test, even though she hadn't revised."
+    },
+    {
+     "h": "One way to link it",
+     "p": "Doctors used to think your mood came from the liquids in your body, and people with lots of blood were confident and rosy. Sang and sanguine both come from the Latin for blood."
+    }
+   ],
+   "vocab": {
+    "fr": "le sang",
+    "en": "the blood",
+    "line": "Il y a du sang sur ta main."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223235000-06",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "le bras",
+   "headline": "le bras",
+   "ask": "What do you put around someone when you hug them?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "the arm"
+    },
+    {
+     "h": "In a sentence",
+     "p": "J'ai mal au bras. (My arm hurts.)"
+    },
+    {
+     "h": "Spelling",
+     "p": "There's an s even for one arm: un bras, deux bras. You don't say it."
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "embrace (im-BRAYSS): to hug someone, or to accept something happily."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "He embraced the idea straight away."
+    },
+    {
+     "h": "One way to link it",
+     "p": "Your arms. Bras is hiding in the middle of em-bra-ce. It came into English from old French, and it means to take someone into your arms."
+    }
+   ],
+   "vocab": {
+    "fr": "le bras",
+    "en": "the arm",
+    "line": "J'ai mal au bras."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223235000-07",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "l'hiver",
+   "headline": "l'hiver",
+   "ask": "When do hedgehogs hibernate?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "the winter"
+    },
+    {
+     "h": "In a sentence",
+     "p": "En hiver, il fait froid. (In winter, it's cold.)"
+    },
+    {
+     "h": "Spelling",
+     "p": "It starts with a silent h, so it's l'hiver and en hiver."
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "hibernate (HY-ber-nayt): to spend the winter in a deep sleep."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "Hedgehogs hibernate until spring."
+    },
+    {
+     "h": "One way to link it",
+     "p": "In winter. Hiver and hibernate both come from the Latin for wintry. In French the b turned into a v: hiber, hiver."
+    }
+   ],
+   "vocab": {
+    "fr": "l'hiver",
+    "en": "the winter",
+    "line": "En hiver, il fait froid."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223235000-08",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "dormir",
+   "headline": "dormir",
+   "ask": "What is a dormant volcano doing?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to sleep"
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je veux dormir jusqu'à midi. (I want to sleep until midday.)"
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "dormant (DOR-munt): not active right now, but it could wake up."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "The volcano has been dormant for 200 years."
+    },
+    {
+     "h": "One way to link it",
+     "p": "Sleeping. Dormant is old French for sleeping, from dormir. It's basically a French word that English kept. You can see it in dormitory as well."
+    }
+   ],
+   "vocab": {
+    "fr": "dormir",
+    "en": "to sleep",
+    "line": "Je veux dormir jusqu'à midi."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223235000-09",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "la nuit",
+   "headline": "la nuit",
+   "ask": "When does a nocturnal animal wake up?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "the night"
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je lis toute la nuit. (I read all night.)"
+    },
+    {
+     "h": "Spelling",
+     "p": "You don't say the t."
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "nocturnal (nok-TUR-nul): awake and busy at night."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "Owls are nocturnal, so Hedwig sleeps in the day."
+    },
+    {
+     "h": "One way to link it",
+     "p": "At night. Nuit and nocturnal both come from nox, Latin for night. The spell Nox puts your wand light out, so it goes dark like la nuit."
+    }
+   ],
+   "vocab": {
+    "fr": "la nuit",
+    "en": "the night",
+    "line": "Je lis toute la nuit."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223235000-10",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "boire",
+   "headline": "boire",
+   "ask": "Which letter do boire and imbibe both have, and what are both of them about?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to drink"
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je voudrais boire de l'eau. (I'd like to drink some water.)"
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "imbibe (im-BYBE): to drink something, or to soak up ideas."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "She imbibed every word of the lesson."
+    },
+    {
+     "h": "One way to link it",
+     "p": "The b, and drinking. Boire comes from bibere, Latin for drink. Put im- (in) at the front and you get imbibe, to drink in. Beverage is from the same family."
+    }
+   ],
+   "vocab": {
+    "fr": "boire",
+    "en": "to drink",
+    "line": "Je voudrais boire de l'eau."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223235000-11",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "l'arbre",
+   "headline": "l'arbre",
+   "ask": "Where would you look for an arboreal animal?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "the tree"
+    },
+    {
+     "h": "In a sentence",
+     "p": "Le chat est dans l'arbre. (The cat is in the tree.)"
+    },
+    {
+     "h": "Spelling",
+     "p": "It ends in -bre, like octobre and novembre."
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "arboreal (ar-BOR-ee-ul): living in trees, or to do with trees."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "Sloths are arboreal, they hardly ever come down."
+    },
+    {
+     "h": "One way to link it",
+     "p": "Up a tree. Arbre and arboreal both come from arbor, the Latin for tree."
+    }
+   ],
+   "vocab": {
+    "fr": "l'arbre",
+    "en": "the tree",
+    "line": "Le chat est dans l'arbre."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223235000-12",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "le poing",
+   "headline": "le poing",
+   "ask": "What does a pugnacious person want to use on you?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "the fist"
+    },
+    {
+     "h": "In a sentence",
+     "p": "Il serre le poing. (He clenches his fist.)"
+    },
+    {
+     "h": "Spelling",
+     "p": "Poing with a g is a fist. Point with a t is a point."
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "pugnacious (pug-NAY-shus): always ready for a fight."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "Curley is pugnacious, he picks on anyone bigger than him."
+    },
+    {
+     "h": "One way to link it",
+     "p": "Their fists. Poing comes from pugnus, Latin for fist. The Latin verb for fight came from pugnus too, and that gave English pugnacious. It's made for Curley."
+    }
+   ],
+   "vocab": {
+    "fr": "le poing",
+    "en": "the fist",
+    "line": "Il serre le poing."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223235000-13",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "lire",
+   "headline": "lire",
+   "ask": "If nobody can read your writing, what isn't it?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to read"
+    },
+    {
+     "h": "In a sentence",
+     "p": "J'aime lire au lit. (I like reading in bed.)"
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "legible (LEJ-uh-bul): clear enough to read."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "Please make your handwriting legible."
+    },
+    {
+     "h": "One way to link it",
+     "p": "Legible. Lire and legible both come from legere, Latin for read. Stick il- on the front and illegible means you can't read it."
+    }
+   ],
+   "vocab": {
+    "fr": "lire",
+    "en": "to read",
+    "line": "J'aime lire au lit."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223235000-14",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "l'étoile",
+   "headline": "l'étoile",
+   "ask": "Can you find stella hiding inside constellation? What do you think it means?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "the star"
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je vois une étoile dans le ciel. (I can see a star in the sky.)"
+    },
+    {
+     "h": "Spelling",
+     "p": "É with an accent at the start. That accent is where an s used to be: estoile."
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "constellation (kon-stuh-LAY-shun): a group of stars that makes a picture."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "Orion is the easiest constellation to find."
+    },
+    {
+     "h": "One way to link it",
+     "p": "Star. Con- means together, so a constellation is stars together. Étoile comes from stella as well."
+    }
+   ],
+   "vocab": {
+    "fr": "l'étoile",
+    "en": "the star",
+    "line": "Je vois une étoile dans le ciel."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223235000-15",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "le pied",
+   "headline": "le pied",
+   "ask": "If someone tied your feet together, how fast would you go?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "the foot"
+    },
+    {
+     "h": "In a sentence",
+     "p": "J'ai mal au pied. (My foot hurts.)"
+    },
+    {
+     "h": "Spelling",
+     "p": "You don't say the d."
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "impede (im-PEED): to slow something down or get in its way."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "Heavy snow impeded the rescue team."
+    },
+    {
+     "h": "One way to link it",
+     "p": "Not very. Impede comes from Latin for tying up the feet. Pied is from pes, pedis, the Latin for foot, and so are pedal and pedestrian. The silent d in pied is the d you hear in pedal."
+    }
+   ],
+   "vocab": {
+    "fr": "le pied",
+    "en": "the foot",
+    "line": "J'ai mal au pied."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223235000-16",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "la main",
+   "headline": "la main",
+   "ask": "Before printers, how did people make a book?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "the hand"
+    },
+    {
+     "h": "In a sentence",
+     "p": "Lève la main. (Put your hand up.)"
+    },
+    {
+     "h": "Spelling",
+     "p": "It ends in -ain but it's feminine: la main."
+    },
+    {
+     "h": "Its fancy English relative",
+     "p": "manuscript (MAN-yoo-skript): a book or document written by hand, or an author's copy before it's printed."
+    },
+    {
+     "h": "In an English sentence",
+     "p": "The library keeps a 900-year-old manuscript behind glass."
+    },
+    {
+     "h": "One way to link it",
+     "p": "By hand. Manuscript is Latin for written by hand, and main comes from that same Latin word for hand, manus. Manual is another one."
+    }
+   ],
+   "vocab": {
+    "fr": "la main",
+    "en": "the hand",
+    "line": "Lève la main."
+   },
+   "link": "",
+   "comments": []
+  }
+ ]
+}
