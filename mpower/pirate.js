@@ -81,7 +81,7 @@ const goOn = (t, f) => { const r = q('.pb .pr'); r.innerHTML = ''; const x = doc
 // pick one. o: [text, true or false, what to say]
 function choose(html, opts, next, nextText = 'Next') {
   panel(html); const r = q('.pb .pr'); let done = 0;
-  shuf(opts).forEach(([t, ok, why], i) => { const b = document.createElement('button'); b.className = 'ch'; b.innerHTML = `<b>${i + 1}</b>`; b.append(t); b.onclick = () => { if (done) return; G.sfx(ok ? 'ok' : 'bad'); if (!ok) { b.disabled = true; return note(why); } done = 1; note(why, 1); goOn(nextText, next); }; r.append(b); });
+  shuf(opts).forEach(([t, ok, why], i) => { const b = document.createElement('button'); b.className = 'ch'; b.innerHTML = `<b>${i + 1}</b>`; b.append(t); if (ok && location.hostname === 'localhost') b.dataset.ok = 1; b.onclick = () => { if (done) return; G.sfx(ok ? 'ok' : 'bad'); if (!ok) { b.disabled = true; return note(why); } done = 1; note(why, 1); goOn(nextText, next); }; r.append(b); });
 }
 // type a number. hints: {wrong number: what probably happened}
 function type(html, ans, unit, hints, help, good, next) {
