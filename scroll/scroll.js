@@ -1406,16 +1406,30 @@ const speakHost = {
   scroller: () => $("speak"),
   exit: () => { $("speak").hidden = true; }
 };
-function openSpeak() {
+function openSpeak(lesson) {
   if (!window.SPEAK) { toast("Speaking didn't load. Close Wanderwhy and open it again."); return; }
   closeWordPop();
   $("menu").hidden = true;
   $("speak").hidden = false;
-  window.SPEAK.show($("speak-body"), speakHost);
+  window.SPEAK.show($("speak-body"), speakHost, typeof lesson === "string" ? lesson : "");
 }
 const SPEAK_EVERY = 8;
 let sinceSpeak = 0;
+// A little lesson she hasn't done yet (nous y allons, saying how you feel...).
+function lessonCard(l) {
+  const box = el("article", "card say"), tags = el("div", "tags"), row = el("div", "row");
+  box.dataset.subject = "French";
+  box.dataset.lesson = l.id;
+  tags.append(el("span", "tag kind", "Little lesson"), el("span", "tag", "French"));
+  const go = button("Teach me", "Short cards first, then you say it out loud", "primary");
+  go.addEventListener("click", () => openSpeak(l.id));
+  row.append(go);
+  box.append(tags, el("h2", "headline", l.n), el("p", "hook", l.tease), row);
+  return box;
+}
 function speakCard() {
+  const l = window.SPEAK.newLesson && window.SPEAK.newLesson();
+  if (l && !$("feed").querySelector("[data-lesson]")) return lessonCard(l);
   const box = el("article", "card say");
   box.dataset.subject = "French";
   const fill = () => {
