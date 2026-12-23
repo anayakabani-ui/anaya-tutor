@@ -1,5 +1,5 @@
 {
- "made": "2026-12-22T17:39:32+04:00",
+ "made": "2026-12-23T16:04:38+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -176,7 +176,6 @@
    "1.4 Making the business effective Topic",
    "1.5 Understanding external influences on business Assessment overview The paper is divided into three sections: Section A: 35 marks Section B: 30 marks Section C: 25 marks. The paper will consist of...",
    "2.1 Growing the business Topic",
-   "2.2 Making marketing decisions Topic",
    "2.4 Making financial decisions Topic",
    "2.5 Making human resource decisions Assessment overview The paper is divided into three sections: Section A: 35 marks Section B: 30 marks Section C: 25 marks. The paper will consist of calculations...",
    "1.2.1 Customer needs Term Definition Source Price Customers want a price that suits their income and feels like value for money. A higher price often signals higher quality. Spec + slides Quality By...",
@@ -205,6 +204,7 @@
    "2.5.1 Organisational structures Different organisational structures and when each are appropriate: hierarchical and flat centralised and decentralised. The importance of effective communication: the...",
    "2.5.2 Effective recruitment Different job roles and responsibilities: key job roles and their responsibilities: directors, senior managers, supervisors/team leaders, operational and support staff....",
    "2.5.3 Effective training and development How businesses train and develop employees: different ways of training and developing employees: formal and informal training, self-learning, ongoing training...",
+   "1.1.1 The dynamic nature of business Term Definition Source Dynamic Always changing. Businesses must constantly adapt to respond to consumers' wants and needs. Spec + slides Changes in technology New...",
    "1.1.2 Risk and reward Term Definition Source Risk Something that may stop the business reaching its goals, for example not making a profit. Slides Business failure When a business stops trading, or...",
    "1.2.2 Market research Term Definition Source Market research The process of gaining information about customers, competitors and market trends through collecting primary and secondary data. Spec +...",
    "1.3.1 Business aims and objectives What business aims and business objectives are. Business aims and objectives when starting up: financial aims and objectives: survival, profit, sales, market share...",
@@ -227,6 +227,7 @@
    "E1 Name each particle (a, b and c) on the diagram below. Explain your answer. 2 An experiment was carried out to investigate the properties of the three main subatomic particles, protons, neutrons and",
    "2.2 Changing state e b c d s m 2.3, Par ticle change Referring to the table above, explain what happens when: a) a solid becomes a liquid. b) a gas becomes a liquid. 2.4, Predic ting",
    "1.2 Describe the structure of the atom",
+   "1.3 Charge & mass of sub-atomic particles Particle Relative mass Relative charge",
    "1.7 Mass number An atom’s mass number tells us the total number of and",
    "1.8 Atomic number Atoms of an element always contain the same number of . The number of in any element is to that element",
    "1.17 Arrangement of the elements The elements are arranged in rows called . The elements are arranged in columns called, with elements which have similar properties",
@@ -330,9 +331,7 @@
    "M2.I3 Find a percentage change (percentage increase and decrease)",
    "M2.I4 Understand the terms ‘deposit’ and ‘instalment’ and use in",
    "M2.I5 Corresponding value and percentage problems. 35% of a school population are boys. If there are 140 boys in the",
-   "M2.I6 Perform reverse percentage calculations A pair of trainers is in a 20% sale for £40. Find the original price. 222 (a-c)",
    "M3 Expanding and Factorising",
-   "M3.C1 Multiply a bracket by a single term, simplifying the",
    "M3.C2 Factorise simple linear expressions into one bracket Factorise 8x + 10, 12x + 6x2, 8a2b2 + 6ab2 253",
    "M3.C5 Factorise simple quadratic trinomials into two brackets. Factorise 𝑥2 + 5𝑥 + 4, Factorise 𝑥2 + 6𝑥 + 8 362a",
    "M3.I1 Square brackets where the coefficient of x is 1. Multiply out and simplify 299e",
@@ -357,7 +356,9 @@
    "M5.I3 Solve applied problems using Pythagoras’ Theorem Find height that a ladder reaches up wall, trees, buildings etc.",
    "M5.I4 Calculate the base, slant height or perpendicular height of an",
    "M5.I5 Solve problems relating to adjoined right-angled",
-   "M6 Transformations of Shapes"
+   "M6 Transformations of Shapes",
+   "M6.C4 Know the direction of a positive and negative rotation. Know that a positive rotation is anti-clockwise and a negative",
+   "M6.I2 Identify coordinates of invariant points for any"
   ],
   "Physics": [
    "P2.13 Recall that the acceleration, g, in free fall is 10 m/s 2 and be able to estimate the magnitudes of everyday accelerations",
@@ -393,16 +394,26 @@
    "P2.6 Recall and use the equations: a) (average) speed (metre per second, m/s) = distance (metre, m) ÷ time (s) b) distance travelled (metre, m) = average speed (metre per second, m/s) × time (s)",
    "P2.7 Analyse distance/time graphs including determination of speed from the gradient",
    "P2.11 Describe a range of laboratory methods for determining the speeds of objects such as the use of light gates",
+   "P2.8 Recall and use the equation: acceleration (metre per second squared, m/s 2 ) = change in velocity (metre per second, m/s) / time taken (second, s) a = ( v, u )/ t",
    "P2.28 Recall that the stopping distance of a vehicle is made up of the sum of the thinking distance and the braking distance",
    "P3.3 Draw and interpret diagrams to represent energy transfers",
    "P3.12 Explain how efficiency can be increased",
    "P3.7 Explain that mechanical processes become wasteful when they cause a rise in temperature so dissipating energy in heating the surroundings",
    "P3.10 Describe the effects of the thickness and thermal conductivity of the walls of a building on its rate of cooling qualitatively",
-   "P3.1 Recall and use the equation to calculate the change in gravitational PE when an object is raised above the ground: ∆ GPE = m × g × ∆ h",
-   "P3.13 Describe the main energy sources available for use on Earth (including fossil fuels, nuclear fuel…), and compare the ways in which both renewable and non-renewable sources are used"
+   "P3.1 Recall and use the equation to calculate the change in gravitational PE when an object is raised above the ground: ∆ GPE = m × g × ∆ h"
   ]
  },
  "known": [
+  "Landforms that shape the Earth",
+  "Why plants feed the world",
+  "Spot the three tiny particles",
+  "The real steps of a physics test",
+  "Why material choice matters",
+  "Why French speakers say ‘on’",
+  "Slim: The ranch’s quiet conscience",
+  "Think Two Steps Ahead",
+  "Learn by Teaching Yourself",
+  "Why We Tap Wood",
   "Light and Dark Shape the Mood",
   "Hands as Story Symbols",
   "Why George Needs Lennie",
@@ -543,16 +554,6 @@
   "If‑I‑Had: Dreaming in French",
   "Linking Your Ideas in French",
   "Polite Requests with Conditional French",
-  "Imperfect for Past Habits",
-  "Choosing Avoir or Être in Passé Composé",
-  "BANGS adjectives make French sound natural",
-  "Passé composé vs imparfait in a snap",
-  "Heat Waves and Local Floods",
-  "Light, Bubbles, and Plant Speed",
-  "Why Halogens Lose Electrons First",
-  "Energy’s Quiet Leak",
-  "How a Pleat Gives Clothes Shape",
-  "Why a Business Must Scan Its Environment",
   "Your hand moves before you feel the burn",
   "The man whose personality left with his frontal lobe",
   "Why nerve signals have their own fast lane",
@@ -604,5 +605,5 @@
   "The angle at the centre is always double",
   "Histograms lie if you read the height"
  ],
- "french_unit": 7
+ "french_unit": 2
 }
