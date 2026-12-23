@@ -391,7 +391,7 @@ const WM = G.WSC.math, CREW = {
     hi: ["Four hundred and six, four hundred and seven... oh, now I've lost count.", "Freddie Quency. I look after the loot. I've been counting the people going in and out of this shop.", "Tuesdays are busiest. I've made a chart."], go: "There's a whole room of loot that nobody's sorted", bye: ["Unsorted? By WEIGHT? I'll get my book."] } };
 const back = (k) => !!M('cr')[k];
 function crewTalk(k) {
-  const o = CREW[k]; if (back(k)) return G.chat(k, pick([['Morning.', says[o.p][0]], [says[o.p][1]]]), [{ t: `${PL[o.p].n.replace('The ', 'Open the ')}`, go: () => { G.close(); menu(o.p); } }, { t: 'Bye' }]);
+  const o = CREW[k]; if (back(k)) return G.chat(k, pick([['Morning.', says[o.p][0]], [says[o.p][1]]]), [...(PIR.job ? PIR.job(k) : []), { t: `${PL[o.p].n.replace('The ', 'Open the ')}`, go: () => { G.close(); menu(o.p); } }, { t: 'Bye' }]);
 if (!(D().step >= 4)) return G.chat(k, [o.hi[0], "I'd go home, but some storm's had the bridge."], [{ t: 'What bridge?', r: ["Over in Mathland. Ask Drift about it, Drift was there."], then: [{ t: "I'll ask" }] }, { t: 'Bye' }]);
   G.chat(k, o.hi, [{ t: o.go, r: o.bye, then: [{ t: 'See you there', go: () => { G.close(); found(k); } }] }, { t: 'Hang on a minute' }]);
 }
@@ -403,7 +403,7 @@ function found(k) {
 const oldSurd = PIR.surd;
 PIR.surd = () => { const lost = Object.keys(CREW).filter((k) => !back(k)), n = fixed(); return [
   ...(lost.length ? [{ t: lost.length === 4 ? "I'll find your crew" : `Who's still missing? (${lost.length})`, r: [CREW[lost[0]].hint.replace(/<\/?b>/g, ''), ...(lost.length > 1 ? ["Then there's " + lost.slice(1).map((k) => CREW[k].job).join(' and ').replace(/ and (?=.* and )/, ', ') + '. One at a time.'] : [])], then: [{ t: 'On it' }] }] : []),
-  ...(n ? [{ t: "How's the ship?", r: n < 4 ? [`${REPAIR.slice(0, n).map((r) => r[0]).join(', ')}: done. ${REPAIR[n][0]} next.`, 'Every place you get going again, the crew mends another bit of her.'] : ["Look at her. LOOK at her. Hull, masts, sails, flag.", "She won't float yet, mind. There's still a locked door or two inside, and I've lost the keys. Give me a bit."], then: [{ t: n < 4 ? "I'll get going" : 'No rush, Captain' }] }] : []), ...oldSurd()]; };
+  ...(n ? [{ t: "How's the ship?", r: n < 4 ? [`${REPAIR.slice(0, n).map((r) => r[0]).join(', ')}: done. ${REPAIR[n][0]} next.`, 'Every place you get going again, the crew mends another bit of her.'] : ["Look at her. LOOK at her. Hull, masts, sails, flag.", (D().fl || {}).sail ? "And she SAILS. Go on, take her out." : "She won't float yet, mind. Every door inside is locked, and my crew have got the keys. Do them a favour and they'll hand them over."], then: [{ t: n < 4 ? "I'll get going" : 'No rush, Captain' }] }] : []), ...oldSurd()]; };
 const spot = (id) => isle.spots.find((s) => s.id === id);
 [['pl', 'light'], ['pwh', 'wheel'], ['pc', 'cannon'], ['ph', 'hut']].forEach(([id, p]) => { const s = spot(id), k = PL[p].who; s.go = () => (back(k) ? menu(p) : G.chat('surd', [`${PL[p].n}? Shut. Nobody to run it since the storm took ${CREW[k].job}.`, CREW[k].hint.replace(/<\/?b>/g, '')], [{ t: "I'll look" }], 'Captain Surd')); });
 
@@ -411,6 +411,7 @@ const spot = (id) => isle.spots.find((s) => s.id === id);
 for (const k in CREW) { G.CH[k] = { n: CREW[k].n, s: 'pi_' + k, h: CREW[k].h }; G.TALK[k] = () => crewTalk(k); place(k); }
 PIR.ship = () => { const n = fixed(); return n ? ['fix' + n, shipH(n) * 1.12] : null; };
 { const s = spot('pw'), n = s.name; Object.defineProperty(s, 'name', { get: () => (fixed() ? "Captain Surd's ship" : n), configurable: true }); }
+PIR.kit3 = { M, img, beach, mid, wedge, lab, grabRing, num, tri, triView, cfix, at3, atO, graph, bars, axis, GX, FL, FD, sin, cos, deg, rad, r1, full, back, fixed, cover, slider, put, P, Y, INKC, R, O, boats };
 Object.assign(PIR, { PL, CREW, menu, lesson, done, quiz, found, back, mended, sums, fixed, cover, wedge, num, tri });
 if (location.hash === '#crew') setTimeout(() => PIR.visit(), 900);
 }
