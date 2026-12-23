@@ -1,14 +1,15 @@
 {
- "pin": 206,
- "sig": "c4b4188601af",
+ "pin": 207,
+ "sig": "bbf558c18952",
  "code": {
-  "index.html": "3ec5587877",
-  "ui.css": "7fbdf98d17",
+  "index.html": "5c5b1ddd0d",
+  "ui.css": "408c03b216",
   "ui.js": "aea128e529",
   "cloud.js": "a64aba9d47",
   "speak.js": "1616d293fc",
   "handson.js": "b795a25c23",
   "lessons.js": "d31c7ac4cd",
-  "arcade.js": "f48bc71ecf"
+  "arcade.js": "f48bc71ecf",
+  "pirate.js": "4b58156a28"
  }
 }
