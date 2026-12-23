@@ -344,17 +344,61 @@ function plainBits(card, box) {
 }
 
 const THINK_BOX = {
-  hook: ["What does it remind you of? Your own link sticks best.", "Save my link", "My link"],
+  hook: ["What does it remind you of? Your own link sticks best.", "Save my link", "My link", "Show me one"],
   scenario: ["Argue it. One thing from the book beats three opinions.", "Save and see both sides", "My argument"],
   poem: ["What do you notice?", "Save and compare", "What I noticed"],
 };
+// French out loud, with the phone's own voice.
+function sayFrench(text) {
+  try {
+    const u = new SpeechSynthesisUtterance(String(text).replace(/\s*\/\s*/g, ", "));
+    const voices = speechSynthesis.getVoices().filter((v) => /^fr/i.test(v.lang));
+    u.voice = voices.find((v) => /fr.FR/i.test(v.lang)) || voices[0] || null;
+    u.lang = "fr-FR";
+    u.rate = 0.85;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  } catch (e) { toast("This phone can't read it out."); }
+}
+
+function listenButton(text, label) {
+  const b = button("Listen", label, "ghost listen");
+  b.addEventListener("click", () => sayFrench(text));
+  return b;
+}
+
+// 2026-12-23: "This should've been taught first, I never knew the word's meaning".
+// Meaning, sound, sentence and spelling. The link comes after.
+function teachWord(card) {
+  const box = el("div", "teach");
+  const parts = (card.reveal || []).filter((r) => r.h !== "One way to link it");
+  const order = ["It means", "In a sentence", "Spelling"];
+  parts.sort((a, b) => (order.indexOf(a.h) + 9) % 9 - (order.indexOf(b.h) + 9) % 9);
+  parts.forEach((r) => {
+    box.append(part(r.h, r.p, r.h === "It means" ? "means" : ""));
+    if (r.h === "In a sentence" && window.speechSynthesis) box.append(listenButton((card.vocab || {}).line || r.p.split(" (")[0], "Hear the sentence in French"));
+  });
+  return box;
+}
+
 // Your idea first, then the reveal. What you write goes in My notes.
 function thinkNode(card, box) {
-  const [hint, saveWords] = THINK_BOX[card.form] || THINK_BOX.poem;
+  const [hint, saveWords, , skipWords] = THINK_BOX[card.form] || THINK_BOX.poem;
+  const word = card.form === "hook";
   const kept = local.keeps[card.id];
   const mine = local.thinks[card.id] || { text: "", choice: "", open: false };
-  const open = mine.open && !(kept && kept.due <= Date.now());       // back for a second look: have a go first
-  box.append(el("h2", "headline" + (card.form === "hook" ? " fr-word" : ""), card.title || ""));
+  const again = Boolean(kept && kept.due <= Date.now());             // back for a second look: have a go first
+  const open = mine.open && !again;
+  box.append(el("h2", "headline" + (word ? " fr-word" : ""), card.title || ""));
+  if (word) {
+    if (window.speechSynthesis) box.append(listenButton(card.title || "", "Hear the word in French"));
+    if (again) {
+      const b = button("Remember it? Check", "Shows what it means", "ghost");
+      b.addEventListener("click", () => b.replaceWith(teachWord(card)));
+      box.append(b);
+    } else box.append(teachWord(card));
+    box.append(el("h3", "stick", "Now make it stick"));
+  }
   if (card.about) box.append(el("p", "source", card.about));
   if (card.scene) box.append(el("p", "hook", card.scene));
   if ((card.verse || []).length) {
@@ -379,16 +423,17 @@ function thinkNode(card, box) {
   const area = el("textarea", "think-box");
   area.rows = 2;
   area.maxLength = 900;
-  area.placeholder = hint;
+  area.placeholder = word ? "My link" : "Type here";                 // short, so big text never cuts it off
   area.setAttribute("aria-label", hint);
   area.value = open || !kept ? mine.text : "";
   const reveal = el("div", "reveal");
   const show = () => {
-    reveal.replaceChildren(...(card.reveal || []).map((r, i) => part(r.h, r.p, i === 1 && card.form === "hook" ? "joins" : "")));
+    reveal.replaceChildren(...(card.reveal || []).filter((r) => !word || r.h === "One way to link it")
+      .map((r) => part(r.h, r.p, word ? "joins" : "")));
     reveal.append(reactRow(card, "New to me", "Knew it"));
   };
   const go = button(saveWords, "Saves yours to Library > My notes", "primary");
-  const skip = button("Just show me", "Skip straight to it", "ghost");
+  const skip = button(skipWords || "Just show me", "Skip straight to it", "ghost");
   go.addEventListener("click", () => {
     const text = area.value.trim();
     if (!text && !choice) { toast("Have a go first, even a silly one."); area.focus(); return; }
@@ -405,7 +450,7 @@ function thinkNode(card, box) {
   });
   const row = el("div", "row");
   row.append(go, skip);
-  box.append(area, row, reveal);
+  box.append(el("p", "hint left think-hint", hint), area, row, reveal);
   if (open) { show(); skip.hidden = true; }
   return box;
 }
