@@ -1,0 +1,1391 @@
+{
+ "id": "p20261223050000",
+ "made": "2026-12-23T05:00:00",
+ "by": "Salman Kabani",
+ "cards": [
+  {
+   "id": "p20261223050000-01",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Noor squashes à le",
+   "headline": "Noor squashes à le",
+   "keyword": "au and du",
+   "lines": [
+    {
+     "who": "Noor",
+     "text": "Je vais à le cinéma.",
+     "fr": true,
+     "en": "I'm going to the cinema. (She needs: au cinéma.)"
+    },
+    {
+     "who": "Lucas",
+     "text": "Non non non. Au cinéma !",
+     "fr": true,
+     "en": "No no no. To the cinema!"
+    },
+    {
+     "who": "Noor",
+     "text": "what's wrong with à le"
+    },
+    {
+     "who": "Zayd",
+     "text": "it gets squashed. à + le is always au"
+    },
+    {
+     "who": "Noor",
+     "text": "always?"
+    },
+    {
+     "who": "Lucas",
+     "text": "Toujours. Je vais au marché, j'achète du pain.",
+     "fr": true,
+     "en": "Always. I go to the market, I buy bread."
+    },
+    {
+     "who": "Noor",
+     "text": "so du must be de + le, squashed as well"
+    },
+    {
+     "who": "Zayd",
+     "text": "yep. but à la and de la stay as they are"
+    },
+    {
+     "who": "Noor",
+     "text": "ok so only le gets squashed. what about les?"
+    },
+    {
+     "who": "Zayd",
+     "text": "les too. aux and des"
+    },
+    {
+     "who": "Noor",
+     "text": "Je vais au cinéma.",
+     "fr": true,
+     "en": "I'm going to the cinema."
+    },
+    {
+     "who": "Lucas",
+     "text": "Parfait ! J'arrive.",
+     "fr": true,
+     "en": "Perfect! I'm on my way."
+    }
+   ],
+   "point": "À + le becomes au and de + le becomes du. With les they're aux and des. À la, de la, à l' and de l' never change.",
+   "glossary": {
+    "je": "I",
+    "vais": "go",
+    "à": "to",
+    "le": "the",
+    "cinéma": "cinema",
+    "non": "no",
+    "au": "to the",
+    "toujours": "always",
+    "marché": "market",
+    "achète": "buy",
+    "du": "some",
+    "pain": "bread",
+    "parfait": "perfect",
+    "arrive": "am coming"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-02",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Why is she mon amie?",
+   "headline": "Why is she mon amie?",
+   "keyword": "mon amie",
+   "lines": [
+    {
+     "who": "Noor",
+     "text": "Je mange avec ma amie.",
+     "fr": true,
+     "en": "I'm eating with my friend. (She needs: mon amie.)"
+    },
+    {
+     "who": "Lucas",
+     "text": "Mon amie !",
+     "fr": true,
+     "en": "My friend!"
+    },
+    {
+     "who": "Noor",
+     "text": "but she's a girl. amie's feminine"
+    },
+    {
+     "who": "Zayd",
+     "text": "it is. but ma amie bumps two vowels together, so french borrows mon"
+    },
+    {
+     "who": "Noor",
+     "text": "so it's only for the sound?"
+    },
+    {
+     "who": "Zayd",
+     "text": "only for the sound. she's still a girl"
+    },
+    {
+     "who": "Lucas",
+     "text": "Mon amie est grande. Mon école est petite.",
+     "fr": true,
+     "en": "My friend is tall. My school is small."
+    },
+    {
+     "who": "Noor",
+     "text": "oh, so grande still gets its e. only the my changes"
+    },
+    {
+     "who": "Zayd",
+     "text": "exactly. same reason it's l'école and not la école"
+    },
+    {
+     "who": "Noor",
+     "text": "ok that's the link. french hates two vowels touching"
+    },
+    {
+     "who": "Lucas",
+     "text": "Bon appétit, Noor !",
+     "fr": true,
+     "en": "Enjoy your meal, Noor!"
+    }
+   ],
+   "point": "Before a feminine word that starts with a vowel sound, ma, ta and sa turn into mon, ton and son: mon amie, ton école. The word's still feminine, so adjectives keep their e: mon amie est grande.",
+   "glossary": {
+    "je": "I",
+    "mange": "eat",
+    "avec": "with",
+    "ma": "my",
+    "mon": "my",
+    "amie": "friend (a girl)",
+    "est": "is",
+    "grande": "tall",
+    "école": "school",
+    "petite": "small",
+    "bon": "good",
+    "appétit": "appetite"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-03",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Mamie saw nobody",
+   "headline": "Mamie saw nobody",
+   "keyword": "ne ... personne",
+   "lines": [
+    {
+     "who": "Mamie",
+     "text": "Je n'ai vu personne aujourd'hui.",
+     "fr": true,
+     "en": "I didn't see anyone today."
+    },
+    {
+     "who": "Noor",
+     "text": "are you ok mamie? nobody at all?"
+    },
+    {
+     "who": "Mamie",
+     "text": "Ça va. Je ne vois jamais mes voisins.",
+     "fr": true,
+     "en": "I'm alright. I never see my neighbours."
+    },
+    {
+     "who": "Zayd",
+     "text": "that's two ne's. it's like the first slice of bread, it can't do the job alone"
+    },
+    {
+     "who": "Noor",
+     "text": "so what's the other slice?"
+    },
+    {
+     "who": "Zayd",
+     "text": "the word that says what kind of no it is. pas, jamais, rien, personne. the verb goes in the middle"
+    },
+    {
+     "who": "Lucas",
+     "text": "Je ne mange rien.",
+     "fr": true,
+     "en": "I'm not eating anything."
+    },
+    {
+     "who": "Noor",
+     "text": "ne, mange, rien. ok it's a sandwich. but in mamie's one personne's right at the end"
+    },
+    {
+     "who": "Zayd",
+     "text": "yeah, that's the odd one. in the past it's je n'ai rien vu, but je n'ai vu personne"
+    },
+    {
+     "who": "Noor",
+     "text": "got it. mamie, do you want some company later?"
+    },
+    {
+     "who": "Mamie",
+     "text": "Avec plaisir !",
+     "fr": true,
+     "en": "I'd love that!"
+    }
+   ],
+   "point": "French negatives come in two parts with the verb in between: ne ... pas, jamais, rien, plus. In the past, most go round the avoir or être part (je n'ai rien vu), but personne goes after the whole verb: je n'ai vu personne.",
+   "glossary": {
+    "je": "I",
+    "n'ai": "haven't",
+    "ai": "have",
+    "vu": "seen",
+    "personne": "nobody",
+    "aujourd'hui": "today",
+    "ça": "it",
+    "va": "goes",
+    "ne": "not (first half)",
+    "vois": "see",
+    "jamais": "never",
+    "mes": "my",
+    "voisins": "neighbours",
+    "mange": "eat",
+    "rien": "nothing",
+    "avec": "with",
+    "plaisir": "pleasure"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-04",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Zayd's crêpes are more good",
+   "headline": "Zayd's crêpes are more good",
+   "keyword": "meilleur and mieux",
+   "lines": [
+    {
+     "who": "Zayd",
+     "text": "J'ai fait des crêpes. Elles sont plus bonnes !",
+     "fr": true,
+     "en": "I made crêpes. They're more good! (He needs: meilleures.)"
+    },
+    {
+     "who": "Lucas",
+     "text": "Meilleures, Zayd. Et c'est faux.",
+     "fr": true,
+     "en": "Better, Zayd. And it's not true."
+    },
+    {
+     "who": "Zayd",
+     "text": "why can't I say plus bonnes? plus works for everything else"
+    },
+    {
+     "who": "Noor",
+     "text": "it's like english. you don't say gooder"
+    },
+    {
+     "who": "Zayd",
+     "text": "oh. good, better. bon, meilleur. so what's mieux for?"
+    },
+    {
+     "who": "Lucas",
+     "text": "Je cuisine mieux. Mes crêpes sont meilleures.",
+     "fr": true,
+     "en": "I cook better. My crêpes are better."
+    },
+    {
+     "who": "Noor",
+     "text": "so mieux goes with the verb, how you do it. meilleur goes with the thing"
+    },
+    {
+     "who": "Zayd",
+     "text": "like well and good. everyone mixes those up in english too"
+    },
+    {
+     "who": "Lucas",
+     "text": "Goûte les deux, Noor.",
+     "fr": true,
+     "en": "Taste both, Noor."
+    },
+    {
+     "who": "Noor",
+     "text": "I did. sorry zayd"
+    }
+   ],
+   "point": "Bon turns into meilleur (better) and it describes a thing, so it agrees: mes crêpes sont meilleures. Bien turns into mieux (better) and it goes with a verb, so it never changes: je cuisine mieux.",
+   "glossary": {
+    "ai": "have",
+    "j'ai": "I have",
+    "fait": "made",
+    "des": "some",
+    "crêpes": "crêpes",
+    "elles": "they",
+    "sont": "are",
+    "plus": "more",
+    "bonnes": "good",
+    "meilleures": "better",
+    "et": "and",
+    "c'est": "it's",
+    "faux": "false",
+    "je": "I",
+    "cuisine": "cook",
+    "mieux": "better",
+    "mes": "my",
+    "goûte": "taste",
+    "les": "the",
+    "deux": "two"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-05",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Lucas opens a restaurant tomorrow",
+   "headline": "Lucas opens a restaurant tomorrow",
+   "keyword": "je vais ouvrir, j'ouvrirai",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "Demain, je vais ouvrir un restaurant !",
+     "fr": true,
+     "en": "Tomorrow, I'm going to open a restaurant!"
+    },
+    {
+     "who": "Noor",
+     "text": "tomorrow?? have you got a building?"
+    },
+    {
+     "who": "Lucas",
+     "text": "Non. Bon, un jour, j'ouvrirai un restaurant.",
+     "fr": true,
+     "en": "No. Ok, one day, I'll open a restaurant."
+    },
+    {
+     "who": "Noor",
+     "text": "that's a very different sentence"
+    },
+    {
+     "who": "Zayd",
+     "text": "it's a different tense too. je vais ouvrir is going to. j'ouvrirai is will"
+    },
+    {
+     "who": "Noor",
+     "text": "so the first one's just aller, then a normal verb?"
+    },
+    {
+     "who": "Zayd",
+     "text": "yep, je vais, tu vas, il va, then the infinitive. it's word for word like english"
+    },
+    {
+     "who": "Noor",
+     "text": "and where does ouvrirai come from?"
+    },
+    {
+     "who": "Zayd",
+     "text": "whole infinitive, then the endings. ai, as, a, ons, ez, ont. they're nearly all avoir"
+    },
+    {
+     "who": "Noor",
+     "text": "so I only need to learn avoir once. nice"
+    },
+    {
+     "who": "Lucas",
+     "text": "Tu seras ma première cliente.",
+     "fr": true,
+     "en": "You'll be my first customer."
+    },
+    {
+     "who": "Noor",
+     "text": "seras is être, so that one's got its own stem. and yes, I'm coming"
+    }
+   ],
+   "point": "For going to, use aller + infinitive: je vais ouvrir. For will, take the infinitive and add -ai, -as, -a, -ons, -ez, -ont: j'ouvrirai. For -re verbs drop the e first (je vendrai). Some have their own stem, like être: je serai.",
+   "glossary": {
+    "demain": "tomorrow",
+    "je": "I",
+    "vais": "am going",
+    "ouvrir": "to open",
+    "un": "a",
+    "restaurant": "restaurant",
+    "non": "no",
+    "bon": "ok",
+    "jour": "day",
+    "ouvrirai": "will open",
+    "tu": "you",
+    "seras": "will be",
+    "ma": "my",
+    "première": "first",
+    "cliente": "customer (a woman)"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-06",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Does Zayd know Paris?",
+   "headline": "Does Zayd know Paris?",
+   "keyword": "savoir and connaître",
+   "lines": [
+    {
+     "who": "Zayd",
+     "text": "Je sais Paris.",
+     "fr": true,
+     "en": "I know Paris. (He needs: je connais Paris.)"
+    },
+    {
+     "who": "Lucas",
+     "text": "Non, tu connais Paris.",
+     "fr": true,
+     "en": "No, you know Paris."
+    },
+    {
+     "who": "Zayd",
+     "text": "isn't that the same thing?"
+    },
+    {
+     "who": "Lucas",
+     "text": "Pas du tout. Je connais Noor. Je sais nager.",
+     "fr": true,
+     "en": "Not at all. I know Noor. I know how to swim."
+    },
+    {
+     "who": "Noor",
+     "text": "ok so people and places are connaître. facts and things you can do are savoir"
+    },
+    {
+     "who": "Zayd",
+     "text": "english just says know for all of it"
+    },
+    {
+     "who": "Noor",
+     "text": "there's a trick though. connaître's like connoisseur, someone who knows a thing really well because they've spent time with it"
+    },
+    {
+     "who": "Zayd",
+     "text": "and savoir's like savvy?"
+    },
+    {
+     "who": "Noor",
+     "text": "yep, same family. savvy people know stuff"
+    },
+    {
+     "who": "Zayd",
+     "text": "Je connais Paris. Je sais où est la tour Eiffel.",
+     "fr": true,
+     "en": "I know Paris. I know where the Eiffel Tower is."
+    },
+    {
+     "who": "Lucas",
+     "text": "Bravo !",
+     "fr": true,
+     "en": "Well done!"
+    }
+   ],
+   "point": "Connaître is being familiar with a person, a place or a thing: je connais Paris. Savoir is knowing a fact or how to do something: je sais nager, je sais où il est.",
+   "glossary": {
+    "je": "I",
+    "sais": "know",
+    "paris": "Paris",
+    "non": "no",
+    "tu": "you",
+    "connais": "know",
+    "pas": "not",
+    "du": "of the",
+    "tout": "all",
+    "noor": "Noor",
+    "nager": "to swim",
+    "où": "where",
+    "est": "is",
+    "la": "the",
+    "tour": "tower",
+    "eiffel": "Eiffel",
+    "bravo": "well done"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-07",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "Noor's gran is not a museum",
+   "headline": "Noor's gran is not a museum",
+   "keyword": "rendre visite à",
+   "lines": [
+    {
+     "who": "Noor",
+     "text": "Je visite ma grand-mère demain.",
+     "fr": true,
+     "en": "I'm visiting my gran tomorrow. (She needs: je rends visite à.)"
+    },
+    {
+     "who": "Lucas",
+     "text": "C'est un musée, ta grand-mère ?",
+     "fr": true,
+     "en": "Is your gran a museum?"
+    },
+    {
+     "who": "Noor",
+     "text": "excuse me?"
+    },
+    {
+     "who": "Zayd",
+     "text": "visiter's for places. for people it's rendre visite à"
+    },
+    {
+     "who": "Noor",
+     "text": "render a visit? like I'm handing it to her?"
+    },
+    {
+     "who": "Zayd",
+     "text": "pretty much. rendre is to give back. that's why there's an à, you're giving it TO someone"
+    },
+    {
+     "who": "Noor",
+     "text": "Je rends visite à ma grand-mère.",
+     "fr": true,
+     "en": "I'm visiting my gran."
+    },
+    {
+     "who": "Lucas",
+     "text": "Voilà. Et samedi, je visite le Louvre.",
+     "fr": true,
+     "en": "There you go. And on Saturday, I'm visiting the Louvre."
+    },
+    {
+     "who": "Noor",
+     "text": "so a person gets rendre visite à, and a building gets visiter"
+    },
+    {
+     "who": "Mamie",
+     "text": "Et moi ? Qui me rend visite ?",
+     "fr": true,
+     "en": "And me? Who's visiting me?"
+    },
+    {
+     "who": "Noor",
+     "text": "I'll come round after my gran's, mamie"
+    }
+   ],
+   "point": "Visiter is for places: je visite le Louvre. For people it's rendre visite à: je rends visite à ma grand-mère. You're giving them a visit, so you need the à.",
+   "glossary": {
+    "je": "I",
+    "visite": "visit",
+    "ma": "my",
+    "ta": "your",
+    "grand-mère": "grandmother",
+    "grand": "grand",
+    "mère": "mother",
+    "demain": "tomorrow",
+    "c'est": "it's",
+    "un": "a",
+    "musée": "museum",
+    "rends": "give",
+    "rend": "gives",
+    "à": "to",
+    "voilà": "there you go",
+    "et": "and",
+    "samedi": "Saturday",
+    "le": "the",
+    "louvre": "Louvre",
+    "moi": "me",
+    "qui": "who",
+    "me": "me"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-08",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "French",
+   "title": "A kilo of butter",
+   "headline": "A kilo of butter",
+   "keyword": "de after an amount",
+   "lines": [
+    {
+     "who": "Mamie",
+     "text": "Il me faut beaucoup de beurre.",
+     "fr": true,
+     "en": "I need a lot of butter."
+    },
+    {
+     "who": "Noor",
+     "text": "how much is a lot, mamie?"
+    },
+    {
+     "who": "Mamie",
+     "text": "Un kilo de beurre. Et du sucre.",
+     "fr": true,
+     "en": "A kilo of butter. And some sugar."
+    },
+    {
+     "who": "Noor",
+     "text": "wait, why's it de beurre but du sucre?"
+    },
+    {
+     "who": "Zayd",
+     "text": "after an amount it's just de. a kilo of, a lot of, a bottle of"
+    },
+    {
+     "who": "Noor",
+     "text": "and du's when you only mean some?"
+    },
+    {
+     "who": "Zayd",
+     "text": "yep, no amount, so you keep the le. de + le is du"
+    },
+    {
+     "who": "Lucas",
+     "text": "Je n'ai pas de sucre.",
+     "fr": true,
+     "en": "I don't have any sugar."
+    },
+    {
+     "who": "Noor",
+     "text": "that's just de as well"
+    },
+    {
+     "who": "Zayd",
+     "text": "same idea. none's an amount too, it's zero"
+    },
+    {
+     "who": "Noor",
+     "text": "ok that actually helps"
+    },
+    {
+     "who": "Lucas",
+     "text": "Un kilo de beurre, Mamie ? Pourquoi ?",
+     "fr": true,
+     "en": "A kilo of butter, Mamie? Why?"
+    },
+    {
+     "who": "Mamie",
+     "text": "C'est ton anniversaire demain.",
+     "fr": true,
+     "en": "It's your birthday tomorrow."
+    }
+   ],
+   "point": "After an amount (beaucoup de, un kilo de, une bouteille de) and after pas, use plain de: beaucoup de beurre, pas de sucre. When you just mean some, use du, de la, de l' or des: du sucre.",
+   "glossary": {
+    "il": "it",
+    "me": "me",
+    "faut": "is needed",
+    "beaucoup": "a lot",
+    "de": "of",
+    "beurre": "butter",
+    "un": "a",
+    "kilo": "kilo",
+    "et": "and",
+    "du": "some",
+    "sucre": "sugar",
+    "je": "I",
+    "n'ai": "don't have",
+    "ai": "have",
+    "pas": "not",
+    "pourquoi": "why",
+    "c'est": "it's",
+    "ton": "your",
+    "anniversaire": "birthday",
+    "demain": "tomorrow"
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-09",
+   "kind": "story",
+   "cat": "story",
+   "subject": "French",
+   "title": "La main de Lucas",
+   "title_en": "Lucas's hand",
+   "headline": "La main de Lucas",
+   "cast": [
+    "Mamie",
+    "Lucas"
+   ],
+   "lines": [
+    {
+     "who": "Mamie",
+     "fr": "Lucas, tu peux faire la vaisselle ?",
+     "en": "Lucas, can you do the washing-up?"
+    },
+    {
+     "who": "Lucas",
+     "fr": "Je ne peux pas, Mamie. J'ai mal à la main.",
+     "en": "I can't, Mamie. My hand hurts."
+    },
+    {
+     "who": "Mamie",
+     "fr": "Mon pauvre chéri. Quelle main ?",
+     "en": "My poor darling. Which hand?"
+    },
+    {
+     "who": "Lucas",
+     "fr": "La main droite. Aïe !",
+     "en": "The right hand. Ouch!"
+    },
+    {
+     "who": "Mamie",
+     "fr": "Alors tu ne peux pas manger ton gâteau.",
+     "en": "Then you can't eat your cake."
+    },
+    {
+     "who": "Lucas",
+     "fr": "Un gâteau ? Quel gâteau ?",
+     "en": "A cake? What cake?"
+    },
+    {
+     "who": "Mamie",
+     "fr": "Un gâteau au chocolat. Mais il faut deux mains.",
+     "en": "A chocolate cake. But you need two hands."
+    },
+    {
+     "who": "Lucas",
+     "fr": "C'est bizarre. Ma main va mieux !",
+     "en": "That's strange. My hand's better!"
+    },
+    {
+     "who": "Mamie",
+     "fr": "Parfait. La vaisselle d'abord, le gâteau après.",
+     "en": "Perfect. Washing-up first, cake after."
+    }
+   ],
+   "glossary": {
+    "tu": "you",
+    "peux": "can",
+    "faire": "to do",
+    "la": "the",
+    "vaisselle": "washing-up",
+    "je": "I",
+    "ne": "not (first half)",
+    "pas": "not",
+    "mamie": "gran",
+    "ai": "have",
+    "mal": "pain",
+    "à": "in",
+    "main": "hand",
+    "mains": "hands",
+    "mon": "my",
+    "ma": "my",
+    "pauvre": "poor",
+    "chéri": "darling",
+    "quelle": "which",
+    "quel": "which",
+    "droite": "right",
+    "aïe": "ouch",
+    "alors": "then",
+    "manger": "to eat",
+    "ton": "your",
+    "gâteau": "cake",
+    "un": "a",
+    "au": "with",
+    "chocolat": "chocolate",
+    "mais": "but",
+    "il": "it",
+    "faut": "is needed",
+    "deux": "two",
+    "c'est": "that's",
+    "est": "is",
+    "bizarre": "strange",
+    "va": "goes",
+    "mieux": "better",
+    "parfait": "perfect",
+    "d'abord": "first",
+    "abord": "first",
+    "le": "the",
+    "après": "after",
+    "lucas": "Lucas"
+   },
+   "phrases": [
+    {
+     "fr": "J'ai mal à la main",
+     "en": "My hand hurts",
+     "why": "Avoir mal à works for any part of you: j'ai mal à la tête, j'ai mal au dos."
+    },
+    {
+     "fr": "Il faut deux mains",
+     "en": "You need two hands",
+     "why": "Il faut + a thing means you need it. Il faut + a verb means you have to do it."
+    },
+    {
+     "fr": "La vaisselle d'abord",
+     "en": "Washing-up first",
+     "why": "D'abord ... après puts things in order, which examiners like."
+    }
+   ],
+   "question": "Why does Lucas's hand suddenly feel better?",
+   "answer": "Mamie says there's chocolate cake, and you need two hands for it.",
+   "unit": "",
+   "words": [
+    "faire la vaisselle"
+   ],
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-10",
+   "kind": "story",
+   "cat": "story",
+   "subject": "French",
+   "title": "Ma chambre est trop propre",
+   "title_en": "My room is too clean",
+   "headline": "Ma chambre est trop propre",
+   "cast": [
+    "Lucas",
+    "Zayd"
+   ],
+   "lines": [
+    {
+     "who": "Lucas",
+     "fr": "Zayd, tu as rangé ma chambre ?",
+     "en": "Zayd, did you tidy my bedroom?"
+    },
+    {
+     "who": "Zayd",
+     "fr": "Non. Pourquoi ?",
+     "en": "No. Why?"
+    },
+    {
+     "who": "Lucas",
+     "fr": "Mon lit est fait et mes livres sont sur l'étagère.",
+     "en": "My bed's made and my books are on the shelf."
+    },
+    {
+     "who": "Zayd",
+     "fr": "Mais c'est super !",
+     "en": "But that's great!"
+    },
+    {
+     "who": "Lucas",
+     "fr": "Non ! Je ne trouve plus mon téléphone.",
+     "en": "No! I can't find my phone any more."
+    },
+    {
+     "who": "Zayd",
+     "fr": "Il était où ?",
+     "en": "Where was it?"
+    },
+    {
+     "who": "Lucas",
+     "fr": "Par terre, dans la poche de mon jean.",
+     "en": "On the floor, in my jeans pocket."
+    },
+    {
+     "who": "Zayd",
+     "fr": "Et ton jean, il est où maintenant ?",
+     "en": "And where are your jeans now?"
+    },
+    {
+     "who": "Lucas",
+     "fr": "Dans la machine à laver...",
+     "en": "In the washing machine..."
+    },
+    {
+     "who": "Zayd",
+     "fr": "Oh non ! Appelle ta grand-mère !",
+     "en": "Oh no! Call your grandmother!"
+    },
+    {
+     "who": "Lucas",
+     "fr": "Avec quel téléphone ?",
+     "en": "With what phone?"
+    }
+   ],
+   "glossary": {
+    "zayd": "Zayd",
+    "tu": "you",
+    "as": "have",
+    "rangé": "tidied",
+    "ma": "my",
+    "chambre": "bedroom",
+    "non": "no",
+    "pourquoi": "why",
+    "mon": "my",
+    "lit": "bed",
+    "est": "is",
+    "fait": "made",
+    "et": "and",
+    "mes": "my",
+    "livres": "books",
+    "sont": "are",
+    "sur": "on",
+    "étagère": "shelf",
+    "mais": "but",
+    "c'est": "that's",
+    "super": "great",
+    "je": "I",
+    "ne": "not (first half)",
+    "trouve": "find",
+    "plus": "no longer",
+    "téléphone": "phone",
+    "il": "it",
+    "était": "was",
+    "où": "where",
+    "par": "on",
+    "terre": "the ground",
+    "dans": "in",
+    "la": "the",
+    "poche": "pocket",
+    "de": "of",
+    "jean": "jeans",
+    "ton": "your",
+    "maintenant": "now",
+    "machine": "machine",
+    "à": "for",
+    "laver": "washing",
+    "oh": "oh",
+    "appelle": "call",
+    "ta": "your",
+    "grand-mère": "grandmother",
+    "grand": "grand",
+    "mère": "mother",
+    "avec": "with",
+    "quel": "which"
+   },
+   "phrases": [
+    {
+     "fr": "Je ne trouve plus mon téléphone",
+     "en": "I can't find my phone any more",
+     "why": "Ne ... plus means not any more. Swap in anything you've lost."
+    },
+    {
+     "fr": "Mon lit est fait",
+     "en": "My bed's made",
+     "why": "Faire le lit, then the result: il est fait."
+    },
+    {
+     "fr": "Par terre",
+     "en": "On the floor",
+     "why": "You'll never guess it word by word, so learn it whole."
+    }
+   ],
+   "question": "Where is Lucas's phone?",
+   "answer": "In his jeans pocket, in the washing machine.",
+   "unit": "",
+   "words": [
+    "ranger sa chambre",
+    "faire le lit",
+    "l'étagère"
+   ],
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-11",
+   "kind": "story",
+   "cat": "story",
+   "subject": "French",
+   "title": "Le petit homme d'affaires",
+   "title_en": "The little businessman",
+   "headline": "Le petit homme d'affaires",
+   "cast": [
+    "Noor",
+    "Mamie",
+    "Lucas"
+   ],
+   "lines": [
+    {
+     "who": "Noor",
+     "fr": "Mamie, Lucas était comment quand il était petit ?",
+     "en": "Mamie, what was Lucas like when he was little?"
+    },
+    {
+     "who": "Mamie",
+     "fr": "Très sérieux. Il portait une cravate tous les jours.",
+     "en": "Very serious. He wore a tie every day."
+    },
+    {
+     "who": "Noor",
+     "fr": "Une cravate ? À l'école primaire ?",
+     "en": "A tie? At primary school?"
+    },
+    {
+     "who": "Mamie",
+     "fr": "Oui. Et il vendait des cailloux aux voisins.",
+     "en": "Yes. And he used to sell pebbles to the neighbours."
+    },
+    {
+     "who": "Lucas",
+     "fr": "C'étaient de très beaux cailloux !",
+     "en": "They were very beautiful pebbles!"
+    },
+    {
+     "who": "Noor",
+     "fr": "Et les voisins achetaient des cailloux ?",
+     "en": "And the neighbours used to buy pebbles?"
+    },
+    {
+     "who": "Mamie",
+     "fr": "Toujours. Je leur donnais l'argent avant.",
+     "en": "Always. I used to give them the money beforehand."
+    },
+    {
+     "who": "Lucas",
+     "fr": "Quoi ? C'était ton argent ?",
+     "en": "What? It was your money?"
+    },
+    {
+     "who": "Mamie",
+     "fr": "Bien sûr. Mais tu étais si content.",
+     "en": "Of course. But you were so happy."
+    }
+   ],
+   "glossary": {
+    "mamie": "gran",
+    "lucas": "Lucas",
+    "était": "was",
+    "comment": "how",
+    "quand": "when",
+    "il": "he",
+    "petit": "little",
+    "très": "very",
+    "sérieux": "serious",
+    "portait": "used to wear",
+    "une": "a",
+    "cravate": "tie",
+    "tous": "every",
+    "les": "the",
+    "jours": "days",
+    "à": "at",
+    "école": "school",
+    "primaire": "primary",
+    "oui": "yes",
+    "et": "and",
+    "vendait": "used to sell",
+    "des": "some",
+    "cailloux": "pebbles",
+    "aux": "to the",
+    "voisins": "neighbours",
+    "étaient": "were",
+    "de": "some",
+    "beaux": "beautiful",
+    "achetaient": "used to buy",
+    "toujours": "always",
+    "je": "I",
+    "leur": "to them",
+    "donnais": "used to give",
+    "argent": "money",
+    "avant": "before",
+    "quoi": "what",
+    "c'était": "it was",
+    "ton": "your",
+    "bien": "well",
+    "sûr": "sure",
+    "mais": "but",
+    "tu": "you",
+    "étais": "were",
+    "si": "so",
+    "content": "happy"
+   },
+   "phrases": [
+    {
+     "fr": "Il était comment ?",
+     "en": "What was he like?",
+     "why": "A quick way to ask about anyone's childhood."
+    },
+    {
+     "fr": "Il portait une cravate tous les jours",
+     "en": "He wore a tie every day",
+     "why": "Tous les jours + imperfect = something that kept happening."
+    },
+    {
+     "fr": "Tu étais si content",
+     "en": "You were so happy",
+     "why": "Si + adjective is so. Swap it in for très now and then."
+    }
+   ],
+   "question": "Why did the neighbours always buy Lucas's pebbles?",
+   "answer": "Mamie was giving them the money.",
+   "unit": "",
+   "words": [
+    "l'école primaire",
+    "les voisins"
+   ],
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-12",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "faire la vaisselle",
+   "headline": "faire la vaisselle",
+   "ask": "There's an old word for a cup or bowl that holds something. It also means a ship. What is it?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to do the washing-up"
+    },
+    {
+     "h": "One way to link it",
+     "p": "A vessel. La vaisselle is all your cups, bowls and plates together, so you're doing the vessels."
+    },
+    {
+     "h": "Spelling",
+     "p": "Double s and double l, like two stacks of plates."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je fais la vaisselle après le dîner. (I do the washing-up after dinner.)"
+    }
+   ],
+   "vocab": {
+    "fr": "faire la vaisselle",
+    "en": "to do the washing-up",
+    "line": "Je fais la vaisselle après le dîner."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-13",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "nettoyer",
+   "headline": "nettoyer",
+   "ask": "What do you call a room where nothing's out of place? Four letters, starts with n.",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to clean"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Neat. In French, net means clean and clear, and neat is the same word after a trip to England."
+    },
+    {
+     "h": "Spelling",
+     "p": "The y turns into an i when the ending's silent: je nettoie, but nous nettoyons."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je nettoie la cuisine le dimanche. (I clean the kitchen on Sundays.)"
+    }
+   ],
+   "vocab": {
+    "fr": "nettoyer",
+    "en": "to clean",
+    "line": "Je nettoie la cuisine le dimanche."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-14",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "faire les courses",
+   "headline": "faire les courses",
+   "ask": "What are the horses doing on a race course?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to do the food shopping"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Running. Une course is a run or a race, so faire les courses is a bit like running your errands."
+    },
+    {
+     "h": "In a sentence",
+     "p": "On fait les courses le samedi matin. (We do the food shopping on Saturday mornings.)"
+    }
+   ],
+   "vocab": {
+    "fr": "faire les courses",
+    "en": "to do the food shopping",
+    "line": "On fait les courses le samedi matin."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-15",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "le grenier",
+   "headline": "le grenier",
+   "ask": "Where did farmers keep their grain so it stayed dry?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "attic"
+    },
+    {
+     "h": "One way to link it",
+     "p": "In a granary. A grenier was a grain store up under the roof. The grain's gone, and now it's old boxes."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Il y a de vieux jouets dans le grenier. (There are some old toys in the attic.)"
+    }
+   ],
+   "vocab": {
+    "fr": "le grenier",
+    "en": "attic",
+    "line": "Il y a de vieux jouets dans le grenier."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-16",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "le voisin / la voisine",
+   "headline": "le voisin / la voisine",
+   "ask": "If something's in the vicinity, is it near or far?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "neighbour"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Near. Vicinity and voisin come from the same Latin word, and it's the person who lives in your vicinity."
+    },
+    {
+     "h": "Spelling",
+     "p": "One s, and it sounds like a z."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Mes voisins sont très gentils. (My neighbours are very kind.)"
+    }
+   ],
+   "vocab": {
+    "fr": "le voisin / la voisine",
+    "en": "neighbour",
+    "line": "Mes voisins sont très gentils."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-17",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "éteindre",
+   "headline": "éteindre",
+   "ask": "What does an extinguisher do to a fire?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "to turn off, put out"
+    },
+    {
+     "h": "One way to link it",
+     "p": "It puts it out. Éteindre and extinguish come from the same Latin verb. In French you use it for lights and phones as well."
+    },
+    {
+     "h": "Spelling",
+     "p": "In the present, the d disappears: j'éteins, il éteint."
+    },
+    {
+     "h": "In a sentence",
+     "p": "J'éteins la lumière avant de dormir. (I turn off the light before going to sleep.)"
+    }
+   ],
+   "vocab": {
+    "fr": "éteindre",
+    "en": "to turn off, put out",
+    "line": "J'éteins la lumière avant de dormir."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-18",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "le trottoir",
+   "headline": "le trottoir",
+   "ask": "What's a horse doing when it's quicker than walking but not galloping?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "pavement"
+    },
+    {
+     "h": "One way to link it",
+     "p": "Trotting. Trotter is to trot, and le trottoir is where people trot along, out of the way of the cars."
+    },
+    {
+     "h": "Spelling",
+     "p": "Double t in the middle, and -oir at the end, like miroir."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Je marche sur le trottoir. (I walk on the pavement.)"
+    }
+   ],
+   "vocab": {
+    "fr": "le trottoir",
+    "en": "pavement",
+    "line": "Je marche sur le trottoir."
+   },
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223050000-19",
+   "kind": "think",
+   "form": "hook",
+   "cat": "think",
+   "subject": "French",
+   "title": "la poussière",
+   "headline": "la poussière",
+   "ask": "If you pulverise a rock, what do you end up with?",
+   "reveal": [
+    {
+     "h": "It means",
+     "p": "dust"
+    },
+    {
+     "h": "One way to link it",
+     "p": "A pile of powder. Pulverise and poussière both go back to the same Latin word, pulvis."
+    },
+    {
+     "h": "Spelling",
+     "p": "Double s, so it hisses. With one s it would sound like a z."
+    },
+    {
+     "h": "In a sentence",
+     "p": "Il y a de la poussière sous mon lit. (There's dust under my bed.)"
+    }
+   ],
+   "vocab": {
+    "fr": "la poussière",
+    "en": "dust",
+    "line": "Il y a de la poussière sous mon lit."
+   },
+   "link": "",
+   "comments": []
+  }
+ ]
+}
