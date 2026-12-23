@@ -1159,32 +1159,32 @@ let FU=null;
 function fishUI(){if(!FU){const el=document.createElement('div');el.id='fish';el.innerHTML='<img class="got" alt=""><p></p><div class="frl"><div class="frt"><i></i><img alt=""></div><div class="frp"><i></i></div></div><div class="frb"><button class="btn alt" id="fstop">Stop fishing</button><button class="btn y" id="fgo"></button></div>';document.body.append(el);
   const q=x=>el.querySelector(x);FU={el,p:q('p'),bar:q('.frt i'),fish:q('.frt img'),got:q('.got'),prog:q('.frp i'),go:q('#fgo'),k:''};
   FU.go.onpointerdown=e=>{e.preventDefault();try{FU.go.setPointerCapture(e.pointerId)}catch(_){}fishKey(' ',true,e)};FU.go.onpointerup=FU.go.onpointercancel=e=>fishKey(' ',false,e);FU.go.oncontextmenu=e=>e.preventDefault();q('#fstop').onclick=()=>stopFish()}
- if(!F)return;const tc=document.body.classList.contains('touch'),st=F.st,ok=st==='reel'&&Math.abs(F.fish-F.bar)<.17,early=st==='wait'&&F.early&&T<F.early;
- const say=st==='ready'?'Cast your line into the lake.':st==='cast'?'Here it goes...':early?'Not yet! Wait until the float dips.':st==='wait'?'Wait for the float to dip...':st==='bite'?'Something\'s biting!':st==='reel'?'Hold to go right, let go to drift left. Keep the fish in the green.':st==='catch'?'Got it!':F.msg||'';
+ if(!F)return;const tc=document.body.classList.contains('touch'),st=F.st,ok=st==='reel'&&Math.abs(F.fish-F.bar)<F.z/2,early=st==='wait'&&F.early&&T<F.early;
+ const say=st==='ready'?'Cast your line into the lake.':st==='cast'?'Here it goes...':early?'Too soon! That scared it off for a bit.':st==='wait'?'Wait for the ! Little nibbles don\'t count.':st==='bite'?'Something\'s biting!':st==='reel'?'Hold to go right, let go to drift left. Keep the fish in the green.':st==='catch'?'Got it!':F.msg||'';
  const go=st==='ready'?'Cast':st==='bite'?'Now!':st==='reel'?'Hold to reel':st==='msg'?'Cast again':'Wait...';
  const k=[say,go,st,ok,tc].join('|');if(k!==FU.k){FU.k=k;const gt=(st==='catch'||st==='msg')&&F.pick&&(st==='catch'||F.catchF)?'img/'+F.pick[2]+'.webp':'';FU.got.style.display=gt?'':'none';if(gt)FU.got.src=gt;FU.p.textContent=say;FU.p.style.color=st==='msg'&&F.pick&&F.catchF?RCOL[F.pick[1]]:'';FU.go.textContent=go+(tc||go==='Wait...'?'':'  (Space)');FU.go.classList.toggle('dim',st==='cast'||st==='wait'||st==='catch');FU.el.dataset.st=st;FU.prog.style.background=ok?'#5fae45':'#e07a3f';if(st==='bite'&&navigator.vibrate)try{navigator.vibrate(80)}catch(_){}}
- if(st==='reel'){const src='img/'+F.pick[2]+'.webp';if(FU.src!==src)FU.fish.src=FU.src=src;FU.bar.style.left=(1-F.bar-.17)*100+'%';FU.fish.style.left=(1-F.fish)*100+'%';FU.prog.style.width=Math.max(0,Math.min(1,F.prog))*100+'%'}}
+ if(st==='reel'){const src='img/'+F.pick[2]+'.webp';if(FU.src!==src)FU.fish.src=FU.src=src;FU.bar.style.left=(1-F.bar-F.z/2)*100+'%';FU.bar.style.width=F.z*100+'%';FU.fish.style.left=(1-F.fish)*100+'%';FU.prog.style.width=Math.max(0,Math.min(1,F.prog))*100+'%'}}
 // zoom so the dock and everywhere the float can land fit in the space the panel leaves
 function fishCam(){const W=innerWidth,H=innerHeight,r=FU?FU.el.getBoundingClientRect():null,side=r&&r.height>H*.6,x1=side?r.left:W,y0=side?8:64,y1=r&&!side?r.top:H;const z=Math.max(.5,Math.min(1.6,(x1-16)/430,(y1-y0)/250));return {z,x:P.x+140+(W/2-x1/2)/z,y:P.y-35+(H/2-(y0+y1)/2)/z}}
 function pickFish(){const r=Math.random();const tier=r<.5?0:r<.8?1:r<.95?2:3;const pool=FISH.filter(f=>f[1]===tier);return pool[Math.floor(Math.random()*pool.length)]}
 function fishKey(k,down,e){if(!F)return;if(k==='escape'||(down&&/^(w|a|s|d|arrow)/.test(k))){if(e&&e.stopImmediatePropagation)e.stopImmediatePropagation();stopFish();return}
  const act=k===' '||k==='e';if(!act)return;if(e&&e.preventDefault)e.preventDefault();if(!down){F.hold=false;return}
  if(F.st==='ready'||F.st==='msg'){F.st='cast';F.t=0;F.bx=P.x+140+Math.random()*190;F.by=pond.cy+(Math.random()-.5)*110;F.sh=shadows[Math.floor(Math.random()*shadows.length)];F.catchF=null}
- else if(F.st==='wait'){F.early=T+60}
- else if(F.st==='bite'){F.st='reel';F.pick=pickFish();F.prog=.45;F.fish=.5;F.bar=.5;F.bv=0;F.fv=0;F.ft=null;F.diff=(Object.keys(S.fish).length<3?.2:.35)+F.pick[1]*.22;F.hold=true}
+ else if(F.st==='wait'){F.early=T+80;F.wait=Math.max(F.wait,F.t+100);F.nib=0;F.nibs=[]}
+ else if(F.st==='bite'){F.st='reel';F.pick=pickFish();const n=F.pick[1],easy=Object.keys(S.fish).length<3;F.prog=.35;F.fish=.5;F.bar=.5;F.bv=0;F.fv=0;F.ft=null;F.diff=[2.9,3.1,3.3,3.6][n]*(easy?.6:1);F.z=.24-n*.01+(S.fishA||0)+(easy?.06:0);F.hold=true}
  else if(F.st==='reel')F.hold=true}
 function drawFishWorld(c,t){F.t++;fishUI();const tipX=P.x+44,tipY=P.y-78;
  // rod
  spr(c,'rod',P.x+22,P.y-12,70,{rot:F.st==='reel'?-.1+Math.sin(t/3)*.05:.15});
  let bx=F.bx,by=F.by;
- if(F.st==='cast'){const p=Math.min(1,F.t/30);bx=tipX+(F.bx-tipX)*p;by=tipY+(F.by-tipY)*p-Math.sin(p*Math.PI)*90;if(p>=1){F.st='wait';F.wait=50+Math.random()*110;F.t=0;rings(F.bx,F.by)}}
- if(F.st==='wait'){by+=Math.sin(t/12)*2;if(F.t>F.wait){F.st='bite';F.t=0;rings(F.bx,F.by)}}
- if(F.st==='bite'){by+=6+Math.sin(t)*2;if(F.t%10===0)rings(F.bx,F.by);c.fillStyle='#FFCB05';c.font='bold 46px Flex,Segoe UI';c.textAlign='center';c.fillText('!',P.x,P.y-100);if(F.t>120){F.st='msg';F.msg='Too slow... it got away.';F.t=0}}
+ if(F.st==='cast'){const p=Math.min(1,F.t/30);bx=tipX+(F.bx-tipX)*p;by=tipY+(F.by-tipY)*p-Math.sin(p*Math.PI)*90;if(p>=1){F.st='wait';F.wait=170+Math.random()*250;F.t=0;F.nib=0;F.nibs=[.35,.7].filter(()=>Math.random()<.55).map(k=>Math.round(k*F.wait));rings(F.bx,F.by)}}
+ if(F.st==='wait'){by+=Math.sin(t/12)*2;if(F.nibs.includes(F.t)){F.nib=22;rings(F.bx,F.by)}if(F.nib>0){F.nib--;by+=Math.sin(F.nib/22*Math.PI)*4}if(F.t>F.wait){F.st='bite';F.t=0;rings(F.bx,F.by)}}
+ if(F.st==='bite'){by+=6+Math.sin(t)*2;if(F.t%10===0)rings(F.bx,F.by);c.fillStyle='#FFCB05';c.font='bold 46px Flex,Segoe UI';c.textAlign='center';c.fillText('!',P.x,P.y-100);if(F.t>66){F.st='msg';F.msg='Too slow... it got away.';F.t=0}}
  if(F.st!=='ready'&&F.st!=='msg'&&F.st!=='catch'){c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=1.5;c.beginPath();c.moveTo(tipX,tipY);c.quadraticCurveTo((tipX+bx)/2,Math.max(tipY,by)+20,bx,by-10);c.stroke();spr(c,'bobber',bx,by,22)}
- if(F.st==='reel'){F.bv+=(F.hold?-.0012:.0009);F.bv*=.95;F.bar=Math.min(.92,Math.max(.08,F.bar+F.bv));if(F.ft==null||Math.random()<.008*F.diff)F.ft=.1+Math.random()*.8;F.fv+=(F.ft-F.fish)*.0011*F.diff;F.fv*=.93;F.fish=Math.min(.95,Math.max(.05,F.fish+F.fv));const z=.34;
-  const inz=Math.abs(F.fish-F.bar)<z/2;F.prog+=inz?.0075:-(.0013+.0005*F.pick[1]);
-  if(F.prog>=1){const isNew=!S.fish[F.pick[0]];S.fish[F.pick[0]]=(S.fish[F.pick[0]]||0)+1;const gw=[2,4,8,20][F.pick[1]]*(isNew?2:1);S.gems+=gw;save();F.st='catch';F.t=0;F.catchF={x0:F.bx,y0:F.by,isNew,gw};rings(F.bx,F.by);if(F.pick[1]>=2||isNew)confetti(P.x,P.y-80)}
-  if(F.prog<=0){F.st='msg';F.msg='The line snapped! So close.';F.t=0}}
+ if(F.st==='reel'){F.bv+=(F.hold?-.0012:.0009);F.bv*=.95;F.bar=Math.min(.92,Math.max(.08,F.bar+F.bv));if(F.ft==null||Math.random()<.006*F.diff)F.ft=.1+Math.random()*.8;F.fv+=(F.ft-F.fish)*.0011*F.diff;F.fv*=.93;F.fish=Math.min(.95,Math.max(.05,F.fish+F.fv));const z=F.z;
+  const inz=Math.abs(F.fish-F.bar)<z/2;F.prog+=inz?.0024:-(.0025+.0001*F.pick[1]);
+  if(F.prog>=1){S.fishA=Math.max(-.08,(S.fishA||0)-.015);const isNew=!S.fish[F.pick[0]];S.fish[F.pick[0]]=(S.fish[F.pick[0]]||0)+1;const gw=[2,4,8,20][F.pick[1]]*(isNew?2:1);S.gems+=gw;save();F.st='catch';F.t=0;F.catchF={x0:F.bx,y0:F.by,isNew,gw};rings(F.bx,F.by);if(F.pick[1]>=2||isNew)confetti(P.x,P.y-80)}
+  if(F.prog<=0){S.fishA=Math.min(.09,(S.fishA||0)+.025);save();sfx('bad');F.st='msg';F.msg=pick(['It got away! So close.','The line snapped. That was a strong one.','It wriggled off the hook.']);F.t=0}}
  if(F.st==='catch'){const p=Math.min(1,F.t/40),cf=F.catchF;const x=cf.x0+(P.x-cf.x0)*ease(p),y=cf.y0+(P.y-120-cf.y0)*ease(p)-Math.sin(p*Math.PI)*120;spr(c,F.pick[2],x,y,60,{rot:(1-p)*6});
   if(p>=1){F.st='msg';F.t=0;F.msg=(cf.isNew?'NEW! ':'')+F.pick[0]+' · '+RAR[F.pick[1]]+' · +'+cf.gw+' gems';F.show=F.pick}}
  if(F.st==='msg'&&F.show&&F.t<200)spr(c,F.show[2],P.x,P.y-110+Math.sin(t/10)*3,60);
