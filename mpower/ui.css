@@ -80,7 +80,7 @@ body.touch #hint{display:none}
 .labq{font-size:21px;line-height:1.45;margin:14px 0 10px}.labdata{background:#FFF6D1;border-radius:14px;padding:10px 14px;font-size:16px;margin:6px 0 12px}
 .labin{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}.fb{border-radius:16px;padding:14px 18px;margin:14px 0;font-size:16px;line-height:1.5}.fb.ok{background:var(--ok)}.fb.bad{background:var(--bad)}.fb .why{margin-top:6px}
 .lesson{display:flex;gap:18px;align-items:flex-start}.lesson .tch{width:92px;flex:none;text-align:center;font-size:13px;color:var(--p);font-weight:600}.lesson .tch img{width:92px;height:110px;object-fit:contain}
-.card{flex:1;min-width:0;background:#fff;font-size:16px;line-height:1.55}.card h3{margin:0 0 8px;color:var(--p);font-size:21px}
+.card{flex:1;min-width:0;background:#fff;border-radius:14px;font-size:16px;line-height:1.55}.card h3{margin:0 0 8px;color:var(--p);font-size:21px}
 .card .bl{border-radius:14px;padding:12px 16px;margin:10px 0}.card .bi{background:var(--pl)}.card .bw{background:#FFF6D1}.card .be{background:#E9F4FB}.card .bt{background:var(--ok);font-size:15px}.card .lab{font-weight:700;font-size:14px;color:var(--p);display:block;margin-bottom:2px}
 .ldots{display:flex;gap:5px;margin:10px 0}.ldots i{width:26px;height:6px;border-radius:3px;background:var(--pm)}.ldots i.on{background:var(--p)}
 .teachbox{margin:12px 0}.lstart{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
@@ -148,3 +148,11 @@ body #hopan textarea,body #hopan input[type=text]{border-color:#C9BCD3;border-ra
 #over.spk .sic{border-radius:14px}#over.spk .sb{border-radius:14px;font-weight:600}#over.spk .c{border:0;border-radius:12px;background:#fff;box-shadow:var(--sh1)}#over.spk .c.on{background:var(--p)}
 #over.spk .sc{border:0;background:var(--pl)}#over.spk .sc:hover{background:var(--pm);filter:none}#over.spk .sc .av{background:#fff}#over.spk .typ input{border-radius:14px}#over.spk .set{border-bottom:0}
 #over .spk{--spk-on:#fff;--spk-line:#C9BCD3}#over .spk .sic{border-radius:14px}#over .spk .sb{border-radius:14px;font-weight:600}#over .spk .c{border:0;border-radius:12px;background:#fff;box-shadow:var(--sh1)}#over .spk .c.on{background:var(--p)}#over .spk .sc{border:0;background:var(--pl)}#over .spk .sc:hover{background:var(--pm);filter:none}#over .spk .sc .av{background:#fff}#over .spk .typ input{border-radius:14px}#over .spk .set{border-bottom:0}
+
+/* version PIN and the one-time note */
+.set .pin{font-weight:700;color:var(--p);background:#fff;border-radius:10px;padding:6px 12px;white-space:nowrap}
+#vnote{position:fixed;left:50%;top:74px;transform:translateX(-50%);z-index:62;display:flex;align-items:center;gap:16px;border-radius:20px;background:#7CC8F2;color:var(--ink);font-weight:600;font-size:16px;line-height:1.35;padding:12px 12px 12px 20px;box-shadow:var(--sh);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box}#vnote b{white-space:nowrap}#vnote button{border:0;border-radius:12px;background:#fff;color:#1F6391;font:700 15px var(--font);padding:12px 18px;cursor:pointer;white-space:nowrap}
+/* rounded corners everywhere */
+.timer i,.zap i{border-radius:5px}canvas{border-radius:12px}body>canvas{border-radius:0}
+body #ho{background:linear-gradient(var(--p) 90px,#fff 90px)}
+body #hostage{border-radius:18px}
