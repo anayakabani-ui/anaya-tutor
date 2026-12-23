@@ -226,12 +226,12 @@ css.textContent = `#sch{position:fixed;inset:0;z-index:60;background:#241a33;col
 #sch h2{margin:0;font-size:26px;color:#FFCB05}#sch p{margin:0;font-size:17px;line-height:1.45}#sch .q{color:#BDABCC;font-size:15px}
 #sch .big{font-size:clamp(64px,19vw,132px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 #sch .goal{font-size:20px;font-weight:600;overflow-wrap:anywhere}
-#sch button,#sch .pick{font:700 16px inherit;font-family:inherit;min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid #BDABCC;background:none;color:#f3ecfa;cursor:pointer;display:inline-flex;align-items:center;box-sizing:border-box}
-#sch button.on,#sch .pick{background:#FFCB05;color:#241a33;border-color:#FFCB05}#sch .rowb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+#sch button,#sch .pick{font:700 16px inherit;font-family:inherit;min-height:44px;padding:10px 20px;border-radius:14px;border:0;background:rgba(255,255,255,.13);color:#f3ecfa;cursor:pointer;display:inline-flex;align-items:center;box-sizing:border-box}
+#sch button.on,#sch .pick{background:#FFCB05;color:#241a33;}#sch .rowb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 #sch label.k{display:flex;gap:12px;align-items:center;min-height:46px;font-size:18px;cursor:pointer;text-align:left}#sch label.k input{width:24px;height:24px;accent-color:#FFCB05}
 #sch .pick input{position:absolute;opacity:0;width:1px;height:1px}
-#schb{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:40;display:none;align-items:center;gap:10px;background:#FFCB05;color:#241a33;font-weight:700;font-size:15px;border-radius:999px;padding:8px 10px 8px 18px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 24px);box-sizing:border-box}
-#schb button{font:700 14px inherit;font-family:inherit;min-height:40px;border:0;border-radius:999px;background:#6E2585;color:#fff;padding:8px 14px;cursor:pointer}`;
+#schb{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:40;display:none;align-items:center;gap:10px;background:#FFCB05;color:#241a33;font-weight:700;font-size:15px;border-radius:18px;padding:8px 8px 8px 18px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 24px);box-sizing:border-box}
+#schb button{font:700 14px inherit;font-family:inherit;min-height:40px;border:0;border-radius:12px;background:#6E2585;color:#fff;padding:8px 14px;cursor:pointer}`;
 document.head.appendChild(css);
 const el = document.createElement('div'); el.id = 'sch'; document.body.appendChild(el);
 const bar = document.createElement('div'); bar.id = 'schb'; document.body.appendChild(bar);
