@@ -156,3 +156,16 @@ body #hopan textarea,body #hopan input[type=text]{border-color:#C9BCD3;border-ra
 .timer i,.zap i{border-radius:5px}canvas{border-radius:12px}body>canvas{border-radius:0}
 body #ho{background:linear-gradient(var(--p) 90px,#fff 90px)}
 body #hostage{border-radius:18px}
+
+/* fishing panel */
+#fish{display:none;position:fixed;z-index:31;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(460px,calc(100vw - 20px));box-sizing:border-box;background:#fff;border-radius:20px;padding:14px;box-shadow:var(--sh);touch-action:none;user-select:none;-webkit-user-select:none}
+body.fishing #fish{display:block}body.fishing #bar,body.fishing #zoom,body.fishing #hint{display:none!important}
+#fish p{margin:0 0 10px;font-weight:600;font-size:17px;line-height:1.3;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center}
+#fish .frl{display:none;margin:0 0 12px}#fish[data-st=reel] .frl{display:block}
+#fish .frt{position:relative;height:46px;border-radius:14px;background:#CFE9F7;overflow:hidden}#fish .frt i{position:absolute;top:0;bottom:0;width:34%;border-radius:14px;background:#8FD16A}
+#fish .frt img{position:absolute;top:5px;height:36px;width:44px;object-fit:contain;transform:translateX(-50%)}
+#fish .frp{height:10px;border-radius:5px;background:var(--pl);overflow:hidden;margin-top:8px}#fish .frp i{display:block;height:100%;border-radius:5px}
+#fish .got{display:block;height:64px;max-width:100%;object-fit:contain;margin:0 auto 4px}
+#fish .frb{display:flex;gap:10px}#fish .btn{margin:0;min-height:56px;touch-action:none}#fgo{flex:1.5;font-size:19px;white-space:pre}#fstop{flex:1}#fgo.dim{opacity:.55}
+#fish[data-st=bite]{box-shadow:0 0 0 5px var(--y),var(--sh)}
+@media (max-height:520px) and (min-aspect-ratio:1/1){#fish{left:auto;transform:none;right:max(10px,env(safe-area-inset-right));top:10px;bottom:10px;width:min(270px,36vw);padding:12px}body.fishing #fish{display:flex;flex-direction:column}#fish p{flex:1;font-size:16px;min-height:0;margin:0 0 8px}#fish .frb{flex-direction:column-reverse}#fish .btn{flex:0 0 auto;min-height:48px}#fgo{min-height:74px!important}}
