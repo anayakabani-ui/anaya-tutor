@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>mPower (private prototype)</title>
 <meta name="claude:search" content="mPower, a private cosy island game prototype. Walk and zoom around a floating sky island, go inside shops and workshops, talk to characters with multiple-choice replies, fish in the lake, bake recipes in the kitchen by solving ratio questions, practise quick French replies, and watch builders finish plots before new neighbours move in. Flat cartoon vector art.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-clear-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#6E2585"><link rel="stylesheet" href="ui.css?v=23"></head><body>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-full-512.png"><meta name="theme-color" content="#7CC8F2"><link rel="stylesheet" href="ui.css?v=24"></head><body>
 <canvas id="c"></canvas>
 <div id="dlg" class="panel"><canvas id="face" width="240" height="240"></canvas><div class="who"></div><div class="txt"></div><div class="chs"></div></div>
 <div id="over" class="panel"></div><div id="toast"></div>
@@ -1303,4 +1303,4 @@ window.__G=/*HANDSON*/{labShow,quick,blitz,fizzQuiz,cocoTalk,pierreGame,runCase,
 function boot(){$('#load').style.display='none';if(document.fonts)['400','700'].forEach(w=>document.fonts.load(w+' 16px Flex'));initNpcs();loop();
  if(!S.flags.seenIntro){S.flags.seenIntro=1;save();setTimeout(()=>say('drift',null,"Welcome to mPower! Your house is top-left, there's a mirror inside if you want to be your own person instead of Blue. Builders are working on the orange sites. The lake by the kitchen has fish. Off you go!",[{t:'Thanks!',f:close}]),400)}}
 }
-</script><script src="handson.js"></script><!--HANDSON--><script src="cloud.js?v=23"></script><script src="speak.js?v=23"></script><script src="ui.js?v=23"></script></body></html>
+</script><script src="handson.js"></script><!--HANDSON--><script src="cloud.js?v=23"></script><script src="speak.js?v=23"></script><script src="version.js"></script><script src="ui.js?v=24"></script></body></html>
