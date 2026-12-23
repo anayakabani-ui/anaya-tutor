@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>mPower (private prototype)</title>
 <meta name="claude:search" content="mPower, a private cosy island game prototype. Walk and zoom around a floating sky island, go inside shops and workshops, talk to characters with multiple-choice replies, fish in the lake, bake recipes in the kitchen by solving ratio questions, practise quick French replies, and watch builders finish plots before new neighbours move in. Flat cartoon vector art.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-full-512.png"><meta name="theme-color" content="#7CC8F2"><link rel="stylesheet" href="ui.css?v=24"></head><body>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-full-512.png"><meta name="theme-color" content="#7CC8F2"><link rel="stylesheet" href="ui.css?v=25"></head><body>
 <canvas id="c"></canvas>
 <div id="dlg" class="panel"><canvas id="face" width="240" height="240"></canvas><div class="who"></div><div class="txt"></div><div class="chs"></div></div>
 <div id="over" class="panel"></div><div id="toast"></div>
@@ -38,6 +38,7 @@ function decH(n){return DECH[n]||IM[n].naturalHeight/2}
 // anything tall standing in front of the player goes see-through so they never get lost behind it
 function sprFade(c,n,x,y,h){const i=IM[n];if(!i||!i.naturalWidth)return;const w=i.naturalWidth*h/i.naturalHeight;let a=1;
  if(h>55){if(P.y<y&&P.y>y-h-20&&Math.abs(P.x-x)<w*.45+15)a=.42}
+ if(mode==='fish'&&h>100&&y>P.y+30&&y-h<P.y+70&&Math.abs(x-P.x-170)<330)a=.22;
  spr(c,n,x,y,h,a<1?{a}:null)}
 function spr(c,n,x,y,h,o){const i=IM[n];if(!i||!i.naturalWidth)return 0;const w=i.naturalWidth*h/i.naturalHeight;c.save();c.translate(x,y);if(o){if(o.rot)c.rotate(o.rot);if(o.a!=null)c.globalAlpha=o.a;c.scale(o.flip?-1:1,o.sy||1)}c.drawImage(i,-w/2,-h,w,h);c.restore();return w}
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
@@ -750,9 +751,8 @@ const JOY={on:false,x:0,y:0};
  j.onpointerdown=e=>{e.preventDefault();id=e.pointerId;j.setPointerCapture(id);JOY.on=true;mv(e)};
  j.onpointermove=e=>{if(e.pointerId===id)mv(e)};
  j.onpointerup=j.onpointercancel=e=>{if(e.pointerId!==id)return;id=null;JOY.on=false;JOY.x=JOY.y=0;k.style.transform=''};
- u.onpointerdown=e=>{e.preventDefault();if(mode==='walk')interact();else if(mode==='dlg'){const nb=$('#dlg .next');nb&&nb.click()}else if(mode==='fish')fishKey(' ',true,e)};
- u.onpointerup=e=>{if(mode==='fish')fishKey(' ',false,e)};
- setInterval(()=>{const v=(mode==='walk'||mode==='fish')?'visible':'hidden';j.style.visibility=v;u.style.visibility=mode==='dlg'?'hidden':v;if(v==='hidden'&&JOY.on){JOY.on=false;JOY.x=JOY.y=0;k.style.transform=''}},150);
+ u.onpointerdown=e=>{e.preventDefault();if(mode==='walk')interact();else if(mode==='dlg'){const nb=$('#dlg .next');nb&&nb.click()}};
+ setInterval(()=>{const v=mode==='walk'?'visible':'hidden';j.style.visibility=v;u.style.visibility=mode==='dlg'?'hidden':v;if(v==='hidden'&&JOY.on){JOY.on=false;JOY.x=JOY.y=0;k.style.transform=''}},150);
  const on=()=>document.body.classList.add('touch');if(matchMedia('(pointer:coarse)').matches)on();
  addEventListener('pointerdown',e=>{if(e.pointerType==='touch')on()},true);addEventListener('keydown',e=>{if(e.key.length===1&&!e.ctrlKey)document.body.classList.remove('touch')},true)})();
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(k==='escape')document.activeElement.blur();return}if(e.ctrlKey||e.metaKey||e.altKey){if(k!=='z')return}else keys[k]=true;
@@ -924,7 +924,7 @@ function step(){T++;
  if(scene===ISL)npcTick();
  if(scene.id==='kitchen'&&K&&K.stage==='baking'){K.bakeT++;if(K.bakeT>=180)bakeDone()}
  ambient();
- if(!cam.free){const open=scene===ISL||scene.wip;let tx=open?P.x:460,ty=open?P.y-30:roomY();if(!open){const hw=innerWidth/2/cam.z,hh=innerHeight/2/cam.z,mx=Math.max(0,560-hw),my=Math.max(0,400-hh);tx=460+Math.max(-mx,Math.min(mx,P.x-460));ty=roomY()+Math.max(-my,Math.min(my,P.y-40-330))}const vv=window.visualViewport;if(vv&&vv.scale>1.02){tx-=(vv.offsetLeft+vv.width/2-innerWidth/2)/cam.z;ty-=(vv.offsetTop+vv.height/2-innerHeight/2)/cam.z}if(mode==='fish'&&F){tx=(P.x+F.bx)/2+40;ty=(P.y+F.by)/2-40;cam.z+=(1.35-cam.z)*.05}cam.x+=(tx-cam.x)*.12;cam.y+=(ty-cam.y)*.12}
+ if(!cam.free){const open=scene===ISL||scene.wip;let tx=open?P.x:460,ty=open?P.y-30:roomY();if(!open){const hw=innerWidth/2/cam.z,hh=innerHeight/2/cam.z,mx=Math.max(0,560-hw),my=Math.max(0,400-hh);tx=460+Math.max(-mx,Math.min(mx,P.x-460));ty=roomY()+Math.max(-my,Math.min(my,P.y-40-330))}const vv=window.visualViewport;if(vv&&vv.scale>1.02){tx-=(vv.offsetLeft+vv.width/2-innerWidth/2)/cam.z;ty-=(vv.offsetTop+vv.height/2-innerHeight/2)/cam.z}if(mode==='fish'&&F){const f=fishCam();tx=f.x;ty=f.y;cam.z+=(f.z-cam.z)*.09}cam.x+=(tx-cam.x)*.12;cam.y+=(ty-cam.y)*.12}
  if(mode==='travel'){TRAV.t++;if(TRAV.t>=150)arrive(TRAV.to)}}
 function npcTick(){for(const n of [...ISL.npcs]){if(!n.path||!n.path.length)continue;const p=n.path[0];const dx=p.x-n.x,dy=p.y-n.y,d=Math.hypot(dx,dy);if(d<3){n.path.shift();if(!n.path.length&&n.onArrive)n.onArrive();continue}n.x+=dx/d*2.4;n.y+=dy/d*2.4;if(Math.abs(dx)>1)n.flip=dx<0}}
 const AMB={ivy:['Soil sample 47. Still soil.','Wind check... yep, windy.'],archie:['Seven cones. Seven.','Is that wall straight? It is not.'],mabel:['Mind the string!','Quote ranch goes... there? Maybe.'],juniper:['Did the ground just hum?','Nobody touch the glowing rock.'],drift:['Fancy a flight?','Wind\'s good today.','Mind the edge, mate!'],laurent:['Bonjour !','Practise with me? No freezing!','Ça va ?'],bo:['Need materials over here!','Bit more and she\'s done!','Lovely bit of ground, this.'],ken:['Measure twice, cut once.','Hmm. 2 millimetres off. Unacceptable.','Seeds are on order.'],rosa:['Let\'s GO, I\'m bored!','This arcade\'s gonna be loud.','Chuck me some gems!'],
@@ -1152,35 +1152,43 @@ function openMirror(){const a=S.av;const sw=(arr,key)=>arr.map((c,i)=>`<span cla
 // ===== fishing (in the lake) =====
 const FISH=[['Sky minnow',0,'f_minnow'],['Puff cloudfish',0,'f_puff'],['Stripy bluegill',0,'f_stripe'],['Moss perch',0,'f_moss'],['Old boot',0,'f_boot'],['Sunny carp',1,'f_gold'],['Pink drifter',1,'f_pink'],['Ember angel',1,'f_ember'],['Lost kite',1,'f_kite'],['Lantern angler',2,'f_angler'],['Star koi',2,'f_koi'],['Rainbow royal',2,'f_royal'],['Crown koi',3,'f_crown'],['Treasure chest',3,'f_chest']];
 const RAR=['Common','Uncommon','Rare','LEGENDARY'],RCOL=['#5fae45','#4a90e2','#6E2585','#e0a000'];let F=null;
-function startFish(){mode='fish';P.x=DOCK.fx;P.y=DOCK.fy;P.dir=1;cam.free=false;F={st:'ready',t:0,bx:P.x+150,by:P.y}}
+function startFish(){mode='fish';WALK=null;P.x=DOCK.fx;P.y=DOCK.fy;P.dir=1;cam.free=false;F={st:'ready',t:0,bx:P.x+150,by:P.y,z0:cam.z};document.body.classList.add('fishing');fishUI()}
+function stopFish(){const z=F&&F.z0;F=null;mode='walk';if(z)cam.z=z;document.body.classList.remove('fishing')}
+// the panel you fish with: what to do, the reeling bar, one big button, and a way out
+let FU=null;
+function fishUI(){if(!FU){const el=document.createElement('div');el.id='fish';el.innerHTML='<img class="got" alt=""><p></p><div class="frl"><div class="frt"><i></i><img alt=""></div><div class="frp"><i></i></div></div><div class="frb"><button class="btn alt" id="fstop">Stop fishing</button><button class="btn y" id="fgo"></button></div>';document.body.append(el);
+  const q=x=>el.querySelector(x);FU={el,p:q('p'),bar:q('.frt i'),fish:q('.frt img'),got:q('.got'),prog:q('.frp i'),go:q('#fgo'),k:''};
+  FU.go.onpointerdown=e=>{e.preventDefault();try{FU.go.setPointerCapture(e.pointerId)}catch(_){}fishKey(' ',true,e)};FU.go.onpointerup=FU.go.onpointercancel=e=>fishKey(' ',false,e);FU.go.oncontextmenu=e=>e.preventDefault();q('#fstop').onclick=()=>stopFish()}
+ if(!F)return;const tc=document.body.classList.contains('touch'),st=F.st,ok=st==='reel'&&Math.abs(F.fish-F.bar)<.17,early=st==='wait'&&F.early&&T<F.early;
+ const say=st==='ready'?'Cast your line into the lake.':st==='cast'?'Here it goes...':early?'Not yet! Wait until the float dips.':st==='wait'?'Wait for the float to dip...':st==='bite'?'Something\'s biting!':st==='reel'?'Hold to go right, let go to drift left. Keep the fish in the green.':st==='catch'?'Got it!':F.msg||'';
+ const go=st==='ready'?'Cast':st==='bite'?'Now!':st==='reel'?'Hold to reel':st==='msg'?'Cast again':'Wait...';
+ const k=[say,go,st,ok,tc].join('|');if(k!==FU.k){FU.k=k;const gt=(st==='catch'||st==='msg')&&F.pick&&(st==='catch'||F.catchF)?'img/'+F.pick[2]+'.webp':'';FU.got.style.display=gt?'':'none';if(gt)FU.got.src=gt;FU.p.textContent=say;FU.p.style.color=st==='msg'&&F.pick&&F.catchF?RCOL[F.pick[1]]:'';FU.go.textContent=go+(tc||go==='Wait...'?'':'  (Space)');FU.go.classList.toggle('dim',st==='cast'||st==='wait'||st==='catch');FU.el.dataset.st=st;FU.prog.style.background=ok?'#5fae45':'#e07a3f';if(st==='bite'&&navigator.vibrate)try{navigator.vibrate(80)}catch(_){}}
+ if(st==='reel'){const src='img/'+F.pick[2]+'.webp';if(FU.src!==src)FU.fish.src=FU.src=src;FU.bar.style.left=(1-F.bar-.17)*100+'%';FU.fish.style.left=(1-F.fish)*100+'%';FU.prog.style.width=Math.max(0,Math.min(1,F.prog))*100+'%'}}
+// zoom so the dock and everywhere the float can land fit in the space the panel leaves
+function fishCam(){const W=innerWidth,H=innerHeight,r=FU?FU.el.getBoundingClientRect():null,side=r&&r.height>H*.6,x1=side?r.left:W,y0=side?8:64,y1=r&&!side?r.top:H;const z=Math.max(.5,Math.min(1.6,(x1-16)/430,(y1-y0)/250));return {z,x:P.x+140+(W/2-x1/2)/z,y:P.y-35+(H/2-(y0+y1)/2)/z}}
 function pickFish(){const r=Math.random();const tier=r<.5?0:r<.8?1:r<.95?2:3;const pool=FISH.filter(f=>f[1]===tier);return pool[Math.floor(Math.random()*pool.length)]}
-function fishKey(k,down,e){if(!F)return;if(k==='escape'||(down&&/^(w|a|s|d|arrow)/.test(k))){mode='walk';F=null;return}
+function fishKey(k,down,e){if(!F)return;if(k==='escape'||(down&&/^(w|a|s|d|arrow)/.test(k))){if(e&&e.stopImmediatePropagation)e.stopImmediatePropagation();stopFish();return}
  const act=k===' '||k==='e';if(!act)return;if(e&&e.preventDefault)e.preventDefault();if(!down){F.hold=false;return}
  if(F.st==='ready'||F.st==='msg'){F.st='cast';F.t=0;F.bx=P.x+140+Math.random()*190;F.by=pond.cy+(Math.random()-.5)*110;F.sh=shadows[Math.floor(Math.random()*shadows.length)];F.catchF=null}
  else if(F.st==='wait'){F.early=T+60}
  else if(F.st==='bite'){F.st='reel';F.pick=pickFish();F.prog=.45;F.fish=.5;F.bar=.5;F.bv=0;F.fv=0;F.ft=null;F.diff=(Object.keys(S.fish).length<3?.2:.35)+F.pick[1]*.22;F.hold=true}
  else if(F.st==='reel')F.hold=true}
-function drawFishWorld(c,t){F.t++;const tipX=P.x+44,tipY=P.y-78;
+function drawFishWorld(c,t){F.t++;fishUI();const tipX=P.x+44,tipY=P.y-78;
  // rod
  spr(c,'rod',P.x+22,P.y-12,70,{rot:F.st==='reel'?-.1+Math.sin(t/3)*.05:.15});
  let bx=F.bx,by=F.by;
  if(F.st==='cast'){const p=Math.min(1,F.t/30);bx=tipX+(F.bx-tipX)*p;by=tipY+(F.by-tipY)*p-Math.sin(p*Math.PI)*90;if(p>=1){F.st='wait';F.wait=50+Math.random()*110;F.t=0;rings(F.bx,F.by)}}
- if(F.st==='wait'){by+=Math.sin(t/12)*2;if(F.early&&T<F.early){c.fillStyle='#fff';c.font='bold 16px Flex,Segoe UI';c.textAlign='center';c.fillText('Wait for the  !',P.x,P.y-100)}if(F.t>F.wait){F.st='bite';F.t=0;rings(F.bx,F.by)}}
+ if(F.st==='wait'){by+=Math.sin(t/12)*2;if(F.t>F.wait){F.st='bite';F.t=0;rings(F.bx,F.by)}}
  if(F.st==='bite'){by+=6+Math.sin(t)*2;if(F.t%10===0)rings(F.bx,F.by);c.fillStyle='#FFCB05';c.font='bold 46px Flex,Segoe UI';c.textAlign='center';c.fillText('!',P.x,P.y-100);if(F.t>120){F.st='msg';F.msg='Too slow... it got away.';F.t=0}}
  if(F.st!=='ready'&&F.st!=='msg'&&F.st!=='catch'){c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=1.5;c.beginPath();c.moveTo(tipX,tipY);c.quadraticCurveTo((tipX+bx)/2,Math.max(tipY,by)+20,bx,by-10);c.stroke();spr(c,'bobber',bx,by,22)}
- if(F.st==='reel'){const x=P.x-80,top=P.y-170,h=150;rr(c,x-4,top-4,36,h+8,10,'#fffdf7');c.strokeStyle='#6E2585';c.lineWidth=3;c.beginPath();c.roundRect(x-4,top-4,36,h+8,10);c.stroke();c.fillStyle='#cfe9f7';c.fillRect(x,top,28,h);
-  F.bv+=(F.hold?-.0012:.0009);F.bv*=.95;F.bar=Math.min(.92,Math.max(.08,F.bar+F.bv));if(F.ft==null||Math.random()<.008*F.diff)F.ft=.1+Math.random()*.8;F.fv+=(F.ft-F.fish)*.0011*F.diff;F.fv*=.93;F.fish=Math.min(.95,Math.max(.05,F.fish+F.fv));const z=.34;
-  c.fillStyle='#8fd16a';c.fillRect(x,top+(F.bar-z/2)*h,28,z*h);spr(c,F.pick[2],x+14,top+F.fish*h+10,20);const inz=Math.abs(F.fish-F.bar)<z/2;F.prog+=inz?.0075:-(.0013+.0005*F.pick[1]);
-  c.fillStyle='#ddd';c.fillRect(x+36,top,8,h);c.fillStyle=inz?'#5fae45':'#e07a3f';c.fillRect(x+36,top+h*(1-F.prog),8,h*F.prog);
-  c.font='bold 13px Flex,Segoe UI';c.fillStyle='#fff';c.textAlign='center';c.fillText('Hold SPACE / mouse',P.x-60,top+h+26);
+ if(F.st==='reel'){F.bv+=(F.hold?-.0012:.0009);F.bv*=.95;F.bar=Math.min(.92,Math.max(.08,F.bar+F.bv));if(F.ft==null||Math.random()<.008*F.diff)F.ft=.1+Math.random()*.8;F.fv+=(F.ft-F.fish)*.0011*F.diff;F.fv*=.93;F.fish=Math.min(.95,Math.max(.05,F.fish+F.fv));const z=.34;
+  const inz=Math.abs(F.fish-F.bar)<z/2;F.prog+=inz?.0075:-(.0013+.0005*F.pick[1]);
   if(F.prog>=1){const isNew=!S.fish[F.pick[0]];S.fish[F.pick[0]]=(S.fish[F.pick[0]]||0)+1;const gw=[2,4,8,20][F.pick[1]]*(isNew?2:1);S.gems+=gw;save();F.st='catch';F.t=0;F.catchF={x0:F.bx,y0:F.by,isNew,gw};rings(F.bx,F.by);if(F.pick[1]>=2||isNew)confetti(P.x,P.y-80)}
   if(F.prog<=0){F.st='msg';F.msg='The line snapped! So close.';F.t=0}}
  if(F.st==='catch'){const p=Math.min(1,F.t/40),cf=F.catchF;const x=cf.x0+(P.x-cf.x0)*ease(p),y=cf.y0+(P.y-120-cf.y0)*ease(p)-Math.sin(p*Math.PI)*120;spr(c,F.pick[2],x,y,60,{rot:(1-p)*6});
   if(p>=1){F.st='msg';F.t=0;F.msg=(cf.isNew?'NEW! ':'')+F.pick[0]+' · '+RAR[F.pick[1]]+' · +'+cf.gw+' gems';F.show=F.pick}}
  if(F.st==='msg'&&F.show&&F.t<200)spr(c,F.show[2],P.x,P.y-110+Math.sin(t/10)*3,60);
- if(F.st==='ready')bubble(c,P.x,P.y-90,'SPACE or click to cast. Walk away to stop.');
- if(F.st==='wait'&&F.t<90)bubble(c,P.x,P.y-90,'Wait for the bobber to dip...');
- if(F.st==='msg'){if(F.show&&F.t<200){lab(c,P.x,P.y-184,F.msg,RCOL[F.show[1]],'#fff')}else bubble(c,P.x,P.y-90,F.msg+'  SPACE to cast again.');if(F.t>200)F.show=null}}
+ if(F.st==='msg'&&F.t>200)F.show=null}
 function rings(x,y){for(let i=0;i<2;i++)puffs.push({x:x-6+i*12,y,t:i*6})}
 function openBook(){over('<h2>Collection book</h2><p>Fish in the lake by the kitchen. Rare ones give way more gems, and the first catch of each counts double.</p><div class="grid">'+FISH.map(([n,r,s])=>{const got=S.fish[n];return `<div class="cell ${got?'':'no'}"><img src="img/${s}.webp" alt=""><div><b>${got?n:'???'}</b></div><div style="color:${RCOL[r]}">${RAR[r]}${got?' · x'+got:''}</div></div>`}).join('')+'</div><h2 style="margin-top:14px">Bakes</h2><p>'+(S.bakes.length?S.bakes.map(b=>b.name+(b.perfect?' (perfect)':' (wonky)')).join(', '):'Nothing yet. Go see Auntie Pip in the Ratio Kitchen.')+'</p><button class="btn alt" id="x">Close</button>');$('#x').onclick=close}
 // ===== ratio kitchen (in the room) =====
@@ -1299,7 +1307,7 @@ function musStart(){if(MUS.on)return;const AC=window.AudioContext||window.webkit
 function musStop(){MUS.on=false;clearTimeout(MUS.timer);if(MUS.out&&MUS.ctx){const g=MUS.out;g.gain.cancelScheduledValues(MUS.ctx.currentTime);g.gain.setValueAtTime(g.gain.value,MUS.ctx.currentTime);g.gain.linearRampToValueAtTime(0,MUS.ctx.currentTime+.6);setTimeout(()=>g.disconnect(),800)}}
 function musToggle(){S.music=!MUS.on;save();S.music?musStart():musStop();toast(S.music?'Music on':'Music off')}
 const musKick=()=>{if(S.music!==false&&!MUS.on)musStart();removeEventListener('pointerdown',musKick);removeEventListener('keydown',musKick)};addEventListener('pointerdown',musKick);addEventListener('keydown',musKick);
-window.__G=/*HANDSON*/{labShow,quick,blitz,fizzQuiz,cocoTalk,pierreGame,runCase,CASES,dtLesson,npcTick,drawBlue,musStart,musStop,musToggle,bankMin:()=>BANK?bankHave():null,walkTo,get WALK(){return WALK},toWorld,hitAt,go(sc,x,y){close();scene=sc;P.x=x;P.y=y;cam.free=false;cam.x=x;cam.y=y},IM,CH,TALK,ROOMS,DEC,DECH,say,over,gems,sfx,pop,toast,save,cardHTML,frSay,openNotice,goHere,openShop,vecIsland,setBank:b=>{BANK=b},spotQs,wellQs,proofQ,get CLOUDX(){return CLOUDX},shiftStart,shiftCook,get SC(){return SC},labGame,frOrder,frReply:(t)=>frReply(t,x=>window.__lastP=x),get FO(){return FO},fishKey,drawFishWorld,FISH,P,S,cam,enter,leave,close,get ROOMS_PIP(){return ROOMS.kitchen.npcs[0]},get K(){return K},get F(){return F},get mode(){return mode},get scene(){return scene},ISL,startFish,startBake,useStation,useBowl,useOven,openMirror,openShop,openBook,toggleNotes,talk,finishPlot,PLOTS,T:()=>T,flyTo,chat,MUS,labGame,get LG(){return LG},WSC,SCI,LANDS,GEN,openTopics,ALLSITES};
+window.__G=/*HANDSON*/{startFish,fishKey,get F(){return F},labShow,quick,blitz,fizzQuiz,cocoTalk,pierreGame,runCase,CASES,dtLesson,npcTick,drawBlue,musStart,musStop,musToggle,bankMin:()=>BANK?bankHave():null,walkTo,get WALK(){return WALK},toWorld,hitAt,go(sc,x,y){close();scene=sc;P.x=x;P.y=y;cam.free=false;cam.x=x;cam.y=y},IM,CH,TALK,ROOMS,DEC,DECH,say,over,gems,sfx,pop,toast,save,cardHTML,frSay,openNotice,goHere,openShop,vecIsland,setBank:b=>{BANK=b},spotQs,wellQs,proofQ,get CLOUDX(){return CLOUDX},shiftStart,shiftCook,get SC(){return SC},labGame,frOrder,frReply:(t)=>frReply(t,x=>window.__lastP=x),get FO(){return FO},fishKey,drawFishWorld,FISH,P,S,cam,enter,leave,close,get ROOMS_PIP(){return ROOMS.kitchen.npcs[0]},get K(){return K},get F(){return F},get mode(){return mode},get scene(){return scene},ISL,startFish,startBake,useStation,useBowl,useOven,openMirror,openShop,openBook,toggleNotes,talk,finishPlot,PLOTS,T:()=>T,flyTo,chat,MUS,labGame,get LG(){return LG},WSC,SCI,LANDS,GEN,openTopics,ALLSITES};
 function boot(){$('#load').style.display='none';if(document.fonts)['400','700'].forEach(w=>document.fonts.load(w+' 16px Flex'));initNpcs();loop();
  if(!S.flags.seenIntro){S.flags.seenIntro=1;save();setTimeout(()=>say('drift',null,"Welcome to mPower! Your house is top-left, there's a mirror inside if you want to be your own person instead of Blue. Builders are working on the orange sites. The lake by the kitchen has fish. Off you go!",[{t:'Thanks!',f:close}]),400)}}
 }
