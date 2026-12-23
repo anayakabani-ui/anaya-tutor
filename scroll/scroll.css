@@ -382,6 +382,14 @@ button.tile.on, button.tile.on:hover { background: color-mix(in srgb, var(--sub)
 .card.answer { background: var(--card); border-radius: var(--r-card); padding: 24px 72px 18px 24px; margin: 0; }
 .toast { width: max-content; max-width: calc(100vw - 40px); bottom: calc(34px + env(safe-area-inset-bottom)); }
 
+/* 2026-12-23: SPEAK, speaking practice in the Scroll's own look */
+.spk { --spk-a: var(--accent); --spk-on: var(--on-accent); --spk-soft: var(--accent-soft); --spk-line: var(--line);
+       --spk-tx: var(--text); --spk-mu: var(--muted); --spk-card: var(--card); }
+#speak { padding-top: calc(16px + env(safe-area-inset-top)); }
+.card.say .spk .ask { padding-top: 4px; }
+.card.say .headline { margin-bottom: 14px; }
+.trio { grid-template-columns: 1fr 1fr; }
+
 /* home fits on one screen */
 .home .lib-body { gap: 12px; padding-top: 10px; }
 .home h1, .home p { margin: 0; }
