@@ -27,6 +27,7 @@ GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 MODELS = ("openai/gpt-oss-120b", "llama-3.3-70b-versatile", "openai/gpt-oss-20b", "llama-3.1-8b-instant")
 LAPTOP_BUSY_HOURS = 10       # laptop made cards this recently: leave it to the laptop
 KEEP_PACKS = 40
+MAKE_STORIES = False         # 2026-12-23: stories need the laptop's better writer
 SCHOOL, LIFE = 6, 2
 BAD = re.compile(r"(?i)\b(fuck|shit|bitch|porn|sex|nude|kill yourself|suicide)\b")
 
@@ -182,7 +183,7 @@ def run(now=None, key=None, post=None, rng=None, force=False):
                 state.setdefault("seeds", []).append(c["topic"])
     # one French story on the unit the laptop says she's on (or one not done lately)
     units = sl.read_vocab(ROOT)
-    if units and sl.STORY_SLOTS > 0:
+    if MAKE_STORIES and units and sl.STORY_SLOTS > 0:
         want = inputs.get("french_unit")
         recent = state.get("units", [])
         unit = next((u for u in units if u.get("n") == want and want not in recent[-1:]), None) \
