@@ -12,7 +12,7 @@ const FILES = {
 "ui.js": "608dea7d",
 "cloud.js": "03ecc2d3",
 "speak.js": "486d021a",
-"handson.js": "817fb5f6",
+"handson.js": "284c1e0b",
 "lessons.js": "ad49a674",
 "manifest.webmanifest": "3e4c31f5",
 "icon-192.png": "2d524501",
@@ -104,13 +104,16 @@ const FILES = {
 "img/flowers1.webp": "57a9d033",
 "img/flowers2.webp": "8d921df9",
 "img/fm_candy.webp": "1f09d84d",
+"img/fm_carlson.webp": "df2001b6",
 "img/fm_crooks.webp": "9bd4e869",
+"img/fm_curley.webp": "906c0d28",
 "img/fm_cwife.webp": "f3f0fbdf",
 "img/fm_george.webp": "b0476452",
 "img/fm_lennie.webp": "39738e34",
 "img/fm_marchand.webp": "df5abb4d",
 "img/fm_poppy.webp": "6e9d9237",
 "img/fm_slim.webp": "dd9b0e08",
+"img/fm_whit.webp": "3c140e3e",
 "img/fp_beans.webp": "0f301350",
 "img/fp_bindle.webp": "d40d7938",
 "img/fp_books.webp": "9b5e4c68",
@@ -290,7 +293,7 @@ const FILES = {
 "img/wil.webp": "4193e7a4",
 "img/window.webp": "b9b64e66",
 "img/workbench.webp": "2e273a81",
-"version.js": "77b3ebda"
+"version.js": "be859cf9"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const HOME = new URL("./", self.location).href;
