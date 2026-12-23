@@ -73,6 +73,15 @@ export function afterStep(hw, next) {
            share: Math.round(80 * (at - 1) / hw.total) };
 }
 
+export function versionNews(mine, live, seen) {
+  // 2026-12-23 (Salman): "say exactly once cool ur on the latest version and
+  // give it a small Pin number". live is what the site says right now, or
+  // null with no signal: then nothing is claimed.
+  if (!live) return "";
+  if (String(live) !== String(mine)) return "old";
+  return String(seen || "") === String(mine) ? "" : "say";
+}
+
 export function goalLine(row) {
   // what this lesson's goal box will say at the bell
   if (!row) return "";
