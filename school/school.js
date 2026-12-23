@@ -15,7 +15,10 @@ import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig } from "../firebase-config.js";
 import { leftNow, clockText, phaseWords, resultBadge, goalLine, staleWords, dayTotals,
-         subjectsWithoutBig, parseRatio, afterStep, readyWords, photoSize } from "./school-logic.js";
+         subjectsWithoutBig, parseRatio, afterStep, readyWords, photoSize, versionNews } from "./school-logic.js";
+
+// Every change to this page gets the next number, here AND in version.json.
+const PIN = "101";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -409,6 +412,29 @@ function openEdit(row) {
 }
 function closeEdit() { $("edit").hidden = true; editing = null; }
 
+// ---------------------------------------------------------------- the version
+const SHELL = ["./", "index.html", "school.css", "school.js", "school-logic.js", "manifest.webmanifest"];
+async function checkVersion() {
+  $("version").textContent = PIN;
+  let live = null;
+  try {
+    const got = await fetch("version.json?" + Date.now(), { cache: "no-store" });
+    if (got.ok) live = (await got.json()).pin;
+  } catch (e) { /* no signal: say nothing */ }
+  const news = versionNews(PIN, live, localStorage.getItem("school.pin"));
+  if (news === "old" && sessionStorage.getItem("school.got") !== String(live)) {
+    // an older saved copy: fetch the new one and open it, once
+    sessionStorage.setItem("school.got", String(live));
+    await Promise.all(SHELL.map((u) => fetch(u, { cache: "reload" }).catch(() => {})));
+    if ($("edit").hidden && $("hw-form").hidden) location.reload();
+  } else if (news === "say") {
+    localStorage.setItem("school.pin", PIN);
+    $("latest-say").textContent = "Cool, you're on the latest version!";
+    $("latest-pin").textContent = PIN;
+    $("latest").hidden = false;
+  }
+}
+
 function start() {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
@@ -473,6 +499,8 @@ function start() {
   });
   $("edit").addEventListener("click", (e) => { if (e.target === $("edit")) closeEdit(); });
   setInterval(drawNow, 1000);
+  $("latest-ok").addEventListener("click", () => { $("latest").hidden = true; });
+  checkVersion();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   onAuthStateChanged(auth, (user) => {
     if (stop) stop();
