@@ -386,6 +386,272 @@ const LESSONS = [
       { en: 'I\'m fed up', fr: 'J\'en ai marre', alt: ['J\'en ai assez'], use: 'Add de: j\'en ai marre de réviser, "I\'m fed up of revising".' },
     ] },
 ];
+
+// Word cousins: a French word and its fancy English relative. Origins checked 23 Dec 2026 (CNRTL, Merriam-Webster, Etymonline).
+const COUSINS = [
+ {
+  "id": "sky",
+  "n": "Night and sky",
+  "words": [
+   {
+    "fr": "la lune",
+    "en": "the moon",
+    "line": "La lune est pleine ce soir.",
+    "le": "The moon is full tonight.",
+    "note": "",
+    "ew": "lunar",
+    "say": "LOO-ner",
+    "em": "to do with the moon",
+    "ex": "We watched the lunar eclipse from the roof.",
+    "ask": "What do you think Luna Lovegood's first name means?",
+    "link": "Moon. Lune and lunar both come from luna, the Latin for moon. Lunatic does too, because people used to think the moon could send you mad.",
+    "alt": []
+   },
+   {
+    "fr": "l'étoile",
+    "en": "the star",
+    "line": "Je vois une étoile dans le ciel.",
+    "le": "I can see a star in the sky.",
+    "note": "É with an accent at the start. That accent is where an s used to be: estoile.",
+    "ew": "constellation",
+    "say": "kon-stuh-LAY-shun",
+    "em": "a group of stars that makes a picture",
+    "ex": "Orion is the easiest constellation to find.",
+    "ask": "Can you find stella hiding inside constellation? What do you think it means?",
+    "link": "Star. Con- means together, so a constellation is stars together. Étoile comes from stella as well.",
+    "alt": [
+     "une étoile"
+    ]
+   },
+   {
+    "fr": "la nuit",
+    "en": "the night",
+    "line": "Je lis toute la nuit.",
+    "le": "I read all night.",
+    "note": "You don't say the t.",
+    "ew": "nocturnal",
+    "say": "nok-TUR-nul",
+    "em": "awake and busy at night",
+    "ex": "Owls are nocturnal, so Hedwig sleeps in the day.",
+    "ask": "When does a nocturnal animal wake up?",
+    "link": "At night. Nuit and nocturnal both come from nox, Latin for night. The spell Nox puts your wand light out, so it goes dark like la nuit.",
+    "alt": []
+   },
+   {
+    "fr": "dormir",
+    "en": "to sleep",
+    "line": "Je veux dormir jusqu'à midi.",
+    "le": "I want to sleep until midday.",
+    "note": "",
+    "ew": "dormant",
+    "say": "DOR-munt",
+    "em": "not active right now, but it could wake up",
+    "ex": "The volcano has been dormant for 200 years.",
+    "ask": "What is a dormant volcano doing?",
+    "link": "Sleeping. Dormant is old French for sleeping, from dormir. It's basically a French word that English kept. You can see it in dormitory as well.",
+    "alt": []
+   }
+  ]
+ },
+ {
+  "id": "wild",
+  "n": "Out in the wild",
+  "words": [
+   {
+    "fr": "l'araignée",
+    "en": "the spider",
+    "line": "Il y a une araignée dans ma chambre !",
+    "le": "There's a spider in my bedroom!",
+    "note": "It's feminine: une araignée. One g, one n, then -ée.",
+    "ew": "arachnid",
+    "say": "uh-RAK-nid",
+    "em": "the science word for spiders and their eight-legged relatives, like scorpions and ticks",
+    "ex": "A scorpion isn't an insect, it's an arachnid.",
+    "ask": "Ignore the l'. What are the first three letters of each word?",
+    "link": "Both start with ara-. Araignée comes from the Latin word for spider and arachnid from the Greek one, and those two are probably the same old word. Think Aragog, the giant spider in Harry Potter. Same start again.",
+    "alt": [
+     "une araignée"
+    ]
+   },
+   {
+    "fr": "le loup",
+    "en": "the wolf",
+    "line": "Le loup hurle la nuit.",
+    "le": "The wolf howls at night.",
+    "note": "You don't say the p. It sounds like 'loo'.",
+    "ew": "lupine",
+    "say": "LOO-pine",
+    "em": "like a wolf",
+    "ex": "He gave a lupine grin, all teeth.",
+    "ask": "Which Hogwarts teacher has a name that gives his secret away?",
+    "link": "Professor Lupin. Loup and lupine both come from lupus, Latin for wolf. The silent p in loup is the one you can hear in lupine.",
+    "alt": []
+   },
+   {
+    "fr": "l'arbre",
+    "en": "the tree",
+    "line": "Le chat est dans l'arbre.",
+    "le": "The cat is in the tree.",
+    "note": "It ends in -bre, like octobre and novembre.",
+    "ew": "arboreal",
+    "say": "ar-BOR-ee-ul",
+    "em": "living in trees, or to do with trees",
+    "ex": "Sloths are arboreal, they hardly ever come down.",
+    "ask": "Where would you look for an arboreal animal?",
+    "link": "Up a tree. Arbre and arboreal both come from arbor, the Latin for tree.",
+    "alt": [
+     "un arbre"
+    ]
+   },
+   {
+    "fr": "l'hiver",
+    "en": "the winter",
+    "line": "En hiver, il fait froid.",
+    "le": "In winter, it's cold.",
+    "note": "It starts with a silent h, so it's l'hiver and en hiver.",
+    "ew": "hibernate",
+    "say": "HY-ber-nayt",
+    "em": "to spend the winter in a deep sleep",
+    "ex": "Hedgehogs hibernate until spring.",
+    "ask": "When do hedgehogs hibernate?",
+    "link": "In winter. Hiver and hibernate both come from the Latin for wintry. In French the b turned into a v: hiber, hiver.",
+    "alt": []
+   }
+  ]
+ },
+ {
+  "id": "body",
+  "n": "Your body",
+  "words": [
+   {
+    "fr": "le bras",
+    "en": "the arm",
+    "line": "J'ai mal au bras.",
+    "le": "My arm hurts.",
+    "note": "There's an s even for one arm: un bras, deux bras. You don't say it.",
+    "ew": "embrace",
+    "say": "im-BRAYSS",
+    "em": "to hug someone, or to accept something happily",
+    "ex": "He embraced the idea straight away.",
+    "ask": "What do you put around someone when you hug them?",
+    "link": "Your arms. Bras is hiding in the middle of em-bra-ce. It came into English from old French, and it means to take someone into your arms.",
+    "alt": []
+   },
+   {
+    "fr": "le poing",
+    "en": "the fist",
+    "line": "Il serre le poing.",
+    "le": "He clenches his fist.",
+    "note": "Poing with a g is a fist. Point with a t is a point.",
+    "ew": "pugnacious",
+    "say": "pug-NAY-shus",
+    "em": "always ready for a fight",
+    "ex": "Curley is pugnacious, he picks on anyone bigger than him.",
+    "ask": "What does a pugnacious person want to use on you?",
+    "link": "Their fists. Poing comes from pugnus, Latin for fist. The Latin verb for fight came from pugnus too, and that gave English pugnacious. It's made for Curley.",
+    "alt": [
+     "le point"
+    ]
+   },
+   {
+    "fr": "le pied",
+    "en": "the foot",
+    "line": "J'ai mal au pied.",
+    "le": "My foot hurts.",
+    "note": "You don't say the d.",
+    "ew": "impede",
+    "say": "im-PEED",
+    "em": "to slow something down or get in its way",
+    "ex": "Heavy snow impeded the rescue team.",
+    "ask": "If someone tied your feet together, how fast would you go?",
+    "link": "Not very. Impede comes from Latin for tying up the feet. Pied is from pes, pedis, the Latin for foot, and so are pedal and pedestrian. The silent d in pied is the d you hear in pedal.",
+    "alt": []
+   },
+   {
+    "fr": "la main",
+    "en": "the hand",
+    "line": "Lève la main.",
+    "le": "Put your hand up.",
+    "note": "It ends in -ain but it's feminine: la main.",
+    "ew": "manuscript",
+    "say": "MAN-yoo-skript",
+    "em": "a book or document written by hand, or an author's copy before it's printed",
+    "ex": "The library keeps a 900-year-old manuscript behind glass.",
+    "ask": "Before printers, how did people make a book?",
+    "link": "By hand. Manuscript is Latin for written by hand, and main comes from that same Latin word for hand, manus. Manual is another one.",
+    "alt": []
+   }
+  ]
+ },
+ {
+  "id": "bite",
+  "n": "Bite, blood, drink, read",
+  "words": [
+   {
+    "fr": "mordre",
+    "en": "to bite",
+    "line": "Attention, le chien peut mordre !",
+    "le": "Careful, the dog might bite!",
+    "note": "",
+    "ew": "remorse",
+    "say": "ri-MORSS",
+    "em": "feeling really guilty about something you did",
+    "ex": "He broke her phone and he was full of remorse.",
+    "ask": "When you feel guilty, what does it keep doing to you?",
+    "link": "It bites you again. Remorse is re- (again) plus the Latin for bite, and mordre comes from that same Latin verb.",
+    "alt": []
+   },
+   {
+    "fr": "le sang",
+    "en": "the blood",
+    "line": "Il y a du sang sur ta main.",
+    "le": "There's blood on your hand.",
+    "note": "You don't say the g.",
+    "ew": "sanguine",
+    "say": "SANG-gwin",
+    "em": "cheerful and hopeful, even when things look bad",
+    "ex": "She was sanguine about the test, even though she hadn't revised.",
+    "ask": "Why would a word about blood end up meaning cheerful?",
+    "link": "Doctors used to think your mood came from the liquids in your body, and people with lots of blood were confident and rosy. Sang and sanguine both come from the Latin for blood.",
+    "alt": [
+     "le sans",
+     "le cent",
+     "le sens"
+    ]
+   },
+   {
+    "fr": "boire",
+    "en": "to drink",
+    "line": "Je voudrais boire de l'eau.",
+    "le": "I'd like to drink some water.",
+    "note": "",
+    "ew": "imbibe",
+    "say": "im-BYBE",
+    "em": "to drink something, or to soak up ideas",
+    "ex": "She imbibed every word of the lesson.",
+    "ask": "Which letter do boire and imbibe both have, and what are both of them about?",
+    "link": "The b, and drinking. Boire comes from bibere, Latin for drink. Put im- (in) at the front and you get imbibe, to drink in. Beverage is from the same family.",
+    "alt": []
+   },
+   {
+    "fr": "lire",
+    "en": "to read",
+    "line": "J'aime lire au lit.",
+    "le": "I like reading in bed.",
+    "note": "",
+    "ew": "legible",
+    "say": "LEJ-uh-bul",
+    "em": "clear enough to read",
+    "ex": "Please make your handwriting legible.",
+    "ask": "If nobody can read your writing, what isn't it?",
+    "link": "Legible. Lire and legible both come from legere, Latin for read. Stick il- on the front and illegible means you can't read it.",
+    "alt": [
+     "lyre"
+    ]
+   }
+  ]
+ }
+];
 // ===== building the right answer =====
 const SLOT = { je: 0, tu: 1, il: 2, elle: 2, on: 2, ce: 2, nous: 3, vous: 4, ils: 5, elles: 5, 'mes parents': 5 };
 const vowel = (w) => /^[aeiouyhàâéèêîôûœ]/i.test(w);
@@ -447,7 +713,10 @@ const PH = PHRASES.flatMap(([g, l]) => l.map(([en, fr, alt, use]) => ({ id: 'p:'
 SCENES.forEach((s) => s.prep.forEach(([en, fr, alt]) => { const id = 'p:' + fr.toLowerCase().slice(0, 40); if (!PH.some((p) => p.id === id)) PH.push({ id, g: s.n, en, fr, alt, use: '', phrase: true, scene: s.id }); }));
 
 LESSONS.forEach((l) => { l.items = l.lines.map((L) => Array.isArray(L) ? { ...build(L[0], L.slice(1)), g: l.id, id: 'l:' + build(L[0], L.slice(1)).id } : { ...L, id: 'l:' + L.fr.toLowerCase().slice(0, 60), g: l.id, phrase: true }); });
-const TAUGHT = (st) => LESSONS.filter((l) => st.met['l:' + l.id]).flatMap((l) => l.items);   // these join the mix once learnt
+COUSINS.forEach((c) => { c.items = [
+  ...c.words.map((w) => ({ id: 'c:' + w.fr, g: 'c:' + c.id, en: w.en, fr: w.fr, alt: w.alt, use: 'English cousin: ' + w.ew + ', ' + w.em + '.', phrase: true })),
+  ...c.words.map((w) => ({ id: 'cs:' + w.fr, g: 'c:' + c.id, en: w.le, fr: w.line, alt: [], use: w.note, phrase: true }))]; });
+const TAUGHT = (st) => [...LESSONS.filter((l) => st.met['l:' + l.id]), ...COUSINS.filter((c) => st.met['c:' + c.id])].flatMap((l) => l.items);   // these join the mix once learnt
 
 // ===== listening: compare how things SOUND =====
 // The mic can't hear the difference between parle and parles, so neither do we.
@@ -612,7 +881,7 @@ function talk(t, o = {}) {
   if (!window.speechSynthesis) { setTimeout(end, 300); return; }
   try {
     const u = keepU = new SpeechSynthesisUtterance(spoken(t));
-    u.lang = 'fr-FR'; if (voice) u.voice = voice;
+    u.lang = o.en ? 'en-GB' : 'fr-FR'; if (voice && !o.en) u.voice = voice;
     u.rate = o.slow ? 0.6 : o.rate || 0.95; u.pitch = o.pitch || 1;
     u.onend = end; u.onerror = end;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
@@ -699,6 +968,7 @@ const CSS = `
 .spk .teach{background:var(--ssoft);border-radius:18px;padding:16px 18px;display:grid;gap:10px}.spk .teach .exf{font-size:20px;font-weight:700;color:var(--sa)}.spk .teach .lb{display:block;font-size:14px;color:var(--smu)}
 .spk .teach .exs{display:grid;gap:8px}.spk .teach .exs div{display:flex;gap:12px;align-items:center;background:var(--scard);border-radius:14px;padding:8px 12px}.spk .teach .exs b{display:block;font-size:17px;color:var(--sa)}.spk .teach .exs small{color:var(--smu);font-size:14px}
 .spk .qk{margin-top:14px;border-radius:18px;padding:14px 18px;background:color-mix(in srgb,#FFCB05 18%,var(--scard));display:grid;gap:10px}.spk .c.yes{background:var(--sok)!important;color:#fff!important;border-color:var(--sok)}.spk .c.nope{opacity:.55;text-decoration:line-through}.spk .qa:empty{display:none}.spk .sc .nw{color:var(--sa);font-weight:700;margin:0}
+.spk .teach .sb{background:var(--scard)}.spk .teach .wd{font-size:30px;line-height:1.15;color:var(--sa)}.spk .teach .exl{font-style:italic}.spk .cz{display:flex;gap:10px;align-items:baseline;background:var(--scard);border-radius:14px;padding:8px 14px;justify-self:start}.spk .cz b{color:var(--sa);font-size:17px}.spk .cz small{color:var(--smu);font-size:14px}.spk .opl{display:grid;gap:8px}.spk .opl .c{text-align:left;border-radius:14px;white-space:normal;line-height:1.35;padding:10px 14px}
 .spk .log{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .spk .m{display:flex;gap:8px;max-width:92%;align-items:flex-end}.spk .m .av{width:36px;height:36px;font-size:14px}.spk .m .bb{background:var(--ssoft);border-radius:18px 18px 18px 5px;padding:10px 14px}.spk .m .bb p{font-size:17px}
 .spk .m .bb small{display:block;color:var(--smu);font-size:14px;margin-top:3px}.spk .m .tl{display:flex;gap:2px;margin:4px 0 -4px -8px}.spk .m .tl button{background:none;border:0;box-shadow:none;color:var(--sa);font-weight:600;font-size:13.5px;padding:6px 8px;min-height:36px;display:inline-flex;gap:5px;align-items:center}
@@ -746,6 +1016,7 @@ function mount(root, host) {
       <div class="chs"><button class="c ${pick.length ? '' : 'on'}" data-t="" aria-pressed="${!pick.length}">Mix them all</button>${Object.entries(TENSES).map(([k, t]) => `<button class="c ${pick.includes(k) ? 'on' : ''}" data-t="${k}" aria-pressed="${pick.includes(k)}">${t.n}</button>`).join('')}</div>
       <div class="srow"><button class="sb go" data-start>Start</button>${pick.length === 1 ? '<button class="sb" data-teach style="background:var(--scard)">How it works</button>' : ''}</div></div>
      <h3>Little lessons</h3><div class="scs">${LESSONS.map((l) => `<button class="sc" data-ls="${l.id}"><span><b>${esc(l.n)}</b><small>${esc(l.sub)}</small></span>${st.met['l:' + l.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : '<small class="nw">New</small>'}</button>`).join('')}</div>
+     <h3>Word cousins</h3><p style="color:var(--smu);font-size:14.5px;margin:-4px 0 8px">A French word and its fancy English relative, two for one.</p><div class="scs">${COUSINS.map((c) => `<button class="sc" data-co="${c.id}"><span><b>${esc(c.n)}</b><small>${esc(c.words.map((w) => w.fr.replace(/^(l'|le |la )/, '')).join(', '))}</small></span>${st.met['c:' + c.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : '<small class="nw">New</small>'}</button>`).join('')}</div>
      <h3>Have a conversation</h3><div class="scs">${SCENES.map((c) => `<button class="sc" data-sc="${c.id}">${face(c.who)}<span><b>${c.n}</b><small>${c.sub}</small></span>${st.scenes[c.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : ''}</button>`).join('')}</div>
      <h3>Phrases people really use</h3><div class="scs">${PHRASES.map(([g, l]) => { const n = l.filter(([, fr]) => (st.w['p:' + fr.toLowerCase().slice(0, 40)] || {}).b >= 2).length; return `<button class="sc" data-ph="${esc(g)}"><span><b>${g}</b><small>${esc(l.slice(0, 2).map((p) => spoken(p[1])).join(', '))}...</small></span><small>${n}/${l.length}</small></button>`; }).join('')}</div>
      <label class="set"><input type="checkbox" ${s.auto ? 'checked' : ''} data-auto> Open the mic by itself</label>
@@ -756,6 +1027,7 @@ function mount(root, host) {
     on('[data-teach]', () => teach(pick[0], home));
     on('[data-sc]', (e) => scene(SCENES.find((c) => c.id === e.currentTarget.dataset.sc)));
     on('[data-ls]', (e) => lesson(e.currentTarget.dataset.ls));
+    on('[data-co]', (e) => cousins(e.currentTarget.dataset.co));
     on('[data-ph]', (e) => phrases(e.currentTarget.dataset.ph));
     $('[data-auto]').onchange = (e) => write(KSET, { ...setts(), auto: e.target.checked });
   }
@@ -797,6 +1069,46 @@ function mount(root, host) {
       });
     };
     card();
+  }
+  // ---------- word cousins: the French word, its English relative, why, a check, then say it
+  function cousins(id) {
+    const C = COUSINS.find((c) => c.id === id), key = 'c:' + id, W = C.words; let k = 0;
+    const total = W.length * 3, checks = shuffle(W);        // two cards a word, then a check on each
+    const say = () => { st.met[key] = 1; keep(); play([...shuffle(C.items.slice(0, W.length)), ...shuffle(C.items.slice(W.length))], { again: say, name: 'cousins' }); };
+    const top = () => `<div class="st"><button class="sic" data-back aria-label="Back">${ico('back')}</button><div class="prog"><i style="width:${Math.round(100 * (k + 1) / total)}%"></i></div><span class="cnt">${k + 1} of ${total}</span></div>`;
+    const wire = () => { on('[data-back]', () => { if (k) { k--; step(); } else home(); }); on('[data-next]', () => { k++; if (k < total) step(); else say(); }); on('[data-skip]', say); };
+    function french(w) {
+      const r = screen(`${top()}<div class="teach"><span class="lb">In French</span><b class="wd" lang="fr">${esc(w.fr)}</b><p>means <b>${esc(w.en)}</b></p><div class="srow">${hear()}</div>
+        <div class="exs"><div><button class="sic" data-line aria-label="Hear it">${ico('ear')}</button><span><b lang="fr">${esc(w.line)}</b><small>${esc(w.le)}</small></span></div></div>${w.note ? `<p>${esc(w.note)}</p>` : ''}</div>
+        <div class="srow" style="margin-top:14px"><button class="sb go" data-next data-key>Meet its English cousin</button>${st.met[key] ? '<button class="sb ln" data-skip>Skip to speaking</button>' : ''}</div>`);
+      on('[data-hear]', () => talk(w.fr)); on('[data-slow]', () => talk(w.fr, { slow: 1 })); on('[data-line]', () => talk(w.line));
+      setTimeout(() => alive(r) && talk(w.fr), 350);
+    }
+    function english(w) {
+      screen(`${top()}<div class="teach"><div class="cz"><b lang="fr">${esc(w.fr)}</b><small>${esc(w.en)}</small></div><span class="lb">Its English cousin</span><b class="wd">${esc(w.ew)}</b><p>Say it ${esc(w.say)}. It means <b>${esc(w.em)}</b>.</p><div class="srow"><button class="sb" data-hear>${ico('ear')} Hear it</button></div><p class="exl">${esc(w.ex)}</p></div>
+        <div class="qk"><p><b>What links them?</b> ${esc(w.ask)}</p><div class="srow"><button class="c" data-why>Show me the link</button></div><p class="qa" aria-live="polite"></p></div>
+        <div class="srow" style="margin-top:14px"><button class="sb go" data-next data-key>Next</button></div>`);
+      on('[data-hear]', () => talk(w.ew, { en: 1 }));
+      on('[data-why]', (e) => { e.currentTarget.parentElement.hidden = true; $('.qa').textContent = w.link; });
+    }
+    function check(w) {
+      const opts = shuffle([w, ...shuffle(W.filter((x) => x !== w)).slice(0, 2)]);
+      screen(`${top()}<div class="qk" style="margin-top:0"><p style="font-size:19px"><b>${esc(cap(w.ew))}</b> means...</p><p>Think of <b lang="fr">${esc(w.fr)}</b>.</p><div class="opl">${opts.map((o) => `<button class="c" data-o="${o === w ? 1 : 0}">${esc(cap(o.em))}</button>`).join('')}</div><p class="qa" aria-live="polite"></p></div>
+        <div class="srow" style="margin-top:14px"><button class="sb go" data-next data-key hidden>${k === total - 1 ? 'Now say them out loud' : 'Next'}</button></div>`);
+      on('[data-o]', (e) => {
+        const b0 = e.currentTarget, ok = b0.dataset.o === '1';
+        $$('[data-o]').forEach((b) => { b.classList.toggle('yes', b.dataset.o === '1'); b.classList.toggle('nope', !ok && b === b0); b.disabled = true; });
+        $('.qa').textContent = (ok ? 'Yes. ' : 'Not that one. ') + cap(w.fr) + ' is ' + w.en + ', and ' + w.ew + ' is its cousin.';
+        sfx(ok ? 'ok' : 'bad'); $('[data-next]').hidden = false;
+      });
+    }
+    function step() {
+      if (k >= W.length * 2) check(checks[k - W.length * 2]);
+      else if (k % 2) english(W[(k - 1) / 2]);
+      else french(W[k / 2]);
+      wire();
+    }
+    step();
   }
   function phrases(g) {
     const l = PH.filter((p) => p.g === g && !p.scene);
