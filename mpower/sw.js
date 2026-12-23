@@ -15,9 +15,9 @@ const FILES = {
 "handson.js": "817fb5f6",
 "lessons.js": "ad49a674",
 "manifest.webmanifest": "3e4c31f5",
-"icon-192.png": "d39da55b",
-"icon-512.png": "74bec832",
-"icon-full-512.png": "1233f747",
+"icon-192.png": "2d524501",
+"icon-512.png": "f0318bdf",
+"icon-full-512.png": "974bca0b",
 "font/flex-Bold.woff2": "c7d18b3a",
 "font/flex-Medium.woff2": "fad09361",
 "font/flex-Regular.woff2": "b12238c6",
@@ -290,7 +290,7 @@ const FILES = {
 "img/wil.webp": "4193e7a4",
 "img/window.webp": "b9b64e66",
 "img/workbench.webp": "2e273a81",
-"version.js": "e6379c46"
+"version.js": "eaf5fa6a"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const HOME = new URL("./", self.location).href;
