@@ -72,7 +72,7 @@ const PEOPLE={
  cwife:{n:"Curley's wife",h:112,o:{skin:'#f2c3a2',hair:'#d9a441',hairStyle:'curls',shirt:'#d33b3b',top:'dress',boots:'#c92a2a',lips:1,w:.86,soft:1,browC:'#8a5a22',jaw:110}},
  slim:{n:'Slim',h:128,o:{skin:'#d39c72',hair:'#2d201a',hairStyle:'short',hat:'cowboy',hatC:'#b98d57',shirt:'#3f6e78',top:'vest',vest:'#5e4430',trousers:'#46587a',w:.96,brow:0,armL:'pocket',armR:'pocket',roll:false}},
  poppy:{n:'Poppy',h:112,o:{skin:'#e8b590',hair:'#5a3422',hairStyle:'curls',shirt:'#4a90c2',top:'dress',boots:'#6E2585',lips:1,w:.86,soft:1,browC:'#4a2c1c',jaw:110}},
- marchand:{n:'Monsieur Olive',h:120,o:{skin:'#e2ac84',hair:'#3a2a20',hairStyle:'short',hat:'cap',hatC:'#2f5c4a',shirt:'#f4ecd8',top:'overall',trousers:'#3d7a55',armR:'up',stubble:'#3a2a20',w:1.08,brow:-1}},
+ marchand:{n:'Madame Olive',h:120,o:{skin:'#e2ac84',hair:'#3a2a20',hairStyle:'short',hat:'cap',hatC:'#2f5c4a',shirt:'#f4ecd8',top:'overall',trousers:'#3d7a55',armR:'up',stubble:'#3a2a20',w:1.08,brow:-1}},
 };
 HO.PEOPLE=PEOPLE;HO.shade=shade;
 const uri=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);HO.uri=uri;
@@ -498,7 +498,7 @@ const place=(n,tint)=>()=>`<image href="img/fb_${n}.webp" x="0" y="0" width="100
 BG.bunk=place('bunk');BG.harness=place('harness');BG.barn=place('barn');
 BG.pool=late=>place('pool',late?'<rect width="1000" height="560" fill="#7a2f3f" opacity=".3"/>':'')();
 // the hills and the light are already in the picture, so only the magnifying glass needs its own close-up
-const crop=(n,x,y,w)=>`<svg x="-52" y="-72" width="104" height="104" viewBox="${x} ${y} ${w} ${w}"><image href="img/fb_${n}.webp" width="1000" height="560" preserveAspectRatio="xMidYMid slice"/></svg>`;
+const crop=(n,x,y,w)=>`<svg x="-52" y="-72" width="104" height="104" viewBox="${x} ${y} ${w} ${w}"><clipPath id="lc_${n}"><circle cx="${x+w/2}" cy="${y+w/2}" r="${w/2}"/></clipPath><image clip-path="url(#lc_${n})" href="img/fb_${n}.webp" width="1000" height="560" preserveAspectRatio="xMidYMid slice"/></svg>`;
 const LENSP={hills:crop('pool',400,150,170),light:crop('barn',400,40,260)};PR.hills=PR.light='';
 // ===== farm: running a scene =====
 const starOf=(id,k)=>((sv().stars[id]||{})[k])||0;
