@@ -76,7 +76,7 @@ const PEOPLE={
 };
 HO.PEOPLE=PEOPLE;HO.shade=shade;
 const uri=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);HO.uri=uri;
-HO.svg={};for(const k in PEOPLE)HO.svg[k]=uri(person(PEOPLE[k].o));
+HO.svg={};for(const k in PEOPLE)HO.svg[k]=`img/fm_${k}.webp`; // the old drawn versions: uri(person(PEOPLE[k].o))
 // ===== stage: full-screen scene on top of the game =====
 const css=document.createElement('style');css.textContent=`
 #ho{position:fixed;inset:0;z-index:45;display:none;background:#2a2238;color:#2a2238;font-family:"Segoe UI",Arial,sans-serif;grid-template:"top" auto "stage" minmax(0,1fr) "panel" auto / 100%;touch-action:manipulation}
@@ -283,7 +283,7 @@ const SCN=[
  look:[
   {id:'pup',x:300,y:515,n:'the puppy',q:'The puppy is dead before she even walks in. Why put it there?',a:"It is the last warning before her death, one step up from the mouse",w:['To show Lennie wants revenge','To make the barn look realistic'],e:'Mouse, puppy, person. That build is called foreshadowing, and it makes the end feel impossible to stop.',th:'fate'},
   {id:'shoes',x:760,y:520,n:'her red shoes',q:'She wears red shoes with feathers, on a ranch full of dust. What could that show?',a:'She is dressed for the life she wanted, not the one she has',w:['She is about to go to a party in town','She owns the ranch'],e:'Red can suggest danger too. One detail, two readings: examiners like that.',th:'dream'},
-  {id:'light',x:560,y:200,n:'the fading light',q:'The light in the barn gets softer as the scene goes on, and after her death everything goes still. What is the effect?',a:'Time seems to stop, so we feel the loss',w:['It shows it is nearly breakfast','It shows a storm is coming'],e:'Steinbeck also describes her face as peaceful, with the meanness gone. She gets sympathy only once she is dead.',th:'lonely'},
+  {id:'light',x:500,y:130,n:'the fading light',q:'The light in the barn gets softer as the scene goes on, and after her death everything goes still. What is the effect?',a:'Time seems to stop, so we feel the loss',w:['It shows it is nearly breakfast','It shows a storm is coming'],e:'Steinbeck also describes her face as peaceful, with the meanness gone. She gets sympathy only once she is dead.',th:'lonely'},
   {id:'horseshoe',x:900,y:360,n:'the horseshoes outside',q:"You can hear the men playing outside the whole time. Why does that matter?",a:'Help and company are close by, but she is shut out of both',w:['Horseshoes are lucky, so she will be fine','It shows the men are listening'],e:"The cheerful noise against the quiet barn is a contrast. That's a method you can name.",th:'lonely'}],
  ladder:['She has no name in the whole book, only "Curley\'s wife"','She is treated as something Curley owns, not a person','Loneliness and power','Women in 1930s America had few choices, and Steinbeck shows how marriage could trap them'],
  write:{about:"how Steinbeck presents Curley's wife in the barn",theme:'lonely',find:'her saying she never gets to talk to anyone',vary:[['dream','Same scene, new question: how does Steinbeck present DREAMS here? Link her film dream to the farm.'],['voice',"Now be Curley's wife, writing the letter she never got to send. 3 or 4 lines. Give her a name if you want."]],
@@ -300,7 +300,7 @@ const SCN=[
   {w:'george',p:'You ask him to look across the river, at the hills.',t:"We'll have a little place. And nobody will hurt anybody there.",alts:[["You ruined everything.","He protects him from that to the end."],["(says nothing)","He gives him the dream instead. It's the last kind thing he can do."]],why:"Lennie dies happy, looking at the farm in his mind. George does it himself, because he remembers what Candy said about his dog. We'll leave them there."}],
  look:[
   {id:'heron',x:760,y:470,n:'the heron and the snake',q:'At the start of this chapter a heron snatches a small water snake, and it is over in a second. What is it doing here?',a:'It shows nature is harsh and the weak get killed without anyone caring',w:['It shows George likes birds','It shows the river is safe'],e:"It gets us ready for a quick death. It's not cruel, it's just how that world works.",th:'fate'},
-  {id:'hills',x:470,y:210,n:'the far hills',q:'George tells Lennie to look across the river while he describes the farm. What do the hills stand for?',a:'The dream: beautiful, visible, and never reached',w:['The way home','Danger coming from Curley'],e:'They have been there since page one. Always in view, never any closer.',th:'dream'},
+  {id:'hills',x:480,y:225,n:'the far hills',q:'George tells Lennie to look across the river while he describes the farm. What do the hills stand for?',a:'The dream: beautiful, visible, and never reached',w:['The way home','Danger coming from Curley'],e:'They have been there since page one. Always in view, never any closer.',th:'dream'},
   {id:'path',x:120,y:450,n:'the same path',q:'The book ends exactly where it began. What does that cyclical structure suggest?',a:'Men like George are trapped, and nothing really changes',w:['It was all a dream','George will start again happily'],e:'Cyclical structure. Learn that phrase, it is worth real marks on this chapter.',th:'fate'},
   {id:'gun',x:190,y:520,n:"Carlson's pistol",q:"It is the same gun that shot Candy's dog. What is Steinbeck asking us?",a:'Whether this is a mercy, like it was supposed to be for the dog',w:['Whether George is a thief','Whether Carlson is guilty'],e:'He doesn\'t give an answer. You can argue it either way, and that makes a brilliant paragraph.',th:'friend'}],
  ladder:['The last scene happens at the same pool as the first','George is back where he began, only now he is alone','Fate: the dream was never going to last','Steinbeck shows a society where the American Dream stays out of reach for ordinary workers'],
@@ -489,6 +489,17 @@ pool2:[["It wasn't my fault, George. She started it, and nobody told me she woul
  ["The farm's never going to happen, is it? You can tell me the truth.","I don't care about the farm now."],
  ['You ruined everything. We were so close, and now I have got nothing.','(says nothing)']]};
 SCN.forEach(s=>s.beats.forEach((b,i)=>b.alts.forEach((a,j)=>a[0]=ALTX[s.id][i][j])));
+// ===== farm pictures: drawn in Salman's Gemini, cut out and packed as img/fm_* (people), fp_* (things), fb_* (places) =====
+const pic=(n,w,h,x=0,y=8)=>`<image href="img/fp_${n}.webp" x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`;
+Object.assign(PR,{mouse:pic('mouse',52,36),beans:pic('beans',30,44),fire:pic('fire',92,90),dog:pic('dog',128,60),gun:pic('gun',58,54),cards:pic('cards',56,40),wall:pic('wall',96,74,0,18),
+ books:pic('books',66,48),specs:pic('specs',56,24),bunkbox:pic('bunkbox',138,88,0,14),pup:pic('pup',62,36),shoes:pic('shoes',60,42),horseshoe:pic('horseshoe',40,42),
+ heron:pic('heron',84,108)+pic('snake',52,34,66,10),door:pic('door',104,134),hay:pic('hay',110,74)});
+const place=(n,tint)=>()=>`<image href="img/fb_${n}.webp" x="0" y="0" width="1000" height="560" preserveAspectRatio="xMidYMid slice"/>${tint||''}`;
+BG.bunk=place('bunk');BG.harness=place('harness');BG.barn=place('barn');
+BG.pool=late=>place('pool',late?'<rect width="1000" height="560" fill="#7a2f3f" opacity=".3"/>':'')();
+// the hills and the light are already in the picture, so only the magnifying glass needs its own close-up
+const crop=(n,x,y,w)=>`<svg x="-52" y="-72" width="104" height="104" viewBox="${x} ${y} ${w} ${w}"><image href="img/fb_${n}.webp" width="1000" height="560" preserveAspectRatio="xMidYMid slice"/></svg>`;
+const LENSP={hills:crop('pool',400,150,170),light:crop('barn',400,40,260)};PR.hills=PR.light='';
 // ===== farm: running a scene =====
 const starOf=(id,k)=>((sv().stars[id]||{})[k])||0;
 function star(id,k,n,g){const h=sv();h.stars[id]=h.stars[id]||{};const first=!h.stars[id][k];h.stars[id][k]=Math.max(n||1,h.stars[id][k]||0);save();if(g)G.gems(first?g:Math.ceil(g/2));return first}
@@ -519,7 +530,7 @@ async function lookScene(s,chain){sub(`${s.title}: look closer`);const left=new 
  const nodes={};s.look.forEach(l=>{const n=put(`<g>${PR[l.id]}</g><circle class="hpulse" cx="0" cy="-20" r="46" fill="none" stroke="#FFCB05" stroke-width="5" stroke-dasharray="10 8"/><circle cx="0" cy="-20" r="56" fill="transparent"/>`);n.setAttribute('transform',`translate(${l.x} ${l.y})`);n.style.cursor='pointer';nodes[l.id]=n});
  while(left.size){panel(`<h2>Look closer</h2><p>Tap the glowing details in the picture. ${left.size} left. Each one is tiny, and each one is there on purpose.</p>`);
   const l=await new Promise(ok=>{s.look.forEach(l=>{nodes[l.id].onclick=left.has(l.id)?()=>ok(l):null})});
-  const lens=put(`<rect width="1000" height="560" fill="#2a2238" opacity=".72"/><circle cx="500" cy="270" r="200" fill="#fdf3dc" stroke="#6E2585" stroke-width="16"/><path d="M640 412 L730 510" stroke="#6E2585" stroke-width="30" stroke-linecap="round"/><g transform="translate(500 ${l.id==='light'?250:320}) scale(${['door','heron','light'].includes(l.id)?1.7:2.7})">${PR[l.id]}</g>`);
+  const lens=put(`<rect width="1000" height="560" fill="#2a2238" opacity=".72"/><circle cx="500" cy="270" r="200" fill="#fdf3dc" stroke="#6E2585" stroke-width="16"/><path d="M640 412 L730 510" stroke="#6E2585" stroke-width="30" stroke-linecap="round"/><g transform="translate(500 320) scale(${['door','heron'].includes(l.id)?1.7:2.7})">${LENSP[l.id]||PR[l.id]}</g>`);
   const r=await ask(`<h2>${l.n[0].toUpperCase()+l.n.slice(1)}</h2><p>${l.q}</p>`,O(l.a,l.w),{why:l.e,miss:{area:'farm',q:`${s.title}: ${l.q}`,a:l.a,w:l.w,y:l.e}});if(r.ok)good++;
   await ask(`<h2>Now zoom out</h2><p>Which theme does <b>${l.n}</b> point to most?</p>`,shuf(Object.keys(TH).filter(k=>k!==l.th)).slice(0,3).map(k=>({t:TH[k],ok:0,why:`You could argue that one if you can explain it. The strongest link is <b>${TH[l.th]}</b>.`})).concat({t:TH[l.th],ok:1,why:'That\'s the strongest link. Others can work too if you can explain them.'}));
   lens.remove();left.delete(l.id);nodes[l.id].querySelectorAll('circle').forEach((c,i,a)=>{if(i>=a.length-2)c.remove()});nodes[l.id].onclick=null}
@@ -675,7 +686,7 @@ async function dreamRun(){open('The Farm',"George and Lennie's dream",()=>farmMe
  star('dream','follow',1,good>=4?8:4);
  panel(`<h2>So the dream has a shape</h2><p>Story, nearly real, knocked back, over, then a story again. It ends where it began, and that is one of your best points.</p><p>Next is the practice question. It's our wording, so if you remember how your teacher put it, use theirs.</p>`);await next('Practise the question');bigRun(BIGQ[0])}
 HO.dream=dreamRun;
-HO.dreamFarm=()=>`<g transform="translate(700 330)"><path d="M-190 60 Q0 -10 200 60 Z" fill="#8fb85a"/><rect x="-70" y="-60" width="130" height="80" fill="#f4ead2"/><path d="M-86 -56 L-5 -118 L76 -56Z" fill="#b5533c"/></g>`;
+HO.dreamFarm=()=>`<ellipse cx="690" cy="190" rx="235" ry="150" fill="#fffdf0" opacity=".55"/>${pic('dream',400,284,690,330)}`;
 // ===== Bram's bench: make something, start to finish =====
 const WOOD={
  cedar:{n:'Cedar',c:'#b5673a',g:'#9a5430',nail:'dents a bit',wet:'water beads up and rolls off',kg:'light (380 kg/m³)',about:'softwood with natural oils that fight rot'},
@@ -1114,7 +1125,7 @@ const SAYS={george:[["You a friend? Good. Haven't got many.","Nobody travels in 
 let farmScene=null;
 function buildFarm(){const {IM,CH,TALK,LANDS,WSC}=G;
  const add=(n,src)=>{const i=new Image();i.src=src;IM[n]=i};for(const k in PEOPLE){add('ho_'+k,HO.svg[k]);CH[k]={n:PEOPLE[k].n,s:'ho_'+k,h:PEOPLE[k].h*1.08}}
- add('ho_bunk',bunkhouse);add('ho_lean',leanto);add('ho_gate',gate);add('ho_stall',stallS);add('ho_dog',uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-66 -46 136 50" width="408" height="150">${PR.dog}</svg>`));
+ add('ho_bunk',bunkhouse);add('ho_lean',leanto);add('ho_gate',gate);add('ho_stall',stallS);add('ho_dog','img/fp_dog.webp');
  const w={id:'farm',name:'the Farm',tint:'rgba(214,170,70,.42)',b:'slim',sky:['#f2b78a','#fde9d6']};LANDS.farm={b:'slim',sites:[],crew:'the ranch',props:[]};
  const POOL={cx:930,cy:745,rx:190,ry:78};
  farmScene={id:'wip_farm',wip:w,land:'farm',w:1400,h:1000,props:FARMP,npcs:[{id:'candy',x:405,y:515},{id:'slim',x:620,y:545},{id:'crooks',x:985,y:425},{id:'cwife',x:790,y:420,flip:1},{id:'george',x:655,y:790},{id:'lennie',x:735,y:868},{id:'drift',x:1180,y:560}],
