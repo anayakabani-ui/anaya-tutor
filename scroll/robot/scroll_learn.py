@@ -467,6 +467,10 @@ def fact_prompt(cards):
             b.append("about: %s" % (c.get("about") or c.get("topic")))
         if c.get("form") == "scenario":
             b.append("(the scene is invented on purpose, that's fine. What the reveals say happens in the book must be true.)")
+        if c.get("form") == "hook":
+            b.append("(a French word and a way to remember it. The link has to be a real shared root, or a picture that truly works. "
+                     "If it only sounds a bit like an English word that has nothing to do with it, fix it with a real link or drop it. "
+                     "Check the meaning, spelling, silent letters and grammar: homework is mes devoirs.)")
         if c.get("verse"):
             b.append("the real lines of the poem: " + " / ".join(c["verse"]))
         if c.get("lines"):
@@ -821,8 +825,10 @@ def story_prompt(unit, picks, extra):
             "say it: leave the word out instead. Use the right word for the thing (a bathroom sink is le lavabo, a kitchen one is "
             "l'évier). Anything told as a fact has to be true. Mamie is blunt, but nobody writes the word telegram.\n"
             "Use these characters, they come back every time:\n"
-            + "\n".join("- %s: %s" % row for row in CAST) + "\n" + CAST_NOTES + "\n" +
-            "Topic: %s\nUse these words naturally: %s\n\n"
+            + "\n".join("- %s: %s" % row for row in CAST) + "\n" +
+            "One place, one small problem, and it gets sorted out or gets worse. No fun facts, no pigeon, no chair, no English words "
+            "inside the French.\n"
+            "Topic: %s\nUse only the ones of these words that fit the problem, 3 is plenty: %s\n\n"
             "For every line give the French and an English translation. Then a glossary of EVERY French word "
             "that appears in the story (lower case, as it appears, including little words like le, de, est, "
             "and verb forms), each with a short English meaning. Pick 2 or 3 cool phrases worth stealing for "
