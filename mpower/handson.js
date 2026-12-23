@@ -127,11 +127,12 @@ addEventListener('keydown',e=>{if(root.style.display==='grid'&&!root.contains(e.
 function keyPick(e){if(/^[1-9]$/.test(e.key)){const b=[...pan.querySelectorAll('.hop:not(:disabled)')][+e.key-1];b&&b.click()}else if(e.key==='Enter'&&!/BUTTON/.test(e.target.tagName||'')){const b=pan.querySelector('[data-next]');b&&b.click()}}
 const sub=t=>q('#hotop span').textContent=t;
 function panel(h){pan.innerHTML=h;q('#hopan').scrollTop=0;return pan}
-function show(el){el&&el.scrollIntoView({block:'nearest',behavior:'smooth'})}
+// bring feedback into view; if it's taller than the panel, start at its top
+function show(el){el&&el.scrollIntoView({block:el.offsetHeight>q('#hopan').clientHeight-20?'start':'nearest',behavior:'smooth'})}
 // waits
 const wait=ms=>{const r=RUN;return new Promise(ok=>setTimeout(()=>alive(r)&&ok(),ms))};
 const click=el=>{const r=RUN;return new Promise(ok=>{el.addEventListener('click',()=>alive(r)&&ok(el),{once:true})})};
-async function next(label,host){const b=document.createElement('div');b.className='hbar';b.innerHTML=`<button class="hbt y" data-next>${label||'Next'}</button>`;(host||pan).appendChild(b);show(b);const bt=b.firstChild;bt.focus({preventScroll:true});await click(bt);b.remove()}
+async function next(label,host){const b=document.createElement('div');b.className='hbar';b.innerHTML=`<button class="hbt y" data-next>${label||'Next'}</button>`;(host||pan).appendChild(b);show(host);const bt=b.firstChild;bt.focus({preventScroll:true});await click(bt);b.remove()}
 function faceOf(id){return HO.svg[id]?`<img src="${HO.svg[id]}" alt="">`:`<img src="img/${id}.webp" alt="" style="width:106%;left:-3%;top:2%">`}
 const nameOf=id=>PEOPLE[id]?PEOPLE[id].n:(G.CH[id]||{}).n||id;
 const speech=(id,t)=>`<div class="hsp"><div class="fc">${faceOf(id)}</div><div><div class="nm">${esc(nameOf(id))}</div><div class="tx">${t}</div></div></div>`;
@@ -149,7 +150,7 @@ function addMiss(m){if(!m)return;const h=sv();if(!h.miss.find(x=>x.q===m.q)){h.m
 async function warmup(area){const h=sv();h.miss=h.miss.filter(m=>m.area!=='farm'||m.v===2);const due=h.miss.filter(m=>m.area===area&&m.due<=Date.now()).slice(0,3);if(!due.length)return;
  for(const m of due){sub('Warm-up: from last time');const r=await ask(`<h2>From last time</h2><p>${m.q}</p>`,O(m.a,m.w),{why:m.y});if(r.ok){m.box++;if(m.box>=3)h.miss.splice(h.miss.indexOf(m),1);else m.due=Date.now()+[1,3,7][m.box]*864e5}else{m.box=0;m.due=Date.now()+864e5}save()}}
 // lesson cards, same look as the rest of mPower
-async function learn(area,teacher,cards,force){const h=sv();if(h.learned[area]&&!force)return;for(let i=0;i<cards.length;i++){sub(`Learn it first: card ${i+1} of ${cards.length}`);panel(G.cardHTML(cards[i],teacher));
+async function learn(area,teacher,cards,force){const h=sv();if(h.learned[area]&&!force)return;for(let i=0;i<cards.length;i++){sub(`Learn it first: card ${i+1} of ${cards.length}`);panel(G.cardHTML(cards[i],teacher).replace(/img\/ho_(\w+)\.webp/g,(m,k)=>HO.svg[k]||m));
   if(cards[i].chk){await next('Quick check');const c=cards[i].chk;if(c.best)await bestOf(c.best,{nolink:cards===FARM_CARDS&&i>0});else await ask(`<h2>${cards[i].h}</h2><p>${c.q}</p>`,O(c.a,c.opts.filter(x=>x!==c.a)),{why:c.why,miss:{area,q:c.q,a:c.a,w:c.opts.filter(x=>x!==c.a),y:c.why}})}else await next('Got it')}
  if(!h.learned[area])G.gems(3,'learned it first');h.learned[area]=Date.now();save()}
 // svg helpers
