@@ -15,7 +15,7 @@ h2{font-size:26px;line-height:1.2;font-weight:700}
 .panel{position:fixed;background:#fff;border:0;border-radius:24px;box-shadow:var(--sh);color:var(--ink)}
 #dim{position:fixed;inset:0;background:rgba(42,20,56,.38);z-index:5;display:none}body.pan #dim{display:block}
 #over{left:50%;top:50%;transform:translate(-50%,-50%);width:min(880px,94vw);max-height:92vh;display:none;padding:24px 28px;overflow:auto;z-index:6;scrollbar-width:thin;scrollbar-color:var(--pm) transparent;overscroll-behavior:contain}
-#over h2{margin:0 0 8px;color:var(--p)}#over p{line-height:1.5;margin:8px 0 14px}
+:where(#over) h2{margin:0 0 8px;color:var(--p)}:where(#over) p{line-height:1.5;margin:8px 0 14px}
 .px{position:sticky;top:0;float:right;z-index:3;margin:-10px -12px 8px 14px;width:44px;height:44px;border:0;border-radius:14px;background:var(--pl);color:var(--p);cursor:pointer;display:grid;place-items:center}
 .px:hover{background:var(--pm)}.px svg,.ib svg{width:22px;height:22px;display:block}
 .gone{display:none!important}
@@ -143,3 +143,8 @@ body #hotop button{border-radius:12px;font-weight:600;font-size:15px}
 #ho .hline,#ho .hrung .slot{border:0;border-radius:14px;background:var(--pl)}#ho .hrung .slot.f{background:#FFF6D1}#ho .hrung>b{color:#fff;border-radius:12px}
 #ho .hfb{border-radius:16px;padding:12px 16px}#ho .hchip{border-radius:9px}body #ho .card{border:0;padding:0}
 body #hopan textarea,body #hopan input[type=text]{border-color:#C9BCD3;border-radius:14px}body #hopan textarea:focus,body #hopan input:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px var(--pm)}
+/* and so does the French speaking (speak.js) */
+#over.spk{--spk-on:#fff;--spk-line:#C9BCD3}
+#over.spk .sic{border-radius:14px}#over.spk .sb{border-radius:14px;font-weight:600}#over.spk .c{border:0;border-radius:12px;background:#fff;box-shadow:var(--sh1)}#over.spk .c.on{background:var(--p)}
+#over.spk .sc{border:0;background:var(--pl)}#over.spk .sc:hover{background:var(--pm);filter:none}#over.spk .sc .av{background:#fff}#over.spk .typ input{border-radius:14px}#over.spk .set{border-bottom:0}
+#over .spk{--spk-on:#fff;--spk-line:#C9BCD3}#over .spk .sic{border-radius:14px}#over .spk .sb{border-radius:14px;font-weight:600}#over .spk .c{border:0;border-radius:12px;background:#fff;box-shadow:var(--sh1)}#over .spk .c.on{background:var(--p)}#over .spk .sc{border:0;background:var(--pl)}#over .spk .sc:hover{background:var(--pm);filter:none}#over .spk .sc .av{background:#fff}#over .spk .typ input{border-radius:14px}#over .spk .set{border-bottom:0}
