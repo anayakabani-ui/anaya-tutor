@@ -1,17 +1,18 @@
 {
- "pin": 211,
- "sig": "60ab439a1a37",
+ "pin": 212,
+ "sig": "3936f387b2a9",
  "code": {
-  "index.html": "222da94293",
-  "ui.css": "671cdbb27d",
+  "index.html": "3373e3f5db",
+  "ui.css": "673b51cff5",
   "ui.js": "aea128e529",
   "cloud.js": "a64aba9d47",
   "speak.js": "269e0ad745",
   "handson.js": "b795a25c23",
   "lessons.js": "d31c7ac4cd",
   "arcade.js": "f48bc71ecf",
-  "pirate.js": "9c00d84ea5",
+  "pirate.js": "c3ff20e68e",
   "pirate2.js": "2b54f77ec9",
-  "pirate3.js": "f59993ef66"
+  "pirate3.js": "c757888ee9",
+  "pirate4.js": "1fdf616d2a"
  }
 }
