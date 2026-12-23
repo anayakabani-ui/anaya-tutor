@@ -12,7 +12,7 @@ const FILES = {
 "ui.js": "3b3183c9",
 "cloud.js": "03ecc2d3",
 "speak.js": "486d021a",
-"handson.js": "21371a9d",
+"handson.js": "817fb5f6",
 "lessons.js": "ad49a674",
 "manifest.webmanifest": "ec8c0de3",
 "icon-192.png": "7a4bf707",
