@@ -1352,6 +1352,43 @@ function nextCards() {
   return online() ? all : all.filter((c) => !needsNet(c));   // offline: no "read the article" cards
 }
 
+// ---------------------------------------------------------------- 2026-12-23: SPEAK
+// Speaking practice (speak.js, the same file mPower uses). Here it's Lucas,
+// Mamie and friends, full screen, plus a "Say it" card now and then in the feed.
+const SPEAK_CAST = { friend: ["Lucas", 0.9], waiter: ["Le serveur", 0.8], stranger: ["Mamie", 1.1], shop: ["La vendeuse", 1.2], pharm: ["Le pharmacien", 0.85] };
+const speakHost = {
+  who: (k) => ({ n: SPEAK_CAST[k][0], pitch: SPEAK_CAST[k][1] }),
+  scroller: () => $("speak"),
+  exit: () => { $("speak").hidden = true; }
+};
+function openSpeak() {
+  if (!window.SPEAK) { toast("Speaking didn't load. Close Wanderwhy and open it again."); return; }
+  closeWordPop();
+  $("menu").hidden = true;
+  $("speak").hidden = false;
+  window.SPEAK.show($("speak-body"), speakHost);
+}
+const SPEAK_EVERY = 8;
+let sinceSpeak = 0;
+function speakCard() {
+  const box = el("article", "card say");
+  box.dataset.subject = "French";
+  const fill = () => {
+    const tags = el("div", "tags"), body = el("div");
+    tags.append(el("span", "tag kind", "Say it out loud"), el("span", "tag", "French"));
+    box.replaceChildren(tags, body);
+    window.SPEAK.mount(body, { ...speakHost, mini: true, done: () => {
+      const row = el("div", "row"), more = button("Another one", "One more line to say", "primary"), all = button("Open speaking practice", "Tenses, conversations and phrases");
+      more.addEventListener("click", fill);
+      all.addEventListener("click", openSpeak);
+      row.append(more, all);
+      body.replaceChildren(el("p", "headline", "Nice. That's one more said out loud."), row);
+    } }).one();
+  };
+  fill();
+  return box;
+}
+
 // The page: the next AHEAD cards, then the end card. 2026-12-22: "remove session
 // limits". Nothing stops the feed any more, more cards go on as she nears the end.
 const AHEAD = 30, REFILL_AT = 10, TELL_MIN = 20;
@@ -1379,6 +1416,11 @@ function draw() {
       ensureObserver().observe(sl.firstChild);
       page.push(card.id);
       room -= 1;
+      sinceSpeak += 1;
+      if (window.SPEAK && sinceSpeak >= SPEAK_EVERY && !local.rerun && (!picks().length || picks().includes("French"))) {
+        sinceSpeak = 0;
+        feed.append(slot(speakCard()));
+      }
     });
   }
   const last = slot(endNode());
@@ -2386,6 +2428,8 @@ function start() {
     nightCheck();
   });
   $("home-learn").addEventListener("click", () => { $("home").hidden = true; openLearnPick(); });
+  $("home-speak").addEventListener("click", openSpeak);
+  $("open-speak").addEventListener("click", openSpeak);
   $("home-library").addEventListener("click", () => { $("home").hidden = true; openLibrary(); });
   $("home-more").addEventListener("click", () => {
     $("home-more-count").value = moreCount($("home-more-count").value);
