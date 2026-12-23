@@ -1,5 +1,5 @@
 {
- "made": "2026-12-23T16:04:38+04:00",
+ "made": "2026-12-23T21:48:24+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -296,13 +296,11 @@
    "2.1 Physical processes that shape the coast",
    "2.1.2 Types of waves: constructive and destructive and wave refraction",
    "2.2.1 The characteristics and formation of landforms: headlands, bays, cliffs, wave-cut platforms, caves, arches, stacks, stumps, beaches, spits, bars, sand dunes",
-   "2.2.2 The formation and characteristics of discordant and concordant coastlines",
    "2.3.1 The opportunities of living near the coast",
    "2.3.2 The hazards of living near the coast",
    "2.3.3 An evaluation of hard and soft engineering strategies and techniques used to manage coastal erosion and flooding; including sustainable",
    "2.3.4 The distribution and impacts of tropical storms: cyclones, hurricanes, and typhoons",
    "2.3.5 An evaluation of the strategies and techniques used to manage the impacts of tropical storms: preparation, planning, protection, prediction",
-   "2.3.6 The global distribution, importance of, threats to, and strategies and techniques used to protect and manage coral reefs and mangroves; including sustainable",
    "2.3.8 One detailed specific example of a named country or coastal area to include: why the coral reef is important threats to the coral reef the strategies and techniques used to protect and manage...",
    "3.1.1 The location of the Antarctic ecosystem",
    "3.1.2 The characteristics of the Antarctic climate: high pressure, the influence of latitude, angle of the sun, temperature, precipitation",
@@ -316,7 +314,9 @@
    "3.4 Threats to tropical rainforest ecosystems and how they can be managed",
    "3.4.1 The threats to tropical rainforest ecosystems, for example, deforestation, resource exploitation, logging, road and railway building, cattle ranching, hydroelectric power, farming, settlements",
    "3.4.2 The impacts of the destruction and deforestation of tropical rainforest ecosystems",
-   "3.4.3 An evaluation of the strategies and techniques used to manage the tropical rainforest ecosystem; including sustainable"
+   "3.4.3 An evaluation of the strategies and techniques used to manage the tropical rainforest ecosystem; including sustainable",
+   "4.1 The structure of the Earth and distribution of earthquakes and volcanoes",
+   "4.1.2 The names and location of the main tectonic plates and how tectonic plates move"
   ],
   "Maths": [
    "M1.C2 Multiply two or more single algebraic terms Simplify x2 × x. Simplify a2 × ab3. Simplify (2x)2. Simplify (2xy4)2",
@@ -404,6 +404,10 @@
   ]
  },
  "known": [
+  "Price Signals More Than Cost",
+  "Funding your first business without a bank using everyday finance options",
+  "Why keeping less stock can boost profit",
+  "The map that saves a startup",
   "Landforms that shape the Earth",
   "Why plants feed the world",
   "Spot the three tiny particles",
@@ -550,10 +554,6 @@
   "When Trying to Hide Makes It Viral",
   "Household verbs that save time",
   "Negatives that change a sentence",
-  "Giving opinions that stick",
-  "If‑I‑Had: Dreaming in French",
-  "Linking Your Ideas in French",
-  "Polite Requests with Conditional French",
   "Your hand moves before you feel the burn",
   "The man whose personality left with his frontal lobe",
   "Why nerve signals have their own fast lane",
