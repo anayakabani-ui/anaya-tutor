@@ -356,6 +356,10 @@ button.tile.on, button.tile.on:hover { background: color-mix(in srgb, var(--sub)
 .verse p { margin: 0; }
 .ask { font-weight: 500; margin: 0 0 12px; }
 .think-box { min-height: 64px; margin: 10px 0; resize: vertical; }
+.think-hint { margin: 0; }
+button.listen { background: color-mix(in srgb, var(--sub) 14%, var(--card)); padding: 6px 14px; font-size: 0.88rem; margin: 0 0 14px; }
+.teach .means p { font-size: 1.2rem; font-weight: 700; }
+.stick { margin: 6px 0 8px; padding-top: 16px; font-size: 1.05rem; border-top: 1px solid color-mix(in srgb, var(--sub) 22%, transparent); }
 .reveal { margin-top: 16px; }
 .words { margin: 0 0 12px; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 0.92rem; }
 .words dt { font-weight: 700; }
