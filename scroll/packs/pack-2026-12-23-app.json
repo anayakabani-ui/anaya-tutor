@@ -1,0 +1,525 @@
+{
+ "id": "p20261223100000",
+ "made": "2026-12-23T10:00:00",
+ "by": "Salman Kabani",
+ "cards": [
+  {
+   "id": "p20261223100000-01",
+   "kind": "story",
+   "cat": "story",
+   "subject": "French",
+   "title": "La confiture magique",
+   "title_en": "The magic jam",
+   "headline": "La confiture magique",
+   "cast": [
+    "Lucas",
+    "Noor"
+   ],
+   "lines": [
+    {
+     "who": "Lucas",
+     "fr": "Noor, regarde ma nouvelle confiture !",
+     "en": "Noor, look at my new jam!"
+    },
+    {
+     "who": "Noor",
+     "fr": "Pourquoi elle est verte ?",
+     "en": "Why is it green?"
+    },
+    {
+     "who": "Lucas",
+     "fr": "C'est pour ma nouvelle entreprise.",
+     "en": "It's for my new business."
+    },
+    {
+     "who": "Noor",
+     "fr": "Non merci, cette nourriture me fait peur.",
+     "en": "No thanks, that food scares me."
+    },
+    {
+     "who": "Lucas",
+     "fr": "Tu ne veux pas l'acheter ?",
+     "en": "You don't want to buy it?"
+    },
+    {
+     "who": "Noor",
+     "fr": "Même pas pour un euro.",
+     "en": "Not even for one euro."
+    },
+    {
+     "who": "Lucas",
+     "fr": "Dommage, j'offre mes devoirs de maths avec.",
+     "en": "Pity, I'm giving away my maths homework with it."
+    },
+    {
+     "who": "Noor",
+     "fr": "Tes devoirs sont déjà faits ?",
+     "en": "Your homework is already done?"
+    },
+    {
+     "who": "Lucas",
+     "fr": "Oui, ils sont parfaits.",
+     "en": "Yes, they are perfect."
+    },
+    {
+     "who": "Noor",
+     "fr": "Donne-moi deux pots tout de suite.",
+     "en": "Give me two jars right away."
+    }
+   ],
+   "glossary": {
+    "noor": "Noor",
+    "regarde": "look at",
+    "ma": "my",
+    "nouvelle": "new",
+    "confiture": "jam",
+    "pourquoi": "why",
+    "elle": "it",
+    "est": "is",
+    "verte": "green",
+    "c'est": "it's",
+    "pour": "for",
+    "entreprise": "business",
+    "non": "no",
+    "merci": "thanks",
+    "cette": "that",
+    "nourriture": "food",
+    "me": "me",
+    "fait": "makes",
+    "peur": "fear",
+    "tu": "you",
+    "ne": "not (first half)",
+    "veux": "want",
+    "pas": "not",
+    "acheter": "to buy",
+    "même": "even",
+    "un": "one",
+    "euro": "euro",
+    "dommage": "pity",
+    "offre": "am giving away",
+    "mes": "my",
+    "devoirs": "homework",
+    "de": "of",
+    "maths": "maths",
+    "avec": "with it",
+    "tes": "your",
+    "sont": "are",
+    "déjà": "already",
+    "faits": "done",
+    "oui": "yes",
+    "ils": "they",
+    "parfaits": "perfect",
+    "donne": "give",
+    "moi": "me",
+    "deux": "two",
+    "pots": "jars",
+    "tout": "right",
+    "suite": "away",
+    "j'": "I",
+    "l'": "it"
+   },
+   "phrases": [
+    {
+     "fr": "Cette nourriture me fait peur",
+     "en": "That food scares me",
+     "why": "For any weird dish you don't fancy."
+    },
+    {
+     "fr": "Même pas pour un euro",
+     "en": "Not even for one euro",
+     "why": "Même pas is not even, for a really firm no."
+    },
+    {
+     "fr": "Tout de suite",
+     "en": "Right away",
+     "why": "When something can't wait."
+    }
+   ],
+   "question": "Why does Noor suddenly want the jam?",
+   "answer": "It comes with Lucas's finished maths homework.",
+   "unit": "",
+   "words": [],
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223100000-02",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "Biology",
+   "title": "Lucas thinks xylem cells are alive",
+   "headline": "Lucas thinks xylem cells are alive",
+   "keyword": "xylem",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "My biology teacher gave me zero for saying xylem cells are alive."
+    },
+    {
+     "who": "Noor",
+     "text": "why did you think they were alive?"
+    },
+    {
+     "who": "Lucas",
+     "text": "Because how else do they push water up ten metres?"
+    },
+    {
+     "who": "Zayd",
+     "text": "they don't push it, water gets pulled up empty pipes"
+    },
+    {
+     "who": "Lucas",
+     "text": "Where did the inside of the cell go?"
+    },
+    {
+     "who": "Zayd",
+     "text": "the cells die on purpose so there's no cytoplasm blocking the path"
+    },
+    {
+     "who": "Noor",
+     "text": "so if they were alive, the water would just hit all the organelles"
+    },
+    {
+     "who": "Zayd",
+     "text": "yeah, so they end up as hollow tubes for water to flow through"
+    },
+    {
+     "who": "Lucas",
+     "text": "So plants kill their own cells to make better straws."
+    },
+    {
+     "who": "Noor",
+     "text": "changing my answer before he marks mine"
+    }
+   ],
+   "point": "Xylem cells die as they mature and lose their cytoplasm and organelles, which leaves hollow tubes. So water and minerals can move up through the plant with nothing in the way.",
+   "glossary": {},
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223100000-03",
+   "kind": "story",
+   "cat": "story",
+   "subject": "French",
+   "title": "Le chat businessman",
+   "title_en": "The business cat",
+   "headline": "Le chat businessman",
+   "cast": [
+    "Lucas",
+    "Noor"
+   ],
+   "lines": [
+    {
+     "who": "Lucas",
+     "fr": "Je vends du jambon pour mon nouveau projet.",
+     "en": "I'm selling ham for my new project."
+    },
+    {
+     "who": "Noor",
+     "fr": "Tu vends du jambon à qui ?",
+     "en": "Who are you selling ham to?"
+    },
+    {
+     "who": "Lucas",
+     "fr": "Au chat ! Il adore le jambon.",
+     "en": "To the cat! He loves ham."
+    },
+    {
+     "who": "Noor",
+     "fr": "Il n'a pas d'argent, ton chat.",
+     "en": "Your cat doesn't have any money."
+    },
+    {
+     "who": "Lucas",
+     "fr": "Il a payé avec une souris.",
+     "en": "He paid with a mouse."
+    },
+    {
+     "who": "Noor",
+     "fr": "Une vraie souris ? Vivante ?",
+     "en": "A real mouse? Alive?"
+    },
+    {
+     "who": "Lucas",
+     "fr": "Non, en plastique. C'est du troc.",
+     "en": "No, plastic. It's barter."
+    },
+    {
+     "who": "Noor",
+     "fr": "Et où est le jambon maintenant ?",
+     "en": "And where is the ham now?"
+    },
+    {
+     "who": "Lucas",
+     "fr": "Dans l'estomac du chat, bien sûr.",
+     "en": "In the cat's stomach, of course."
+    },
+    {
+     "who": "Noor",
+     "fr": "Parfait. Bonne chance avec ta souris !",
+     "en": "Perfect. Good luck with your mouse!"
+    }
+   ],
+   "glossary": {
+    "je": "I",
+    "vends": "sell",
+    "du": "some",
+    "jambon": "ham",
+    "pour": "for",
+    "mon": "my",
+    "nouveau": "new",
+    "projet": "project",
+    "tu": "you",
+    "à": "to",
+    "qui": "who",
+    "au": "to the",
+    "chat": "cat",
+    "il": "he",
+    "adore": "loves",
+    "le": "the",
+    "n'a": "doesn't have",
+    "a": "has",
+    "pas": "not",
+    "argent": "money",
+    "d'": "any",
+    "ton": "your",
+    "payé": "paid",
+    "avec": "with",
+    "une": "a",
+    "souris": "mouse",
+    "vraie": "real",
+    "vivante": "alive",
+    "non": "no",
+    "en": "made of",
+    "plastique": "plastic",
+    "c'est": "it's",
+    "troc": "barter, swapping",
+    "et": "and",
+    "où": "where",
+    "est": "is",
+    "maintenant": "now",
+    "dans": "in",
+    "estomac": "stomach",
+    "bien": "well",
+    "sûr": "sure",
+    "parfait": "perfect",
+    "bonne": "good",
+    "chance": "luck",
+    "ta": "your"
+   },
+   "phrases": [
+    {
+     "fr": "C'est du troc",
+     "en": "It's barter",
+     "why": "For when you swap things and no money's involved."
+    },
+    {
+     "fr": "Bonne chance avec ta souris",
+     "en": "Good luck with your mouse",
+     "why": "Bonne chance avec works with anything: bonne chance avec ton examen."
+    }
+   ],
+   "question": "What did the cat pay with?",
+   "answer": "A plastic mouse.",
+   "unit": "",
+   "words": [],
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223100000-04",
+   "kind": "convo",
+   "cat": "convo",
+   "subject": "Maths",
+   "title": "Lucas and the gate brace",
+   "headline": "Lucas and the gate brace",
+   "keyword": "alternate angles",
+   "lines": [
+    {
+     "who": "Lucas",
+     "text": "I'm about to saw the top off my gate brace."
+    },
+    {
+     "who": "Noor",
+     "text": "why, what did you do?"
+    },
+    {
+     "who": "Lucas",
+     "text": "I cut both ends at thirty degrees by mistake."
+    },
+    {
+     "who": "Zayd",
+     "text": "are the top and bottom rails parallel?"
+    },
+    {
+     "who": "Lucas",
+     "text": "Yeah, perfectly parallel."
+    },
+    {
+     "who": "Zayd",
+     "text": "then it already fits. alternate angles are equal"
+    },
+    {
+     "who": "Lucas",
+     "text": "But the cuts are on opposite sides of the wood?"
+    },
+    {
+     "who": "Noor",
+     "text": "it crosses parallel lines, so opposite inside corners match"
+    },
+    {
+     "who": "Lucas",
+     "text": "So alternate angles are equal and I don't have to recut?"
+    },
+    {
+     "who": "Noor",
+     "text": "put the saw down then"
+    }
+   ],
+   "point": "When a straight line crosses two parallel lines, the alternate angles (inside the Z shape) are equal. In the exam write \"alternate angles are equal\", not \"Z angles\".",
+   "glossary": {},
+   "link": "",
+   "comments": []
+  },
+  {
+   "id": "p20261223100000-05",
+   "kind": "story",
+   "cat": "story",
+   "subject": "French",
+   "title": "Le grand départ",
+   "title_en": "The big departure",
+   "headline": "Le grand départ",
+   "cast": [
+    "Lucas",
+    "Noor"
+   ],
+   "lines": [
+    {
+     "who": "Lucas",
+     "fr": "Je ne peux pas faire l'échange scolaire.",
+     "en": "I can't do the school exchange."
+    },
+    {
+     "who": "Noor",
+     "fr": "Pourquoi ? Ton départ est demain !",
+     "en": "Why? You leave tomorrow!"
+    },
+    {
+     "who": "Lucas",
+     "fr": "J'ai un problème grave : le mal du pays.",
+     "en": "I have a serious problem: homesickness."
+    },
+    {
+     "who": "Noor",
+     "fr": "Tu as le mal du pays avant de partir ?",
+     "en": "You're homesick before leaving?"
+    },
+    {
+     "who": "Lucas",
+     "fr": "Oui, ma maison va trop me manquer.",
+     "en": "Yes, I'm going to miss my house too much."
+    },
+    {
+     "who": "Noor",
+     "fr": "Même si ta famille d'accueil a une boulangerie ?",
+     "en": "Even if your host family has a bakery?"
+    },
+    {
+     "who": "Lucas",
+     "fr": "Attends, la famille d'accueil a une boulangerie ?",
+     "en": "Wait, the host family has a bakery?"
+    },
+    {
+     "who": "Noor",
+     "fr": "Oui, avec des croissants gratuits tous les matins.",
+     "en": "Yes, with free croissants every morning."
+    },
+    {
+     "who": "Lucas",
+     "fr": "C'est formidable ! Ma valise est déjà prête !",
+     "en": "That's great! My suitcase is already packed!"
+    }
+   ],
+   "glossary": {
+    "je": "I",
+    "ne": "not (first half)",
+    "peux": "can",
+    "pas": "not",
+    "faire": "to do",
+    "échange": "exchange",
+    "scolaire": "school",
+    "pourquoi": "why",
+    "ton": "your",
+    "départ": "departure",
+    "est": "is",
+    "demain": "tomorrow",
+    "j'ai": "I have",
+    "un": "a",
+    "problème": "problem",
+    "grave": "serious",
+    "le": "the",
+    "mal": "ache",
+    "du": "for the",
+    "pays": "country, home",
+    "tu": "you",
+    "as": "have",
+    "avant": "before",
+    "de": "of",
+    "partir": "leaving",
+    "oui": "yes",
+    "ma": "my",
+    "maison": "house",
+    "va": "is going",
+    "trop": "too much",
+    "me": "me",
+    "manquer": "to be missed",
+    "même": "even",
+    "si": "if",
+    "ta": "your",
+    "famille": "family",
+    "accueil": "welcome, host",
+    "a": "has",
+    "une": "a",
+    "boulangerie": "bakery",
+    "attends": "wait",
+    "la": "the",
+    "avec": "with",
+    "des": "some",
+    "croissants": "croissants",
+    "gratuits": "free",
+    "tous": "every",
+    "les": "the",
+    "matins": "mornings",
+    "c'est": "that's",
+    "formidable": "great",
+    "valise": "suitcase",
+    "déjà": "already",
+    "prête": "ready"
+   },
+   "phrases": [
+    {
+     "fr": "J'ai le mal du pays",
+     "en": "I'm homesick",
+     "why": "It's an ache for your country, so you have it."
+    },
+    {
+     "fr": "Ma maison va me manquer",
+     "en": "I'm going to miss my house",
+     "why": "The thing you miss comes first."
+    },
+    {
+     "fr": "Ma valise est prête",
+     "en": "My suitcase is packed",
+     "why": "Good for any holiday question."
+    }
+   ],
+   "question": "What changes Lucas's mind?",
+   "answer": "His host family has a bakery, with free croissants every morning.",
+   "unit": "",
+   "words": [],
+   "link": "",
+   "comments": []
+  }
+ ]
+}
