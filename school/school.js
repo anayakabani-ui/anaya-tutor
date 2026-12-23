@@ -18,7 +18,7 @@ import { leftNow, clockText, phaseWords, resultBadge, goalLine, staleWords, dayT
          subjectsWithoutBig, parseRatio, afterStep, readyWords, photoSize, versionNews } from "./school-logic.js";
 
 // Every change to this page gets the next number, here AND in version.json.
-const PIN = "101";
+const PIN = "102";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -430,7 +430,7 @@ async function checkVersion() {
   } else if (news === "say") {
     localStorage.setItem("school.pin", PIN);
     $("latest-say").textContent = "Cool, you're on the latest version!";
-    $("latest-pin").textContent = PIN;
+    $("latest-pin").textContent = "PIN " + PIN;
     $("latest").hidden = false;
   }
 }
