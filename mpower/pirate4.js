@@ -7,7 +7,7 @@ function start(K, K3) {
 const { G, pick, ri, shuf, clamp, mix, ease, pic, box, line, word, panel, note, goOn, choose, type, openScreen, hide, head, D, hud, daySeed, q, setView } = K, S = G.S, isle = PIR.isle;
 const { M, img, beach, mid, wedge, lab, grabRing, num, tri, triView, cfix, at3, atO, graph, bars, GX, FL, FD, sin, cos, deg, rad, r1, full, back, fixed, cover, slider, put, P, Y, INKC, R, O } = K3;
 'galley bunks cabin hold deck horizon buoy ledger fuse glass lantern wheelx odd'.split(' ').forEach((n) => { if (G.IM['pi_' + n]) return; const i = new Image(); i.src = `img/pi_${n}.webp`; G.IM['pi_' + n] = i; });
-const gain = (id, coins, gems) => { if (D().got[id]) return ''; D().got[id] = coins; S.gems += gems; G.save(); hud(1); return `<p class="gain">+${gems} gems, +${coins} doubloons</p>`; };
+const gain = (id, c0, g0) => { if (D().got[id]) return ''; const coins = Math.max(1, Math.round(c0 * .35)), gems = K.earn(g0); D().got[id] = coins; S.gems += gems; G.save(); hud(1); return `<p class="gain">+${gems} gems, +${coins} doubloons</p>`; };
 
 // ===================================================================== jobs for the crew. S.pir.jb: 1 asked, 2 found their thing, 3 helped (and you've got their key)
 const JOB = {
@@ -179,7 +179,7 @@ function sail(again) {
 }
 function party(again) {
   let t = 0; head(0, ["Captain Surd's ship"]); const crew = ['surd', 'keeper', 'gunner', 'helm', 'purser'], hs = [212, 172, 168, 186, 184]; setView({ plain: 1, box: [40, 60, 740, 400], draw(c, w) { t++; deckView(c, w, 20 + Math.sin(t / 200) * 6, [{ n: 'whale', b: 40, h: 70 }]); [[120, 0], [240, 1], [500, 2], [600, 3], [695, 4]].forEach(([x, k]) => pic(c, crew[k], x, 446 - Math.abs(Math.sin(t / 14 + k)) * 9, hs[k])); G.drawBlue2(c, 372, 408 - Math.abs(Math.sin(t / 12)) * 14, 2.6, t); for (let k = 0; k < 26; k++) { const y = ((t * (1.2 + k % 4 * .3) + k * 61) % 520) - 40; c.fillStyle = [Y, P, '#e8705a', '#4f9a3c', '#5E9FD0'][k % 5]; c.save(); c.translate(70 + (k * 97) % 660 + Math.sin(t / 20 + k) * 14, y); c.rotate(t / 20 + k); c.fillRect(-5, -3, 10, 6); c.restore(); } } });
-  M('fl').sail = 1; if (again) { const key = 'sail' + daySeed(), first = !D().got[key]; if (first) { D().got[key] = 5; } G.save(); hud(1); return panel(`<p><b>Safely back.</b> The crab's saluting.</p>${first ? '<p class="gain">+5 doubloons</p>' : ''}`, [['Go again', () => sail(1), 'alt'], ['Done', hide]]); }
+  M('fl').sail = 1; if (again) { const key = 'sail' + daySeed(), first = !D().got[key]; if (first) { D().got[key] = 2; } G.save(); hud(1); return panel(`<p><b>Safely back.</b> The crab's saluting.</p>${first ? '<p class="gain">+2 doubloons</p>' : ''}`, [['Go again', () => sail(1), 'alt'], ['Done', hide]]); }
   const g = gain('float', 25, 50); G.save(); panel(`<p><b>You did that.</b></p><p>You mended a bridge, found the crew, fixed the ship and sailed it home, and you did all ${window.Y7 ? 'the maths' : 'the trigonometry'} yourself.</p><p><b>Captain Surd:</b> "She's yours whenever you fancy a sail. Just ask at the ship."</p>${g}`, [["That's my ship", hide]]);
 }
 
