@@ -319,7 +319,7 @@ function skip() { if (g && g.hold > 0 && g.min <= 0) { g.hold = 0; const f = g.a
 function end(extra) {
   const id = g.id, s = g.score, was = A.best[id] || 0, his = M[id].his, day = new Date().toDateString(); if (A.day !== day) { A.day = day; A.go = {}; }
   A.n[id] = (A.n[id] || 0) + 1; A.best[id] = Math.max(was, s); const k = A.go[id] = (A.go[id] || 0) + 1;
-  let gem = extra ? extra.gems : Math.min(10, Math.round(s / his * 6)); if (k > 5) gem = 0; if (!extra && s > his && was <= his) gem += 10; if (gem) S.gems += gem; save();
+  let gem = extra ? extra.gems : Math.min(10, Math.round(s / his * 6)); if (k > 5) gem = 0; if (!extra && s > his && was <= his) gem += 10; gem = EARN(gem); if (gem) S.gems += gem; save();
   const miss = [...new Map(g.miss.map((m) => [m[0], m])).values()].slice(-5), beat = !extra && s > his;
   cancelAnimationFrame(raf); raf = 0; const id2 = g; g = null; q('.am').className = 'am'; q('.ac').innerHTML = ''; q('.aq').innerHTML = '';
   if (extra ? extra.won : beat || s > was) G.sfx('build');
