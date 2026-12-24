@@ -375,7 +375,7 @@ function roam(t) { // the monkey hops about, the turtle takes its time
 }
 function land() { // step onto the sand
   G.go(isle, 196, 660); const d = D(); hud(); tide(); const n = wash.filter((w) => !d.got[w[0]]).length;
-  if (!d.met) { G.toast(window.Y7 ? 'Mathland' : 'The pirate island'); setTimeout(() => { if (G.scene === isle && G.mode === 'walk') G.pop(isle.npcs[0], 'WHO GOES THERE?', 5); }, 600); } else G.toast(n ? `The tide brought in ${n} ${n === 1 ? 'doubloon' : 'doubloons'}` : window.Y7 ? 'Mathland' : window.Y7 ? 'Mathland' : window.Y7 ? 'Mathland' : window.Y7 ? 'Mathland' : window.Y7 ? 'Mathland' : 'The pirate island');
+  if (!d.met) { G.toast(window.Y7 ? 'Mathland' : 'The pirate island'); setTimeout(() => { if (G.scene === isle && G.mode === 'walk') G.pop(isle.npcs[0], 'WHO GOES THERE?', 5); }, 600); } else G.toast(n ? `The tide brought in ${n} ${n === 1 ? 'doubloon' : 'doubloons'}` : window.Y7 ? 'Mathland' : window.Y7 ? 'Mathland' : window.Y7 ? 'Mathland' : window.Y7 ? 'Mathland' : window.Y7 ? 'Mathland' : window.Y7 ? 'Mathland' : 'The pirate island');
 }
 function peek() { const d = D(); if (!d.got.c12) { take('c12', 1330, 620); return G.chat('surd', ['*You stick your arm in the hole. Something cold. A doubloon!*', "Oi. That's my ship you're rummaging in.", '...Keep it. But stay out of there for now, the floor\'s rotten. We\'ll patch her up together one day.'], [{ t: 'Deal' }]); } shut('w', ["Isn't she beautiful? Apart from the hole.", "Floor's rotten, so nobody's going in yet. One day we'll have her floating again."])(); }
 function rummage() { if (!D().got.c11) { take('c11', 1066, 590); return G.pop(isle.npcs[0], 'Was that in my barrel?!', 3); } G.toast('Just seaweed now'); }
