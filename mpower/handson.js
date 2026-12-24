@@ -88,7 +88,7 @@ const css=document.createElement('style');css.textContent=`
 #hopan{grid-area:panel;background:#fffdf7;border-top:4px solid #6E2585;padding:12px 18px 14px;overflow:auto;max-height:52vh;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 #hopan>div{max-width:980px;margin:0 auto}
 #hopan h2{margin:0 0 4px;color:#6E2585;font-size:21px}#hopan p{margin:4px 0 8px;font-size:16px;line-height:1.45}
-.hsp{display:flex;gap:12px;align-items:flex-start}.hsp .fc{width:74px;height:74px;border-radius:14px;background:#f3ebfa;overflow:hidden;flex:none;position:relative}.hsp .fc img{position:absolute;width:150%;left:-25%;top:-2%}
+.hsp{display:flex;gap:12px;align-items:flex-start}.hsp .fc{width:74px;height:74px;border-radius:14px;background:#f3ebfa;overflow:hidden;flex:none;position:relative}.hsp .fc img{position:absolute;width:150%;left:-25%;top:-2%}.fc img.fxf{width:100%!important;height:96%!important;left:0!important;top:4%!important;object-fit:contain;object-position:50% 100%}
 .hsp .nm{font-weight:800;color:#6E2585;font-size:15px}.hsp .tx{font-size:18px;line-height:1.4}
 .hop{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:2px solid #BDABCC;border-radius:12px;background:#fff;font:16px/1.35 inherit;font-family:inherit;color:#2a2238;cursor:pointer;min-height:44px}
 .hop:hover:not(:disabled){background:#fff3c4;border-color:#6E2585}.hop:disabled{cursor:default;opacity:.62}.hop.good{background:#e4f6dc;border-color:#5fae45;opacity:1}.hop.no{background:#fde3df;border-color:#e86a5c;opacity:1}
@@ -140,10 +140,13 @@ function show(el){el&&el.scrollIntoView({block:el.offsetHeight>q('#hopan').clien
 const wait=ms=>{const r=RUN;return new Promise(ok=>setTimeout(()=>alive(r)&&ok(),ms))};
 const click=el=>{const r=RUN;return new Promise(ok=>{el.addEventListener('click',()=>alive(r)&&ok(el),{once:true})})};
 async function next(label,host){const b=document.createElement('div');b.className='hbar';b.innerHTML=`<button class="hbt y" data-next>${label||'Next'}</button>`;(host||pan).appendChild(b);show(host);const bt=b.firstChild;bt.focus({preventScroll:true});await click(bt);b.remove()}
-function faceOf(id){return HO.svg[id]?`<img src="${HO.svg[id]}" alt="">`:`<img src="img/${id}.webp" alt="" style="width:106%;left:-3%;top:2%">`}
+// talking faces: mood is happy, sad, shock, cross or '' (calm). The set text has every mood picked by hand, see MOOD
+function faceOf(id,mood){if(mood&&window.FX&&FX.WHO.has(id))return `<img class="fxf" src="img/fx_${id}_${mood}.webp" alt="" onerror="this.outerHTML=HO.faceOf('${id}')">`;return HO.svg[id]?`<img src="${HO.svg[id]}" alt="">`:`<img src="img/${id}.webp" alt="" style="width:106%;left:-3%;top:2%">`}
 const nameOf=id=>PEOPLE[id]?PEOPLE[id].n:(G.CH[id]||{}).n||id;
-const speech=(id,t)=>`<div class="hsp"><div class="fc">${faceOf(id)}</div><div><div class="nm">${esc(nameOf(id))}</div><div class="tx">${t}</div></div></div>`;
-async function talk(id,t,label){bob(id,true);panel(speech(id,t));await next(label);bob(id,false)}
+HO.faceOf=id=>faceOf(id);
+const plainT=t=>String(t).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+const speech=(id,t,mood)=>`<div class="hsp"><div class="fc">${faceOf(id,mood===undefined&&window.FX?FX.mood(plainT(t)):mood)}</div><div><div class="nm">${esc(nameOf(id))}</div><div class="tx">${t}</div></div></div>`;
+async function talk(id,t,label,mood){bob(id,true);panel(speech(id,t,mood));await next(label);bob(id,false)}
 async function tell(h,label){panel(h);await next(label)}
 // a question: returns {ok,first}. Keeps going until right when o.retry is on
 function ask(h,opts,o={}){const r=RUN;return new Promise(done=>{panel(h+'<div class="ops"></div><div class="hf"></div>');const box=pan.querySelector('.ops'),f=pan.querySelector('.hf');let tries=0;
@@ -577,14 +580,22 @@ async function sceneMenu(s){const run=open('The Farm',`Chapter ${s.ch}: ${s.titl
  <div class="hbar"><button class="hbt" data-k="all">${starOf(s.id,'act')?'Play it all again':'Start the scene'}</button><button class="hbt g" data-k="q">Quote pocket</button></div>`);
  const fn={act:()=>actScene(s),look:()=>lookScene(s),climb:()=>climbScene(s),write:()=>writeScene(s),q:()=>pocket(s),all:async()=>{await actScene(s,1);await lookScene(s,1);await climbScene(s,1);await writeScene(s,1);sceneMenu(s)}};
  pan.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>fn[b.dataset.k]())}
+// how each line in each scene is said, in order. '' = calm
+const MOOD={
+ pool1:['cross','happy','cross','sad','cross','sad',''],
+ dog:['sad','sad','sad','','sad','','sad'],
+ fight:['cross','sad','cross','cross','cross','sad',''],
+ crooks:['cross','happy','','','cross','sad','happy'],
+ barn:['','sad','','sad','happy','happy','shock'],
+ pool2:['sad','sad','sad','sad','happy','sad']};
 async function actScene(s,chain){sub(`${s.title}: act it`);
  const me=await new Promise(ok=>{panel(`<h2>Who do you want to be?</h2><p>The other lines play by themselves. When it's your turn, say what your character would REALLY say.</p>${s.roles.map(r=>`<button class="hop" data-r="${r}"><div class="hsp"><div class="fc">${faceOf(r)}</div><div><b>${nameOf(r)}</b>${starOf(s.id,'as_'+r)?' ✓ played':''}</div></div></button>`).join('')}`);pan.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>ok(b.dataset.r))});
  const mine=stage.querySelector('#act_'+me);if(mine){const h=mine._p.h;const m=el(`<path class="hpulse" d="M-13 ${-h*1.06-24} h26 l-13 17Z" fill="#FFCB05" stroke="#6E2585" stroke-width="3"/>`);m.id='youmark';mine.appendChild(m)}
  let right=0,n=0;
  const near=id=>{const c=s.cast.find(c=>c[0]===id);if(c)view(Math.max(0,Math.min(440,c[1]-280)),560)};
- for(const b of s.beats){near(b.w);const node=stage.querySelector('#act_'+b.w);stage.querySelectorAll('[id^=act_]').forEach(a=>a.style.opacity=a===node?1:.82);
-  if(b.w!==me){await talk(b.w,b.t);continue}
-  n++;bob(me,true);const r=await ask(`<div class="hsp"><div class="fc">${faceOf(me)}</div><div><div class="nm">You are ${nameOf(me)}</div><div class="tx" style="font-size:16.500px">${b.p}</div></div></div><p style="margin-top:6px"><b>What do you say?</b></p>`,O(b.t,b.alts),{why:'<b>Why Steinbeck does this:</b> '+b.why,retry:1,miss:{area:'farm',q:`${s.title}: ${b.p} What would ${nameOf(me)} say?`,a:b.t,w:b.alts.map(a=>a[0]),y:b.why}});
+ for(const b of s.beats){const md=(MOOD[s.id]||[])[s.beats.indexOf(b)]||'';near(b.w);const node=stage.querySelector('#act_'+b.w);stage.querySelectorAll('[id^=act_]').forEach(a=>a.style.opacity=a===node?1:.82);
+  if(b.w!==me){await talk(b.w,b.t,undefined,md);continue}
+  n++;bob(me,true);const r=await ask(`<div class="hsp"><div class="fc">${faceOf(me,md)}</div><div><div class="nm">You are ${nameOf(me)}</div><div class="tx" style="font-size:16.500px">${b.p}</div></div></div><p style="margin-top:6px"><b>What do you say?</b></p>`,O(b.t,b.alts),{why:'<b>Why Steinbeck does this:</b> '+b.why,retry:1,miss:{area:'farm',q:`${s.title}: ${b.p} What would ${nameOf(me)} say?`,a:b.t,w:b.alts.map(a=>a[0]),y:b.why}});
   bob(me,false);if(r.ok)right++}
  view(0,1000);stage.querySelectorAll('[id^=act_]').forEach(a=>a.style.opacity=1);const ym=stage.querySelector('#youmark');ym&&ym.remove();
  star(s.id,'as_'+me,1);const f=star(s.id,'act',1,right===n?8:5);if(right===n)burst(500,250);
@@ -834,7 +845,17 @@ const MOM=[
 const PTN=n=>n==='dog'?"Candy's dog":nameOf(n);
 const isG=k=>k.startsWith('g_'),who_=k=>k.replace(/^g_/,'');
 const ptDone=(m,k)=>((sv().pts||{})[m+k]);
-const face2=k=>who_(k)==='dog'?`<svg viewBox="-70 -62 140 90" width="54" height="54">${pic('dog',128,60,0,20)}</svg>`:faceOf(who_(k));
+const PMOOD={
+ m1:{george:'sad',lennie:'happy'},
+ m2:{curley:'cross',george:'cross',lennie:'sad'},
+ m3:{slim:'sad',candy:'sad',whit:'happy',george:'sad'},
+ m4:{curley:'shock',slim:'cross',candy:'happy',lennie:'sad',george:'happy',carlson:'happy'},
+ m5:{crooks:'sad',cwife:'cross',lennie:'happy',candy:'cross'},
+ m6:{cwife:'sad',lennie:'sad'},
+ m7:{curley:'cross',slim:'sad',george:'sad',candy:'cross',carlson:'shock'},
+ m8:{lennie:'happy',george:'sad',g_cwife:'sad'},
+ m9:{george:'sad',slim:'sad',curley:'happy',g_lennie:'happy',g_cwife:'sad'}};
+const face2=(k,md)=>who_(k)==='dog'?`<svg viewBox="-70 -62 140 90" width="54" height="54">${pic('dog',128,60,0,20)}</svg>`:faceOf(who_(k),md);
 const FOLK=['curley','slim','george','lennie','candy','crooks','cwife','carlson','whit','dog'];
 const arc=w=>MOM.flatMap(m=>[w,'g_'+w].filter(k=>m.A[k]).map(k=>({m,k})));
 const spot=(m,k)=>[...m.cast.map(c=>[c[0],c[1],c[2]]),...(m.gh||[]).map(c=>['g_'+c[0],c[1],c[2]])].find(c=>c[0]===k);
@@ -852,7 +873,7 @@ function ptScene(m,on,at){stage.innerHTML='';const X=[...m.cast,...(m.gh||[])].m
  (m.gh||[]).forEach(([id,x,h])=>add(id,x,h,1));m.cast.forEach(([id,x,h])=>add(id,x,h))}
 function ptMenu(i){const h=sv();h.pts=h.pts||{};if(i==null)i=h.ptAt||0;h.ptAt=i;save();const m=MOM[i];open('The Farm',`Chapter ${m.ch}: ${m.t}`,()=>farmMenu());ptScene(m,k=>ptRun(i,k));
  const K=Object.keys(m.A),live=K.filter(k=>!isG(k)),dead=K.filter(isG);
- const b=k=>`<button class="htile ptw${isG(k)?' ptg':''}" data-k="${k}"><i class="fc">${face2(k)}</i><span>${PTN(who_(k))}${ptDone(m.id,k)?' ✓':''}</span></button>`;
+ const b=k=>`<button class="htile ptw${isG(k)?' ptg':''}" data-k="${k}"><i class="fc">${face2(k,(PMOOD[m.id]||{})[k])}</i><span>${PTN(who_(k))}${ptDone(m.id,k)?' ✓':''}</span></button>`;
  panel(`<div class="ptline">${MOM.map((x,j)=>`<button data-j="${j}" class="${j===i?'on':''}" aria-label="${x.t}">${j+1}</button>`).join('')}</div>
  <div class="hbar" style="margin:2px 0 6px"><button class="hbt g" data-m data-p aria-label="Earlier" ${i?'':'disabled'}>◀</button><div style="flex:1 1 0;min-width:0;text-align:center"><b>${m.t}</b><br><small>Chapter ${m.ch}, ${m.when.toLowerCase().replace(/^(thu|fri|sat|sun)/,s=>s[0].toUpperCase()+s.slice(1))}</small></div><button class="hbt g" data-m data-n aria-label="Later" ${i<MOM.length-1?'':'disabled'}>▶</button></div>
  <p>${m.set}</p><p><b>Tap anyone</b> to analyse them as they are right now.</p><div class="ptf">${live.map(b).join('')}</div>${dead.length?`<p style="margin-top:8px"><b>Ghosts</b></p><div class="ptf">${dead.map(b).join('')}</div>`:''}<div class="hbar"><button class="hbt g" data-f>Follow one character</button></div>`);
@@ -862,7 +883,7 @@ const arcHtml=(w,at)=>`<div class="ptarc">${arc(w).map(({m,k})=>{const d=ptDone(
 const arcGo=()=>pan.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{const [j,k]=e.dataset.go.split('|');ptRun(+j,k)});
 async function ptRun(i,k){const m=MOM[i],a=m.A[k],w=who_(k),nm=PTN(w);sv().ptAt=i;open('The Farm',`${nm}${isG(k)?"'s ghost":''}: chapter ${m.ch}`,()=>ptMenu(i));const at=spot(m,k);ptScene(m,q=>ptRun(i,q),at);
  if(at){const y=w==='dog'?405:505-at[2]*1.32;put(`<path class="hpulse" d="M${at[1]-15} ${Math.max(4,y-34)} h30 l-15 20Z" fill="#FFCB05"/>`)}
- await tell(`<div class="hsp"><div class="fc${isG(k)?' ptg':''}">${face2(k)}</div><div><div class="nm">${nm}${isG(k)?' (ghost)':''}</div><div class="tx">${a.say}</div></div></div><p><b>Right now:</b> ${a.now}</p><p style="font-size:14px;color:#6b5b7a">Our words, not the book's.</p>`,'Analyse');
+ await tell(`<div class="hsp"><div class="fc${isG(k)?' ptg':''}">${face2(k,(PMOOD[m.id]||{})[k])}</div><div><div class="nm">${nm}${isG(k)?' (ghost)':''}</div><div class="tx">${a.say}</div></div></div><p><b>Right now:</b> ${a.now}</p><p style="font-size:14px;color:#6b5b7a">Our words, not the book's.</p>`,'Analyse');
  const r=await ask(`<h2>${nm}, chapter ${m.ch}</h2><p>${a.q}</p>`,O(a.a,a.w),{why:a.why,next:a.small?'What does it say about America?':'Now the macro point',miss:{area:'farm',q:`Chapter ${m.ch}, ${m.t}. ${a.q}`,a:a.a,w:a.w,y:a.why}});
  if(a.small)await tell(`<h2>Macro point</h2><div class="hfb ok">${a.mac}.</div><p>${nm} is a small part. One line about them is plenty in an essay.</p>`,'Got it');
  else await writeBox({id:'pts'},{title:'Now the macro point',ask:`What is Steinbeck saying about 1930s America through <b>${nm}</b> at this moment? One sentence, as exact as you can.`,starters:['Steinbeck shows that','Steinbeck criticises','in a society where'],need:['writer','claim','who'],min:12,kind:'macro',model:a.mac+'.'});
