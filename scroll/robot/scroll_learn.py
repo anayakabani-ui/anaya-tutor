@@ -1044,11 +1044,19 @@ def _gemini_post(url, body, key):
         return json.loads(handle.read().decode("utf-8"))
 
 
+# 2026-12-24: a chat said extruded poles snap sideways because of their grain. They don't.
+DT_SLIPS = ("Design Technology slips to look for: a made up reason why something broke or bent; grain direction used to explain a metal "
+            "or plastic part (that's for wood); an extrusion called weak (it's hot material pushed through a shaped hole, chosen "
+            "because it makes long lengths with the same cross-section cheaply); hardwood and softwood told apart by how hard they "
+            "are; thermosets that melt again. Any of these is a mistake.")
+
+
 def judge_prompt(card):
     story, french = card.get("kind") == "story", card.get("subject") == "French"
     return ("You're two people at once: a 15 year old who gets bored fast, and a strict GCSE examiner. Read this "
             + ("French dialogue" if story else "group chat") + " once, cold.\n\n" + as_script(card) + "\n\n"
             + (SLIPS + "\n" if card.get("subject") in ("Biology", "Chemistry", "Physics") else "") +
+            (DT_SLIPS + "\n" if card.get("subject") == "Design Technology" else "") +
             "The 15 year old marks, out of 10:\n"
             "- sense: could you retell what happened, and does every message properly answer the one before? 10 means yes, all of them. "
             "One line that makes you go huh is 5 at most.\n"
@@ -1076,20 +1084,27 @@ def judged(card, ask, parse):
     return bad
 
 
-def write_in_steps(prompt, take, ask, parse, kind, french):
+def write_in_steps(prompt, take, ask, parse, kind, french, start=None, keep=None):
     """Draft, second go, a cold read, and one more go if that finds something.
-    Then the word list. ask(prompt, effort) gives text. A card, or None."""
-    card = take(parse_script(ask(prompt, "creative"), kind))
+    Then the word list. ask(prompt, effort) gives text. A card, or None.
+    2026-12-24: when the AI stops answering half way, keep(card, go) gets what
+    there is, and start=(card, go) carries on from there another time."""
+    keep = keep or (lambda card, go: None)
+    card, first = start or (take(parse_script(ask(prompt, "creative"), kind)), 1)
     if not card:
         return None
-    for go in (1, 2, 3):
+    for go in range(first, 4):
         wrong = judged(card, ask, parse)
-        if wrong is None:                # nobody could look at it, so it doesn't go out
+        if wrong is None:                # nobody could look at it, so it doesn't go out yet
+            keep(card, go)
             return None
         spotted = script_problems(card, french)
         if not wrong and (go > 1 or not spotted) and not any(p.startswith("!") for p in spotted):
             break
         said = ask(polish_prompt(card, wrong + spotted), "edit") if go < 3 else ""
+        if go < 3 and not str(said or "").strip():
+            keep(card, go)
+            return None
         if not str(said).strip() or re.search(r"(?m)^\W*BIN\W*$", str(said)):
             return None
         old = as_script(card).splitlines()
@@ -1102,8 +1117,10 @@ def write_in_steps(prompt, take, ask, parse, kind, french):
         if not card:
             return None
     else:
-        return None
+        if first < 4:                    # 4 means it passed before and only the word list was missing
+            return None
     if french and not fill_glossary(card, ask, parse):
+        keep(card, 4)
         return None
     return card
 
@@ -1205,10 +1222,31 @@ def take_story(got, unit, picks, is_clean=None, need_words=True):
     }
 
 
-def make_story(ask, parse, unit, picks, extra, pwa_folder, rng, is_clean=None):
+def make_story(ask, parse, unit, picks, extra, pwa_folder, rng, is_clean=None, start=None, keep=None):
     """One French story, start to finish, checked, or None."""
     prompt = story_prompt(unit, picks, extra, good_ones(pwa_folder, "story", True, rng), rng.choice(STORY_TWISTS))
-    return write_in_steps(prompt, lambda got: take_story(got, unit, [], is_clean, need_words=False), ask, parse, "story", True)
+    return write_in_steps(prompt, lambda got: take_story(got, unit, [], is_clean, need_words=False), ask, parse, "story", True,
+                          start, keep)
+
+
+def take_draft(conn, kind, subject=""):
+    """A chat or story the AI didn't get to finish, off the shelf. Or None."""
+    shelf = _state(conn, "scroll_drafts", [])
+    for d in shelf:
+        if d.get("kind") == kind and (not subject or d.get("subject") == subject):
+            shelf.remove(d)
+            _set_state(conn, "scroll_drafts", shelf)
+            conn.commit()                       # never keep the database locked while the AI thinks
+            return d
+    return None
+
+
+def shelve_draft(conn, draft):
+    """Kept for next time. Six goes and it's let go."""
+    draft["tries"] = int(draft.get("tries") or 0) + 1
+    if draft["tries"] <= 6:
+        _set_state(conn, "scroll_drafts", (_state(conn, "scroll_drafts", []) + [draft])[-8:])
+        conn.commit()
 
 
 def note_story_used(conn, unit):
