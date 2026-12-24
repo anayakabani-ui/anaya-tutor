@@ -1,5 +1,5 @@
 {
- "turn": 4,
+ "turn": 3,
  "used": [
   "biology|topic 2 growth and mitosis",
   "chemistry|moles and concentrations of solutions",
@@ -14,13 +14,17 @@
   "maths|28 similarity and congruence: area and volume scale factors, proofs",
   "biology|1.10 core practical: investigate the effect of ph on enzyme activity 1.1 1",
   "physics|sp8/9 forces doing work, energy and power",
-  "design technology|production techniques and scales of production"
+  "design technology|production techniques and scales of production",
+  "business|cash flow forecasts",
+  "geography|rivers: processes and landforms",
+  "chemistry|conservation of mass"
  ],
  "seeds": [
   "economies of scale",
   "second-order thinking",
   "implementation intentions (if-then plans)",
   "the Zeigarnik effect",
-  "the planning fallacy"
+  "the planning fallacy",
+  "the framing effect"
  ]
 }
