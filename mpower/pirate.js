@@ -66,6 +66,8 @@ function paint() {
   if (!view || !view.plain) for (let i = 0; i < 4; i++) puff(c, X0 + ((i * 310 + tick * (.15 + i * .05)) % (X1 - X0 + 400)) - 150, Y0 + 40 + (i * 53) % 110, .5 + (i % 3) * .15, .75);
   if (view) { tiny = view.plain ? 10.5 / (c.getTransform().a / (cv.width / cv.clientWidth)) : 0; view.draw(c, { X0, Y0, X1, Y1 }); tiny = 0; }
 }
+// when a phone's keyboard opens it covers half the page, so the picture and the question squash up into the half you can still see
+const vv = window.visualViewport; if (vv) { const squash = () => { const on = el.classList.contains('on') && innerHeight > innerWidth && vv.height < innerHeight - 120 && vv.height > 220 && vv.scale < 1.05; el.classList.toggle('kb', on); el.style.top = on ? vv.offsetTop + 'px' : ''; el.style.height = on ? vv.height + 'px' : ''; el.style.bottom = on ? 'auto' : ''; el.style.setProperty('--kb', vv.height + 'px'); const i = on && q('.pb input'); if (i) i.scrollIntoView({ block: 'nearest' }); }; vv.addEventListener('resize', squash); vv.addEventListener('scroll', squash); }
 function openScreen() { G.over(''); $('#over').style.display = 'none'; el.classList.add('on'); if (!raf) paint(); }
 function hide() { el.classList.remove('on'); cancelAnimationFrame(raf); raf = 0; view = null; G.close(); }
 const STEPS = ['The wood', 'The ropes', 'The planks', 'The load test'];
