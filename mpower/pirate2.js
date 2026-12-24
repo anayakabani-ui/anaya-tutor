@@ -29,7 +29,7 @@ function gotPiece(id, x, y) {
 }
 let pill; function mapPill(up) {
   if (!pill) { pill = document.createElement('button'); pill.id = 'pimap'; pill.innerHTML = '<img src="img/pi_piece.webp" alt=""><b></b>'; pill.onclick = () => { if (G.mode === 'walk') openMap(); }; document.body.append(pill); }
-  const n = pieces(); pill.querySelector('b').textContent = n >= 4 ? 'Map' : n + '/4'; pill.classList.toggle('go', n >= 4); pill.setAttribute('aria-label', n >= 4 ? 'Open the treasure map' : `Map pieces, ${n} of 4`); pill.querySelector('img').src = `img/pi_${n >= 4 ? 'scroll' : 'piece'}.webp`; if (up) { pill.classList.remove('up'); void pill.offsetWidth; pill.classList.add('up'); }
+  const n = pieces(); pill.querySelector('b').textContent = n >= 4 ? 'Treasure' : n + ' of 4 bits'; pill.classList.toggle('go', n >= 4); pill.setAttribute('aria-label', n >= 4 ? 'Open the treasure map' : `Map pieces, ${n} of 4`); pill.querySelector('img').src = `img/pi_${n >= 4 ? 'scroll' : 'piece'}.webp`; if (up) { pill.classList.remove('up'); void pill.offsetWidth; pill.classList.add('up'); }
 }
 function bottle() {
   const d = M('mp'), id = d.f1 ? 'w' + day() : 'f1'; if (d[id]) return G.toast('Empty. The sea might bring another one tomorrow');
