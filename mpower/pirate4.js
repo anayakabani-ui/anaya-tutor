@@ -185,6 +185,6 @@ function party(again) {
 
 // ===================================================================== start
 { const s = isle.spots.find((x) => x.id === 'pw'), old = s.go; s.go = () => { if (!fixed()) return old(); if (!D().got.c12) old(); else shipMenu(); }; }
-KEYED.forEach(jobItem); Object.assign(PIR, { JOB, Q, ROOM, shipMenu, enter, hub, floatIt, sail, party, jobRun, allOpen, fuseView });
+KEYED.forEach(jobItem); Object.assign(PIR, { JOB, Q, ROOM, askQ, order, shipMenu, enter, hub, floatIt, sail, party, jobRun, allOpen, fuseView });
 }
 })();
