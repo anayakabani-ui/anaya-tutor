@@ -3,7 +3,7 @@
 // Loaded after the game. Everything it needs from the game is on window.__G.
 (() => {
 const G = window.__G, S = G.S, $ = (s, r = document) => r.querySelector(s);
-const SAVE = 'mpower.v1', SYNC = 'mpower.sync';
+const SAVE = window.MPSAVE || 'mpower.v1', SYNC = window.MPSYNC || 'mpower.sync', DOC = window.MPDOC || 'save';
 const get = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } };
 let sync = get(SYNC) || { at: 0, dirty: false };
@@ -60,7 +60,7 @@ async function push() {
   busy = true;
   const { F, db } = FB, me = uid;
   try {
-    const ref = F.doc(db, 'users/' + me + '/mpower/save');
+    const ref = F.doc(db, 'users/' + me + '/mpower/' + DOC);
     const snap = await soon((F.getDocFromServer || F.getDoc)(ref));
     if (snap.exists()) take(snap.data());
     const text = pack(), at = Date.now();
@@ -111,7 +111,7 @@ window.addEventListener('mpcloud', (e) => {
   FB = e.detail; uid = FB ? FB.uid : ''; school = {};
   if (FB) {
     const at = (p) => FB.F.doc(FB.db, 'users/' + uid + '/' + p);
-    stops.push(FB.F.onSnapshot(at('mpower/save'), saveCame, () => {}));
+    stops.push(FB.F.onSnapshot(at('mpower/' + DOC), saveCame, () => {}));
     stops.push(FB.F.onSnapshot(at('school/state'), (s) => { school = s.exists() ? s.data() : {}; gems(); paint(); }, () => {}));
   }
   if (syncOpen()) drawSync();
@@ -137,7 +137,7 @@ function drawSync(err) {
   }
   $('#sy-x').onclick = G.close;
 }
-$('#syb').onclick = () => drawSync();
+$('#syb').onclick = () => drawSync(); if (window.Y7LOCK) $('#syb').style.display = 'none';
 
 // ---------------------------------------------------------------- school at home
 const pad = (n) => String(n).padStart(2, '0');
