@@ -1,5 +1,5 @@
 {
- "turn": 3,
+ "turn": 2,
  "used": [
   "biology|topic 2 growth and mitosis",
   "chemistry|moles and concentrations of solutions",
@@ -17,7 +17,13 @@
   "design technology|production techniques and scales of production",
   "business|cash flow forecasts",
   "geography|rivers: processes and landforms",
-  "chemistry|conservation of mass"
+  "chemistry|conservation of mass",
+  "design technology|illumination project: led lamp and soldering",
+  "business|sources of finance",
+  "maths|27 circle theorems",
+  "geography|bangladesh flooding case study",
+  "biology|6.1 describe photosynthetic organisms as the main producers of food and therefore biomass",
+  "chemistry|empirical formula"
  ],
  "seeds": [
   "economies of scale",
@@ -25,6 +31,8 @@
   "implementation intentions (if-then plans)",
   "the Zeigarnik effect",
   "the planning fallacy",
-  "the framing effect"
+  "the framing effect",
+  "asking 'would you be open-minded to...'",
+  "Hanlon's razor"
  ]
 }
