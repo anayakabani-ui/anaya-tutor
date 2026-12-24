@@ -1,5 +1,5 @@
 {
- "made": "2026-12-23T21:48:24+04:00",
+ "made": "2026-12-24T14:43:28+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -167,7 +167,9 @@
    "1.7 Explain the mechanism of enzyme action including the active site and enzyme specificity 1.8",
    "1.10 Core Practical: Investigate the effect of pH on enzyme activity 1.1 1",
    "6.4 Explain the interactions of temperature, light intensity and carbon dioxide concentration in limiting the rate of photosynthesis",
-   "6.10 Describe how sucrose is transported around the plant by translocation 6.11B Explain how the structure of a leaf is adapted for photosynthesis and gas exchange"
+   "6.9 Describe how water and mineral ions are transported through the plant by transpiration, including the structure and function of the stomata",
+   "6.10 Describe how sucrose is transported around the plant by translocation 6.11B Explain how the structure of a leaf is adapted for photosynthesis and gas exchange",
+   "6.13 Demonstrate an understanding of rate calculations for transpiration 6.14B Explain how plants are adapted to survive in extreme environments including the effect of leaf size and shape, the..."
   ],
   "Business": [
    "1.1 Enterprise and entrepreneurship Business: Spec Notes 1.1 and",
@@ -204,12 +206,12 @@
    "2.5.1 Organisational structures Different organisational structures and when each are appropriate: hierarchical and flat centralised and decentralised. The importance of effective communication: the...",
    "2.5.2 Effective recruitment Different job roles and responsibilities: key job roles and their responsibilities: directors, senior managers, supervisors/team leaders, operational and support staff....",
    "2.5.3 Effective training and development How businesses train and develop employees: different ways of training and developing employees: formal and informal training, self-learning, ongoing training...",
+   "2.3 Making operational decisions Topic",
    "1.1.1 The dynamic nature of business Term Definition Source Dynamic Always changing. Businesses must constantly adapt to respond to consumers' wants and needs. Spec + slides Changes in technology New...",
    "1.1.2 Risk and reward Term Definition Source Risk Something that may stop the business reaching its goals, for example not making a profit. Slides Business failure When a business stops trading, or...",
    "1.2.2 Market research Term Definition Source Market research The process of gaining information about customers, competitors and market trends through collecting primary and secondary data. Spec +...",
    "1.3.1 Business aims and objectives What business aims and business objectives are. Business aims and objectives when starting up: financial aims and objectives: survival, profit, sales, market share...",
-   "2.2.1 Product The design mix: function, aesthetics, cost. The product life cycle: the phases of the product life cycle extension strategies. The importance to a business of differentiating a product/...",
-   "2.3.1 Business operations The purpose of business operations: to produce goods to provide services. Production processes: different types: job, batch, flow the impact of different types of production..."
+   "1.3.3 Cash and cash-flow The importance of cash to a business: to pay suppliers, overheads and employees to prevent business failure (insolvency) the difference between cash and profit. Calculation..."
   ],
   "Chemistry": [
    "2.1 Solids, liquids and gases Solid Random Close together Vibrate Fixed positions Very high Name Particle diagram Particle arrangement Particle movement Particle energy",
@@ -393,17 +395,31 @@
    "P2.5 Recall that velocity is speed in a stated direction",
    "P2.6 Recall and use the equations: a) (average) speed (metre per second, m/s) = distance (metre, m) ÷ time (s) b) distance travelled (metre, m) = average speed (metre per second, m/s) × time (s)",
    "P2.7 Analyse distance/time graphs including determination of speed from the gradient",
+   "P2.12 Recall some typical speeds encountered in everyday experience for wind and sound, and for walking, running, cycling and other transportation systems A",
    "P2.11 Describe a range of laboratory methods for determining the speeds of objects such as the use of light gates",
    "P2.8 Recall and use the equation: acceleration (metre per second squared, m/s 2 ) = change in velocity (metre per second, m/s) / time taken (second, s) a = ( v, u )/ t",
    "P2.28 Recall that the stopping distance of a vehicle is made up of the sum of the thinking distance and the braking distance",
+   "P3.6 Explain that where there are energy transfers in a closed system there is no net change to the total energy in that system",
+   "P3.5 Analyse the changes involved in the way energy is stored when a system changes, including: a) an object projected upwards or up a slope b) a moving object hitting an obstacle c) an object",
    "P3.3 Draw and interpret diagrams to represent energy transfers",
-   "P3.12 Explain how efficiency can be increased",
-   "P3.7 Explain that mechanical processes become wasteful when they cause a rise in temperature so dissipating energy in heating the surroundings",
-   "P3.10 Describe the effects of the thickness and thermal conductivity of the walls of a building on its rate of cooling qualitatively",
-   "P3.1 Recall and use the equation to calculate the change in gravitational PE when an object is raised above the ground: ∆ GPE = m × g × ∆ h"
+   "P3.12 Explain how efficiency can be increased"
   ]
  },
  "known": [
+  "Flip the equation to solve it",
+  "Why towns swell and shrink",
+  "Give your opinion with a reason",
+  "Who really pulls the strings on the ranch",
+  "How a belt changes speed",
+  "How everyday sensors talk to computers",
+  "Design decision checklist",
+  "Hidden cost of metal gadgets",
+  "When profit meets planet",
+  "Flat vs tall organisations",
+  "Why prices never stay still",
+  "How tech reshapes a shop",
+  "Mixing Marketing Like a Recipe",
+  "How Products Reach Your Door",
   "Price Signals More Than Cost",
   "Funding your first business without a bank using everyday finance options",
   "Why keeping less stock can boost profit",
@@ -540,20 +556,6 @@
   "Why French drops *nous* with *on*",
   "The near‑future with *aller*",
   "Give Opinions That Stick",
-  "Time Connectors for Strong Answers",
-  "Why Some Adjectives Jump Ahead",
-  "The Four Negatives That Save You From Mistakes",
-  "If‑Then French: Making Realistic Wishes",
-  "Choosing Between Passé Composé and Imparfait",
-  "Polite Power of Je voudrais",
-  "Reading Data at a Glance",
-  "Stomata: Plant Breathing Gates",
-  "Why Energy Use Looks Like a Wave",
-  "From Sheep to Sweaters: Why Wool Works",
-  "The Spotlight Effect in School",
-  "When Trying to Hide Makes It Viral",
-  "Household verbs that save time",
-  "Negatives that change a sentence",
   "Your hand moves before you feel the burn",
   "The man whose personality left with his frontal lobe",
   "Why nerve signals have their own fast lane",
@@ -605,5 +607,5 @@
   "The angle at the centre is always double",
   "Histograms lie if you read the height"
  ],
- "french_unit": 2
+ "french_unit": 7
 }
