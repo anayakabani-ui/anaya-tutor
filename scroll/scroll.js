@@ -19,6 +19,7 @@ import { SCROLL_NAME } from "./scroll-config.js";
 import { cardBody, takeTurns, picksWords, shareOut, isoDay, isoNow, clock12, cardTags, lessonLine, openWords, queueFrom, needMore,
          freshSession, minutesSoFar, visibleBatches, laterEntry, laterDue, schoolNight, nightDue, nightCount, nightSum, onBreak, dayWords, checkAnswer, commentsFor, foldWords, minutesBetween,
          counterWords, endWords, CAT_NAMES, REACT_FLUSH_AT, testWords, ytId, durWords, embedUrl, safeThumb,
+         hookWords, RECALL_EVERY, recallKind, recallStart, recallNext, recallPick,
          wantStock, moreCount, mixQueue, stashTrim, rerunQueue, keepNext, keepsDue, glossFor, frPieces,
          shelvesFrom, shelfOf, stockWords, MORE_DEFAULT, STOCK_WANT,
          SESSION_MINS, sessionMins, sessionPlan, sessionSubjects, timeLeftWords, planWords,
@@ -58,6 +59,7 @@ export const local = Object.assign({ done: [], reacted: {}, liked: {}, pending: 
                               readLater: {},   // 2026-12-17: rabbit holes / articles saved for when there's wifi
                               notYet: {},
                               later: {},       // 2026-12-22: {card id: when it comes back}, "Later" on the side
+                              recall: {},      // 2026-12-24: {card id: {step, due}}, "Remember this?"
                               notes: [],       // 2026-12-17: highlights and her own notes
                               thinks: {},      // 2026-12-22: her own link or argument, per card
                               chats: {},       // how far through each group chat
@@ -260,7 +262,8 @@ function cardNode(card) {
   const line = lessonLine(card, now);
   if (line) box.append(el("p", "lesson-line", line));
   box.append(el("h2", "headline", card.title || card.headline || ""));
-  box.append(el("p", "hook", card.hook || ""));
+  const hook = hookWords(card);                  // "" when it only repeats the title
+  if (hook) box.append(el("p", "hook", hook));
   if (card.kind === "learn") learnBits(card, box);
   if (card.plain) plainBits(card, box);
   const source = el("p", "source", card.source ? "From " + card.source : "");
@@ -1254,6 +1257,7 @@ function endNode() {
 
 function redrawFeed() {
   page = [];
+  sinceRecall = RECALL_EVERY - 5;
   $("feed").replaceChildren();
   draw();
   $("feed").scrollTo({ top: 0 });
@@ -1448,6 +1452,55 @@ function speakCard() {
   return box;
 }
 
+// ---------------------------------------------------------------- 2026-12-24: "Remember this?"
+let sinceRecall = RECALL_EVERY - 5;             // the first one comes five cards in
+function nextRecall() {
+  const here = [...$("feed").querySelectorAll("[data-recall]")].map((e) => e.dataset.recall);
+  const knew = Object.keys(local.reacted).filter((id) => local.reacted[id] === "knew");
+  const skip = [...here, ...knew, ...Object.keys(local.keeps || {}), ...Object.keys(local.notYet || {}), ...Object.keys(local.later || {})];
+  const been = onlySubject([...new Set(local.done)].map(cardById).filter(Boolean), picks());
+  return recallPick(been, local.recall, skip, Date.now(), local.seed);
+}
+function recallCard(card) {
+  const word = recallKind(card) === "word";
+  const box = el("article", "card recall"), tags = el("div", "tags"), out = el("div", "reveal");
+  box.dataset.recall = card.id;
+  box.dataset.subject = shelfOf(card);
+  tags.append(el("span", "tag kind", "Remember this?"), el("span", "tag", card.subject || "Big ideas"));
+  box.append(tags, el("h2", "headline" + (word ? " fr-word" : ""), card.title || ""));
+  if (word && window.speechSynthesis) box.append(listenButton(card.title || "", "Hear the word in French"));
+  box.append(el("p", "ask", word ? "You've had this one before. What does it mean?" : "You've had this one before. What was the main idea?"));
+  box.append(el("p", "hint", "Say it in your head first, then check."));
+  const check = button("Check", "Shows what the card said", "primary");
+  check.addEventListener("click", () => {
+    check.remove();
+    if (word) {
+      out.append(teachWord(card));
+      const mine = ((local.thinks[card.id] || {}).text || "").trim();
+      const link = mine || ((card.reveal || []).find((r) => r.h === "One way to link it") || {}).p;
+      if (link) out.append(part(mine ? "Your link" : "One way to link it", link, "joins"));
+    } else {
+      out.append(part("The idea", card.core));
+      if (card.joins) out.append(part("How it all links up", card.joins, "joins"));
+    }
+    const row = el("div", "row react"), said = el("p", "hint", "");
+    [["got", "Got it", "See you in a while."], ["nearly", "Nearly", "It'll be back soon."], ["forgot", "Forgot it", "That's fine. It'll be back tomorrow."]].forEach(([how, label, tell]) => {
+      const b = button(label, "Decides when this one comes back", "");
+      b.addEventListener("click", () => {
+        local.recall[card.id] = recallNext(was, how, Date.now());
+        save();
+        row.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+        said.textContent = local.recall[card.id].learned ? "That's five times now. You know this one." : tell;
+      });
+      row.append(b);
+    });
+    out.append(row, said);
+  });
+  const was = local.recall[card.id] || { step: 0, due: 0 };
+  box.append(check, out);
+  return box;
+}
+
 // The page: the next AHEAD cards, then the end card. 2026-12-22: "remove session
 // limits". Nothing stops the feed any more, more cards go on as she nears the end.
 const AHEAD = 30, REFILL_AT = 10, TELL_MIN = 20;
@@ -1476,6 +1529,15 @@ function draw() {
       page.push(card.id);
       room -= 1;
       sinceSpeak += 1;
+      sinceRecall += 1;
+      const old = sinceRecall >= RECALL_EVERY && !local.rerun ? nextRecall() : null;
+      if (old) {
+        sinceRecall = 0;
+        const rs = slot(recallCard(old));
+        feed.append(rs);
+        ensureObserver().observe(rs.firstChild);
+        return;
+      }
       if (window.SPEAK && sinceSpeak >= SPEAK_EVERY && !local.rerun && (!picks().length || picks().includes("French"))) {
         sinceSpeak = 0;
         feed.append(slot(speakCard()));
@@ -1505,6 +1567,12 @@ function seen(entries) {
     if (!entry.isIntersecting) return;
     const id = entry.target.dataset.id;
     if (entry.target.dataset.surprise) return;
+    const rec = entry.target.dataset.recall;
+    if (rec) {                                    // scrolled past: not again today, unless she answers it
+      const e = local.recall[rec] || { step: 0, due: 0 };
+      if (e.due <= Date.now() && !e.learned) { local.recall[rec] = { step: e.step, due: Date.now() + 8 * 3600000 }; save(); }
+      return;
+    }
     if (entry.target.dataset.summary) { endLearn(false); return; }
     if (entry.target.dataset.end) {
       if (!local.learn && Object.keys(local.later || {}).length) setTimeout(draw, 400);   // nothing else left: the "later" ones
@@ -1536,6 +1604,7 @@ function seen(entries) {
       }
       return;
     }
+    if (recallKind(cardById(id)) && !local.recall[id]) local.recall[id] = recallStart(Date.now());
     const s = sessionNow();
     if (!visibleSince) visibleSince = Date.now();
     s.cards += 1;
