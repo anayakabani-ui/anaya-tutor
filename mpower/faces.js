@@ -3,7 +3,7 @@
    Another file can add its own person with FX.add('ray'). Start a line with [sad], [happy], [shock], [cross] or [calm] to choose the face yourself. */
 (() => {
 const M = ['happy', 'sad', 'shock', 'cross'], TAG = /^\s*\[(happy|sad|shock|cross|calm)\]\s*/;
-const WHO = new Set('bo ken rosa archie pierre jingle pip mo coco laurent bram drift wil fizz ivy mabel juniper surd percy keeper helm gunner purser poppy george lennie candy crooks cwife slim'.split(' '));
+const WHO = new Set('bo ken rosa archie pierre jingle pip mo coco laurent bram drift wil fizz ivy mabel juniper surd percy keeper helm gunner purser poppy george lennie candy crooks cwife slim curley carlson whit marchand'.split(' '));
 const VEC = new Set(['drift']); // people whose faces are vectors (.svg)
 const MORE = { drift: ['calm', 'sad2', 'sad3', 'sad4'] }; // extra pictures. The first sad one is Salman's favourite, so it comes up most
 const PIC = {}; let now = '', cur = null;
