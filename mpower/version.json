@@ -1,9 +1,9 @@
 {
- "pin": 213,
- "sig": "21b485a54688",
+ "pin": 214,
+ "sig": "8eaf195b5d14",
  "code": {
-  "index.html": "9d286c4206",
-  "ui.css": "0586ef3a86",
+  "index.html": "be99241309",
+  "ui.css": "221dc47105",
   "ui.js": "aea128e529",
   "cloud.js": "a64aba9d47",
   "speak.js": "269e0ad745",
@@ -11,11 +11,18 @@
   "lessons.js": "d31c7ac4cd",
   "arcade.js": "e9a1a12749",
   "arcade2.js": "14700e8c0d",
-  "teach.js": "d817df8004",
+  "teach.js": "07384a6232",
   "me.js": "4596e4f139",
   "pirate.js": "c3ff20e68e",
   "pirate2.js": "2b54f77ec9",
   "pirate3.js": "c757888ee9",
-  "pirate4.js": "1fdf616d2a"
+  "pirate4.js": "1fdf616d2a",
+  "poems.js": "c7375e218b",
+  "french2.js": "7948c4282e",
+  "qbank.js": "114124612b",
+  "pets.js": "dfedae9774",
+  "boss.js": "1343115a3f",
+  "rider.js": "f7ef1ed49a",
+  "wild.js": "d5778c7add"
  }
 }
