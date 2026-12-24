@@ -56,20 +56,20 @@ const says = { light: ["Beam's yours. Don't look straight into it.", 'Mind the s
 function menu(p) {
   const o = PL[p]; openScreen(); head(0, [o.n]); tape = ''; const nx = o.L.findIndex((_, i) => !did(p, i)), day = M('dq')[p + daySeed()];
   setView({ plain: 1, box: [0, 0, 640, 420], draw(c, w) { beach(c, w, 96, 640); pic(c, o.bg, p === 'cannon' ? 240 : 220, 400, p === 'light' ? 340 : p === 'hut' ? 280 : 210); pic(c, o.who, 460, 412, 230, { sy: 1 + Math.sin(K.tick() / 30) * .008 }); } });
-  panel(`<p>${nx < 0 ? "That's everything I know. Fancy some mixed ones to keep it sharp?" : pick(says[p])}</p><div class="plist">${o.L.map(([t], i) => `<button data-i="${i}" class="${i === nx ? 'n' : did(p, i) ? 'd' : ''}" ${nx >= 0 && i > nx ? 'disabled' : ''}><b>${did(p, i) ? '✓' : i + 1}</b>${t}</button>`).join('')}</div>`, o.L.some((_, i) => did(p, i)) ? [[day ? 'More mixed questions' : 'Mixed questions (5 doubloons today)', () => quiz(p), nx < 0 ? 'y' : 'alt']] : []);
+  panel(`<p>${nx < 0 ? "That's everything I know. Fancy some mixed ones to keep it sharp?" : pick(says[p])}</p><div class="plist">${o.L.map(([t], i) => `<button data-i="${i}" class="${i === nx ? 'n' : did(p, i) ? 'd' : ''}" ${nx >= 0 && i > nx ? 'disabled' : ''}><b>${did(p, i) ? '✓' : i + 1}</b>${t}</button>`).join('')}</div>`, o.L.some((_, i) => did(p, i)) ? [[day ? 'More mixed questions' : 'Mixed questions (2 doubloons today)', () => quiz(p), nx < 0 ? 'y' : 'alt']] : []);
   q('.pb').querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => lesson(p, +b.dataset.i); });
 }
 const lesson = (p, i) => { const o = PL[p]; head(i, o.L.map((l) => l[0])); q('.ph b').textContent = o.L[i][0].replace(/ \(.*/, ''); o.L[i][1](() => done(p, i)); };
 function done(p, i) {
-  const o = PL[p], first = !did(p, i); let extra = ''; if (first) { M('ls')[p + i] = 1; S.gems += 8; D().got['l' + p + i] = 3; G.save(); hud(1); extra = '<p class="gain">+8 gems, +3 doubloons</p>'; }
+  const o = PL[p], first = !did(p, i); let extra = ''; if (first) { M('ls')[p + i] = 1; S.gems += K.earn(8); D().got['l' + p + i] = 1; G.save(); hud(1); extra = `<p class="gain">+${K.earn(8)} gems, +1 doubloon</p>`; }
   G.sfx('build'); if (full(p) && !M('pf')[p]) return mended(p);
   panel(`<p><b>${o.L[i][2] || 'Done.'}</b></p>${extra}`, [...(i + 1 < o.L.length ? [[`Next: ${o.L[i + 1][0]}`, () => lesson(p, i + 1)]] : []), ['Back', () => menu(p), i + 1 < o.L.length ? 'alt' : 'y']]);
 }
 const shipH = (n) => [0, 265, 430, 448, 462][n];
 function mended(p) {
-  M('pf')[p] = 1; const n = fixed(); D().got['p' + p] = 10; S.gems += 15; G.save(); hud(1); G.sfx('build'); let t = 0; head(0, ["Captain Surd's ship"]);
+  M('pf')[p] = 1; const n = fixed(); D().got['p' + p] = 4; S.gems += K.earn(15); G.save(); hud(1); G.sfx('build'); let t = 0; head(0, ["Captain Surd's ship"]);
   setView({ plain: 1, box: [0, 0, 700, 500], draw(c, w) { t++; const k = ease(clamp((t - 30) / 50, 0, 1)); beach(c, w, 124, 700); if (k < 1) pic(c, n > 1 ? 'fix' + (n - 1) : 'wreck', 350, 480, n > 1 ? shipH(n - 1) : 420, { a: 1 - k }); if (k > 0) pic(c, 'fix' + n, 350, 480, shipH(n), { a: k }); } });
-  panel(`<p><b>${PL[p].n} works again.</b> The whole crew went and mended a bit of the ship: ${REPAIR[n - 1][1]}.</p><div class="pfix">${REPAIR.map((r, i) => `<span class="${i < n ? 'on' : ''}">${r[0]}</span>`).join('')}</div><p class="gain">+15 gems, +10 doubloons</p>${n > 3 ? "<p>Captain Surd is pretending not to cry. Go and see.</p>" : ''}`, [['Go and look', hide]]);
+  panel(`<p><b>${PL[p].n} works again.</b> The whole crew went and mended a bit of the ship: ${REPAIR[n - 1][1]}.</p><div class="pfix">${REPAIR.map((r, i) => `<span class="${i < n ? 'on' : ''}">${r[0]}</span>`).join('')}</div><p class="gain">+${K.earn(15)} gems, +4 doubloons</p>${n > 3 ? "<p>Captain Surd is pretending not to cry. Go and see.</p>" : ''}`, [['Go and look', hide]]);
 }
 
 // ===================================================================== 1. THE LIGHTHOUSE. 50 is one km. The shore is at y 400
@@ -374,7 +374,7 @@ function quiz(p) {
   let i = 0, right = 0, last = -1; const list = [], rest = Object.keys(PL).filter((k) => k !== p && did(k, 0)); const open2 = (k) => PL[k].g.filter((_, j) => PL[k].gi ? did(k, PL[k].gi[j]) : k === 'cannon' ? did(k, [0, 1, 0, 3, 2][j]) : k === 'hut' ? did(k, [0, 0, 1, 2][j]) : k === 'wheel' ? did(k, [0, 2, 1, 3, 3][j]) : did(k, j));
   while (list.length < 5) { const k = rest.length && (list.length === 2 || list.length === 4) ? pick(rest) : p, g = open2(k); if (!g.length) { list.push([p, PL[p].g[0]]); continue; } let j = ri(0, g.length - 1); if (k === p && g.length > 1 && j === last) j = (j + 1) % g.length; if (k === p) last = j; list.push([k, g[j]]); }
   const ask = () => { if (i >= 5) return fin(); const [k, g] = list[i], [how, scene, html, ...a] = g(); head(0, [`${i + 1} of 5`]); if (scene) scene(); else logBook(); let clean = 1; const h = (k !== p ? `<p class="mut">From ${PL[k].n.replace('The ', 'the ')}</p>` : '') + html, nx = () => { i++; if (clean) right++; ask(); }; if (how === 'choose') choose(h, a[0], nx); else (how === 'num' ? num : type)(h, ...a, nx); const b = q('.pb'); const ob = new MutationObserver(() => { if (b.querySelector('.fb.bad')) { clean = 0; ob.disconnect(); } }); ob.observe(b, { childList: true, subtree: true }); };
-  const fin = () => { const key = p + daySeed(), first = !M('dq')[key]; if (first) { M('dq')[key] = 1; D().got['q' + key] = 5; } S.gems += right; G.save(); hud(1); G.sfx('build'); head(0, [PL[p].n]); panel(`<p><b>${right} of 5 first time.</b> ${right === 5 ? 'Not a single wobble.' : right > 2 ? 'Good going.' : "Those ones were hard. They'll come round again."}</p><p class="gain">+${right} ${right === 1 ? 'gem' : 'gems'}${first ? ', +5 doubloons' : ''}</p>${PIR.site('pir' + p, PL[p].n)}`, [['Another five', () => quiz(p), 'alt'], ['Done', () => menu(p)]]); };
+  const fin = () => { const key = p + daySeed(), first = !M('dq')[key]; if (first) { M('dq')[key] = 1; D().got['q' + key] = 2; } const pay = K.earn(right); S.gems += pay; G.save(); hud(1); G.sfx('build'); head(0, [PL[p].n]); panel(`<p><b>${right} of 5 first time.</b> ${right === 5 ? 'Not a single wobble.' : right > 2 ? 'Good going.' : "Those ones were hard. They'll come round again."}</p><p class="gain">+${pay} ${pay === 1 ? 'gem' : 'gems'}${first ? ', +2 doubloons' : ''}</p>${PIR.site('pir' + p, PL[p].n)}`, [['Another five', () => quiz(p), 'alt'], ['Done', () => menu(p)]]); };
   ask();
 }
 function logBook() { setView({ plain: 1, box: [0, 0, 640, 420], draw(c, w) { cover(c, w, 'seaside', [.5, 180]); pic(c, 'ship', 420, 300 + Math.sin(K.tick() / 25) * 4, 190, { rot: Math.sin(K.tick() / 40) * .03 }); } }); }
@@ -397,8 +397,8 @@ if (!(D().step >= 4)) return G.chat(k, [o.hi[0], "I'd go home, but some storm's 
 }
 function place(k) { const o = CREW[k], [sc, x, y] = o.at, n = { id: k, x, y: y == null ? 0 : y }; if (back(k)) { n.x = o.home[0]; n.y = o.home[1]; if (!isle.npcs.some((z) => z.id === k)) isle.npcs.push(n); return; } if (y == null) n.y = G.S && PIR.deckY(x) - 8; if (!sc.npcs.some((z) => z.id === k)) sc.npcs.push(n); }
 function found(k) {
-  const o = CREW[k]; M('cr')[k] = 1; D().got['cr' + k] = 3; G.save(); G.sfx('build'); hud(1); const sc = o.at[0], i = sc.npcs.findIndex((z) => z.id === k); if (i >= 0) { const n = sc.npcs[i]; G.confetti(n.x, n.y - 60); sc.npcs.splice(i, 1); } place(k);
-  G.toast(`${PL[o.p].n.replace('The ', '')} is open! +3 doubloons`);
+  const o = CREW[k]; M('cr')[k] = 1; D().got['cr' + k] = 1; G.save(); G.sfx('build'); hud(1); const sc = o.at[0], i = sc.npcs.findIndex((z) => z.id === k); if (i >= 0) { const n = sc.npcs[i]; G.confetti(n.x, n.y - 60); sc.npcs.splice(i, 1); } place(k);
+  G.toast(`${PL[o.p].n.replace('The ', '')} is open! +1 doubloon`);
 }
 const oldSurd = PIR.surd;
 PIR.surd = () => { const lost = Object.keys(CREW).filter((k) => !back(k)), n = fixed(); return [
