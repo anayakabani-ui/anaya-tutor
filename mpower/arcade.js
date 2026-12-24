@@ -16,7 +16,9 @@ const M = {
   snake: { n: 'Phrase Snake', c: '#5FAE45', d: '#468A31', t: '#83C96A', sub: 'French', his: 4 },
   claw: { n: 'Ion Claw', c: '#E8637A', d: '#BE4860', t: '#F28C9E', sub: 'Chemistry', his: 6 },
   whack: { n: 'Whack-It', c: '#F28A3C', d: '#C76B25', t: '#F8AC6F', sub: 'A bit of everything', his: 24 },
-  pin: { n: 'Angle Pinball', later: 1 }, sing: { n: 'Quote Karaoke', later: 1 }, two: { n: 'Two-player table', later: 1 },
+  pin: { n: 'Angle Pinball', c: '#4A7BD0', d: '#345CA3', t: '#7FA6EA', sub: 'Maths', his: 8 },
+  sing: { n: 'Quote Karaoke', c: '#A04A9A', d: '#7C3478', t: '#C57BC0', sub: 'English', his: 12 },
+  two: { n: 'Two-player table', c: '#38A89D', d: '#27827A', t: '#6CCBC2', sub: 'Bring a friend', his: null },
 };
 const isOpen = (id) => !!A.open[id];
 
@@ -68,6 +70,16 @@ function draw(c, f, t) {
     onFront(c, x, y, () => { txt(c, 'ION CLAW', 0, -161, 16); rr(c, -36, -52, 32, 32, 8, '#8d2f45'); rr(c, 12, -50, 7, 16, 3, '#2a2238'); c.fillStyle = '#FFCB05'; c.beginPath(); c.arc(15.500, -52, 7, 0, 7); c.fill(); c.beginPath(); c.arc(34, -40, 5.500, 0, 7); c.fillStyle = '#fff'; c.fill(); });
     return crown(c, id, x + 24, y - h - 32, t);
   }
+  if (id === 'pin' || id === 'two') {
+    const tp = (u, v) => [x + U[0] * u - V[0] * v, y - h + U[1] * u - V[1] * v], face = (u0, u1, v0, v1, f) => { const p = [tp(u0, v0), tp(u1, v0), tp(u1, v1), tp(u0, v1)]; quad(c, p, f); c.strokeStyle = f; c.lineWidth = 6; c.lineJoin = 'round'; c.stroke(); }, dot = (u, v, r, f, up = 0) => { const p = tp(u, v); c.fillStyle = f; c.beginPath(); c.ellipse(p[0], p[1] - up, r, r * (up ? 1 : .62), 0, 0, 7); c.fill(); };
+    box(c, x, y, w, d, h, m.c, m.d, m.t); face(-w / 2 + 9, w / 2 - 9, 10, d - 10, id === 'pin' ? '#2f4f8f' : '#1f5f59');
+    if (id === 'pin') { onFront(c, x, y, () => { rr(c, -28, -h + 14, 56, 22, 8, '#fff'); txt(c, 'ANGLES', 0, -h + 30, 13, m.d); }); dot(-10, d * .42, 8, '#E8637A'); dot(12, d * .56, 8, '#8FD16A'); dot(-6, d * .74, 8, '#FFCB05'); const k = t / 34; dot(Math.sin(k) * 19, d * (.5 + Math.cos(k * 1.7) * .3), 4.500, '#fff');
+      const a = tp(-w / 2, d - 2), b = tp(w / 2, d - 2), up = 52; quad(c, [a, b, [b[0], b[1] - up], [a[0], a[1] - up]], '#FFCB05'); c.strokeStyle = '#FFCB05'; c.lineWidth = 7; c.stroke(); c.save(); c.transform(U[0], U[1], 0, 1, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - up / 2); txt(c, 'PINBALL', 0, 5, 14, '#345CA3'); c.restore(); return crown(c, id, x + 34, y - h - 108, t); }
+    onFront(c, x, y, () => { rr(c, -44, -h + 13, 88, 24, 9, '#fff'); txt(c, '1 v 1', 0, -h + 31, 16, m.d); }); const rp = Math.sin(t / 40) * 14; for (let i = -4; i <= 4; i++) dot(i * 11, d / 2, 4, i < 0 ? '#7cc8f2' : i ? '#F2A6B8' : '#fff'); dot(rp, d / 2, 7, '#FFCB05', 3); for (const [u, f] of [[-44, '#7cc8f2'], [44, '#F2A6B8']]) { dot(u, d * .3, 6, '#123f3b'); dot(u, d * .3, 7, f, 14); } return;
+  }
+  if (id === 'sing') {
+    box(c, x, y, w, d, h, m.c, m.d, m.t); onFront(c, x, y, () => { rr(c, -40, -h + 6, 80, 22, 8, '#fff'); txt(c, 'KARAOKE', 0, -h + 22, 14, m.d); rr(c, -36, -h + 35, 72, 42, 8, '#1d1633'); const L = [[30, 20], [22, 32]], k = Math.floor(t / 22) % 5; L.forEach((r, i) => { let a = -29; r.forEach((v, j) => { rr(c, a, -h + 45 + i * 14, v, 6, 3, i * 2 + j < k ? '#FFCB05' : '#6b5b8f'); a += v + 5; }); }); for (const s of [-1, 1]) { c.fillStyle = m.d; c.beginPath(); c.arc(s * 21, -30, 15, 0, 7); c.fill(); c.fillStyle = m.t; c.beginPath(); c.arc(s * 21, -30, 6 + Math.sin(t / 8) * 1.2, 0, 7); c.fill(); } }); return crown(c, id, x + 22, y - h - 36, t);
+  }
   box(c, x, y, w, d, h, m.c, m.d, m.t);
   onFront(c, x, y, () => {
     rr(c, -37, -h + 5, 74, 24, 8, '#fff'); const nm = { blitz: 'BLITZ', inv: 'INVADERS', snake: 'SNAKE' }[id]; txt(c, nm, 0, -h + 22.500, 14, m.d);
@@ -86,13 +98,13 @@ function wall(c, on, m1, t) {
 
 // ===== jobs: what opens each machine =====
 const fishN = () => Object.values(S.fish || {}).reduce((a, b) => a + b, 0), bakeN = () => (S.bakes || []).length;
-const NEXT = { 1: 'inv', 2: 'snake', 3: 'claw', 4: 'whack' }, J = A.j = A.j || {};
+const NEXT = { 1: 'inv', 2: 'snake', 3: 'claw', 4: 'whack', 5: 'pin', 6: 'sing', 7: 'two' }, J = A.j = A.j || {};
 const FUND = 60, RISE = 30;
 const has = () => ({ mag: fishN() - (J.f0 || 0) >= 2, hook: !!J.hook, ball: !!J.ball });
 function job() { // what to do now: [title, detail, button, where]
   if (!S.plots.arcadeDone) return null;
   if (A.st === 0) return A.w ? [`Beat Mr Jingle: ${A.w} of 3`, 'Win the Times-Table Blitz race three times.', 'Go to the arcade', () => inRoom('arcade')] : null;
-  if (A.st > 4) return null;
+  if (A.st > 7) return null;
   const nw = NEXT[A.st - 1]; if (!J.on && (!nw || A.n[nw])) return ['Talk to Mr Jingle', nw ? "He's got another problem. He's always got another problem." : 'You beat him three times and now he wants to ask you something.', 'Go to the arcade', () => inRoom('arcade')];
   if (!J.on) return ['Try the new machine', `Have a go on ${M[NEXT[A.st - 1]].n}, then talk to Mr Jingle.`, 'Go to the arcade', () => inRoom('arcade')];
   if (A.st === 1) {
@@ -103,8 +115,12 @@ function job() { // what to do now: [title, detail, button, where]
   }
   if (A.st === 2) return ['Pay for the rewiring', `Something chewed the cable on Phrase Snake. Mr Jingle needs ${FUND} gems, and he's got ${J.paid || 0}. You have ${S.gems}.`, 'Go to the arcade', () => inRoom('arcade')];
   if (A.st === 3) { const h = has(), t = (k, s) => `<li class="${h[k] ? 'done' : ''}">${s}</li>`; return ['Find the claw parts', `<ul class="arl">${t('mag', '<b>A magnet.</b> It got dropped in the lake. Catch 2 fish and it should turn up.')}${t('hook', "<b>A steel hook.</b> Bram has one. He won't hand it to someone who doesn't know their wood.")}${t('ball', '<b>A box of ion balls.</b> Finish a round at any Scienceland site and they\'ll give you some.')}</ul>`, h.mag && h.hook && h.ball ? 'Take them to Mr Jingle' : !h.mag ? 'Go fishing' : !h.hook ? 'Go to Bram' : 'Fly to Scienceland', () => (h.mag && h.hook && h.ball ? inRoom('arcade') : !h.mag ? lake() : !h.hook ? inRoom('wood') : G.flyTo('sci'))]; }
+  if (A.st === 5) { const t = (k, s) => `<li class="${k ? 'done' : ''}">${s}</li>`; return ['Fix Angle Pinball', `<ul class="arl">${t(J.pball, '<b>The ball.</b> It rolled out of the door. Somebody saw a shiny thing roll past the lake, heading south.')}${t(J.lev, '<b>A spirit level.</b> The table leans. Archie in Mathland has one, but he only lends it to people who know their angles.')}</ul>`, J.pball && J.lev ? 'Take them to Mr Jingle' : J.lev ? 'Go to the lake' : 'Fly to Mathland', () => (J.pball && J.lev ? inRoom('arcade') : J.lev ? lake() : G.flyTo('math'))]; }
+  if (A.st === 6) { const n = Object.keys(J.aud || {}).length; return ['Hold the auditions', `Three people want to sing at the arcade. Listen to all of them, then tell Mr Jingle who got their quote <b>exactly</b> right. Heard so far: ${n} of 3.`, 'Go to the arcade', () => inRoom('arcade')]; }
+  if (A.st === 7) return ['Get past the inspector', `Ken won't sign off the two-player table until someone has beaten Mr Jingle's score on <b>2 other machines</b>. You've done <b>${Math.min(2, crowns())} of 2</b>. A machine you've beaten has a crown on it.`, crowns() >= 2 ? 'Go and tell Ken' : 'Go to the arcade', () => inRoom('arcade')];
   const baked = bakeN() > (J.b0 || 0); return ['Settle the mole strike', `The moles in Whack-It have gone on strike. They want ${RISE} gems and something freshly baked.<ul class="arl"><li class="${baked ? 'done' : ''}">Bake something in the Ratio Kitchen</li><li class="${S.gems >= RISE ? 'done' : ''}">Have ${RISE} gems (you have ${S.gems})</li><li>Then go and talk to them at the machine</li></ul>`, baked ? 'Go to the arcade' : 'Go to the Ratio Kitchen', () => inRoom(baked ? 'arcade' : 'kitchen')];
 }
+const crowns = () => ['inv', 'snake', 'claw', 'whack', 'pin', 'sing'].filter((k) => (A.best[k] || 0) > M[k].his).length;
 // straight through the front door (goHere('cafe') would open Pip's bakery game instead)
 const inRoom = (id) => { const d = G.ISL.doors.find((q) => q.id === id); G.go(G.ISL, d.x, d.y + 14); G.enter(id); };
 const air = () => G.go(G.ISL, 2050, 800), lake = () => G.go(G.ISL, 1385, 1010);
@@ -128,6 +144,9 @@ const NO = {
 function talk(n) {
   const id = n.id, usual = () => G.TALK[id](n);
   if (id === 'jingle') return jingle(n), true;
+  if (G.scene.id === 'arcade' && id === 'ken') return inspector(), true;
+  if (G.scene.id === 'arcade' && AUD[id]) return audition(id), true;
+  if (id === 'archie' && A.st === 5 && J.on && !J.lev) { say('archie', null, 'A spirit level? For a pinball table? I do have one. But if you mix up your angles you will only make it lean the other way.', [{ t: 'Test me', f: () => level(0) }, { t: 'I came for something else', f: usual }]); return true; }
   if (id === 'rosa' && !n.build) return rosa(n), true;
   if (A.st === 1 && J.on && !J.rosa && (NO[id] || id === 'drift')) {
     if ((J.ask || {})[id]) return false;
@@ -154,6 +173,32 @@ function hook(i, why) {
   if (i >= WOOD.length) { J.hook = 1; save(); G.sfx('build'); return say('bram', null, "Hmph. You'll do. Here, one steel hook. Don't lick it.", [{ t: 'Thanks, Bram', f: close }]); }
   const [q, ...o] = WOOD[i]; say('bram', null, (why ? why + '\n\n' : '') + q, shuf(o).map((a) => ({ t: a[0], f: () => { if (a[1] === 1) { G.sfx('ok'); hook(i + 1, i < 2 ? 'Right.' : ''); } else { G.sfx('bad'); hook(i, a[1]); } } })));
 }
+const LEVEL = [
+  ['The table meets the wall on a straight line. One side is 112°. What is the other side?', ['68°, because a straight line is 180°', 1], ['248°, because all the way round is 360°', '360° is a full turn. A straight line is only half of that.'], ['22°, because 112° is 22° past a right angle', "That's how far past 90° it is. We want what's left of the 180°."]],
+  ['Two table legs are parallel and a bar crosses both. One angle inside is 75°. What is the other one inside, on the same side of the bar?', ['105°, they are co-interior', 1], ['75°, they are alternate', 'Alternate angles are on opposite sides of the bar. These are on the same side.'], ['15°, they make a right angle', 'Nothing here makes 90°. Co-interior angles add to 180°.']],
+  ['The table top is a regular hexagon. How big is each inside corner?', ['120°, because 180 − 60', 1], ['60°, because 360 ÷ 6', "60° is the outside angle. The inside one is what's left of 180°."], ['108°, because 540 ÷ 5', "That's a pentagon. A hexagon has six corners."]],
+];
+function level(i, why) {
+  if (i >= LEVEL.length) { J.lev = 1; save(); sync(); G.sfx('build'); return say('archie', null, 'Perfect. To the degree. Take the spirit level. And tell Mr Jingle to stop leaning on things.', [{ t: 'Thanks, Archie', f: close }]); }
+  const [q, ...o] = LEVEL[i]; say('archie', null, (why ? why + '\n\n' : '') + q, shuf(o).map((a) => ({ t: a[0], f: () => { if (a[1] === 1) { G.sfx('ok'); level(i + 1, i < 2 ? 'Correct.' : ''); } else { G.sfx('bad'); level(i, a[1]); } } })));
+}
+const AUD = {
+  drift: ["Ahem. *mi mi miiii* This one's from Of Mice and Men.\n\n\u201cGuys like us, that work on ranches, are the luckiest guys in the world.\u201d\n\nMoving, eh?", "George says <b>loneliest</b>, not luckiest. Drift changed the whole point of the book."],
+  pip: ["Ooh, I'm nervous. It's The Tyger, darling.\n\n\u201cWhat immortal hand or eye could frame thy fearful sympathy?\u201d\n\nWas that alright?", "It's fearful <b>symmetry</b>. Blake means the tiger's perfect stripes. Pip just feels sorry for it."],
+  pierre: ["You said it was a joystick. This is not a joystick. This is a STAGE. War Photographer, by Duffy.\n\n\u201cSpools of suffering set out in ordered rows.\u201d\n\nI will not be doing it again. It would kill me."],
+};
+function audition(id) {
+  if (A.st !== 6 || !J.on) return say(id, null, id === 'pierre' ? pick(['Every quote I sing, I also explain. This is called being an artist.', 'If the missing word has you stuck, think about what the writer wants you to feel.', 'Table four wants a coffee. Table four can wait. I am on stage.']) : 'Hello! Just visiting.', id === 'pierre' && isOpen('sing') ? [{ t: 'Play Quote Karaoke', f: () => intro('sing') }, { t: 'Bravo, Pierre', f: close }] : [{ t: 'Bye', f: close }]);
+  say(id, null, AUD[id][0], [{ t: 'Thank you. Next!', f: () => { (J.aud = J.aud || {})[id] = 1; save(); sync(); close(); if (Object.keys(J.aud).length === 3) G.toast('Tell Mr Jingle who got it right'); } }]);
+}
+function judge(why) {
+  const o = (id, t) => ({ t, f: () => { if (id !== 'pierre') { G.sfx('bad'); return judge(AUD[id][1].replace(/<\/?b>/g, '')); } G.sfx('ok'); opened('sing', "The SANDWICH man? Word for word? Well. He starts now. The song stops at a missing word, you fill it in, then you say what the line is really about."); } });
+  say('jingle', null, (why ? why + '\n\n' : '') + 'So? Who got every single word right?', [o('drift', "Cap'n Drift, with Of Mice and Men"), o('pip', 'Auntie Pip, with The Tyger'), o('pierre', 'Pierre, with War Photographer'), { t: 'Let me hear them again', f: close }]);
+}
+function inspector() {
+  const n = crowns(); if (n < 2) return say('ken', null, `Regulation 12, part B. A two-player table needs a trained player on site. That means someone who has beaten the house score on two machines. I count ${n}. I counted twice.`, [{ t: "I'll go and win some", f: close }]);
+  say('ken', null, `${n} crowns. I've checked them, I've measured them, and I've written it down. Regulation 12 is satisfied. Approved.`, [{ t: 'Finally!', f: () => opened('two', "It's OPEN! Two people, one table, pull the rope to your side. Nobody with you? I'll play. I'm very good. I practise on my own.") }]);
+}
 function rosa() {
   if (G.scene.id === 'arcade') return say('rosa', null, pick(["Loudest machine in the room, and I run it. Dream job.", "Here's a trick: ×9 is ×10, take one lot away. 9 × 7 is 70 minus 7.", "Stuck on a percentage? Find 10% first, then build the rest from it.", "Someone hit the wrong number three times. Wasn't me."]), [{ t: 'Play Number Invaders', f: () => intro('inv') }, { t: 'See you, Rosa', f: close }]);
   if (J.rosa === 1) return say('rosa', null, "I am SO bored. I've stacked these crates four times. A job? At the arcade I built? With the noise and the lights?\n\n...Yes. But I'm not moving until I've had a coffee.", [{ t: 'One coffee, coming up', f: () => { J.rosa = 2; save(); close(); } }]);
@@ -164,19 +209,25 @@ function jingle(n) {
   const out = G.scene.id !== 'arcade';
   if (out) return say('jingle', null, 'Step right up! Everything\'s inside.', [{ t: 'Go in', f: () => { close(); G.enter('arcade'); } }, { t: 'Later', f: close }]);
   const bye = { t: 'Bye', f: close }, play = { t: 'Race me at times tables', f: () => intro('blitz') };
-  if (A.st === 0) return say('jingle', null, A.w ? `That's ${A.w} to you. I was going easy. Again?` : "Welcome, welcome! Don't mind the sheets, we're a bit... understaffed. Completely understaffed. It's just me. But the Times-Table Blitz works! First to 10. Nobody has ever beaten me.", [play, { t: "What's under the sheets?", f: () => say('jingle', null, "Games! Brilliant ones! And nobody to run them, no money to fix them, and bits missing off half of them. One thing at a time.", [play, bye]) }, bye]);
-  if (A.st > 4) return say('jingle', null, "Look at this place! Five machines running. The last three are still understaffed, I'm working on it. When something turns up, you'll be the first to know.", [play, bye]);
+  if (A.st === 0) return say('jingle', null, A.w ? `That's ${A.w} to you. I was going easy. Again?` : "Welcome, welcome! Don't mind the sheets, we're a bit... understaffed. Completely understaffed. It's just me. But the Times-Table Blitz works! First to 10. Nobody has ever beaten me.", [play, { t: 'Teach me the tricks', f: () => TEACH.show('tables', 0) }, { t: "What's under the sheets?", f: () => say('jingle', null, "Games! Brilliant ones! And nobody to run them, no money to fix them, and bits missing off half of them. One thing at a time.", [play, bye]) }, bye]);
+  if (A.st > 7) { if (!J.fin) { J.fin = 1; S.gems += 40; save(); G.sfx('build'); return say('jingle', null, "Eight machines. EIGHT. Not one sheet left. I've been saying \u201cunderstaffed\u201d for so long I don't know what to say now.\n\nHere, 40 gems. That's the first wage I've ever paid. Don't tell Rosa.", [{ t: 'Thanks, boss', f: close }]); } return say('jingle', null, pick(["Fully staffed! I just walk around now. It's wonderful. It's a bit boring. Race me?", "Somebody asked if we were hiring. ME. They asked ME.", "Ken came back and measured the ceiling. He won't say why."]), [play, bye]); }
   if (!J.on) { const p = NEXT[A.st - 1]; if (p && !A.n[p]) return say('jingle', null, `${M[p].n} is running! Go and have a go on it, then come and see me. I've got another problem. I've always got another problem.`, [{ t: 'Play it now', f: () => intro(p) }, bye]); return offer(); }
   if (A.st === 2) return fund();
   if (A.st === 3) { const h = has(), k = [h.mag, h.hook, h.ball].filter(Boolean).length; if (k === 3) return say('jingle', null, 'The magnet! The hook! The balls! You actually found them. Stand back, I\'m going to use a screwdriver.', [{ t: 'Fix it up', f: () => opened('claw', "IT GRABS! Every ball in there is an ion. I'll ask for a compound, you grab exactly what it's made of.") }]); return say('jingle', null, `The claw still needs ${3 - k} ${k === 2 ? 'thing' : 'things'}. ${!h.mag ? 'The magnet is somewhere in the lake. ' : ''}${!h.hook ? 'Bram has a steel hook. ' : ''}${!h.ball ? 'Scienceland has the ion balls, they give them out after a round. ' : ''}`, [{ t: 'Show me the list', f: () => { close(); jobPanel(); } }, play, bye]); }
   if (A.st === 4) return say('jingle', null, "The moles won't even look at me. Go and talk to them, they're under the sheet over there.", [play, bye]);
+  if (A.st === 5) { if (J.pball && J.lev) return say('jingle', null, "The ball! And a spirit level! Hold the bubble in the middle... left a bit... THERE. It's flat! It's never been flat!", [{ t: 'Switch it on', f: () => opened('pin', "Work out the missing angle, then bounce the ball into the right answer. And watch how it comes off the wall: the angle in is the same as the angle out.") }]); return say('jingle', null, `The pinball still needs ${!J.pball && !J.lev ? 'its ball and a spirit level' : J.lev ? 'its ball. It rolled south, past the lake' : 'a spirit level. Archie in Mathland has one'}.`, [{ t: 'Show me the list', f: () => { close(); jobPanel(); } }, play, bye]); }
+  if (A.st === 6) return Object.keys(J.aud || {}).length < 3 ? say('jingle', null, "They're all here! Go and listen to each of them. I can't tell if they're right, I've only read the back of the book.", [play, bye]) : judge();
+  if (A.st === 7) return say('jingle', null, "Ken's over there with his clipboard. He won't tell me what he wants. He just says \u201cregulation 12\u201d.", [play, bye]);
   say('jingle', null, J.rosa ? "Rosa! Of course! She built the place. Go and get her." : "Anyone yet? Just walk up to people and ask. Somebody out there wants this job. Probably.", [play, bye]);
 }
 function offer() {
-  const s = A.st, on = (f) => ({ t: { 1: "I'll find someone", 2: 'Let\'s see the bill', 3: "I'll find them", 4: "I'll talk to them" }[s], f: () => { J.on = 1; if (f) f(); save(); sync(); if (s === 2) fund(); else close(); } });
+  const s = A.st, on = (f) => ({ t: { 1: "I'll find someone", 2: 'Let\'s see the bill', 3: "I'll find them", 4: "I'll talk to them", 5: "I'll sort it", 6: 'Send them in', 7: "I'll talk to Ken" }[s], f: () => { J.on = 1; if (f) f(); save(); sync(); if (s === 2) fund(); else close(); } });
   if (s === 1) return say('jingle', null, "Three times. You beat me THREE times.\n\nHeyyy, wait. You're clearly good with people. Well, you're good at beating people. Maybe YOU could find us a staff member? Walk around, see if anyone's willing. Get me one person and I can open Number Invaders.", [on(), { t: 'Not right now', f: close }]);
   if (s === 2) return say('jingle', null, `Rosa's brilliant. So brilliant she looked inside Phrase Snake. Something has chewed right through the cable. Probably not a snake. It's ${FUND} gems to rewire it, and I've got... a button.`, [on(), { t: 'Not right now', f: close }]);
   if (s === 3) return say('jingle', null, "Next up, the claw machine! Slight problem. The claw's missing. And the magnet. And everything you'd want to pick up.", [on(() => { J.f0 = fishN(); J.hook = 0; J.ball = 0; }), { t: 'Not right now', f: close }]);
+  if (s === 5) return say('jingle', null, "Angle Pinball! My favourite. Two tiny problems. The table leans, so the ball always rolls left. And last week it rolled left, off the table, out of the door, and down the hill. South, past the lake. So we need a ball. And someone who can make a table flat.", [on(() => { J.pball = 0; J.lev = 0; }), { t: 'Not right now', f: close }]);
+  if (s === 6) return say('jingle', null, "Quote Karaoke works! It just needs a singer. I put up one poster and THREE people came. But I'm not sure they know the words. If they sing it wrong, everyone learns it wrong. Will you judge?", [on(() => { J.aud = {}; }), { t: 'Not right now', f: close }]);
+  if (s === 7) return say('jingle', null, "Last one. The two-player table. It works, it's plugged in, it's perfect. But an inspector turned up. He's measuring my carpet. Please make him stop.", [on(), { t: 'Not right now', f: close }]);
   say('jingle', null, "So, Whack-It. The moles have gone on strike. They've got little signs and everything. I'm not good with confrontation. Could you...?", [on(() => { J.b0 = bakeN(); }), { t: 'Not right now', f: close }]);
 }
 function fund() {
@@ -197,8 +248,9 @@ function shut(id) {
   if (cur) return jobPanel();
   say('jingle', null, m.later ? pick([`${m.n}? Can't open it, nobody to run it. One day!`, `Hands off the sheet! ${m.n} is still understaffed.`, `${m.n} is waiting for its moment. And for staff. Mostly for staff.`]) : A.st === 0 ? `Ah. ${m.n}. Understaffed, I'm afraid. ${A.w ? '' : 'The Blitz works, though. '}Beat me at that and we'll talk.` : `${m.n} isn't ready yet. Come and talk to me, one problem at a time.`, [{ t: 'Alright', f: close }]);
 }
-function use(id) { if (id === 'whack' && A.st === 4 && J.on) return moles(); return isOpen(id) ? intro(id) : shut(id); }
+function use(id) { if (id === 'ball') { J.pball = 1; save(); sync(); G.sfx('build'); G.toast('Found the pinball! It was in the long grass'); return; } if (id === 'whack' && A.st === 4 && J.on) return moles(); return isOpen(id) ? intro(id) : shut(id); }
 function did(what) { if (what === 'lab' && A.st === 3 && J.on && !J.ball) { J.ball = 1; save(); setTimeout(() => G.toast('They gave you a box of ion balls'), 600); } }
+const BALL = [1735, 1258]; G.DECH.arcball = 22; { const i = G.IM.arcball = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88"><circle cx="44" cy="44" r="42" fill="#c9d2e3"/><path d="M44 86a42 42 0 0 0 38-60A48 48 0 0 1 14 74a42 42 0 0 0 30 12z" fill="#a9b5cc"/><circle cx="30" cy="28" r="11" fill="#fff"/></svg>'); }
 let magSaid = false, pillK = '';
 function sync() {
   const R = G.ROOMS.arcade; if (!R) return;
@@ -208,7 +260,9 @@ function sync() {
   }
   const ro = G.ISL.npcs.findIndex((n) => n.id === 'rosa' && !n.build && n.job);
   const want = A.st === 1 && J.rosa >= 1 && J.rosa < 4; if (want && ro < 0) G.ISL.npcs.push({ id: 'rosa', x: 2050, y: 735, job: 1 }); if (!want && ro >= 0) G.ISL.npcs.splice(ro, 1);
-  if (J.hired && !R.npcs.some((n) => n.id === 'rosa')) { const f = R.furn.find((q) => q.arc === 'inv'); R.npcs.push({ id: 'rosa', x: f.x - 48, y: f.y + 42 }); }
+  if (J.hired && !R.npcs.some((n) => n.id === 'rosa')) { const f = R.furn.find((q) => q.arc === 'inv'); R.npcs.push({ id: 'rosa', x: f.x + 74, y: f.y + 62 }); }
+  const bl = A.st === 5 && J.on && !J.pball, bi = G.ISL.spots.findIndex((s) => s.id === 'arc:ball'); if (bl && bi < 0) { G.ISL.spots.push({ id: 'arc:ball', x: BALL[0], y: BALL[1], name: 'Something shiny' }); G.DEC.push({ s: 'arcball', x: BALL[0], y: BALL[1], r: 0 }); } if (!bl && bi >= 0) { G.ISL.spots.splice(bi, 1); const di = G.DEC.findIndex((d) => d.s === 'arcball'); if (di >= 0) G.DEC.splice(di, 1); }
+  const cast = (id, on, x, y) => { const i = R.npcs.findIndex((n) => n.id === id); if (on && i < 0) R.npcs.push({ id, x, y }); if (!on && i >= 0) R.npcs.splice(i, 1); }, au = A.st === 6 && !!J.on; cast('drift', au, 330, 400); cast('pip', au, 410, 455); cast('pierre', au || isOpen('sing'), 640, 320); cast('ken', A.st === 7 && !!J.on, 650, 480);
   R.spots.forEach((s) => { const id = s.id.slice(4); s.name = isOpen(id) ? M[id].n : id === 'whack' && A.st === 4 && J.on ? 'Talk to the moles' : M[id].n + ' (understaffed)'; });
   if (A.st === 3 && J.on && !J.magSaid && has().mag) { J.magSaid = 1; save(); setTimeout(() => G.toast('A magnet was stuck to that one!'), 1500); }
   const j = job(), vis = !!j && G.mode === 'walk' && !document.body.classList.contains('fishing'), k = vis + (j ? j[0] : ''); if (k !== pillK) { pillK = k; pill.style.display = vis ? '' : 'none'; pill.innerHTML = j ? `<i></i><span>${j[0]}</span>` : ''; }
@@ -224,25 +278,28 @@ let g = null, raf = 0, W = 360, H = 300, SC = 1, acc = 0, last = 0;
 const K = {};
 function size() { const r = q('.av').getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); if (!r.width) return; SC = Math.min(r.width / 360, r.height / 270); W = Math.min(r.width / SC, 620); H = r.height / SC; const ox = (r.width / SC - W) / 2; cv.width = r.width * d; cv.height = r.height * d; cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px'; c2.setTransform(SC * d, 0, 0, SC * d, ox * SC * d, 0); size.ox = ox; if (g && g.fit) g.fit(); }
 new ResizeObserver(() => el.classList.contains('on') && size()).observe(q('.av'));
-function show(id) { G.over(''); $('#over').style.display = 'none'; el.classList.add('on'); el.dataset.g = id; q('.an').textContent = M[id].n; q('.as').textContent = ''; q('.al').textContent = ''; q('.aq').innerHTML = ''; q('.ac').innerHTML = ''; q('.am').className = 'am'; el.style.setProperty('--m', M[id].c); el.style.setProperty('--md', M[id].d); size(); }
-function hide() { cancelAnimationFrame(raf); raf = 0; g = null; el.classList.remove('on'); G.close(); sync(); }
+function show(id) { G.over(''); $('#over').style.display = 'none'; el.classList.add('on'); el.dataset.g = id; q('.an').textContent = M[id].n; q('.as').textContent = ''; q('.al').textContent = ''; q('.aq').innerHTML = ''; q('.ac').innerHTML = ''; q('.am').className = 'am'; el.style.setProperty('--m', M[id].c); el.style.setProperty('--md', M[id].d); size(); c2.clearRect(-900, -9, 2400, 2400); }
+function hide() { cancelAnimationFrame(raf); raf = 0; g = null; el.classList.remove('on'); q('.ap').classList.remove('pads'); G.close(); sync(); }
 q('.ax').onclick = () => hide();
 const HOW = {
   blitz: ['Race Mr Jingle to 10. Get one wrong and you stand still for two seconds while you see the answer.', 'Tap an answer.', 'Click an answer, or press 1 to 4.'],
   inv: ['A sum comes up. Shoot the right answer before they land. You have 3 lives.', 'Tap a number to shoot it.', 'Arrow keys to move and Space to shoot, or just click a number.'],
   snake: ['Eat the French words in the right order to build the sentence. Some words are traps. You have 3 lives.', 'Swipe to turn. Going off one edge brings you back on the other.', 'Arrow keys to turn. Going off one edge brings you back on the other.'],
   claw: ['Grab the exact ions the compound needs, so the charges cancel out. Beat the clock.', 'Tap a ball to grab it.', 'Click a ball to grab it, or use the arrow keys and Space.'],
+  pin: ['Work out the missing angle, then bounce the ball into the right answer. Off a wall first is worth 2. You have 3 lives.', 'Slide your finger to aim, let go to shoot.', 'Aim with the mouse and click, or use the arrow keys and Space.'],
+  sing: ['Sing along and fill in the missing word before the music runs out. Then say what the line is really about. You have 3 lives.', 'Tap the answer.', 'Click the answer, or press 1 to 3.'],
   whack: ['You get a rule. Bonk everything that fits it and leave the rest. You have 3 lives.', 'Tap the moles.', 'Click the moles, or press the number under each hole.'],
 };
+const INTRO = {};
 function intro(id) {
-  show(id); const m = M[id], b = A.best[id], lv = id === 'inv';
+  g = null; cancelAnimationFrame(raf); show(id); q('.ap').classList.remove('pads'); if (INTRO[id]) { q('.ap').style.display = ''; return INTRO[id](() => start(id)); } const m = M[id], b = A.best[id], lv = id === 'inv';
   const rec = id === 'blitz' ? (A.w ? `You've beaten Mr Jingle ${A.w} ${A.w === 1 ? 'time' : 'times'}.` : "Mr Jingle hasn't been beaten yet.") : `${b ? `Your best: <b>${b}</b>. ` : ''}Mr Jingle's score: <b>${m.his}</b>.`;
-  q('.ap').innerHTML = `<div class="card"><small>${m.sub}</small><h2>${m.n}</h2><p>${HOW[id][0]}</p><p class="q">${HOW[id][document.body.classList.contains('touch') ? 1 : 2]}</p><p>${rec}</p>${lv ? '<div class="seg"><button class="btn" data-l="0">Quick sums</button><button class="btn" data-l="1">GCSE mix</button></div>' : ''}<button class="btn y big" data-p>Start</button></div>`; q('.ap').style.display = '';
+  q('.ap').innerHTML = `<div class="card"><small>${m.sub}</small><h2>${m.n}</h2><p>${HOW[id][0]}</p><p class="q">${HOW[id][document.body.classList.contains('touch') ? 1 : 2]}</p><p>${rec}</p>${lv ? '<div class="seg"><button class="btn" data-l="0">Quick sums</button><button class="btn" data-l="1">GCSE mix</button></div>' : ''}<button class="btn y big" data-p>Start</button>${id === 'blitz' ? '<button class="btn alt" data-tm style="margin-top:10px">Teach me the tricks</button>' : ''}</div>`; q('.ap').style.display = ''; const tb = q('[data-tm]'); if (tb) tb.onclick = () => { hide(); TEACH.show('tables', 0); };
   if (lv) { const set = (v) => { A.lv = v; q('.ap').querySelectorAll('[data-l]').forEach((x) => x.classList.toggle('alt', +x.dataset.l !== v)); }; set(A.lv == null ? 1 : A.lv); q('.ap').querySelectorAll('[data-l]').forEach((x) => (x.onclick = () => set(+x.dataset.l))); }
   q('[data-p]').onclick = () => start(id);
 }
 function start(id) {
-  q('.ap').style.display = 'none'; q('.ap').innerHTML = ''; show(id); for (const k in K) delete K[k];
+  q('.ap').classList.remove('pads'); q('.ap').style.display = 'none'; q('.ap').innerHTML = ''; show(id); for (const k in K) delete K[k];
   g = { id, t: 0, score: 0, lives: 3, hold: 0, miss: [], fx: [] }; GAMES[id](g); hud(); acc = 0; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
 }
 const heart = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 21C5 15.500 2.500 12 2.500 8.300 2.500 5.300 4.800 3.500 7.200 3.500c2 0 3.700 1.100 4.800 2.900 1.100-1.800 2.800-2.900 4.800-2.900 2.400 0 4.700 1.800 4.700 4.800C21.500 12 19 15.500 12 21z" fill="F"/></svg>';
@@ -274,7 +331,7 @@ const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r
 q('.av').addEventListener('pointerdown', (e) => { if (!g || e.target.closest('.ap')) return; e.preventDefault(); if (skip()) return; if (g.down) g.down(...at(e)); });
 q('.av').addEventListener('pointermove', (e) => { if (g && !g.hold && g.move) g.move(...at(e), e.buttons || e.pointerType === 'touch'); });
 addEventListener('pointerup', (e) => { if (g && !g.hold && g.up) g.up(...at(e)); });
-addEventListener('keydown', (e) => { if (!el.classList.contains('on')) return; e.stopImmediatePropagation(); const k = e.key.toLowerCase(); if (k === 'escape') { e.preventDefault(); return hide(); } if (e.ctrlKey || e.metaKey || e.altKey) return; if (/^arrow| |enter/.test(k)) { if (!g && k !== 'enter' && k !== ' ') return; e.preventDefault(); } if (!g) { if ((k === ' ' || k === 'enter') && !e.repeat) { const b = q('.ap .big'); if (b) b.click(); } return; } if (e.repeat) return; if (skip()) return; K[k] = true; if (g.key) g.key(k); }, true);
+addEventListener('keydown', (e) => { if (!el.classList.contains('on')) return; e.stopImmediatePropagation(); const k = e.key.toLowerCase(); if (k === 'escape') { e.preventDefault(); return hide(); } if (e.ctrlKey || e.metaKey || e.altKey) return; if (/^arrow| |enter/.test(k)) { if (!g && k !== 'enter' && k !== ' ') return; e.preventDefault(); } if (/^(INPUT|SELECT)$/.test(e.target.tagName)) return; if (!g) { if ((k === ' ' || k === 'enter') && !e.repeat) { const b = q('.ap .big'); if (b) b.click(); } return; } if (e.repeat) return; if (skip()) return; K[k] = true; if (g.key) g.key(k); }, true);
 addEventListener('keyup', (e) => { delete K[e.key.toLowerCase()]; }, true);
 
 // ===== the games =====
@@ -293,7 +350,7 @@ const GCSE = [
   () => { const [n, a, b] = pick([[50, 5, 2], [12, 2, 3], [18, 3, 2], [75, 5, 3], [48, 4, 3], [72, 6, 2], [45, 3, 5], [20, 2, 5], [32, 4, 2], [98, 7, 2]]); return { t: `Simplify √${n}`, a: `${a}√${b}`, w: near(`${a}√${b}`, [`${a * a}√${b}`, `${b}√${a}`, `${a}√${b + 1}`, `${a + 1}√${b}`]), y: `√${n} = √${a * a} × √${b} = ${a}√${b}` }; },
   () => { const p = pick([5, 12, 20, 35, 3, 8]), up = Math.random() < .5, v = up ? 1 + p / 100 : 1 - p / 100, f = (x) => String(+x.toFixed(3)); return { t: `Multiplier for a ${p}% ${up ? 'increase' : 'decrease'}`, a: f(v), w: near(f(v), [f(up ? 1 - p / 100 : 1 + p / 100), f(p / 100), p < 10 ? f(1 + (up ? 1 : -1) * p / 10) : f(1 + (up ? 1 : -1) * p / 1000), f(v + .1)]), y: `100% ${up ? '+' : '−'} ${p}% = ${up ? 100 + p : 100 - p}%, which is ${f(v)}` }; },
   () => { const a = ri(3, 9), x = ri(2, 9), b = ri(2, 15), n = Math.random() < .5; return { t: `${a}x ${n ? '−' : '+'} ${b} = ${n ? a * x - b : a * x + b}`, a: `x = ${x}`, w: near(`x = ${x}`, shuf([`x = ${x + 1}`, `x = ${x - 1}`, `x = −${x}`, `x = ${x + 2}`])), y: `${n ? 'Add' : 'Take away'} ${b} to get ${a}x = ${a * x}, then divide by ${a}` }; },
-  () => { const n = pick([5, 6, 8, 10]), nm = { 5: 'pentagon', 6: 'hexagon', 8: 'octagon', 10: 'decagon' }[n], v = (n - 2) * 180; return { t: `Angles inside a ${nm} add to`, a: v + '°', w: near(v + '°', [n * 180 + '°', (n - 1) * 180 + '°', (n - 3) * 180 + '°', '360°']), y: `(${n} − 2) × 180 = ${v}` }; },
+  () => { const n = pick([5, 6, 8, 10]), nm = { 5: 'pentagon', 6: 'hexagon', 8: 'octagon', 10: 'decagon' }[n], v = (n - 2) * 180; return { t: `Angles inside ${n === 8 ? 'an' : 'a'} ${nm} add to`, a: v + '°', w: near(v + '°', [n * 180 + '°', (n - 1) * 180 + '°', (n - 3) * 180 + '°', '360°']), y: `(${n} − 2) × 180 = ${v}` }; },
   () => pick([{ t: 'sin 30°', a: '1/2', w: ['√3/2', '1/√3', '1', '√2/2'], y: 'sin 30° = 1/2, and so is cos 60°' }, { t: 'cos 60°', a: '1/2', w: ['√3/2', '√3', '0', '√2/2'], y: 'cos 60° = 1/2, and so is sin 30°' }, { t: 'tan 45°', a: '1', w: ['√2/2', '0', '√3', '1/2'], y: 'At 45° the opposite and adjacent are equal, so tan is 1' }, { t: 'cos 30°', a: '√3/2', w: ['1/2', '1/√3', '√2/2', '√3'], y: 'cos 30° = √3/2, and so is sin 60°' }]),
   () => { const a = ri(2, 7), b = ri(2, 7); return { t: `x² ${a > b ? '−' : a < b ? '+' : '+'} ${a === b ? '0' : Math.abs(b - a)}x − ${a * b} = 0, positive x`.replace(' + 0x', '').replace(' 1x', ' x'), a: String(a), w: near(String(a), [String(b), String(a * b), String(a + b), String(Math.abs(a - b)), String(a + 1), String(b + 2), String(a + 3)]), y: `(x − ${a})(x + ${b}) = 0, so x = ${a} or −${b}` }; },
   () => { const m = pick([3.2, 4.5, 7.1, 6.04, 2.8]), p = ri(3, 5), big = Math.random() < .5, v = big ? (m * 10 ** p).toFixed(0) : (m / 10 ** p).toFixed(p + (String(m).split('.')[1] || '').length), s = (e) => `${m} × 10${sup(e)}`; return { t: `${v} in standard form`, a: s(big ? p : -p), w: near(s(big ? p : -p), [s(big ? -p : p), s(big ? p + 1 : -p - 1), s(big ? p - 1 : -p + 1), `${+(m * 10).toFixed(2)} × 10${sup(big ? p - 1 : -p - 1)}`]), y: `The point moves ${p} places${big ? '' : ', and it\'s smaller than 1, so the power is negative'}` }; },
@@ -418,8 +475,9 @@ const GAMES = {
       if (g.card > 0) { const t = g.r[0].replace(/<\/?b>/g, ''); c.fillStyle = 'rgba(42,34,56,.35)'; c.fillRect(-300, 0, W + 600, H); rr(c, W / 2 - 160, H / 2 - 42, 320, 84, 20, '#fff'); let s = 21; c.font = `700 ${s}px Flex,Segoe UI`; while (c.measureText(t).width > 290 && s > 12) c.font = `700 ${--s}px Flex,Segoe UI`; txt(c, t, W / 2, H / 2 - 3, s, '#6E2585'); txt(c, g.n > 1 ? 'New rule!' : 'Get ready', W / 2, H / 2 + 24, 15, '#665a73', 600); } };
   },
 };
+const kit = { GAMES, INTRO, q, rr, txt, pick, ri, shuf, near, hud, wrong, right, end, burst, size, K, get W() { return W; }, get H() { return H; }, get SC() { return SC; }, get ox() { return size.ox; } };
 const visit = () => { if (S.plots.arcadeDone) return inRoom('arcade'); G.go(G.ISL, 1530, 1335); G.toast('Rosa is building the arcade here. Give her gems for materials'); };
-window.ARC = { visit, draw, wall, use, talk, did, sync, intro, start, hide, job, jobPanel, QUICK, GCSE, tables, get g() { return g; }, A, J, M };
+window.ARC = { kit, crowns, visit, draw, wall, use, talk, did, sync, intro, start, hide, job, jobPanel, QUICK, GCSE, tables, get g() { return g; }, A, J, M };
 if (location.hash === '#arcade') setTimeout(() => { if (S.plots.arcadeDone) { G.close(); inRoom('arcade'); } }, 900);
 sync();
 })();
