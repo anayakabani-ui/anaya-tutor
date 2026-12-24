@@ -249,6 +249,16 @@ const PHRASES = [
 // Conversations. prep: phrases learnt first. turns: what they say, what you're trying to say,
 // want = any of these gets understood (accents off), good = nice ways to say it.
 const SCENES = [
+  { id: 'before', n: 'Where did you live before?', sub: 'Talk about your old home and your new one', who: 'friend', bye: 'Merci de m\'avoir raconté tout ça. À bientôt !',
+    prep: [['I used to live in...', 'J\'habitais à...', ['Je vivais à']], ['It was great', 'C\'était génial', ['C\'était super', 'C\'était trop bien']], ['I miss my friends', 'Mes amis me manquent', ['Mes copains me manquent']], ['I\'ve lived here for two years', 'J\'habite ici depuis deux ans', ['Ça fait deux ans que j\'habite ici']], ['I prefer it here', 'Je préfère ici', ['Je préfère être ici']]],
+    turns: [
+      ['Au fait, tu habitais où avant ?', 'By the way, where did you live before?', 'Say where you used to live', /\b(j ?habit\w+|je viv\w+|je viens|je venais|j ?etais)\b/, ['J\'habitais à Nice, dans le sud de la France.', 'Avant, je vivais à Lyon.'], ['then', 'where']],
+      ['Ah bon ? Et c\'était comment, là-bas ?', 'Oh really? And what was it like there?', 'Say what it was like (c\'était, il y avait, j\'adorais)', /\bc ?etait\b|\bil y avait\b|\bj ?(adorais|aimais|avais)\b|\bj ?ai (adore|aime|deteste)\b|\baimais pas\b/, ['C\'était super, j\'adorais vivre là-bas.', 'C\'était calme. Il y avait un grand parc.'], ['like', 'b1']],
+      ['Et il faisait quel temps ?', 'And what was the weather like?', 'Say what the weather was like there', /\b(neige\w*|faisait|pleuvait|chaud|froid|beau|soleil|pluie)\b/, ['Il faisait beau, mais ici, il neige.', 'Il pleuvait beaucoup.'], ['wx']],
+      ['D\'accord. Et tu habites ici depuis longtemps ?', 'Okay. And have you lived here long?', 'Say how long, with depuis', /\bdepuis\b|\bca fait\b|\b(ans?|mois|annees?)\b/, ['J\'habite ici depuis deux ans.', 'Ça fait six mois.'], ['since']],
+      ['Et qu\'est-ce qui te manque le plus ?', 'And what do you miss the most?', 'Say what you miss (... me manque)', /\bmanqu\w+|\b(mes|ma|mon) \w+|\bla neige\b|\brien\b/, ['Mes amis me manquent.', 'Mon ancienne école me manque.']],
+      ['Je comprends. Et finalement, tu préfères ici ou là-bas ?', 'I get it. So in the end, do you prefer here or there?', 'Say which one you prefer, and why if you can', /\b(prefere|ici|la bas|les deux|sais pas)\b/, ['Je préfère là-bas, parce que j\'avais plus d\'amis.', 'Je préfère ici, parce qu\'il fait chaud.']],
+    ] },
   { id: 'meet', n: 'Meeting someone new', sub: 'Name, where you\'re from, what you like', who: 'friend', bye: 'Trop bien. Allez, à plus !',
     prep: [['Nice to meet you', 'Enchanté(e)', ['Ravi de te rencontrer']], ['My name\'s...', 'Moi, c\'est...', ['Je m\'appelle']], ['I\'m into...', 'J\'aime bien...', ['J\'adore', 'Je suis fan de']], ['And you?', 'Et toi ?', ['Et vous ?']]],
     turns: [
@@ -327,7 +337,78 @@ const SCENES = [
 // cards: h, p, ex [[English, French]], ask {q, opts, a, why}.
 // lines: ['pr', ...a tense line] or {en, fr, alt, need, watch, use, hint}. need/watch look at the words with accents off.
 const LESSONS = [
-  { id: 'y', n: 'Nous allons or nous y allons?', sub: 'The tiny word "y", and why aller needs it', tease: 'One of these sounds unfinished. Do you know which?',
+  { id: 'me', n: 'Tell people about yourself', sub: 'Where you used to live, where you live now, and what changed', tease: 'Could you tell someone where you used to live, and what it was like?',
+    cards: [
+      { h: 'Used to: change the ending', p: 'For how life used to be, use the imparfait. Take the nous form, drop -ons, add -ais. So nous habitons becomes j\'habitais. For now, it\'s just the present.',
+        ex: [['I used to live in Nice', 'J\'habitais à Nice.'], ['Now I live in Oslo', 'Maintenant, j\'habite à Oslo.'], ['There was a park', 'Il y avait un parc.'], ['It was great', 'C\'était génial.']],
+        ask: { q: 'You moved away years ago. "I used to live in Nice."', opts: ['J\'habite à Nice.', 'J\'habitais à Nice.'], a: 1, why: 'The first one says you still live there.' } },
+      { h: 'Say where it is', p: 'Near is près de. For which part of a country, use dans le nord, sud, est or ouest, then de. De changes with the country: de la France, but du Portugal (de + le = du), and des États-Unis.',
+        ex: [['It\'s close to Cannes', 'C\'est près de Cannes.'], ['in the south of France', 'dans le sud de la France'], ['in the north of Portugal', 'dans le nord du Portugal']],
+        ask: { q: 'It\'s le Japon. So "in the north of Japan" is...', opts: ['dans le nord de le Japon', 'dans le nord du Japon'], a: 1, why: 'De and le always squash together into du.' } },
+      { h: 'For six years: over, or still going?', p: 'If it\'s over, use the passé composé with pendant. If you\'re still there, use the present with depuis. English says "I\'ve lived here", French says "I live here since". And y means "there".',
+        ex: [['I lived there for six years', 'J\'y ai habité pendant six ans.'], ['I\'ve lived here for two years', 'J\'habite ici depuis deux ans.']],
+        ask: { q: '"I\'ve lived here for two years", and you still do.', opts: ['J\'habite ici depuis deux ans.', 'J\'ai habité ici pendant deux ans.'], a: 0, why: 'You\'re still here, so present + depuis. The other one sounds like you\'ve left.' } },
+      { h: 'What it was like', p: 'Il y avait means there was, or there were. Beaucoup de is lots of, très peu de is very few, and it\'s always de, never des. Watch out: a librairie is a bookshop.',
+        ex: [['There was a library with lots of books', 'Il y avait une bibliothèque avec beaucoup de livres.'], ['I loved living there', 'J\'adorais vivre là-bas.'], ['There are very few books', 'Il y a très peu de livres.']],
+        ask: { q: 'Where do you borrow books for free?', opts: ['à la bibliothèque', 'à la librairie'], a: 0, why: 'A librairie sells them.' } },
+      { h: 'Compare then and now', p: 'Put the imparfait next to the present: là-bas (over there) and ici (here). For numbers of things, use moins (fewer), plus (more) or autant (as many). En means "of them", so you don\'t repeat the word.',
+        ex: [['There the weather was nice, but here it snows', 'Là-bas, il faisait beau, mais ici, il neige.'], ['I had lots of friends', 'J\'avais beaucoup d\'amis.'], ['Now I have fewer', 'Maintenant, j\'en ai moins.']],
+        ask: { q: 'How do you say "there, it used to snow"?', opts: ['Là-bas, il neige.', 'Là-bas, il neigeait.'], a: 1, why: 'Used to again, so -ait on the end. The e in neigeait keeps the g soft.' } },
+    ],
+    lines: [] },
+  { id: 'town', n: 'Say what a place is like', sub: 'What there is, what you can do, too much of this, not enough of that', tease: 'Could you describe your town in French, good and bad?',
+    cards: [
+      { h: 'Il y a, il n\'y a pas de', p: 'Il y a is there is and there are, both. For "there isn\'t any", un, une and des all shrink to de: il n\'y a pas de cinéma. People often drop the ne when they talk.',
+        ex: [['There\'s a big park', 'Il y a un grand parc.'], ['There are lots of shops', 'Il y a beaucoup de magasins.'], ['There\'s no cinema', 'Il n\'y a pas de cinéma.']],
+        ask: { q: '"There isn\'t a beach."', opts: ['Il n\'y a pas une plage.', 'Il n\'y a pas de plage.'], a: 1, why: 'After pas, un, une and des turn into de.' } },
+      { h: 'On peut + what you can do', p: 'On here means people in general, so on peut is "you can". The next verb stays whole, no changes: on peut nager.',
+        ex: [['You can swim', 'On peut nager.'], ['You can go out in the evening', 'On peut sortir le soir.'], ['You can\'t walk everywhere', 'On ne peut pas aller partout à pied.']],
+        ask: { q: '"You can see the mountains."', opts: ['On peut voir les montagnes.', 'On peut voit les montagnes.'], a: 0, why: 'After peut, the second verb stays in its plain form.' } },
+      { h: 'C\'est + a word', p: 'C\'est never changes for the place. Calme is quiet, animé is lively, bruyant is noisy. Add un peu (a bit), assez (quite) or trop (too).',
+        ex: [['It\'s quite quiet', 'C\'est assez calme.'], ['It\'s a bit noisy', 'C\'est un peu bruyant.'], ['It\'s too hot in summer', 'Il fait trop chaud en été.']],
+        ask: { q: 'Which one is about the weather?', opts: ['C\'est chaud.', 'Il fait chaud.'], a: 1, why: 'Weather uses il fait. C\'est chaud is for your tea.' } },
+      { h: 'What I like about it', p: 'Ce que j\'aime, c\'est... means "what I like is...". It makes you sound fluent, and gives you a second to think.',
+        ex: [['What I like is the sea', 'Ce que j\'aime, c\'est la mer.'], ['What I don\'t like is the traffic', 'Ce que je n\'aime pas, c\'est la circulation.']] },
+    ],
+    lines: [
+      { en: 'There are lots of shops', fr: 'Il y a beaucoup de magasins', alt: ['Il y a plein de magasins'], use: 'Beaucoup de, never beaucoup des here.' },
+      { en: 'There\'s no cinema', fr: 'Il n\'y a pas de cinéma', alt: ['Il y a pas de cinéma', 'Y a pas de cinéma', 'Il n\'y a pas de cinémas'], watch: [/\bpas un\b/, 'After pas, un turns into de: pas de cinéma.'], need: [/\bpas\b/, 'Don\'t lose the pas.'] },
+      { en: 'You can swim in the sea', fr: 'On peut nager dans la mer', alt: ['On peut se baigner dans la mer', 'Tu peux nager dans la mer'], use: 'On peut + the plain verb.' },
+      { en: 'You can\'t go everywhere on foot', fr: 'On ne peut pas aller partout à pied', alt: ['On peut pas aller partout à pied', 'Tu peux pas aller partout à pied'], need: [/\bpas\b/, 'Don\'t lose the pas.'] },
+      { en: 'It\'s quite quiet', fr: 'C\'est assez calme', alt: ['C\'est plutôt calme', 'C\'est assez tranquille'], use: 'Plutôt works too.' },
+      { en: 'It\'s too noisy', fr: 'C\'est trop bruyant', alt: ['Il y a trop de bruit'], use: 'Il y a trop de bruit is just as good.' },
+      { en: 'It\'s too hot in summer', fr: 'Il fait trop chaud en été', alt: ['En été, il fait trop chaud'], watch: [/\bc est trop chaud\b/, 'For weather, use il fait.'], use: 'Weather is il fait.' },
+      { en: 'What I like is the sea', fr: 'Ce que j\'aime, c\'est la mer', alt: ['Ce que j\'aime bien, c\'est la mer', 'Ce qui me plaît, c\'est la mer'], hint: 'Start with <b>Ce que...</b>' },
+      { en: 'What I don\'t like is the traffic', fr: 'Ce que je n\'aime pas, c\'est la circulation', alt: ['Ce que j\'aime pas, c\'est la circulation', 'Ce que je n\'aime pas, c\'est les embouteillages'], need: [/\bpas\b/, 'Don\'t lose the pas.'], hint: 'Start with <b>Ce que...</b>' },
+      { en: 'There\'s nothing to do', fr: 'Il n\'y a rien à faire', alt: ['Il y a rien à faire', 'Y a rien à faire'], use: 'Rien goes where pas would go.' },
+    ] },
+  { id: 'cmp', n: 'Compare two places', sub: 'Bigger, quieter, better, not as many', tease: 'Which one is right: plus bon, or meilleur?',
+    cards: [
+      { h: 'Plus, moins, aussi... que', p: 'Plus is more, moins is less, aussi is as. Then the describing word, then que. The describing word matches the thing: la ville est plus grande. Before a vowel, que is qu\'.',
+        ex: [['It\'s bigger than here', 'C\'est plus grand qu\'ici.'], ['The city is less quiet than the village', 'La ville est moins calme que le village.'], ['It\'s as hot as there', 'Il fait aussi chaud que là-bas.']],
+        ask: { q: '"Paris is bigger than Nice."', opts: ['Paris est plus grand que Nice.', 'Paris est plus grand de Nice.'], a: 0, why: 'Than is always que in these.' } },
+      { h: 'Better is meilleur, or mieux', p: 'You can\'t say plus bon. For a thing, use meilleur(e): la plage est meilleure. For how something goes, or with c\'est, use mieux: c\'est mieux ici. Worse is pire.',
+        ex: [['The food is better here', 'La nourriture est meilleure ici.'], ['It was better before', 'C\'était mieux avant.'], ['It\'s worse in summer', 'C\'est pire en été.']],
+        ask: { q: '"The bread is better."', opts: ['Le pain est plus bon.', 'Le pain est meilleur.'], a: 1, why: 'Plus bon doesn\'t exist, just like "more good".' } },
+      { h: 'More of, fewer of, as many', p: 'Counting things? Plus de, moins de, autant de, then the thing. Say the s in plus when it means more.',
+        ex: [['There are more shops', 'Il y a plus de magasins.'], ['There are fewer cars than before', 'Il y a moins de voitures qu\'avant.'], ['I have as many friends', 'J\'ai autant d\'amis.']],
+        ask: { q: '"There are fewer people here."', opts: ['Il y a moins de monde ici.', 'Il y a moins que monde ici.'], a: 0, why: 'De before the thing, que before what you\'re comparing it to.' } },
+      { h: 'Join the two halves', p: 'Alors que is "whereas". Par contre is "on the other hand", and starts a new sentence. With before and now, mix your tenses: imparfait, then present.',
+        ex: [['Here it\'s hot, whereas there it used to rain', 'Ici, il fait chaud, alors que là-bas, il pleuvait.'], ['It\'s expensive. On the other hand, it\'s lively', 'C\'est cher. Par contre, c\'est animé.']] },
+    ],
+    lines: [
+      { en: 'It\'s bigger than here', fr: 'C\'est plus grand qu\'ici', alt: [], need: [/\bplus\b/, 'Bigger = plus grand.'], use: 'Plus + word + que.' },
+      { en: 'It\'s less noisy than before', fr: 'C\'est moins bruyant qu\'avant', alt: ['Il y a moins de bruit qu\'avant'], need: [/\bmoins\b/, 'Less = moins.'] },
+      { en: 'It\'s as hot as there', fr: 'Il fait aussi chaud que là-bas', alt: [], watch: [/\bc est aussi chaud\b/, 'For weather, use il fait.'], need: [/\baussi\b/, 'As... as is aussi... que.'] },
+      { en: 'It was better before', fr: 'C\'était mieux avant', alt: [], watch: [/\bmeilleur\b|\bplus bien\b|\bplus bon\b/, 'With c\'était, better is mieux.'], need: [/\betait\b/, 'It was, so c\'était.'], use: 'You\'ll hear older people say this a lot.' },
+      { en: 'The food is better here', fr: 'La nourriture est meilleure ici', alt: ['Ici, la nourriture est meilleure', 'On mange mieux ici'], watch: [/\bplus bonne?\b/, 'Plus bon doesn\'t exist. It\'s meilleure.'], use: 'On mange mieux ici is what people really say.' },
+      { en: 'There are fewer cars', fr: 'Il y a moins de voitures', alt: ['Y a moins de voitures'], need: [/\bmoins\b/, 'Fewer = moins de.'] },
+      { en: 'There were more trees before', fr: 'Il y avait plus d\'arbres avant', alt: ['Avant, il y avait plus d\'arbres'], need: [/\bavait\b/, 'There were, so il y avait.'], use: 'Say the s in plus here.' },
+      { en: 'It\'s expensive. On the other hand, it\'s lively', fr: 'C\'est cher. Par contre, c\'est animé', alt: ['C\'est cher, mais c\'est animé', 'C\'est cher. Par contre, c\'est vivant'], use: 'Par contre = on the other hand.' },
+      { en: 'Here it\'s hot, whereas there it used to rain', fr: 'Ici, il fait chaud, alors que là-bas, il pleuvait', alt: ['Ici, il fait chaud, mais là-bas, il pleuvait'], need: [/\bpleuvai/, 'Used to rain, so il pleuvait.'], hint: 'Join them with <b>alors que</b>' },
+      { en: 'I prefer it here because it\'s quieter', fr: 'Je préfère ici parce que c\'est plus calme', alt: ['Je préfère être ici parce que c\'est plus calme', 'Je préfère ici parce que c\'est plus tranquille'], need: [/\bparce qu/, 'Join the two halves with parce que.'] },
+    ] },
+  { id: 'y', tab: 'tense', n: 'Nous allons or nous y allons?', sub: 'The tiny word "y", and why aller needs it', tease: 'One of these sounds unfinished. Do you know which?',
     cards: [
       { h: 'Aller always wants a place', p: 'In English you can just say "we\'re going". In French, aller feels unfinished until you say where. "Nous allons..." leaves people waiting for the rest.',
         ex: [['We\'re going to the beach', 'Nous allons à la plage.'], ['We\'re going to the cinema', 'Nous allons au cinéma.']] },
@@ -385,6 +466,15 @@ const LESSONS = [
       { en: 'I can\'t wait for the holidays', fr: 'J\'ai hâte d\'être en vacances', alt: ['Vivement les vacances', 'J\'ai trop hâte d\'être en vacances'], use: 'Avoir hâte de = to be looking forward to.' },
       { en: 'I\'m fed up', fr: 'J\'en ai marre', alt: ['J\'en ai assez'], use: 'Add de: j\'en ai marre de réviser, "I\'m fed up of revising".' },
     ] },
+];
+
+// Before or now? Two sentences that only differ by the tense: [who, verb, rest, now in English, before in English].
+const EAR = [
+  ['je', 'habiter', 'à la campagne', 'I live in the countryside', 'I used to live in the countryside'], ['il', 'neiger', 'en hiver', 'It snows in winter', 'It used to snow in winter'], ['je', 'avoir', 'un chat', 'I have a cat', 'I used to have a cat'],
+  ['on', 'aller', 'à la plage le samedi', 'We go to the beach on Saturdays', 'We used to go to the beach on Saturdays'], ['ce', 'être', 'très calme', 'It\'s very quiet', 'It was very quiet'], ['tu', 'aimer', 'l\'école', 'You like school', 'You used to like school'],
+  ['elle', 'travailler', 'dans une banque', 'She works in a bank', 'She used to work in a bank'], ['je', 'jouer', 'au foot avec mes amis', 'I play football with my friends', 'I used to play football with my friends'], ['il', 'faire', 'chaud', 'It\'s hot', 'It was hot'],
+  ['ils', 'être', 'très gentils', 'They\'re very kind', 'They were very kind'], ['je', 'regarder', 'la télé le soir', 'I watch TV in the evening', 'I used to watch TV in the evening'], ['mes parents', 'parler', 'anglais à la maison', 'My parents speak English at home', 'My parents used to speak English at home'],
+  ['on', 'manger', 'ensemble', 'We eat together', 'We used to eat together'], ['on', 'prendre', 'le bus', 'We take the bus', 'We used to take the bus'],
 ];
 
 // Word cousins: a French word and its fancy English relative. Origins checked 23 Dec 2026 (CNRTL, Merriam-Webster, Etymonline).
@@ -716,7 +806,7 @@ LESSONS.forEach((l) => { l.items = l.lines.map((L) => Array.isArray(L) ? { ...bu
 COUSINS.forEach((c) => { c.items = [
   ...c.words.map((w) => ({ id: 'c:' + w.fr, g: 'c:' + c.id, en: w.en, fr: w.fr, alt: w.alt, use: 'English cousin: ' + w.ew + ', ' + w.em + '.', phrase: true })),
   ...c.words.map((w) => ({ id: 'cs:' + w.fr, g: 'c:' + c.id, en: w.le, fr: w.line, alt: [], use: w.note, phrase: true }))]; });
-const TAUGHT = (st) => [...LESSONS.filter((l) => st.met['l:' + l.id]), ...COUSINS.filter((c) => st.met['c:' + c.id])].flatMap((l) => l.items);   // these join the mix once learnt
+const TAUGHT = (st) => [...LESSONS.filter((l) => st.met['l:' + l.id]), ...COUSINS.filter((c) => st.met['c:' + c.id])].flatMap((l) => l.id === 'me' ? mine(st) : l.items);   // these join the mix once learnt
 
 // ===== listening: compare how things SOUND =====
 // The mic can't hear the difference between parle and parles, so neither do we.
@@ -784,9 +874,11 @@ function judgeOne(it, said) {
   if (it.phrase) {
     const p = plain(said);
     if (it.watch && it.watch[0].test(p)) return { ok: false, kind: 'watch', why: it.watch[1], score: 0.8, said };
-    const all = [it.fr, ...it.alt];
-    const best = Math.max(...[...all, ...all.filter((f) => /\(e\)/.test(f)).map((f) => f.replace(/\(e\)/g, 'e'))].map((f) => { const k = keys(f); return Math.min(share(k, h), has(h, k) ? 1 : 0.95); }));
+    const all = [it.fr, ...it.alt], skip = keys((it.loose || []).join(' '));   // the mic can't spell every town, so names don't count
+    const best = Math.max(...[...all, ...all.filter((f) => /\(e\)/.test(f)).map((f) => f.replace(/\(e\)/g, 'e'))].map((f) => { const k = keys(f).filter((x) => !skip.includes(x)); return Math.min(share(k, h), has(h, k) ? 1 : 0.95); }));
     if (best >= 0.6 && it.need && !it.need[0].test(p)) return { ok: false, kind: 'watch', why: it.need[1], score: 0.7, said };
+    const lost = best >= 0.6 && (it.needs || []).find(([re]) => !re.test(p));
+    if (lost) return { ok: false, kind: 'watch', why: lost[1], score: 0.7, said };
     return { ok: best >= 0.75, kind: best >= 0.75 ? 'right' : 'other', score: best, said };
   }
   const rest = share([...keys(it.x.pre || ''), ...keys(it.rest)], h);
@@ -863,7 +955,100 @@ function blend(a, b) {                   // two saves of the same person: newest
   const w = { ...(a.w || {}) };
   Object.entries(b.w || {}).forEach(([k, v]) => { if (!w[k] || (v.at || 0) > (w[k].at || 0)) w[k] = v; });
   const max = (x, y) => { const o = { ...(x || {}) }; Object.entries(y || {}).forEach(([k, v]) => { o[k] = Math.max(o[k] || 0, v); }); return o; };
-  return { w, scenes: max(a.scenes, b.scenes), met: max(a.met, b.met), said: Math.max(a.said || 0, b.said || 0) };
+  const me = ((b.me || {}).at || 0) > ((a.me || {}).at || 0) ? b.me : a.me;
+  return { ...(me ? { me } : {}), w, scenes: max(a.scenes, b.scenes), met: max(a.met, b.met), said: Math.max(a.said || 0, b.said || 0) };
+}
+// ===== a general introduction: where you used to live, where you live now =====
+// The app only ships made-up people. Someone's own details are typed in and kept in their save (st.me), never in this file.
+// [English, French, kind]: f = la (en, de la), v = l' (en, de l'), m = le (au, du), p = les (aux, des), n = no "the" (à, de)
+const LANDS = `Albania|Albanie|v;Algeria|Algérie|v;Argentina|Argentine|v;Armenia|Arménie|v;Australia|Australie|v;Austria|Autriche|v;Bahrain|Bahreïn|n;Bangladesh|Bangladesh|m;Belgium|Belgique|f;Bosnia|Bosnie|f;Brazil|Brésil|m;Bulgaria|Bulgarie|f;Cameroon|Cameroun|m;Canada|Canada|m;Chile|Chili|m;China|Chine|f;Colombia|Colombie|f;Congo|Congo|m;Croatia|Croatie|f;Cuba|Cuba|n;Cyprus|Chypre|n;Czech Republic|République tchèque|f;Denmark|Danemark|m;Egypt|Égypte|v;England|Angleterre|v;Ethiopia|Éthiopie|v;Finland|Finlande|f;France|France|f;Germany|Allemagne|v;Ghana|Ghana|m;Greece|Grèce|f;Hungary|Hongrie|f;Iceland|Islande|v;India|Inde|v;Indonesia|Indonésie|v;Iran|Iran|v;Iraq|Irak|v;Ireland|Irlande|v;Italy|Italie|v;Ivory Coast|Côte d'Ivoire|f;Jamaica|Jamaïque|f;Japan|Japon|m;Jordan|Jordanie|f;Kenya|Kenya|m;Kuwait|Koweït|m;Lebanon|Liban|m;Libya|Libye|f;Luxembourg|Luxembourg|m;Madagascar|Madagascar|n;Malaysia|Malaisie|f;Malta|Malte|n;Mauritius|Maurice|n;Mexico|Mexique|m;Morocco|Maroc|m;Nepal|Népal|m;Netherlands|Pays-Bas|p;New Zealand|Nouvelle-Zélande|f;Nigeria|Nigeria|m;Northern Ireland|Irlande du Nord|v;Norway|Norvège|f;Oman|Oman|n;Pakistan|Pakistan|m;Palestine|Palestine|f;Peru|Pérou|m;Philippines|Philippines|p;Poland|Pologne|f;Portugal|Portugal|m;Qatar|Qatar|m;Romania|Roumanie|f;Russia|Russie|f;Rwanda|Rwanda|m;Saudi Arabia|Arabie saoudite|v;Scotland|Écosse|v;Senegal|Sénégal|m;Serbia|Serbie|f;Singapore|Singapour|n;Somalia|Somalie|f;South Africa|Afrique du Sud|v;South Korea|Corée du Sud|f;Spain|Espagne|v;Sri Lanka|Sri Lanka|m;Sudan|Soudan|m;Sweden|Suède|f;Switzerland|Suisse|f;Syria|Syrie|f;Tanzania|Tanzanie|f;Thailand|Thaïlande|f;Tunisia|Tunisie|f;Turkey|Turquie|f;Uganda|Ouganda|v;Ukraine|Ukraine|v;United Arab Emirates|Émirats arabes unis|p;United Kingdom|Royaume-Uni|m;United States|États-Unis|p;Vietnam|Vietnam|m;Wales|pays de Galles|m;Yemen|Yémen|m;Zambia|Zambie|f;Zimbabwe|Zimbabwe|m`.split(';').map((x) => x.split('|'));
+const LAND_AKA = { usa: 'United States', us: 'United States', america: 'United States', uk: 'United Kingdom', 'great britain': 'United Kingdom', britain: 'United Kingdom', uae: 'United Arab Emirates', ksa: 'Saudi Arabia', holland: 'Netherlands', korea: 'South Korea', 'the netherlands': 'Netherlands', 'the philippines': 'Philippines', 'the uk': 'United Kingdom', 'the us': 'United States', 'the usa': 'United States', 'the uae': 'United Arab Emirates' };
+// Big cities with their own French name.
+const TOWNS = Object.fromEntries("Algiers|Alger;Athens|Athènes;Baghdad|Bagdad;Barcelona|Barcelone;Beijing|Pékin;Beirut|Beyrouth;Brussels|Bruxelles;Cairo|Le Caire;Cape Town|Le Cap;Copenhagen|Copenhague;Damascus|Damas;Dubai|Dubaï;Edinburgh|Édimbourg;Florence|Florence;Geneva|Genève;Havana|La Havane;Jerusalem|Jérusalem;Kuwait City|Koweït;Lisbon|Lisbonne;London|Londres;Manila|Manille;Mecca|La Mecque;Mexico City|Mexico;Montreal|Montréal;Moscow|Moscou;Munich|Munich;Muscat|Mascate;New Delhi|New Delhi;New Orleans|La Nouvelle-Orléans;Philadelphia|Philadelphie;Quebec City|Québec;Riyadh|Riyad;Rome|Rome;Seoul|Séoul;Singapore|Singapour;Tehran|Téhéran;The Hague|La Haye;Tunis|Tunis;Venice|Venise;Vienna|Vienne;Warsaw|Varsovie".split(';').map((x) => { const [a, b] = x.split('|'); return [a.toLowerCase(), b]; }));
+const tidy = (s) => { s = String(s || '').replace(/[<>&"|]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40); if (s && s === s.toLowerCase()) s = s.replace(/(^|[ -])(\S)/g, (x, a, b) => a + b.toUpperCase()); return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; };
+const town = (s) => TOWNS[tidy(s).toLowerCase()] || tidy(s);
+const land = (s) => { const k = tidy(s).toLowerCase(), n = (LAND_AKA[k] || k).toLowerCase(), p = plain(k); return LANDS.find((l) => l[0].toLowerCase() === n || plain(l[1]) === p) || null; };
+const starts = (w) => /^[aeiouàâéèêëîïôûœ]/i.test(w);
+const toTown = (c) => /^Le /.test(c) ? 'au ' + c.slice(3) : /^La /.test(c) ? 'à la ' + c.slice(3) : /^Les /.test(c) ? 'aux ' + c.slice(4) : 'à ' + c;
+const ofTown = (c) => /^Le /.test(c) ? 'du ' + c.slice(3) : /^La /.test(c) ? 'de la ' + c.slice(3) : /^Les /.test(c) ? 'des ' + c.slice(4) : (starts(c) ? 'd\'' : 'de ') + c;
+const ofLand = (l) => ({ f: 'de la ', v: 'de l\'', m: 'du ', p: 'des ', n: starts(l[1]) ? 'd\'' : 'de ' }[l[2]]) + l[1];
+const inLand = (l) => ({ f: 'en ', v: 'en ', m: 'au ', p: 'aux ', n: 'à ' }[l[2]]) + l[1];
+const SIDES = { n: ['north', 'nord'], s: ['south', 'sud'], e: ['east', 'est'], w: ['west', 'ouest'], c: ['middle', 'centre'] };
+const enLand = (l) => (l[2] === 'p' || /^(United|Czech)/.test(l[0]) ? 'the ' : '') + l[0];
+// Where in the country: "dans le sud du Portugal", or just "au Portugal".
+function spot(side, country) {
+  const l = land(country);
+  if (!l) return null;
+  const s = SIDES[side];
+  return s ? { en: `in the ${s[0]} of ${enLand(l)}`, fr: `dans le ${s[1]} ${ofLand(l)}`, alt: s[1] === 'centre' ? `au centre ${ofLand(l)}` : `au ${s[1]} ${ofLand(l)}` } : { en: 'in ' + enLand(l), fr: inLand(l) };
+}
+const SKY = {   // then, now
+  snow: ['it used to snow', 'il neigeait', /neigeai/, 'it snows', 'il neige'], cold: ['it was cold', 'il faisait froid', /faisai/, 'it\'s cold', 'il fait froid'], hot: ['it was hot', 'il faisait chaud', /faisai/, 'it\'s hot', 'il fait chaud'],
+  rain: ['it used to rain a lot', 'il pleuvait beaucoup', /pleuvai/, 'it rains a lot', 'il pleut beaucoup'], nice: ['the weather was nice', 'il faisait beau', /faisai/, 'the weather\'s nice', 'il fait beau'],
+};
+const TONGUES = { ar: ['Arabic', 'arabe'], en: ['English', 'anglais'], fr: ['French', 'français'], es: ['Spanish', 'espagnol'], de: ['German', 'allemand'], no: ['Norwegian', 'norvégien'], ur: ['Urdu', 'ourdou'], hi: ['Hindi', 'hindi'], zh: ['Chinese', 'chinois'] };
+// A made-up person, for anyone who hasn't filled theirs in.
+const SAMPLE = { name: 'Alex', age: '15', c1: 'Nice', near: 'Cannes', s1: 's', l1: 'France', y1: '6', like: 'love', sch: 'both', b1: 'lots', w1: 'nice', f1: 'lots', c2: 'Oslo', s2: 's', l2: 'Norway', y2: '2', b2: 'few', bt: 'kids', lang: 'no', w2: 'snow', f2: 'less' };
+const yrs = (n) => { n = Math.round(+n); return n > 0 && n < 100 ? n : 0; };
+const aYear = (n) => n === 1 ? ['a year', 'un an'] : [n + ' years', n + ' ans'];
+// Their details in, their own introduction out: one item per sentence, in four parts.
+function intro(m) {
+  const out = [], add = (part, k, en, fr, x = {}) => out.push({ id: 'me:' + k, k, part, g: 'me', en, fr, alt: [], use: '', phrase: true, cue: en, ...x });
+  const name = tidy(m.name), age = yrs(m.age), c1 = town(m.c1), c2 = town(m.c2), near1 = town(m.near), p1 = spot(m.s1, m.l1), p2 = spot(m.s2, m.l2), y1 = yrs(m.y1), y2 = yrs(m.y2);
+  const e1 = tidy(m.c1), e2 = tidy(m.c2), eN = tidy(m.near);
+  const THEN = 'Used to = imparfait.', faded = (re, ex) => [re, `That's how things used to be, so use the imparfait: ${ex}.`];
+  if (name) add('hi', 'name', `My name's ${name}`, `Je m'appelle ${name}.`, { alt: [`Moi, c'est ${name}`], loose: [name], cue: 'your name' });
+  if (age) add('hi', 'age', `I'm ${age}`, `J'ai ${age} ans.`, { use: 'You "have" your age in French: j\'ai, not je suis.', watch: [/\bje suis\b/, 'In French you "have" your age: j\'ai.'], cue: 'your age' });
+  if (c1) add('then', 'then', `Before, I used to live in ${e1}`, `Avant, j'habitais ${toTown(c1)}.`, { alt: [`J'habitais ${toTown(c1)} avant`, `Avant, je vivais ${toTown(c1)}`], loose: [c1], needs: [faded(/\b(habitai|vivai)/, 'j\'habitais')], use: THEN + ' Je vivais works too.', hint: 'Start with <b>Avant, j\'habitais...</b>', cue: 'where you used to live' });
+  if (near1 || p1) {
+    const n = near1 && `près ${ofTown(near1)}`, bits = [n, p1 && p1.fr].filter(Boolean).join(', '), ens = [near1 && 'close to ' + eN, p1 && p1.en].filter(Boolean).join(', ');
+    add('then', 'where', `It's ${ens}`, `C'est ${bits}.`, { alt: p1 && p1.alt ? [`C'est ${[n, p1.alt].filter(Boolean).join(', ')}`] : [], loose: [near1].filter(Boolean), use: near1 ? 'Près always needs de. The place is still there, so it\'s c\'est, not c\'était.' : 'The place is still there, so c\'est, not c\'était.', cue: near1 && p1 ? 'what it\'s near, and which part of the country' : near1 ? 'what it\'s near' : 'where that is' });
+  }
+  if (c1 && y1) add('then', 'dur', `I lived there for ${aYear(y1)[0]}`, `J'y ai habité pendant ${aYear(y1)[1]}.`, { alt: [`J'ai habité là-bas pendant ${aYear(y1)[1]}`, `J'ai vécu là-bas pendant ${aYear(y1)[1]}`, `J'y ai vécu pendant ${aYear(y1)[1]}`, `J'ai habité là-bas ${aYear(y1)[1]}`], watch: [/\bdepuis\b/, 'Depuis is for things that are still going on. This is over, so pendant.'], use: 'It\'s finished and you\'re counting the years, so passé composé + pendant. Y = there.', hint: 'Use <b>y</b>, <b>avoir</b> and <b>pendant</b>', cue: 'how long for' });
+  if (m.like) add('life', 'like', ...{
+    love: ['I loved living there', 'J\'adorais vivre là-bas.', { alt: ['J\'adorais habiter là-bas', 'J\'adorais y vivre', 'J\'adorais y habiter', 'J\'ai adoré vivre là-bas', 'J\'adorais cet endroit', 'J\'aimais beaucoup vivre là-bas'], needs: [faded(/\b(adorai|aimai|ai adore)/, 'j\'adorais')] }],
+    ok: ['I liked living there', 'J\'aimais bien vivre là-bas.', { alt: ['J\'aimais bien habiter là-bas', 'J\'aimais bien y vivre', 'J\'aimais vivre là-bas'], needs: [faded(/\baimai/, 'j\'aimais')] }],
+    no: ['I didn\'t really like living there', 'Je n\'aimais pas trop vivre là-bas.', { alt: ['J\'aimais pas trop vivre là-bas', 'Je n\'aimais pas vraiment vivre là-bas', 'Je n\'aimais pas trop habiter là-bas'], needs: [faded(/\baimai/, 'je n\'aimais pas')] }],
+  }[m.like] || []);
+  if (out.length && out[out.length - 1].k === 'like') Object.assign(out[out.length - 1], { use: 'Là-bas = over there.', cue: 'what you thought of it' });
+  const S = { prim: ['primary school', 'à l\'école primaire'], mid: ['middle school', 'au collège'], both: ['primary school and middle school', 'à l\'école primaire et au collège'] }[m.sch];
+  if (S) add('life', 'sch', `I went to ${S[0]} there`, `Je suis allé(e) ${S[1]} là-bas.`, { alt: [`J'allais ${S[1]} là-bas`, `J'y allais ${S[1]}`, `Là-bas, je suis allé(e) ${S[1]}`], use: 'Finished, so passé composé, and aller takes être.', watch: [/\bai alle\b/, 'Aller takes être: je suis allé(e).'], cue: 'which schools you went to' });
+  const shop = [/\blibrairie/, 'Careful, a librairie is a bookshop. A library is une bibliothèque.'];
+  if (m.b1) { const b = m.b1 === 'lots' ? ['lots of', 'beaucoup de'] : ['very few', 'très peu de'];
+    add('life', 'b1', `There was a library with ${b[0]} books`, `Il y avait une bibliothèque avec ${b[1]} livres.`, { watch: shop, needs: [faded(/\bavait\b/, 'il y avait')], use: 'Il y avait = there was, or there were. After beaucoup and peu it\'s always de.', hint: 'Start with <b>Il y avait...</b>', cue: 'the library' }); }
+  if (c2) { const x = p2 ? ', ' + p2.fr : '';
+    add('now', 'now', `But now I live in ${e2}${p2 ? ', ' + p2.en : ''}`, `Mais maintenant, j'habite ${toTown(c2)}${x}.`, { alt: [`Mais maintenant, je vis ${toTown(c2)}${x}`, ...(p2 && p2.alt ? [`Mais maintenant, j'habite ${toTown(c2)}, ${p2.alt}`] : [])], loose: [c2], watch: [/\bhabitai[st]/, 'That\'s "used to live". For now, it\'s j\'habite.'], use: 'Still true, so back to the present.', cue: 'where you live now' }); }
+  if (c2 && y2) add('now', 'since', `I've lived here for ${aYear(y2)[0]}`, `J'habite ici depuis ${aYear(y2)[1]}.`, { alt: [`Je vis ici depuis ${aYear(y2)[1]}`, `Ça fait ${aYear(y2)[1]} que j'habite ici`], watch: [/\bai (habite|vecu)\b|\bpendant\b/, 'You still live here, so it\'s the present with depuis: j\'habite ici depuis...'], use: 'English says "have lived", French says "I live here since".', hint: '<b>Present</b> tense + <b>depuis</b>', cue: 'how long you\'ve been here' });
+  if (m.b2) { const b = m.b2 === 'lots' ? ['has lots of', 'beaucoup de'] : ['has very few', 'très peu de'];
+    add('now', 'b2', `Here, the library ${b[0]} books`, `Ici, la bibliothèque a ${b[1]} livres.`, { alt: [`Ici, il y a ${b[1]} livres à la bibliothèque`, `Ici, la bibliothèque avait ${b[1]} livres`, `Ici, à la bibliothèque, il y a ${b[1]} livres`], watch: shop, use: 'Très peu de = very few.', cue: 'the library here' });
+    const L = TONGUES[m.lang], kids = m.bt === 'kids', E = [kids && 'for children', L && 'in ' + L[0]].filter(Boolean), F = [kids && 'pour les enfants', L && 'en ' + L[1]].filter(Boolean);
+    if (E.length) add('now', 'bt', `They're mostly ${E.join(' or ')}`, `Ils sont surtout ${F.join(' ou ')}.`, { alt: [`C'est surtout ${F.join(' ou ')}`, `Ils étaient surtout ${F.join(' ou ')}`, `Ce sont surtout des livres ${F.join(' ou ')}`], use: 'Surtout = mostly. Languages take en: en français.', cue: 'what the books are like' }); }
+  const a = SKY[m.w1], b = SKY[m.w2];
+  if (a && b) { const same = m.w1 === m.w2;
+    add('cmp', 'wx', same ? `There, ${a[0]}, and here too` : `There, ${a[0]}, but here ${b[3]}`, same ? `Là-bas, ${a[1]}, et ici aussi.` : `Là-bas, ${a[1]}, mais ici, ${b[4]}.`, { needs: [faded(a[2], a[1])], use: 'Imparfait for there, present for here.', hint: 'Start with <b>Là-bas...</b>, then <b>mais ici...</b>', cue: 'the weather, there and here' }); }
+  if (m.f1) add('cmp', 'f1', ...(m.f1 === 'lots' ? ['I had lots of friends there', 'J\'avais beaucoup d\'amis là-bas.', { alt: ['J\'avais plein d\'amis là-bas', 'Là-bas, j\'avais beaucoup d\'amis'] }] : ['I didn\'t have many friends there', 'Je n\'avais pas beaucoup d\'amis là-bas.', { alt: ['J\'avais pas beaucoup d\'amis là-bas', 'Là-bas, je n\'avais pas beaucoup d\'amis'] }]));
+  if (m.f1) Object.assign(out[out.length - 1], { needs: [faded(/\bavais?t?\b/, 'j\'avais')], use: 'Beaucoup de, then d\' before a vowel.', cue: 'your friends there' });
+  if (m.f1 && m.f2) add('cmp', 'f2', ...{
+    less: ['Now I don\'t have as many', 'Maintenant, j\'en ai moins.', { alt: ['Maintenant, j\'ai moins d\'amis', 'Maintenant, je n\'en ai pas autant', 'Maintenant, j\'en ai pas autant', 'Maintenant, je n\'ai pas autant d\'amis'], watch: [/\bplus\b/, 'Plus is more. For fewer, use moins.'], use: 'En = of them. "I have fewer of them."', hint: 'Use <b>en</b> and <b>moins</b>' }],
+    more: ['Now I have more', 'Maintenant, j\'en ai plus.', { alt: ['Maintenant, j\'ai plus d\'amis', 'Maintenant, j\'en ai davantage'], watch: [/\bmoins\b/, 'Moins is fewer. For more, use plus, and say the s.'], use: 'Say the s in plus here. Without it, people hear "I don\'t have any left".', hint: 'Use <b>en</b> and <b>plus</b>' }],
+    same: ['Now I have just as many', 'Maintenant, j\'en ai autant.', { alt: ['Maintenant, j\'ai autant d\'amis'], use: 'Autant = as many. En = of them.', hint: 'Use <b>en</b> and <b>autant</b>' }],
+  }[m.f2]);
+  if (m.f1 && m.f2) out[out.length - 1].cue = 'your friends now';
+  add('cmp', 'you', 'And you, where did you live before?', 'Et toi, tu habitais où avant ?', { alt: ['Et toi, où est-ce que tu habitais avant ?', 'Et vous, vous habitiez où avant ?', 'Et toi, tu vivais où avant ?'], use: 'Ask it back and it turns into a conversation.', cue: 'ask them the same thing' });
+  return out;
+}
+const PARTS = [['hi', 'Hello'], ['then', 'Before'], ['life', 'What it was like'], ['now', 'Now'], ['cmp', 'Then and now']];
+const mine = (st) => intro(st.me && st.me.c1 && st.me.c2 ? st.me : SAMPLE);
+LESSONS.find((l) => l.id === 'me').items = intro(SAMPLE);
+// Was this sentence somewhere in a longer bit of talking? Look through a window about its size.
+function inside(it, said) {
+  const p = plain(said), h = keys(said), skip = keys((it.loose || []).join(' '));
+  if ((it.needs || []).some(([re]) => !re.test(p))) return false;
+  return [it.fr, ...it.alt].some((f) => {
+    const k = keys(f).filter((x) => !skip.includes(x)), n = k.length + skip.length + 3;
+    for (let i = 0; i === 0 || i < h.length - k.length + 2; i++) if (share(k, h.slice(i, i + n)) >= 0.75) return true;
+    return false;
+  });
 }
 // ===== voice out =====
 let voice = null, sayTok = 0, keepU = null;
@@ -894,17 +1079,17 @@ function hush() { sayTok++; try { speechSynthesis.cancel(); } catch (e) { /* fin
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null, noMic = SR ? '' : 'This browser can\'t listen (Chrome and Edge can). Say it out loud, then check yourself.';
 function deaf() { const r = rec; rec = null; if (r) { try { r.abort(); } catch (e) { /* already off */ } } }
-function listen(on) {
+function listen(on, long) {
   deaf(); hush();
   const r = new SR(); rec = r;
   let got = null, live = '', err = '';
-  r.lang = 'fr-FR'; r.interimResults = true; r.maxAlternatives = 3; r.continuous = false;
+  r.lang = 'fr-FR'; r.interimResults = true; r.maxAlternatives = 3; r.continuous = !!long;
   r.onstart = () => rec === r && on.start && on.start();
   r.onresult = (e) => {
     if (rec !== r) return;
     const res = e.results[e.results.length - 1];
     const before = [...e.results].slice(0, -1).filter((x) => x.isFinal).map((x) => x[0].transcript).join(' ');
-    live = res[0].transcript;
+    live = (long && before && !res[0].transcript.startsWith(before) ? before + ' ' : '') + res[0].transcript;
     if (res.isFinal) {
       got = [...res].map((a) => a.transcript);
       if (before && !live.startsWith(before)) got = [...got.map((g) => before + ' ' + g), ...got];   // laptops send it in bits
@@ -946,7 +1131,7 @@ const CSS = `
 .spk .sb.go{background:var(--sa);color:var(--son)}.spk .sb.ln{background:none;min-height:42px;padding:8px 12px;font-size:15px;color:var(--smu);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sline)}
 .spk button:hover{filter:brightness(.95);transform:none}.spk button:focus-visible{outline:3px solid var(--sa);outline-offset:2px}
 .spk .srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.spk .srow.mid{justify-content:center}
-.spk .hero{background:var(--ssoft);border-radius:18px;padding:16px 18px;display:grid;gap:12px}.spk .hero p{color:var(--smu);font-size:15px}.spk .hero b.t{font-size:18px;color:var(--stx)}
+.spk .tabs{margin-bottom:12px}.spk .sbt{color:var(--smu);font-size:15px;margin:0 0 10px}.spk .hero{background:var(--ssoft);border-radius:18px;padding:16px 18px;display:grid;gap:12px}.spk .hero p{color:var(--smu);font-size:15px}.spk .hero b.t{font-size:18px;color:var(--stx)}
 .spk .chs{display:flex;flex-wrap:wrap;gap:7px}.spk .c{border:1.5px solid var(--sline);background:var(--scard);color:var(--stx);border-radius:999px;padding:7px 13px;min-height:40px;font-size:14.5px;font-weight:600;box-shadow:none}
 .spk .c.on{background:var(--sa);border-color:var(--sa);color:var(--son)}
 .spk .scs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
@@ -969,12 +1154,15 @@ const CSS = `
 .spk .teach .exs{display:grid;gap:8px}.spk .teach .exs div{display:flex;gap:12px;align-items:center;background:var(--scard);border-radius:14px;padding:8px 12px}.spk .teach .exs b{display:block;font-size:17px;color:var(--sa)}.spk .teach .exs small{color:var(--smu);font-size:14px}
 .spk .qk{margin-top:14px;border-radius:18px;padding:14px 18px;background:color-mix(in srgb,#FFCB05 18%,var(--scard));display:grid;gap:10px}.spk .c.yes{background:var(--sok)!important;color:#fff!important;border-color:var(--sok)}.spk .c.nope{opacity:.55;text-decoration:line-through}.spk .qa:empty{display:none}.spk .sc .nw{color:var(--sa);font-weight:700;margin:0}
 .spk .teach .sb{background:var(--scard)}.spk .teach .wd{font-size:30px;line-height:1.15;color:var(--sa)}.spk .teach .exl{font-style:italic}.spk .cz{display:flex;gap:10px;align-items:baseline;background:var(--scard);border-radius:14px;padding:8px 14px;justify-self:start}.spk .cz b{color:var(--sa);font-size:17px}.spk .cz small{color:var(--smu);font-size:14px}.spk .opl{display:grid;gap:8px}.spk .opl .c{text-align:left;border-radius:14px;white-space:normal;line-height:1.35;padding:10px 14px}
+.spk .fm{display:grid;gap:14px}.spk .fm fieldset{border:0;margin:0;min-width:0;background:var(--ssoft);border-radius:18px;padding:14px 16px;display:grid;gap:12px}.spk .fm legend{float:left;font-weight:700;font-size:18px;padding:0;color:var(--stx)}.spk .fm legend+*{clear:both}
+.spk .fm .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 12px}.spk .fm label,.spk .fm .q{display:grid;gap:5px;font-size:14.5px;font-weight:600;color:var(--stx);align-content:start}.spk .fm input{width:100%;min-width:0;margin:0;font:inherit;font-weight:400;font-size:16px;min-height:46px;padding:9px 14px;border:1.5px solid var(--sline);border-radius:14px;background:var(--scard);color:var(--stx)}.spk .fm input.bad{border-color:var(--sno)}.spk .fm .er{color:var(--sno);font-weight:600}
+.spk .own{display:grid;gap:14px}.spk .own>div{background:var(--ssoft);border-radius:18px;padding:12px 16px}.spk .own h4{margin:0 0 4px;font-size:15px;color:var(--smu);font-weight:700}.spk .own .ls div{border-color:color-mix(in srgb,var(--sline) 45%,transparent)}.spk .own .ls div:last-child{border:0}.spk .own .ls .sic{background:var(--scard)}.spk .cue{display:grid;gap:6px;list-style:none;margin:0;padding:0}.spk .cue li{display:flex;gap:10px;align-items:flex-start;background:var(--ssoft);border-radius:14px;padding:10px 14px;font-size:16.5px}.spk .cue li i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--sline);display:inline-flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px}.spk .cue li.got{background:var(--sokb)}.spk .cue li.got i{background:var(--sok);border-color:var(--sok);color:#fff}.spk .cue li small{display:block;color:var(--smu);font-size:15px}
 .spk .log{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .spk .m{display:flex;gap:8px;max-width:92%;align-items:flex-end}.spk .m .av{width:36px;height:36px;font-size:14px}.spk .m .bb{background:var(--ssoft);border-radius:18px 18px 18px 5px;padding:10px 14px}.spk .m .bb p{font-size:17px}
 .spk .m .bb small{display:block;color:var(--smu);font-size:14px;margin-top:3px}.spk .m .tl{display:flex;gap:2px;margin:4px 0 -4px -8px}.spk .m .tl button{background:none;border:0;box-shadow:none;color:var(--sa);font-weight:600;font-size:13.5px;padding:6px 8px;min-height:36px;display:inline-flex;gap:5px;align-items:center}
 .spk .m.me{align-self:flex-end}.spk .m.me .bb{background:var(--sa);color:var(--son);border-radius:18px 18px 5px 18px}.spk .als{align-self:flex-end;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--smu);text-align:right;margin-top:-4px;max-width:92%}.spk .als .sic{width:36px;height:36px;font-size:14px}
 .spk .turn{border-top:1.5px solid var(--ssoft);padding-top:12px;text-align:center}.spk .turn .gl{font-weight:700;font-size:17px}.spk .turn .gl small{display:block;font-weight:400;color:var(--smu);font-size:14px}
-.spk .help{background:var(--ssoft);border-radius:14px;padding:10px 14px;margin:10px auto 0;display:flex;gap:10px;align-items:center;text-align:left;max-width:460px}.spk .help span{flex:1}
+.spk .spkhelp{background:var(--ssoft);border-radius:14px;padding:10px 14px;margin:10px auto 0;display:flex;gap:10px;align-items:center;text-align:left;max-width:460px}.spk .spkhelp span{flex:1}
 .spk .ls{display:flex;flex-direction:column}.spk .ls div{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--ssoft)}.spk .ls span{flex:1}.spk .ls b{display:block}.spk .ls small{color:var(--smu);font-size:14px}
 .spk .set{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15px;color:var(--stx);font-weight:400;cursor:pointer;min-height:44px}.spk .set input{appearance:none;-webkit-appearance:none;width:44px;height:26px;border-radius:13px;background:var(--sline);position:relative;margin:0;flex:none;cursor:pointer;padding:0;border:0;display:inline-block;transition:background .15s}
 .spk .set input::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}.spk .set input:checked{background:var(--sa)}.spk .set input:checked::after{transform:translateX(18px)}
@@ -1006,23 +1194,29 @@ function mount(root, host) {
   const face = (kind) => { const w = host.who(kind); return w.img ? `<img class="av" src="${esc(w.img)}" alt="">` : `<i class="av">${esc(w.n.replace(/^(Le|La|Une|Un) /, '').charAt(0).toUpperCase())}</i>`; };
 
   // ---------- first page
-  let pick = [];
+  let pick = [], tab = '';
+  const TABS = { you: 'About you', tense: 'Tenses', talk: 'Talk', words: 'Words' };
   function home() {
     if (SR) noMic = '';                          // give the mic another chance
     st = blend(st, read(KEY));
     const now = Date.now(), due = dueList(st, [...ITEMS, ...TAUGHT(st)], now).length, s = setts();
+    const y7 = window.COURSE === 7, on7 = (t) => (tab || (y7 ? 'tense' : 'you')) === t, little = (t) => `<div class="scs">${LESSONS.filter((l) => (l.tab || 'you') === t).map(lbtn).join('')}`;
+    const lbtn = (l) => `<button class="sc" data-ls="${l.id}"><span><b>${esc(l.id === 'me' && st.me ? 'Your introduction' : l.n)}</b><small>${esc(l.id === 'me' && st.me ? 'Practise it, or change your details' : l.sub)}</small></span>${st.met['l:' + l.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : '<small class="nw">New</small>'}</button>`;
     screen(`<div class="st">${host.exit ? `<button class="sic" data-back aria-label="Close">${ico('back')}</button>` : ''}<h2>Say it out loud</h2></div>
-     <div class="hero"><div><b class="t">${window.COURSE === 7 ? 'Quickfire French' : 'Quickfire tenses'}</b><p>You get English, you say it in French. 10 goes, about 4 minutes.${due ? ` ${due} old one${due > 1 ? 's' : ''} to check.` : ''}</p></div>
+     <div class="chs tabs" role="tablist">${Object.entries(TABS).filter(([k]) => !y7 || k !== 'you').map(([k, n]) => `<button class="c ${on7(k) ? 'on' : ''}" role="tab" aria-selected="${on7(k)}" data-tab="${k}">${n}</button>`).join('')}</div>
+     ${!on7('you') ? '' : `<p class="sbt">Where you've lived, what it's like, how it's changed.</p>${little('you')}<button class="sc" data-ear><span><b>Before or now?</b><small>Listen, then say which one you heard</small></span>${st.met.ear ? `<i class="dn" title="Done">${ico('ok')}</i>` : '<small class="nw">New</small>'}</button></div>`}
+     ${!on7('tense') ? '' : `<div class="hero"><div><b class="t">${window.COURSE === 7 ? 'Quickfire French' : 'Quickfire tenses'}</b><p>You get English, you say it in French. 10 goes, about 4 minutes.${due ? ` ${due} old one${due > 1 ? 's' : ''} to check.` : ''}</p></div>
       <div class="chs"><button class="c ${pick.length ? '' : 'on'}" data-t="" aria-pressed="${!pick.length}">Mix them all</button>${Object.entries(TENSES).filter(([k]) => window.COURSE !== 7 || k === 'pr').map(([k, t]) => `<button class="c ${pick.includes(k) ? 'on' : ''}" data-t="${k}" aria-pressed="${pick.includes(k)}">${t.n}</button>`).join('')}</div>
       <div class="srow"><button class="sb go" data-start>Start</button>${pick.length === 1 ? '<button class="sb" data-teach style="background:var(--scard)">How it works</button>' : ''}</div></div>
-     ${window.COURSE === 7 ? '' : '<h3>Little lessons</h3>'}<div class="scs">${(window.COURSE === 7 ? [] : LESSONS).map((l) => `<button class="sc" data-ls="${l.id}"><span><b>${esc(l.n)}</b><small>${esc(l.sub)}</small></span>${st.met['l:' + l.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : '<small class="nw">New</small>'}</button>`).join('')}</div>
-     <h3>Word cousins</h3><p style="color:var(--smu);font-size:14.5px;margin:-4px 0 8px">A French word and its fancy English relative, two for one.</p><div class="scs">${COUSINS.map((c) => `<button class="sc" data-co="${c.id}"><span><b>${esc(c.n)}</b><small>${esc(c.words.map((w) => w.fr.replace(/^(l'|le |la )/, '')).join(', '))}</small></span>${st.met['c:' + c.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : '<small class="nw">New</small>'}</button>`).join('')}</div>
-     <h3>Have a conversation</h3><div class="scs">${SCENES.filter((c) => window.COURSE !== 7 || ['meet', 'cafe'].includes(c.id)).map((c) => `<button class="sc" data-sc="${c.id}">${face(c.who)}<span><b>${c.n}</b><small>${c.sub}</small></span>${st.scenes[c.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : ''}</button>`).join('')}</div>
-     <h3>Phrases people really use</h3><div class="scs">${PHRASES.map(([g, l]) => { const n = l.filter(([, fr]) => (st.w['p:' + fr.toLowerCase().slice(0, 40)] || {}).b >= 2).length; return `<button class="sc" data-ph="${esc(g)}"><span><b>${g}</b><small>${esc(l.slice(0, 2).map((p) => spoken(p[1])).join(', '))}...</small></span><small>${n}/${l.length}</small></button>`; }).join('')}</div>
+     ${y7 ? '' : `<h3>A little grammar</h3>${little('tense')}</div>`}`}
+     ${!on7('words') ? '' : `<h3>Word cousins</h3><p style="color:var(--smu);font-size:14.5px;margin:-4px 0 8px">A French word and its fancy English relative, two for one.</p><div class="scs">${COUSINS.map((c) => `<button class="sc" data-co="${c.id}"><span><b>${esc(c.n)}</b><small>${esc(c.words.map((w) => w.fr.replace(/^(l'|le |la )/, '')).join(', '))}</small></span>${st.met['c:' + c.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : '<small class="nw">New</small>'}</button>`).join('')}</div>
+     <h3>Phrases people really use</h3><div class="scs">${PHRASES.map(([g, l]) => { const n = l.filter(([, fr]) => (st.w['p:' + fr.toLowerCase().slice(0, 40)] || {}).b >= 2).length; return `<button class="sc" data-ph="${esc(g)}"><span><b>${g}</b><small>${esc(l.slice(0, 2).map((p) => spoken(p[1])).join(', '))}...</small></span><small>${n}/${l.length}</small></button>`; }).join('')}</div>`}
+     ${!on7('talk') ? '' : `<div class="scs">${SCENES.filter((c) => window.COURSE !== 7 || ['meet', 'cafe'].includes(c.id)).map((c) => `<button class="sc" data-sc="${c.id}">${face(c.who)}<span><b>${c.n}</b><small>${c.sub}</small></span>${st.scenes[c.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : ''}</button>`).join('')}</div>`}
      <label class="set"><input type="checkbox" ${s.auto ? 'checked' : ''} data-auto> Open the mic by itself</label>
      ${noMic ? `<p class="note">${noMic}</p>` : ''}${st.said ? `<p class="note">You've said ${st.said} things out loud so far.</p>` : ''}`);
     on('[data-back]', leave);
     on('[data-t]', (e) => { const k = e.currentTarget.dataset.t; pick = !k ? [] : pick.includes(k) ? pick.filter((x) => x !== k) : [...pick, k]; home(); });
+    on('[data-tab]', (e) => { tab = e.currentTarget.dataset.tab; home(); }); on('[data-ear]', ear);
     on('[data-start]', () => begin(pick));
     on('[data-teach]', () => teach(pick[0], home));
     on('[data-sc]', (e) => scene(SCENES.find((c) => c.id === e.currentTarget.dataset.sc)));
@@ -1048,16 +1242,17 @@ function mount(root, host) {
     fresh ? teach(ks[0], go) : go();
   }
   // ---------- a little lesson: cards first, then say it
-  function lesson(id) {
+  function lesson(id, again) {
     const L = LESSONS.find((l) => l.id === id), key = 'l:' + id; let k = 0;
     if (!L) return home();
-    const go = () => { const old = st.met[key]; st.met[key] = 1; keep(); play(old ? shuffle(L.items) : L.items, { again: () => go(), name: 'lesson' }); };
+    if (id === 'me' && st.met[key] && !again) return own();
+    const go = id === 'me' ? () => { st.met[key] = 1; keep(); st.me ? own() : form(); } : () => { const old = st.met[key]; st.met[key] = 1; keep(); play(old ? shuffle(L.items) : L.items, { again: () => go(), name: 'lesson' }); };
     const card = () => {
       const c = L.cards[k], last = k === L.cards.length - 1;
       screen(`<div class="st"><button class="sic" data-back aria-label="Back">${ico('back')}</button><div class="prog"><i style="width:${Math.round(100 * (k + 1) / L.cards.length)}%"></i></div><span class="cnt">${k + 1} of ${L.cards.length}</span></div>
         <div class="teach"><b class="big" style="margin:0;font-size:22px;line-height:1.25">${esc(c.h)}</b><p>${esc(c.p)}</p><div class="exs">${c.ex.map(([en, fr], i) => `<div><button class="sic" data-i="${i}" aria-label="Hear it">${ico('ear')}</button><span><b lang="fr">${esc(fr)}</b><small>${esc(en)}</small></span></div>`).join('')}</div></div>
         ${c.ask ? `<div class="qk"><p><b>Quick check.</b> ${esc(c.ask.q)}</p><div class="srow">${c.ask.opts.map((o, i) => `<button class="c" data-o="${i}" lang="fr">${esc(o)}</button>`).join('')}</div><p class="qa" aria-live="polite"></p></div>` : ''}
-        <div class="srow" style="margin-top:14px"><button class="sb go" data-next data-key>${last ? 'Now say it out loud' : 'Next'}</button>${st.met[key] && !last ? '<button class="sb ln" data-skip>Skip to speaking</button>' : ''}</div>`);
+        <div class="srow" style="margin-top:14px"><button class="sb go" data-next data-key>${last ? (id === 'me' ? 'Now make it about you' : 'Now say it out loud') : 'Next'}</button>${st.met[key] && !last ? '<button class="sb ln" data-skip>Skip to speaking</button>' : ''}</div>`);
       on('[data-back]', () => { if (k) { k--; card(); } else home(); });
       on('[data-i]', (e) => talk(c.ex[+e.currentTarget.dataset.i][1]));
       on('[data-skip]', go);
@@ -1069,6 +1264,63 @@ function mount(root, host) {
       });
     };
     card();
+  }
+  // ---------- their own introduction: fill it in, hear it, say it line by line, then from memory
+  const FORM = [
+    ['You', [['name', 'First name', 'Alex'], ['age', 'Age', '15', 'num']]],
+    ['Before', [['c1', 'Where did you use to live?', 'Nice', 'must'], ['near', 'Close to where? (a place people know)', 'Cannes'], ['l1', 'Which country?', 'France', 'land'], ['y1', 'How many years?', '6', 'num'],
+      ['s1', 'Which part of the country?', { n: 'North', s: 'South', e: 'East', w: 'West', c: 'Middle' }], ['like', 'Did you like it?', { love: 'Loved it', ok: 'It was good', no: 'Not really' }], ['sch', 'School there', { prim: 'Primary (elementary)', mid: 'Middle', both: 'Both' }], ['b1', 'Books in the library', { lots: 'Lots', few: 'Very few' }]]],
+    ['Now', [['c2', 'Where do you live now?', 'Oslo', 'must'], ['l2', 'Which country?', 'Norway', 'land'], ['y2', 'How many years so far?', '2', 'num'],
+      ['s2', 'Which part of the country?', { n: 'North', s: 'South', e: 'East', w: 'West', c: 'Middle' }], ['b2', 'Books in the library', { lots: 'Lots', few: 'Very few' }], ['bt', 'Are they mostly for children?', { kids: 'Yes' }], ['lang', 'Or mostly in another language?', Object.fromEntries(Object.entries(TONGUES).map(([k, t]) => [k, t[0]]))]]],
+    ['Then and now', [['w1', 'Weather there', { snow: 'Snow', cold: 'Cold', rain: 'Rain', nice: 'Nice', hot: 'Hot' }], ['w2', 'Weather here', { snow: 'Snow', cold: 'Cold', rain: 'Rain', nice: 'Nice', hot: 'Hot' }], ['f1', 'Friends there', { lots: 'Lots', few: 'Not many' }], ['f2', 'Friends now', { less: 'Not as many', same: 'The same', more: 'More' }]]],
+  ];
+  function form() {
+    const m = { ...(st.me || {}) };
+    screen(`${head('Make it about you')}<p style="color:var(--smu);margin:-4px 0 12px">Write it in English, I'll sort out the French. Skip anything you like. It's only kept in your own save.</p>
+      <form class="fm" autocomplete="off">${FORM.map(([t, fs]) => `<fieldset><legend>${t}</legend><div class="f2">${fs.filter((f) => typeof f[2] === 'string').map(([k, q, ph, kind]) => `<label>${esc(q)}<input name="${k}" placeholder="${esc(ph)}" value="${esc(m[k] || '')}" maxlength="40" ${kind === 'num' ? 'inputmode="numeric"' : ''} ${kind === 'land' ? 'list="spk-lands"' : ''}></label>`).join('')}</div>
+        ${fs.filter((f) => typeof f[2] !== 'string').map(([k, q, o]) => `<div class="q" role="group" aria-label="${esc(q)}">${esc(q)}<div class="chs">${Object.entries(o).map(([v, n]) => `<button type="button" class="c ${m[k] === v ? 'on' : ''}" data-f="${k}" data-v="${v}" aria-pressed="${m[k] === v}">${esc(n)}</button>`).join('')}</div></div>`).join('')}</fieldset>`).join('')}
+      <datalist id="spk-lands">${LANDS.map((l) => `<option value="${esc(l[0])}">`).join('')}</datalist><p class="er" role="alert" hidden></p>
+      <div class="srow"><button class="sb go">Write my introduction</button>${st.me ? '' : '<button type="button" class="sb ln" data-ex>Use the made-up one for now</button>'}</div></form>`);
+    on('[data-back]', home); on('[data-ex]', own);
+    on('[data-f]', (e) => { const b = e.currentTarget, k = b.dataset.f; m[k] = m[k] === b.dataset.v ? '' : b.dataset.v; $$(`[data-f="${k}"]`).forEach((x) => { const y = x.dataset.v === m[k]; x.classList.toggle('on', y); x.setAttribute('aria-pressed', y); }); });
+    $('.fm').onsubmit = (e) => {
+      e.preventDefault(); $$('.fm input').forEach((i) => { m[i.name] = i.value.trim(); i.classList.remove('bad'); });
+      const bad = !m.c1 ? ['c1', 'Where did you use to live?'] : !m.c2 ? ['c2', 'Where do you live now?'] : m.l1 && !land(m.l1) ? ['l1', `I don't know the country "${m.l1}". Pick one from the list, or leave it empty.`] : m.l2 && !land(m.l2) ? ['l2', `I don't know the country "${m.l2}". Pick one from the list, or leave it empty.`] : null;
+      if (bad) { const i = $(`[name="${bad[0]}"]`); i.classList.add('bad'); $('.er').textContent = bad[1]; $('.er').hidden = false; i.focus(); return; }
+      st.me = { ...m, at: Date.now() }; st.met['l:me'] = 1; keep(); own();
+    };
+  }
+  function own() {
+    const l = mine(st), made = !(st.me && st.me.c1);
+    screen(`${head(made ? 'A made-up introduction' : 'Your introduction')}<div class="srow" style="margin-bottom:14px"><button class="sb go" data-line data-key>Practise line by line</button><button class="sb" data-whole>Say it from memory</button><button class="sb" data-all>${ico('ear')} Hear it all</button></div>
+      <div class="own">${PARTS.map(([p, t]) => { const x = l.filter((i) => i.part === p); return x.length ? `<div><h4>${t}</h4><div class="ls">${x.map((i) => `<div><button class="sic" data-i="${l.indexOf(i)}" aria-label="Hear it">${ico('ear')}</button><span><b lang="fr">${esc(i.fr)}</b><small>${esc(i.en)}</small></span></div>`).join('')}</div></div>` : ''; }).join('')}</div>
+      <div class="srow" style="margin-top:14px"><button class="sb" data-form>${made ? 'Make it about you' : 'Change my details'}</button><button class="sb" data-talk>Chat about it</button><button class="sb ln" data-cards>See the lesson again</button></div>`);
+    const r = run;
+    on('[data-back]', home); on('[data-i]', (e) => talk(l[+e.currentTarget.dataset.i].fr)); on('[data-form]', form); on('[data-cards]', () => lesson('me', true));
+    on('[data-line]', () => play(l, { again: own, name: 'lesson' })); on('[data-whole]', () => whole()); on('[data-talk]', () => scene(SCENES.find((s) => s.id === 'before')));
+    on('[data-all]', () => { let i = 0; const go = () => alive(r) && i < l.length && talk(l[i++].fr, { end: () => setTimeout(go, 250) }); go(); });
+  }
+  function whole() {                             // only the ideas on screen, a part at a time, as many sentences as they like in one go
+    const l = mine(st), ps = PARTS.filter(([p]) => l.some((i) => i.part === p)), got = new Set(), shown = new Set(); let k = 0;
+    const part = () => {
+      const x = l.filter((i) => i.part === ps[k][0]), all = x.every((i) => got.has(i.id)), last = k === ps.length - 1;
+      screen(`<div class="st"><button class="sic" data-back aria-label="Stop">${ico('back')}</button><div class="prog"><i style="width:${Math.round(100 * (k + 1) / ps.length)}%"></i></div><span class="cnt">${k + 1} of ${ps.length}</span></div>
+        <b class="big" style="display:block;font-size:22px;margin-bottom:8px">${ps[k][1]}</b><ul class="cue">${x.map((i) => `<li class="${got.has(i.id) ? 'got' : ''}"><i>${got.has(i.id) ? ico('ok') : ''}</i><span>${esc(cap(i.cue))}${got.has(i.id) || shown.has(i.id) ? `<small lang="fr">${esc(i.fr)}</small>` : ''}</span></li>`).join('')}</ul>
+        ${all ? '' : noMic ? `<div class="srow mid" style="margin:16px 0 4px"><button class="sb go" data-said>I've said it out loud</button></div><p class="live"></p>` : `<button class="mic sml" data-mic aria-label="Speak">${ico('mic')}</button><p class="live">Say all of it, then tap again to stop</p>`}
+        <div class="srow mid" style="margin-top:8px"><button class="sb ${all ? 'go' : ''}" data-next data-key>${last ? 'Finish' : 'Next part'}</button>${all ? '' : '<button class="sb ln" data-show>Show me the French</button>'}</div>`);
+      micUp((said) => { x.forEach((i) => { if (!got.has(i.id) && said.some((s) => inside(i, s))) { got.add(i.id); mark(st, i.id, true, shown.has(i.id), Date.now()); } }); keep(); sfx(x.every((i) => got.has(i.id)) ? 'ok' : 'bad'); part();
+        const left = x.filter((i) => !got.has(i.id)).length; if (left) { const v = $('.live'); if (v) { v.className = 'live w'; v.textContent = `${left} still to go. Tap and say ${left > 1 ? 'those' : 'that one'}.`; } } }, part, true);
+      on('[data-back]', own); on('[data-show]', () => { x.forEach((i) => shown.add(i.id)); part(); });
+      on('[data-said]', () => { st.said++; x.forEach((i) => shown.add(i.id)); x.forEach((i) => got.add(i.id)); keep(); part(); });
+      on('[data-next]', () => { if (!last) { k++; return part(); } end(); });
+    };
+    const end = () => {
+      const paid = got.size && host.reward ? host.reward(Math.min(12, got.size), 'introduced yourself in French') : '', miss = l.filter((i) => !got.has(i.id));
+      screen(`${head(miss.length ? 'Good practice' : 'You said the whole thing')}<p class="big">${got.size} of ${l.length} things said</p><p style="color:var(--smu)">${paid}</p>${miss.length ? `<h3>You left these out</h3><div class="ls">${miss.map((m, i) => `<div><button class="sic" data-i="${i}" aria-label="Hear it">${ico('ear')}</button><span><b lang="fr">${esc(m.fr)}</b><small>${esc(m.en)}</small></span></div>`).join('')}</div>` : ''}
+        <div class="srow" style="margin-top:18px"><button class="sb go" data-again data-key>Do it again</button><button class="sb" data-back2>My introduction</button></div>`);
+      on('[data-i]', (e) => talk(miss[+e.currentTarget.dataset.i].fr)); on('[data-again]', whole); on('[data-back]', own); on('[data-back2]', own);
+    };
+    part();
   }
   // ---------- word cousins: the French word, its English relative, why, a check, then say it
   function cousins(id) {
@@ -1110,6 +1362,32 @@ function mount(root, host) {
     }
     step();
   }
+  // ---------- before or now? hear one sentence, say which tense it was
+  function ear() {
+    const L = shuffle(EAR).slice(0, 10).map(([who, v, rest, now, then]) => { const was = Math.random() < 0.5, mk = (t) => cap(chunk(who, v, t)) + ' ' + rest + '.'; return { was, pr: mk('pr'), im: mk('im'), now, then }; }); let k = 0, good = 0;
+    const step = () => {
+      const q = L[k], fr = q.was ? q.im : q.pr, can = !!window.speechSynthesis;
+      const r = screen(`<div class="st"><button class="sic" data-back aria-label="Stop">${ico('back')}</button><div class="prog"><i style="width:${10 * k}%"></i></div><span class="cnt">${k + 1} of 10</span></div>
+        <div class="ask"><div class="lab">Listen. Is it how things were, or how they are now?</div><div class="en" lang="fr">${can ? '' : esc(fr)}</div><div class="srow mid" style="margin:18px 0">${hear('Again')}</div><div class="srow mid"><button class="sb go" data-a="1">Before</button><button class="sb go" data-a="0">Now</button></div></div><div class="res" aria-live="polite"></div>`);
+      const say = (o) => talk(fr, o);
+      setTimeout(() => alive(r) && say(), 300);
+      on('[data-back]', home); on('[data-hear]', () => say()); on('[data-slow]', () => say({ slow: 1 }));
+      on('[data-a]', (e) => {
+        const ok = (e.currentTarget.dataset.a === '1') === q.was; if (ok) good++; sfx(ok ? 'ok' : 'bad'); hush();
+        $$('[data-a]').forEach((b) => { b.disabled = true; b.style.opacity = (b.dataset.a === '1') === q.was ? 1 : 0.35; });
+        const row = (f, en, t) => `<div><button class="sic" data-p="${t}" aria-label="Hear it">${ico('ear')}</button><span><b lang="fr">${esc(f)}</b><small>${esc(en)}</small></span></div>`;
+        $('.res').innerHTML = `<div class="fb2 ${ok ? '' : 'no'}"><div class="v">${ok ? 'Yes' : 'Not quite'}, that was ${q.was ? 'before' : 'now'}</div><div class="ls">${q.was ? row(q.im, q.then, 'im') + row(q.pr, q.now, 'pr') : row(q.pr, q.now, 'pr') + row(q.im, q.then, 'im')}</div><p class="why">Listen for the "eh" sound on the end. That's the imparfait.</p></div><div class="srow mid"><button class="sb go" data-next data-key>${k < 9 ? 'Next' : 'Finish'}</button></div>`;
+        on('[data-p]', (x) => talk(q[x.currentTarget.dataset.p])); on('[data-next]', () => { k++; k < 10 ? step() : end(); });
+        const n = $('[data-next]'); n.scrollIntoView({ block: 'nearest' });
+      });
+    };
+    const end = () => {
+      st.met.ear = 1; keep(); const paid = good && host.reward ? host.reward(good, 'listened to French') : '';
+      screen(`${head(good >= 8 ? 'Good ears' : 'Good practice')}<p class="big">${good} of 10 right</p><p style="color:var(--smu)">${paid}</p><div class="srow" style="margin-top:18px"><button class="sb go" data-again data-key>Another round</button><button class="sb" data-back2>Pick something else</button></div>`);
+      on('[data-again]', ear); on('[data-back]', home); on('[data-back2]', home);
+    };
+    step();
+  }
   function phrases(g) {
     const l = PH.filter((p) => p.g === g && !p.scene);
     learn(g, l, () => play(shuffle(l), { again: () => phrases(g), name: 'phrases' }));
@@ -1121,7 +1399,7 @@ function mount(root, host) {
   }
 
   // ---------- the mic, in any screen that has [data-mic] and .live
-  function micUp(done, idle) {
+  function micUp(done, idle, long) {
     const b = $('[data-mic]'), live = $('.live'), r = run;
     if (!b) return;
     const off = () => { b.classList.remove('on'); b.setAttribute('aria-label', 'Speak'); };
@@ -1132,7 +1410,7 @@ function mount(root, host) {
         live: (t) => { if (!alive(r)) return; live.className = 'live w'; live.textContent = t; },
         done: (all) => { if (!alive(r)) return; off(); st.said++; done(all); },
         fail: () => { if (!alive(r)) return; off(); if (noMic) return idle(); live.className = 'live'; live.textContent = 'Didn\'t catch that. Tap the mic when you\'re ready.'; },
-      });
+      }, long);
     };
     b.onclick = start;
     return start;
@@ -1222,7 +1500,8 @@ function mount(root, host) {
     learn(sc.n, l, () => chat(sc), 'Start talking', '<button class="sb" data-drill>Practise these first</button>');
     on('[data-drill]', () => play(shuffle(l), { again: () => scene(sc), name: 'phrases' }));
   }
-  function chat(sc) {
+  function chat(sc0) {
+    const sc = { ...sc0, turns: sc0.turns.map((T) => { const o = T[5] && st.me && st.me.c1 ? mine(st).filter((i) => T[5].includes(i.k)).map((i) => i.fr) : []; return o.length ? [...T.slice(0, 4), o] : T; }) };
     const who = host.who(sc.who), v = { pitch: who.pitch, rate: who.rate }; let i = 0, miss = 0, said = [], hits = 0, blind = false; const vous = sc.who !== 'friend';
     screen(`${head(esc(sc.n))}<label class="set" style="margin:-6px 0 8px"><input type="checkbox" data-blind> Hide their words, I'll just listen</label><div class="log" aria-live="polite"></div><div class="turn"></div>`);
     const r = run, log = $('.log'), turn = $('.turn');
@@ -1248,7 +1527,7 @@ function mount(root, host) {
     }
     let go = () => {};
     function box(T) {
-      turn.innerHTML = `<p class="gl"><small>Your turn</small>${esc(T[2])}</p>${noMic ? `<div class="srow mid" style="margin:12px 0 4px"><button class="sb go" data-said>I've said it out loud</button></div><p class="live"></p>` : `<button class="mic sml" data-mic data-key aria-label="Speak">${ico('mic')}</button><p class="live">Tap and answer</p>`}<div class="hp"></div><div class="srow mid"><button class="sb ln" data-help>Help me say it</button><button class="sb ln" data-type>Type it</button></div>`;
+      turn.innerHTML = `<p class="gl"><small>Your turn</small>${esc(T[2])}</p>${noMic ? `<div class="srow mid" style="margin:12px 0 4px"><button class="sb go" data-said>I've said it out loud</button></div><p class="live"></p>` : `<button class="mic sml" data-mic data-key aria-label="Speak">${ico('mic')}</button><p class="live">Tap and answer</p>`}<div class="spkhp"></div><div class="srow mid"><button class="sb ln" data-help>Help me say it</button><button class="sb ln" data-type>Type it</button></div>`;
       const start = micUp((a) => heard(T, a), () => box(T));
       go = () => { if (start && setts().auto && !rec && !turn.querySelector('.typ')) start(); };
       on('[data-type]', () => typeBox((s) => heard(T, s))); on('[data-help]', () => help(T));
@@ -1256,7 +1535,7 @@ function mount(root, host) {
       down();
     }
     function help(T) {
-      deaf(); turn.querySelector('.hp').innerHTML = T[4].map((g, k) => `<div class="help"><span lang="fr">${esc(g)}</span><button class="sic" data-g="${k}" aria-label="Hear it">${ico('ear')}</button></div>`).join('');
+      deaf(); turn.querySelector('.spkhp').innerHTML = T[4].map((g, k) => `<div class="spkhelp"><span lang="fr">${esc(g)}</span><button class="sic" data-g="${k}" aria-label="Hear it">${ico('ear')}</button></div>`).join('');
       on('[data-g]', (e) => { deaf(); talk(T[4][+e.currentTarget.dataset.g]); }); talk(T[4][0]); down();
     }
     function heard(T, a) {
@@ -1281,7 +1560,9 @@ function mount(root, host) {
     step();
   }
 
-  return { home, lesson, stop: () => { run++; quiet(); }, one: () => play(deal(st, [...ITEMS, ...TAUGHT(st), ...PH.filter((p) => !p.scene)], 1, Date.now()), {}), visible: () => root.isConnected && root.offsetParent !== null };
+  // 'me' or any lesson, 'ear', 'scene:cafe', 'tab:talk'
+  function go(id) { const [k, v] = String(id).split(':'); if (k === 'ear') return ear(); if (k === 'tab') { tab = v; return home(); } const s = k === 'scene' && SCENES.find((x) => x.id === v); return s ? scene(s) : lesson(k); }
+  return { home, lesson, go, stop: () => { run++; quiet(); }, one: () => play(deal(st, [...ITEMS, ...TAUGHT(st), ...PH.filter((p) => !p.scene)], 1, Date.now()), {}), visible: () => root.isConnected && root.offsetParent !== null };
 }
 // Laptop: space or Enter works the mic / Next, Esc goes back.
 let open1 = null;
@@ -1295,7 +1576,7 @@ window.addEventListener('keydown', (e) => {
   }
 }, true);
 setInterval(() => { if (open1 && !open1.app.visible()) { const h = open1.host; open1.app.stop(); open1 = null; h.shut && h.shut(); } }, 600);   // closed some other way: mic off
-function show(root, host, id) { const app = mount(root, host); open1 = { root, app, host }; host.begin && host.begin(); id ? app.lesson(id) : app.home(); return app; }
+function show(root, host, id) { const app = mount(root, host); open1 = { root, app, host }; host.begin && host.begin(); id ? app.go(id) : app.home(); return app; }
 // The first little lesson that hasn't been done on this device, for the Wanderwhy feed.
 const newLesson = () => { if (window.COURSE === 7) return null; const m = read(KEY).met || {}, l = LESSONS.find((x) => !m['l:' + x.id]); return l ? { id: l.id, n: l.n, tease: l.tease } : null; };
 window.SPEAK = { show, mount, newLesson, open: () => {} };
