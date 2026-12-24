@@ -1346,7 +1346,7 @@ const WHO={
  poppy:{hi:["Pip said I'm not allowed behind the counter. So here I am, in front of it.","I'm paying this time. Probably."],yum:"Don't tell Pip, but that's better than hers."}};
 const PAL={lennie:'george',george:'lennie',mabel:'wil',wil:'mabel',bo:'rosa',rosa:'bo',ken:'bo',coco:'pierre',pierre:'coco',poppy:'pip',slim:'candy',candy:'slim',mo:'drift',drift:'mo',archie:'ivy',ivy:'archie',fizz:'wil',jingle:'mo',juniper:'ken',bram:'juniper',laurent:'marchand',marchand:'laurent'};
 const nick=id=>({drift:'Drift',juniper:'Juniper',archie:'Archie',mabel:'Mabel',ivy:'Ivy',bo:'Bo',ken:'Ken',rosa:'Rosa',bram:'Bram',wil:'Grandpa Wil',pip:'Pip',jingle:'Mr Jingle',laurent:'Madame Laurent',coco:'Madame Coco',fizz:'Dr Fizz'}[id]||nameOf(id));
-const DOWN=['lennie','george','slim','candy'];
+const DOWN=window.Y7?[]:['lennie','george','slim','candy'];if(window.Y7)['lennie','george','slim','candy','crooks','cwife','curley','carlson','whit'].forEach(id=>delete WHO[id]);
 // --- who had what, so other people can bring it up
 function served(who,what,st){const k=kit();k.log=(k.log||[]).concat({who,what,st,t:Date.now()}).slice(-14);k.tell={who,what,st};save()}
 function gossip(id,pop){const k=kit(),L=(k.log||[]).filter(x=>!x.told||x.told!==id);if(!L.length)return '';const x=pick(L.slice(-5)),me=x.who===id,n=nick(x.who);if(pop)x.told=id;
