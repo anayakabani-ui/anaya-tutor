@@ -15,10 +15,10 @@ import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig } from "../firebase-config.js";
 import { leftNow, clockText, phaseWords, resultBadge, goalLine, staleWords, dayTotals,
-         subjectsWithoutBig, parseRatio, afterStep, readyWords, photoSize, versionNews } from "./school-logic.js";
+         subjectsWithoutBig, parseRatio, afterStep, readyWords, photoSize, versionNews, slotName } from "./school-logic.js";
 
 // Every change to this page gets the next number, here AND in version.json.
-const PIN = "102";
+const PIN = "103";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -65,7 +65,7 @@ async function sendEdit(edit) {
 function lessonRow(row, isNow) {
   if (row.kind !== "lesson") {
     const o = el("div", "other");
-    o.append(el("span", "", row.from), el("span", "", row.kind === "namaz" ? row.subject + " namaz" : "Break"));
+    o.append(el("span", "", row.from), el("span", "", slotName(row)));
     return o;
   }
   const box = el("div", "lesson" + (isNow ? " current" : ""));
@@ -96,12 +96,13 @@ function drawNow() {
   const going = live.phase && live.phase !== "done";
   $("now-phase").textContent = going ? phaseWords(live) :
     live.phase === "done" ? "School's done for today" :
-    state.school_today ? "School day. Starts " + (state.start || "") : "No school today";
-  $("now-subject").textContent = going ? (live.phase === "break" ? (live.subject === "Break" ? "Break" : live.subject + " namaz") : live.subject) :
-    live.line || "";
+    state.school_today ? "Nothing starts until you tap Ready" : "No school today";
+  $("now-subject").textContent = going ? (live.phase === "break" ? slotName(live) : live.subject) :
+    live.line || (state.school_today ? "Today's plan is below" : "");
   $("now-clock").textContent = going && left !== null ? clockText(left) : "";
   $("now-goal").textContent = going && live.goal ? "Goal: " + live.goal : "";
   $("start").hidden = Boolean(going) || live.phase === "done";
+  $("start").textContent = state.school_today ? "Ready" : "Start school now";
   $("pause").hidden = !going;
   $("pause").textContent = live.paused ? "Carry on" : "Pause";
   $("stale").textContent = staleWords(state.updated, Date.now());
