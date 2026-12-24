@@ -42,14 +42,15 @@ async function full() {
 function settings() {
   const rows = ROWS.filter((r) => !r[4] || r[4]());
   const o = G.over('<h2>Settings</h2>' + (SITE ? `<button class="set" id="seapp"><span>mPower app<small>${line()}</small></span>${isApp() ? '' : '<span class="btn sm">Install</span>'}</button>` : '') + `<button class="set" id="sever"><span>Version<small>${verLine()}</small></span><b class="pin">PIN ${window.MPIN || '?'}</b></button>` + rows.map((r, i) => `<button class="set" role="switch" data-i="${i}"><span>${r[0]}<small>${r[1]}</small></span><span class="tog"></span></button>`).join('')
-    + '<button class="set" id="sesave"><span>Your save<small>Share it between your phone and laptop</small></span><span class="btn sm alt">Open</span></button>'
+    + (window.Y7LOCK || !window.setCourse ? '' : `<div class="set" id="secourse"><span>Course<small>${window.COURSE === 7 ? 'Year 7' : 'Year 10'} is on. Each one keeps its own save</small></span><span class="cseg"><button class="btn sm ${window.COURSE === 7 ? 'alt' : ''}" data-c="10">Year 10</button><button class="btn sm ${window.COURSE === 7 ? '' : 'alt'}" data-c="7">Year 7</button></span></div>`)
+    + (window.Y7LOCK ? '' : '<button class="set" id="sesave"><span>Your save<small>Share it between your phone and laptop</small></span><span class="btn sm alt">Open</span></button>')
     + (B.classList.contains('touch') ? '' : '<h2 style="font-size:20px;margin-top:22px">Controls</h2><div class="keys">' + [['Click', 'walk there, or use it'], ['WASD', 'walk'], ['E', 'talk or use'], ['1 to 6', 'pick an answer'], ['Drag', 'look around'], ['Scroll', 'zoom'], ['T', 'topics'], ['B', 'collection book'], ['N', 'notepad'], ['M', 'music'], ['F', 'full screen'], ['Esc', 'close, or open this']].map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join('') + '</div>')
     + '<p><button class="btn" id="x">Close</button></p>');
   const draw = () => o.querySelectorAll('[data-i]').forEach((b) => b.setAttribute('aria-checked', String(rows[+b.dataset.i][2]())));
   o.querySelectorAll('[data-i]').forEach((b) => { b.onclick = async () => { await rows[+b.dataset.i][3](); G.save(); draw(); }; });
   const ap = o.querySelector('#seapp'); if (ap) ap.onclick = () => { if (!isApp()) install(); };
   o.querySelector('#sever').onclick = () => { if (ver === 'old') location.reload(); else check(); }; check();
-  o.querySelector('#x').onclick = G.close; o.querySelector('#sesave').onclick = () => $('#syb').click(); draw();
+  o.querySelector('#x').onclick = G.close; if (o.querySelector('#sesave')) o.querySelector('#sesave').onclick = () => $('#syb').click(); o.querySelectorAll('[data-c]').forEach((b) => { b.onclick = () => { if (+b.dataset.c === window.COURSE) return; G.save(); setCourse(+b.dataset.c); }; }); draw();
 }
 // ===== the app: install it, play with no internet (your own site only) =====
 const SITE = /github\.io$|^localhost$/.test(location.hostname) && 'serviceWorker' in navigator;
