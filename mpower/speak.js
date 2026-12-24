@@ -708,9 +708,9 @@ function build(t, L) {
   if (!/[?!.]$/.test(fr)) fr += '.';
   return { id: 't:' + t + ':' + en.toLowerCase().replace(/[^a-z]+/g, '-').slice(0, 40), t, en, who, v, x, rest, chunk: c, fr, q: /\?$/.test(fr) };
 }
-const ITEMS = Object.entries(LINES).flatMap(([t, l]) => l.map((L) => build(t, L)));
+const ITEMS = Object.entries(LINES).filter(([t]) => window.COURSE !== 7 || t === 'pr').flatMap(([t, l]) => l.map((L) => build(t, L)));
 const PH = PHRASES.flatMap(([g, l]) => l.map(([en, fr, alt, use]) => ({ id: 'p:' + fr.toLowerCase().slice(0, 40), g, en, fr, alt, use, phrase: true })));
-SCENES.forEach((s) => s.prep.forEach(([en, fr, alt]) => { const id = 'p:' + fr.toLowerCase().slice(0, 40); if (!PH.some((p) => p.id === id)) PH.push({ id, g: s.n, en, fr, alt, use: '', phrase: true, scene: s.id }); }));
+SCENES.filter((s) => window.COURSE !== 7 || ['meet', 'cafe'].includes(s.id)).forEach((s) => s.prep.forEach(([en, fr, alt]) => { const id = 'p:' + fr.toLowerCase().slice(0, 40); if (!PH.some((p) => p.id === id)) PH.push({ id, g: s.n, en, fr, alt, use: '', phrase: true, scene: s.id }); }));
 
 LESSONS.forEach((l) => { l.items = l.lines.map((L) => Array.isArray(L) ? { ...build(L[0], L.slice(1)), g: l.id, id: 'l:' + build(L[0], L.slice(1)).id } : { ...L, id: 'l:' + L.fr.toLowerCase().slice(0, 60), g: l.id, phrase: true }); });
 COUSINS.forEach((c) => { c.items = [
@@ -985,7 +985,7 @@ const CSS = `
 function css() { if (document.getElementById('spk-css')) return; const s = document.createElement('style'); s.id = 'spk-css'; s.textContent = CSS; document.head.append(s); }
 
 // ===== what's been learnt (shared by mPower and Wanderwhy on the same phone) =====
-const KEY = 'parle.v1', KSET = 'parle.set';
+const KEY = window.COURSE === 7 ? 'parle.y7' : 'parle.v1', KSET = 'parle.set';
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* full */ } };
 const setts = () => ({ auto: true, ...read(KSET) });
@@ -1012,12 +1012,12 @@ function mount(root, host) {
     st = blend(st, read(KEY));
     const now = Date.now(), due = dueList(st, [...ITEMS, ...TAUGHT(st)], now).length, s = setts();
     screen(`<div class="st">${host.exit ? `<button class="sic" data-back aria-label="Close">${ico('back')}</button>` : ''}<h2>Say it out loud</h2></div>
-     <div class="hero"><div><b class="t">Quickfire tenses</b><p>You get English, you say it in French. 10 goes, about 4 minutes.${due ? ` ${due} old one${due > 1 ? 's' : ''} to check.` : ''}</p></div>
-      <div class="chs"><button class="c ${pick.length ? '' : 'on'}" data-t="" aria-pressed="${!pick.length}">Mix them all</button>${Object.entries(TENSES).map(([k, t]) => `<button class="c ${pick.includes(k) ? 'on' : ''}" data-t="${k}" aria-pressed="${pick.includes(k)}">${t.n}</button>`).join('')}</div>
+     <div class="hero"><div><b class="t">${window.COURSE === 7 ? 'Quickfire French' : 'Quickfire tenses'}</b><p>You get English, you say it in French. 10 goes, about 4 minutes.${due ? ` ${due} old one${due > 1 ? 's' : ''} to check.` : ''}</p></div>
+      <div class="chs"><button class="c ${pick.length ? '' : 'on'}" data-t="" aria-pressed="${!pick.length}">Mix them all</button>${Object.entries(TENSES).filter(([k]) => window.COURSE !== 7 || k === 'pr').map(([k, t]) => `<button class="c ${pick.includes(k) ? 'on' : ''}" data-t="${k}" aria-pressed="${pick.includes(k)}">${t.n}</button>`).join('')}</div>
       <div class="srow"><button class="sb go" data-start>Start</button>${pick.length === 1 ? '<button class="sb" data-teach style="background:var(--scard)">How it works</button>' : ''}</div></div>
-     <h3>Little lessons</h3><div class="scs">${LESSONS.map((l) => `<button class="sc" data-ls="${l.id}"><span><b>${esc(l.n)}</b><small>${esc(l.sub)}</small></span>${st.met['l:' + l.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : '<small class="nw">New</small>'}</button>`).join('')}</div>
+     ${window.COURSE === 7 ? '' : '<h3>Little lessons</h3>'}<div class="scs">${(window.COURSE === 7 ? [] : LESSONS).map((l) => `<button class="sc" data-ls="${l.id}"><span><b>${esc(l.n)}</b><small>${esc(l.sub)}</small></span>${st.met['l:' + l.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : '<small class="nw">New</small>'}</button>`).join('')}</div>
      <h3>Word cousins</h3><p style="color:var(--smu);font-size:14.5px;margin:-4px 0 8px">A French word and its fancy English relative, two for one.</p><div class="scs">${COUSINS.map((c) => `<button class="sc" data-co="${c.id}"><span><b>${esc(c.n)}</b><small>${esc(c.words.map((w) => w.fr.replace(/^(l'|le |la )/, '')).join(', '))}</small></span>${st.met['c:' + c.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : '<small class="nw">New</small>'}</button>`).join('')}</div>
-     <h3>Have a conversation</h3><div class="scs">${SCENES.map((c) => `<button class="sc" data-sc="${c.id}">${face(c.who)}<span><b>${c.n}</b><small>${c.sub}</small></span>${st.scenes[c.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : ''}</button>`).join('')}</div>
+     <h3>Have a conversation</h3><div class="scs">${SCENES.filter((c) => window.COURSE !== 7 || ['meet', 'cafe'].includes(c.id)).map((c) => `<button class="sc" data-sc="${c.id}">${face(c.who)}<span><b>${c.n}</b><small>${c.sub}</small></span>${st.scenes[c.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : ''}</button>`).join('')}</div>
      <h3>Phrases people really use</h3><div class="scs">${PHRASES.map(([g, l]) => { const n = l.filter(([, fr]) => (st.w['p:' + fr.toLowerCase().slice(0, 40)] || {}).b >= 2).length; return `<button class="sc" data-ph="${esc(g)}"><span><b>${g}</b><small>${esc(l.slice(0, 2).map((p) => spoken(p[1])).join(', '))}...</small></span><small>${n}/${l.length}</small></button>`; }).join('')}</div>
      <label class="set"><input type="checkbox" ${s.auto ? 'checked' : ''} data-auto> Open the mic by itself</label>
      ${noMic ? `<p class="note">${noMic}</p>` : ''}${st.said ? `<p class="note">You've said ${st.said} things out loud so far.</p>` : ''}`);
@@ -1297,7 +1297,7 @@ window.addEventListener('keydown', (e) => {
 setInterval(() => { if (open1 && !open1.app.visible()) { const h = open1.host; open1.app.stop(); open1 = null; h.shut && h.shut(); } }, 600);   // closed some other way: mic off
 function show(root, host, id) { const app = mount(root, host); open1 = { root, app, host }; host.begin && host.begin(); id ? app.lesson(id) : app.home(); return app; }
 // The first little lesson that hasn't been done on this device, for the Wanderwhy feed.
-const newLesson = () => { const m = read(KEY).met || {}, l = LESSONS.find((x) => !m['l:' + x.id]); return l ? { id: l.id, n: l.n, tease: l.tease } : null; };
+const newLesson = () => { if (window.COURSE === 7) return null; const m = read(KEY).met || {}, l = LESSONS.find((x) => !m['l:' + x.id]); return l ? { id: l.id, n: l.n, tease: l.tease } : null; };
 window.SPEAK = { show, mount, newLesson, open: () => {} };
 
 // ===== in mPower: Madame Laurent runs it, islanders are who you talk to =====
