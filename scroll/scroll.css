@@ -437,3 +437,4 @@ button.shelf strong { text-align: left; }
 /* 2026-12-22: seven buttons on the side now */
 .rail { gap: 9px; }
 @media (max-height: 700px) { .rail { gap: 5px; } .rail-icon { width: 42px; height: 42px; } .rail-icon svg { width: 23px; height: 23px; } }
+.card.recall .hint { text-align: left; }
