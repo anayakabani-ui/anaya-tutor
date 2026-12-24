@@ -42,6 +42,7 @@ async function full() {
 function settings() {
   const rows = ROWS.filter((r) => !r[4] || r[4]());
   const o = G.over('<h2>Settings</h2>' + (SITE ? `<button class="set" id="seapp"><span>mPower app<small>${line()}</small></span>${isApp() ? '' : '<span class="btn sm">Install</span>'}</button>` : '') + `<button class="set" id="sever"><span>Version<small>${verLine()}</small></span><b class="pin">PIN ${window.MPIN || '?'}</b></button>` + rows.map((r, i) => `<button class="set" role="switch" data-i="${i}"><span>${r[0]}<small>${r[1]}</small></span><span class="tog"></span></button>`).join('')
+    + '<button class="set" id="sestory"><span>Opening story<small>The storm, Drift and Ray</small></span><span class="btn sm alt">Watch</span></button>'
     + (window.Y7LOCK || !window.setCourse ? '' : `<div class="set" id="secourse"><span>Course<small>${window.COURSE === 7 ? 'Year 7' : 'Year 10'} is on. Each one keeps its own save</small></span><span class="cseg"><button class="btn sm ${window.COURSE === 7 ? 'alt' : ''}" data-c="10">Year 10</button><button class="btn sm ${window.COURSE === 7 ? '' : 'alt'}" data-c="7">Year 7</button></span></div>`)
     + (window.Y7LOCK ? '' : '<button class="set" id="sesave"><span>Your save<small>Share it between your phone and laptop</small></span><span class="btn sm alt">Open</span></button>')
     + (B.classList.contains('touch') ? '' : '<h2 style="font-size:20px;margin-top:22px">Controls</h2><div class="keys">' + [['Click', 'walk there, or use it'], ['WASD', 'walk'], ['E', 'talk or use'], ['1 to 6', 'pick an answer'], ['Drag', 'look around'], ['Scroll', 'zoom'], ['T', 'topics'], ['B', 'collection book'], ['N', 'notepad'], ['M', 'music'], ['F', 'full screen'], ['Esc', 'close, or open this']].map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join('') + '</div>')
@@ -50,6 +51,7 @@ function settings() {
   o.querySelectorAll('[data-i]').forEach((b) => { b.onclick = async () => { await rows[+b.dataset.i][3](); G.save(); draw(); }; });
   const ap = o.querySelector('#seapp'); if (ap) ap.onclick = () => { if (!isApp()) install(); };
   o.querySelector('#sever').onclick = () => { if (ver === 'old') location.reload(); else check(); }; check();
+  o.querySelector('#sestory').onclick = () => STORY.play(true);
   o.querySelector('#x').onclick = G.close; if (o.querySelector('#sesave')) o.querySelector('#sesave').onclick = () => $('#syb').click(); o.querySelectorAll('[data-c]').forEach((b) => { b.onclick = () => { if (+b.dataset.c === window.COURSE) return; G.save(); setCourse(+b.dataset.c); }; }); draw();
 }
 // ===== the app: install it, play with no internet (your own site only) =====
@@ -81,7 +83,7 @@ async function install() {
 // ===== am I on the latest version? =====
 // Asks the site for the newest PIN, then checks that the files this page really ran are the ones that go with it.
 let ver = '', busyV = false, next = 0;
-const verLine = () => ({ latest: "You're on the latest version", old: `PIN ${next} is out. Tap to get it`, part: 'An update is still arriving. Try again in a few minutes', off: "Can't check with no internet" }[ver] || 'Checking...');
+const verLine = () => ({ latest: "You're on the latest version", old: `PIN ${next} is on its way in. Tap to swap now`, part: 'An update is still arriving. Try again in a few minutes', off: "Can't check with no internet" }[ver] || 'Checking...');
 const setVer = (v) => { ver = v; const s = $('#sever small'); if (s) s.textContent = verLine(); };
 const print = async (r) => [...new Uint8Array(await crypto.subtle.digest('SHA-1', await r.arrayBuffer()))].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 10);
 const keptRan = () => new Promise((ok) => {
@@ -91,21 +93,21 @@ const keptRan = () => new Promise((ok) => {
 });
 let ranOld = null;
 async function check() {
-  if (busyV) return; busyV = true; if (ver !== 'latest' && ver !== 'old') setVer('');
+  if (busyV) { again = true; return; } busyV = true; if (ver !== 'latest' && ver !== 'old') setVer('');
   try {
     if (!SITE || !window.MPIN) throw 0;
     const v = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json();
-    if (v.pin > window.MPIN) { next = v.pin; setVer('old'); note(`There's a newer version, <b>PIN ${next}</b>`, 'old' + next, () => location.reload()); return; }
+    if (v.pin > window.MPIN) { next = v.pin; setVer('old'); getReady(v); return; }
     if (v.pin < window.MPIN) { setVer('part'); return; }
     if (!ranOld) ranOld = await keptRan();
     if (!ranOld) { setVer('part'); return; }
     const box = await caches.open('mpower-app-1');
     for (const [f, h] of Object.entries(v.code)) {
       const got = ranOld[f] || await print(await box.match(new URL(f, location.href).href.replace(/\?.*/, '')) || await fetch(f));
-      if (got !== h) { setVer('part'); return; }
+      if (got !== h) { setVer('part'); getReady(v, 1); return; }
     }
     setVer('latest'); note(`Cool, you're on the latest version! <b>PIN ${window.MPIN}</b>`, 'pin' + window.MPIN);
-  } catch (e) { setVer('off'); } finally { busyV = false; }
+  } catch (e) { setVer('off'); } finally { busyV = false; if (again) { again = false; setTimeout(check, 300); } }
 }
 // a one-time note: waits until you're walking about, and never says the same thing twice
 function note(text, id, tap) {
@@ -119,7 +121,30 @@ function note(text, id, tap) {
     const off = () => n.remove(); n.querySelector('button').onclick = () => { off(); if (tap) tap(); }; setTimeout(off, 15000);
   }, 700);
 }
-if (SITE) { setTimeout(check, 3500); addEventListener('online', () => setTimeout(check, 1500)); }
+// ===== updates arrive by themselves =====
+// A newer PIN is fetched and checked quietly, then the game swaps over when you're not in the middle of anything.
+const KEEP = { get: (k) => { try { return sessionStorage.getItem('mpower.' + k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem('mpower.' + k, v); } catch (e) { /* fine */ } }, del: (k) => { try { sessionStorage.removeItem('mpower.' + k); } catch (e) { /* fine */ } } };
+let upd = null, again = false, used = Date.now(), born = Date.now();
+['pointerdown', 'keydown', 'pointermove', 'wheel'].forEach((n) => addEventListener(n, () => { used = Date.now(); }, { passive: true, capture: true }));
+const free = () => { const a = document.activeElement; return G.mode === 'walk' && !G.K && !G.WALK && !(window.STORY && (STORY.open || STORY.tour)) && !B.classList.contains('notes') && !(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) && getComputedStyle($('#load')).display === 'none' && !['#sch', '#ho'].some((s) => { const q = $(s); return q && getComputedStyle(q).display !== 'none'; }); };
+async function getReady(v, same) {   // same = this PIN is open, but an old copy of one of its files is what ran
+  const key = same ? 'fix' : 'got'; if (upd) return; if (KEEP.get(key) === String(v.pin)) return same ? 0 : note(`There's a newer version, <b>PIN ${v.pin}</b>`, 'old' + v.pin, () => location.reload());   // tried once already, so don't go round in circles
+  upd = { pin: v.pin }; if (navigator.serviceWorker.controller) navigator.serviceWorker.getRegistration().then((r) => r && r.update()).catch(() => {});
+  try {   // the site gets a new version one file at a time, so wait until all of it has landed
+    for (const [f, h] of Object.entries(v.code)) { const r = await fetch(f + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok || await print(r) !== h) throw 0; }
+  } catch (e) { upd = null; setTimeout(check, 75000); return; }
+  const t = setInterval(() => { if (!free() || !(document.hidden || (Date.now() - born < 15000 && Date.now() - used > 1500) || Date.now() - used > 20000)) return; clearInterval(t); swap(v.pin, key); }, 700);
+}
+function swap(pin, key) { G.save(); const s = G.scene, w = Object.keys(G.WSC).find((k) => G.WSC[k] === s), r = Object.keys(G.ROOMS).find((k) => G.ROOMS[k] === s); KEEP.set(key, pin); KEEP.set('back', JSON.stringify([s === G.ISL ? 'i' : w ? 'w' : r ? 'r' : '', w || r || '', G.P.x, G.P.y, Date.now()])); location.reload(); }
+// after swapping, put you back where you stood
+(() => { const b = KEEP.get('back'); if (!b) return; KEEP.del('back'); try { const [k, id, x, y, at] = JSON.parse(b), s = k === 'i' ? G.ISL : k === 'w' ? G.WSC[id] : null; if (Date.now() - at > 60000 || !s) return; const t = setInterval(() => { if (getComputedStyle($('#load')).display !== 'none') return; clearInterval(t); if (G.mode === 'walk') G.go(s, x, y); }, 60); } catch (e) { /* start at home */ } })();
+if (SITE) {
+  setTimeout(check, 1200); setInterval(() => { if (!document.hidden) check(); }, 600000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { born = Date.now(); check(); } });
+  // Chrome and Edge let an installed app look for a new version now and then while it's closed
+  navigator.serviceWorker.ready.then(async (r) => { if (!r.periodicSync) return; const p = await navigator.permissions.query({ name: 'periodic-background-sync' }); if (p.state === 'granted') await r.periodicSync.register('mpower-new', { minInterval: 6 * 3600e3 }); }).catch(() => {});
+}
+if (SITE) { addEventListener('online', () => setTimeout(check, 1500)); }
 // a small on/off switch for use inside a panel
 window.UISW = (id, text, on) => `<button class="set in" id="${id}" role="switch" aria-checked="${on}"><span>${text}</span><span class="tog"></span></button>`;
 
