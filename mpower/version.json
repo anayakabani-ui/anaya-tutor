@@ -1,17 +1,17 @@
 {
- "pin": 224,
- "sig": "b123f16e6190",
+ "pin": 225,
+ "sig": "cdff3baa1b16",
  "code": {
-  "index.html": "26fdb7146e",
-  "y7.html": "c6dbcebd01",
+  "index.html": "73f10c430f",
+  "y7.html": "7805f57d68",
   "y7.js": "03a93c4e6d",
   "y7p.js": "827179550c",
-  "ui.css": "aeee30debc",
+  "ui.css": "a4811935e6",
   "ui.js": "aa8e55cc46",
   "cloud.js": "5943b24d19",
   "faces.js": "482371ea1d",
   "story.js": "1582f11c05",
-  "speak.js": "3c2eeda88b",
+  "speak.js": "37c1f0bcd2",
   "handson.js": "f418defb3a",
   "lessons.js": "d31c7ac4cd",
   "arcade.js": "f59513abf1",
@@ -31,6 +31,7 @@
   "boss.js": "22c95f8792",
   "rider.js": "f7ef1ed49a",
   "wild.js": "88a306d95f",
+  "frland.js": "fb6ddf9609",
   "atlas.js": "98005e8be2"
  }
 }
