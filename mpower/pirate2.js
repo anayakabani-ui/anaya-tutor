@@ -54,7 +54,7 @@ const meet = (p, u, r, v) => { const k = u[0] * v[1] - u[1] * v[0]; if (Math.abs
 const dirv = (th) => [Math.sin(th * Math.PI / 180), -Math.cos(th * Math.PI / 180)];
 const clear = (x, y) => inEl(EL, x, y) < .74 && [[0, 0], [34, 0], [-34, 0], [0, 26], [0, -26]].every(([a, b]) => !isle.blocked(x + a, y + b)) && [...isle.spots.filter((s) => s.id !== 'pdig'), ...isle.doors, isle.npcs[0], isle.npcs[1]].every((s) => Math.hypot(s.x - x, s.y - y) > 96);
 // old topics, hidden in the paces. [question, answer, wrong answers people get, how]
-const INK = [
+const INK = window.Y7 ? Y7.INK : [
   ['√50 × √8', 20, { 29: "That's √50 and √8 squashed together then rounded. Multiply what's under the roots." , 400: "That's 50 × 8. You still need the root." }, '√50 × √8 = √400, and √400 = 20.'],
   ['16<sup>¾</sup> × 5', 40, { 60: "That's ¾ of 16. The 4 on the bottom means fourth root.", 80: 'The fourth root of 16 is 2, not 4. Then cube it.' }, 'Fourth root of 16 is 2. 2³ = 8. 8 × 5 = 40.'],
   ['the angle at the edge, if the angle at the centre on the same arc is 84°', 42, { 168: 'You doubled it. The centre is the big one.', 84: "They're not the same. The centre is double the edge.", 96: "That's 180 − 84, which is for opposite corners of a cyclic quadrilateral." }, 'The centre is double the edge, so 84 ÷ 2 = 42.'],
