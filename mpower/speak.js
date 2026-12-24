@@ -1599,7 +1599,7 @@ window.SPEAK = { show, mount, newLesson, open: () => {} };
   const host = {
     who: (k) => (k === 'leo' && !window.FRLAND ? host.who('friend') : { img: 'img/' + CAST[k][0] + '.webp', n: CAST[k][1], pitch: CAST[k][2] }),
     load: () => G.S.speak, store: (st) => { G.S.speak = st; G.save(); }, sfx: (k) => G.sfx(k),
-    reward: (n, why) => { const g = window.EARN ? EARN(n) : n; G.gems(g, why); return '+' + g + ' gems'; }, exit: () => G.close(),
+    reward: (n, why) => { const g = G.gems(n, why); return '+' + g + ' gems'; }, exit: () => G.close(),
     begin: () => G.musStop && G.musStop(), shut: () => G.S.music !== false && G.musStart && G.musStart(),   // the mic would hear the music
     scroller: () => document.getElementById('over'),
   };
