@@ -113,6 +113,62 @@ export function badSource(card) {
   return card.subject === "French" && (card.kind === "lesson" || card.kind === "wow");
 }
 
+// 2026-12-24: cards nobody would stop for: a news site's front page, a
+// conference listing, a paper about nothing on her course, grim crime. The
+// laptop has the same rule (scroll_more.dull); this hides the ones already here.
+const NOT_ARTICLE = /^bbc home|\|\s*breaking news|\bnews written by\b|\|[^|]*\|[^|]*\||\bsymposium\b|\bproceedings of\b|\bvolume \d+|\border of play\b|\bschedule and results\b|\bcoffee mornings?\b|\bunification bout\b/i;
+const GRIM = /\b(murder(s|ed|er|ers)?|serial killer|killer confessed|stabb(ed|ing)|rap(e|ed|ist)|sexual(ly)? (assault|abuse|harass)\w*|allegations of abuse|terror attack|counter-terror|fbi used at waco)\b/i;
+export function dull(card) {
+  if (!card || !["wow", "lesson", "whimsy"].includes(card.kind)) return false;
+  const title = String(card.title || card.headline || "").trim();
+  if (NOT_ARTICLE.test(title) || GRIM.test(title)) return true;
+  // three words from Google News is a section of a website ("Early careers")
+  if (/news\.google\.com/.test(String(card.link || "")) && title.split(/\s+/).length <= 3 && !/[?!\d]/.test(title)) return true;
+  return card.kind === "whimsy" && hardRead(card) && !card.plain;
+}
+
+// The line under the title, or "" when it only says the title again.
+export function hookWords(card) {
+  const hook = String((card || {}).hook || "").trim();
+  if (/^(full (video|episode)\b|from [\w .]+$|subscribe\b|https?:)/i.test(hook)) return "";
+  const bare = (t) => String(t || "").toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim();
+  const title = bare(card.title || card.headline);
+  let left = bare(hook);
+  if (!title || !left.startsWith(title.slice(0, 60))) return hook;
+  left = left.split(title).join(" ");
+  const src = bare(card.source);
+  if (src) left = left.split(src).join(" ");
+  return left.trim().split(/\s+/).filter(Boolean).length < 3 ? "" : hook;
+}
+
+// ---------------------------------------------------------------- 2026-12-24: "Remember this?"
+// Words and Learn cards she's already been through come back as a question,
+// further apart each time she gets them. Made here, so it works offline, and
+// it can only ever ask about something a card has already taught her.
+export const RECALL_EVERY = 10, RECALL_STEPS = [1, 3, 7, 21, 60];
+export function recallKind(card) {
+  if (!card) return "";
+  if (card.kind === "think" && card.form === "hook" && (card.reveal || []).some((r) => r && r.h === "It means" && r.p)) return "word";
+  return card.kind === "learn" && card.title && card.core ? "idea" : "";
+}
+// First sight of a card: ask about it from tomorrow on.
+export function recallStart(nowMs) { return { step: 0, due: nowMs + 20 * 3600000 }; }
+// how: "got", "nearly" or "forgot". Past the last step it's learned, no more asking.
+export function recallNext(entry, how, nowMs) {
+  const step = Number((entry || {}).step) || 0;
+  const next = how === "got" ? step + 1 : how === "nearly" ? step : 0;
+  if (next > RECALL_STEPS.length) return { step: next, due: 0, learned: true };
+  return { step: next, due: nowMs + RECALL_STEPS[Math.max(0, next - 1)] * 86400000 };
+}
+// The next one to ask, or null. Ones that are due come first, then cards
+// from before this existed, shuffled. skip: ids not to ask (saved, knew it, on the page).
+export function recallPick(seenCards, recall, skip, nowMs, seed) {
+  const log = recall || {}, no = new Set(skip || []);
+  const can = (seenCards || []).filter((c) => recallKind(c) && !no.has(c.id) && !(log[c.id] && (log[c.id].learned || log[c.id].due > nowMs)));
+  const at = (c) => (log[c.id] ? log[c.id].due : Infinity);
+  return can.sort((a, b) => (at(a) === at(b) ? 0 : at(a) - at(b)) || cardHash(a.id, seed) - cardHash(b.id, seed))[0] || null;
+}
+
 // 2026-12-22: a question can be answered again when the first answer was
 // wrong. Only the newest answer to each question counts.
 export function staleAnswers(batches) {
@@ -451,10 +507,10 @@ export function visibleBatches(batches, pulled, before, keep, fixes) {
   const gone = new Set(pulled || []);
   const saved = new Set(keep || []);
   const fix = fixes || {};                 // {card id: the parts put right}
-  if (!gone.size && !before && !Object.keys(fix).length) return batches;
+  if (!gone.size && !before && !Object.keys(fix).length && !(batches || []).some((b) => (b.cards || []).some(dull))) return batches;
   return batches.map((b) => {
     const old = isCleared(b.id, before);
-    const cards = (b.cards || []).filter((c) => !c || !(gone.has(c.id) || (old && c.kind !== "answer" && !saved.has(c.id))));
+    const cards = (b.cards || []).filter((c) => !c || !(gone.has(c.id) || (dull(c) && !saved.has(c.id)) || (old && c.kind !== "answer" && !saved.has(c.id))));
     const mended = cards.map((c) => (c && fix[c.id] ? { ...c, ...fix[c.id] } : c));
     return cards.length === (b.cards || []).length && mended.every((c, i) => c === cards[i]) ? b : { ...b, cards: mended };
   });
