@@ -4,8 +4,9 @@
 (() => {
 const M = ['happy', 'sad', 'shock', 'cross'], TAG = /^\s*\[(happy|sad|shock|cross|calm)\]\s*/;
 const WHO = new Set('bo ken rosa archie pierre jingle pip mo coco laurent bram drift wil fizz ivy mabel juniper surd percy keeper helm gunner purser poppy george lennie candy crooks cwife slim'.split(' '));
+const VEC = new Set(); // people whose faces are vectors (.svg)
 const PIC = {}; let now = '', cur = null;
-const load = (id) => { if (PIC[id] || !WHO.has(id)) return; PIC[id] = {}; M.forEach((m) => { const i = new Image(); i.onload = () => { PIC[id][m] = i; if (cur === id && now === m && again) again(); }; i.src = `img/fx_${id}_${m}.webp`; }); };
+const load = (id) => { if (PIC[id] || !WHO.has(id)) return; PIC[id] = {}; M.forEach((m) => { const i = new Image(); i.onload = () => { PIC[id][m] = i; if (cur === id && now === m && again) again(); }; i.onerror = () => { i.onerror = null; i.src = `img/fx_${id}_${m}.webp`; }; i.src = `img/fx_${id}_${m}.${VEC.has(id) ? 'svg' : 'webp'}`; }); };
 let again = null;
 // A guess from the words. Careful ones first, and plain talk stays calm.
 const RULES = [
@@ -16,7 +17,7 @@ const RULES = [
 ];
 const mood = (t) => { t = String(t || ''); if (/^(what|which|how|why|who|where|when|combien|comment|quel)\b[^!]*\?$/i.test(t.trim())) return ''; for (const [m, r] of RULES) if (r.test(t)) return m; return ''; };
 window.FX = {
-  add(...ids) { ids.flat().forEach((i) => WHO.add(i)); }, mood, load, WHO,
+  add(...ids) { ids.flat().forEach((i) => WHO.add(i)); }, mood, load, WHO, VEC,
   // called with every line somebody says: sets the face and hands the words back without the tag
   say(id, text) { const s = String(text), m = s.match(TAG); now = m ? (m[1] === 'calm' ? '' : m[1]) : mood(s); cur = id; load(id); return m ? s.replace(TAG, '') : text; },
   // draws the face. False means "use the normal one"
