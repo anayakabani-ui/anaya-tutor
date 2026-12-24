@@ -344,15 +344,15 @@ function islandScene() {
       { id: 'pst', x: 520, y: 784, name: 'Trading Post', go: shut('stall', ["Trading Post. Doubloons in, treasure out. Nobody to mind the till yet.", "Hang on to your doubloons. You'll want them the minute it opens."]) },
       { id: 'pc', x: 1560, y: 812, name: 'Cannon', go: shut('cannon', ["Lovely, isn't it? Fires in a perfect curve. I've got no gunner to aim it though.", 'And I am not allowed. Not after last time.']) },
       { id: 'pch', x: 1500, y: 676, name: 'Locked chest', go: shut('chest', ['That chest? No idea what\'s in it. The map that says where the key is got torn to bits in the storm.', 'If a piece turns up, you\'ll be the first to know.']) }],
-    blocked(x, y) { if (inEl(EL, x, y) > .86) return true; if (inEl(POOL, x, y) < 1) return true; if (x > 1075 && x < 1545 && y > 478 && y < 570) return true; for (const [, px, py, , w, d] of PROPS) if (w && Math.abs(x - px) < w && y > py - d && y < py + 6) return true; return false; },
+    blocked(x, y) { const big = PIR.land5; if (big ? !big.free(x, y) : inEl(EL, x, y) > .86) return true; if (inEl(POOL, x, y) < 1) return true; if (x > 1075 && x < 1545 && y > 478 && y < 570) return true; for (const [, px, py, , w, d] of PROPS) if (w && Math.abs(x - px) < w && y > py - d && y < py + 6) return true; return false; },
     draw(c, t) {
       tide(); const P = G.P;
       const wx = 2300 - ((t * .5) % 3400); pic(c, 'whale', wx, 150 + Math.sin(t / 80) * 20, 210, { rot: Math.sin(t / 90) * .04 });
-      G.vecIsland(c, EL.cx, EL.cy, EL.rx, EL.ry, 235, SAND);
+      if (PIR.land5) PIR.land5.draw(c, t); else G.vecIsland(c, EL.cx, EL.cy, EL.rx, EL.ry, 235, SAND);
       c.lineCap = 'round'; c.strokeStyle = 'rgba(201,160,82,.22)'; c.lineWidth = 5; for (const [x, y, w] of [[520, 560, 60], [1180, 480, 70], [1500, 860, 54], [260, 760, 40], [760, 760, 80], [980, 800, 60], [620, 480, 46], [1360, 760, 64], [1040, 440, 40]]) { c.beginPath(); c.moveTo(x - w, y); c.quadraticCurveTo(x, y - 14, x + w, y); c.stroke(); }
       c.fillStyle = 'rgba(176,132,62,.3)'; for (let i = 0; i < 34; i++) { const u = i / 33, x = mix(170, 760, u), y = 652 + Math.sin(u * 5) * 16 + (i % 2 ? 7 : -7); c.beginPath(); c.ellipse(x, y, 7, 4, .1, 0, 7); c.fill(); }
       const L = G.IM.pi_lagoon; if (L && L.naturalWidth) { const w = 770, h = w * L.naturalHeight / L.naturalWidth; c.drawImage(L, POOL.cx - w / 2, 892, w, h); c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 3; for (let i = 0; i < 5; i++) { const x = 640 + i * 84 + Math.sin(t / 34 + i) * 9, y = 972 + (i % 3) * 22; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 28, y); c.stroke(); } for (let i = 0; i < 6; i++) { const k = ((t * 1.6 + i * 37) % 170) / 170, x = 760 + i * 24; line(c, [[x, 1146 + k * 150], [x, 1166 + k * 150]], `rgba(255,255,255,${.6 * Math.sin(k * 3.14)})`, 4); } }
-      for (let i = 0; i < 6; i++) puff(c, ((i * 390 + t * .25) % 2300) - 200, 1380 + (i * 61) % 90, 1.1 + (i % 3) * .3, .85);
+      if (!PIR.land5) for (let i = 0; i < 6; i++) puff(c, ((i * 390 + t * .25) % 2300) - 200, 1380 + (i * 61) % 90, 1.1 + (i % 3) * .3, .85);
       pic(c, 'post', 96, 622, 78); pic(c, 'post', 84, 700, 80);
       crabs.forEach((k, i) => { const d = Math.hypot(P.x - k.x0, P.y - k.y); if (d < 95) k.off = 1; const to = k.x0 + (k.off ? (i ? 78 : -84) : 0); k.go = Math.abs(to - k.x) > 2; k.x += clamp(to - k.x, -3.4, 3.4); });
       roam(t); drawCoins(c, t, 'i'); if (PIR.under) PIR.under(c, t);
@@ -375,7 +375,7 @@ function roam(t) { // the monkey hops about, the turtle takes its time
 }
 function land() { // step onto the sand
   G.go(isle, 196, 660); const d = D(); hud(); tide(); const n = wash.filter((w) => !d.got[w[0]]).length;
-  if (!d.met) { G.toast(window.Y7 ? 'Mathland' : 'The pirate island'); setTimeout(() => { if (G.scene === isle && G.mode === 'walk') G.pop(isle.npcs[0], 'WHO GOES THERE?', 5); }, 600); } else G.toast(n ? `The tide brought in ${n} ${n === 1 ? 'doubloon' : 'doubloons'}` : window.Y7 ? 'Mathland' : 'The pirate island');
+  if (!d.met) { G.toast(window.Y7 ? 'Mathland' : 'The pirate island'); setTimeout(() => { if (G.scene === isle && G.mode === 'walk') G.pop(isle.npcs[0], 'WHO GOES THERE?', 5); }, 600); } else G.toast(n ? `The tide brought in ${n} ${n === 1 ? 'doubloon' : 'doubloons'}` : window.Y7 ? 'Mathland' : window.Y7 ? 'Mathland' : window.Y7 ? 'Mathland' : window.Y7 ? 'Mathland' : window.Y7 ? 'Mathland' : 'The pirate island');
 }
 function peek() { const d = D(); if (!d.got.c12) { take('c12', 1330, 620); return G.chat('surd', ['*You stick your arm in the hole. Something cold. A doubloon!*', "Oi. That's my ship you're rummaging in.", '...Keep it. But stay out of there for now, the floor\'s rotten. We\'ll patch her up together one day.'], [{ t: 'Deal' }]); } shut('w', ["Isn't she beautiful? Apart from the hole.", "Floor's rotten, so nobody's going in yet. One day we'll have her floating again."])(); }
 function rummage() { if (!D().got.c11) { take('c11', 1066, 590); return G.pop(isle.npcs[0], 'Was that in my barrel?!', 3); } G.toast('Just seaweed now'); }
