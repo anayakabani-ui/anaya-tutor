@@ -17,6 +17,7 @@ const pieces = () => Math.max(0, sum(M('mp')) - 4 * (D().mu || 0)), ready = () =
 const have = (k) => Object.entries(M('gi')).concat(Object.entries(M('us')).map(([a, b]) => [a, -b])).reduce((t, [id, n]) => t + (id.split(':')[0] === k ? n : 0), 0);
 const uid = () => Date.now().toString(36) + ri(100, 999), give = (k, n = 1, id = uid()) => { M('gi')[k + ':' + id] = n; }, use = (k, n = 1) => { M('us')[k + ':' + uid()] = n; };
 const spend = (n, id = uid()) => { M('sp')[id] = (M('sp')[id] || 0) + n; }, earn = (n, id = uid()) => { D().got['w' + id] = n; };
+K.pay = (n, id) => { if (coins() < n) return false; spend(n, id); G.save(); hud(1); return true; }; // other files take doubloons through this
 const day = () => String(daySeed()), rnd = (s) => { s = (s * 9301 + 49297) % 233280; return () => (s = (s * 9301 + 49297) % 233280) / 233280; };
 const own = (k) => !!M('ow')[k];
 
@@ -177,8 +178,8 @@ function ents(E, c, t) {
 function won(m) {
   setTimeout(() => { act = null; }, 1500);
   const n = m.i, d = D(), prize = n === 0 ? [['pearl', 2]] : n % 8 === 7 ? [['moon', 1]] : n % 3 === 1 ? [['ruby', 1]] : [['pearl', 2]]; tries = 0; X = null;
-  if ((d.mu || 0) === n) { d.mu = n + 1; d.got['x' + n] = 8; prize.forEach(([k, a]) => give(k, a, 'x' + n)); G.S.gems += 5; } G.save(); hud(1); mapPill(1);
-  const o = G.over(`<h2>You found it!</h2><div class="prize">${[['dub', 8, 'doubloons'], ...prize.map(([k, a]) => [k, a, { pearl: 'pearls', ruby: 'ruby', moon: 'moonstone' }[k]])].map(([k, a, t]) => `<span>${img(k, 62)}<b>${a}</b><small>${t}</small></span>`).join('')}<span><img src="img/gem.webp" alt="" style="height:62px" onerror="this.style.display='none'"><b>5</b><small>gems</small></span></div>${n === 0 ? `<p>And a <b>small iron key</b>, right at the bottom. Didn't Captain Surd have a locked chest over by the wreck?</p>` : ''}<p>Shiny things can be swapped at the <b>Trading Post</b>.${ready() ? ' And you\'ve already got enough pieces for another map.' : ''}</p><p><button class="btn" id="x">Nice</button></p>`); o.querySelector('#x').onclick = G.close;
+  if ((d.mu || 0) === n) { d.mu = n + 1; d.got['x' + n] = 3; prize.forEach(([k, a]) => give(k, a, 'x' + n)); G.S.gems += K.earn(5); } G.save(); hud(1); mapPill(1);
+  const o = G.over(`<h2>You found it!</h2><div class="prize">${[['dub', 3, 'doubloons'], ...prize.map(([k, a]) => [k, a, { pearl: 'pearls', ruby: 'ruby', moon: 'moonstone' }[k]])].map(([k, a, t]) => `<span>${img(k, 62)}<b>${a}</b><small>${t}</small></span>`).join('')}<span><img src="img/gem.webp" alt="" style="height:62px" onerror="this.style.display='none'"><b>${K.earn(5)}</b><small>gems</small></span></div>${n === 0 ? `<p>And a <b>small iron key</b>, right at the bottom. Didn't Captain Surd have a locked chest over by the wreck?</p>` : ''}<p>Shiny things can be swapped at the <b>Trading Post</b>.${ready() ? ' And you\'ve already got enough pieces for another map.' : ''}</p><p><button class="btn" id="x">Nice</button></p>`); o.querySelector('#x').onclick = G.close;
 }
 const near = (a, b, e = 7) => off(a, b) <= e;
 function wrong(m, p) { // where did it go wrong
@@ -192,8 +193,8 @@ function boot(a) { act = null; const m = a.m, p = [a.x, a.y]; tries++; D().bo = 
 // the locked chest by the wreck. The first map has its key
 function lockbox() {
   const d = D(); if (d.ch) return G.toast('Empty. You had the lot'); if (!d.mu) return G.chat('surd', ["That chest? Locked. I buried the key so nobody'd nick it.", 'Then I drew a map so I wouldn\'t forget. Then the storm ripped up the map. Four pieces, all over the island.'], [{ t: "I'll look out for them" }], 'Captain Surd');
-  d.ch = 1; d.got.chest = 10; give('ruby', 1, 'chest'); give('odd', 1, 'chest'); G.save(); hud(1); G.sfx('build'); G.confetti(1500, 610); const p = K.PROPS.find((x) => x[0] === 'chest'); if (p) p[0] = 'chesto';
-  const o = G.over(`<h2>The key fits</h2><div class="prize"><span>${img('dub', 62)}<b>10</b><small>doubloons</small></span><span>${img('ruby', 62)}<b>1</b><small>ruby</small></span><span>${img('odd', 62)}<b>1</b><small>???</small></span></div><p>That last one's a coin, sort of. It's got a square hole in it and it's warm. Captain Surd says it isn't theirs, and goes a bit quiet.</p><p><button class="btn" id="x">Keep it safe</button></p>`); o.querySelector('#x').onclick = G.close;
+  d.ch = 1; d.got.chest = 4; give('ruby', 1, 'chest'); give('odd', 1, 'chest'); G.save(); hud(1); G.sfx('build'); G.confetti(1500, 610); const p = K.PROPS.find((x) => x[0] === 'chest'); if (p) p[0] = 'chesto';
+  const o = G.over(`<h2>The key fits</h2><div class="prize"><span>${img('dub', 62)}<b>4</b><small>doubloons</small></span><span>${img('ruby', 62)}<b>1</b><small>ruby</small></span><span>${img('odd', 62)}<b>1</b><small>???</small></span></div><p>That last one's a coin, sort of. It's got a square hole in it and it's warm. Captain Surd says it isn't theirs, and goes a bit quiet.</p><p><button class="btn" id="x">Keep it safe</button></p>`); o.querySelector('#x').onclick = G.close;
 }
 
 // ===================================================================== the Trading Post
