@@ -23,7 +23,7 @@ export function phaseWords(live) {
   if (live.phase === "lesson" && live.stage === "warm") return "Warm-up in mPower";
   if (live.phase === "lesson" && live.stage === "ready") return "Get your desk ready";
   return { change: "Beat the bell! Get to the " + (live.room || "next room"),
-           lesson: "Lesson on", break: "Break", done: "School's done for today" }[live.phase] || "";
+           lesson: "Lesson on", break: { admin: "Before lessons", friends: "Midday" }[live.kind] || "Break", done: "School's done for today" }[live.phase] || "";
 }
 
 export function readyWords(live) {
@@ -110,4 +110,12 @@ export function dayTotals(day) {
 
 export function subjectsWithoutBig(subjects) {
   return (subjects || []).filter((s) => !String(s.big || "").trim()).map((s) => s.name);
+}
+
+export function slotName(row) {
+  // 2026-12-25: namaz, breaks, and one-off blocks like replies or helping friends
+  if (row.kind === "namaz") return row.subject + " namaz";
+  if (row.kind === "break") return "Break";
+  if (!row.kind) return row.subject === "Break" ? "Break" : row.subject + " namaz";
+  return row.subject;
 }
