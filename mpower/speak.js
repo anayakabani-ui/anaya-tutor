@@ -249,7 +249,7 @@ const PHRASES = [
 // Conversations. prep: phrases learnt first. turns: what they say, what you're trying to say,
 // want = any of these gets understood (accents off), good = nice ways to say it.
 const SCENES = [
-  { id: 'before', n: 'Where did you live before?', sub: 'Talk about your old home and your new one', who: 'friend', bye: 'Merci de m\'avoir raconté tout ça. À bientôt !',
+  { id: 'before', n: 'Where did you live before?', sub: 'Talk about your old home and your new one', who: 'leo', bye: 'Merci de m\'avoir raconté tout ça. À bientôt !',
     prep: [['I used to live in...', 'J\'habitais à...', ['Je vivais à']], ['It was great', 'C\'était génial', ['C\'était super', 'C\'était trop bien']], ['I miss my friends', 'Mes amis me manquent', ['Mes copains me manquent']], ['I\'ve lived here for two years', 'J\'habite ici depuis deux ans', ['Ça fait deux ans que j\'habite ici']], ['I prefer it here', 'Je préfère ici', ['Je préfère être ici']]],
     turns: [
       ['Au fait, tu habitais où avant ?', 'By the way, where did you live before?', 'Say where you used to live', /\b(j ?habit\w+|je viv\w+|je viens|je venais|j ?etais)\b/, ['J\'habitais à Nice, dans le sud de la France.', 'Avant, je vivais à Lyon.'], ['then', 'where']],
@@ -1131,7 +1131,7 @@ const CSS = `
 .spk .sb.go{background:var(--sa);color:var(--son)}.spk .sb.ln{background:none;min-height:42px;padding:8px 12px;font-size:15px;color:var(--smu);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sline)}
 .spk button:hover{filter:brightness(.95);transform:none}.spk button:focus-visible{outline:3px solid var(--sa);outline-offset:2px}
 .spk .srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.spk .srow.mid{justify-content:center}
-.spk .tabs{margin-bottom:12px}.spk .sbt{color:var(--smu);font-size:15px;margin:0 0 10px}.spk .hero{background:var(--ssoft);border-radius:18px;padding:16px 18px;display:grid;gap:12px}.spk .hero p{color:var(--smu);font-size:15px}.spk .hero b.t{font-size:18px;color:var(--stx)}
+.spk .tabs{margin-bottom:12px;gap:6px}.spk .tabs .c{padding:7px 12px}@media (max-width:420px){.spk .tabs .c{padding:7px 9.5px;font-size:14px}}.spk .sbt{color:var(--smu);font-size:15px;margin:0 0 10px}.spk .hero{background:var(--ssoft);border-radius:18px;padding:16px 18px;display:grid;gap:12px}.spk .hero p{color:var(--smu);font-size:15px}.spk .hero b.t{font-size:18px;color:var(--stx)}
 .spk .chs{display:flex;flex-wrap:wrap;gap:7px}.spk .c{border:1.5px solid var(--sline);background:var(--scard);color:var(--stx);border-radius:999px;padding:7px 13px;min-height:40px;font-size:14.5px;font-weight:600;box-shadow:none}
 .spk .c.on{background:var(--sa);border-color:var(--sa);color:var(--son)}
 .spk .scs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
@@ -1167,6 +1167,7 @@ const CSS = `
 .spk .set{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15px;color:var(--stx);font-weight:400;cursor:pointer;min-height:44px}.spk .set input{appearance:none;-webkit-appearance:none;width:44px;height:26px;border-radius:13px;background:var(--sline);position:relative;margin:0;flex:none;cursor:pointer;padding:0;border:0;display:inline-block;transition:background .15s}
 .spk .set input::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}.spk .set input:checked{background:var(--sa)}.spk .set input:checked::after{transform:translateX(18px)}
 .spk .note{font-size:14.5px;color:var(--smu);text-align:center;margin:12px auto 0;max-width:32em}.spk .big{font-size:26px;font-weight:700;margin:6px 0 2px}
+.spk .ile{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:18px;margin:0 0 12px}.spk .pass{background:var(--ssoft);border-radius:18px;padding:14px 16px;margin-top:18px;display:grid;gap:4px}.spk .pass small{color:var(--smu);font-size:14px}.spk .pass .chs{margin-top:6px}.spk .pass .c{display:inline-flex;gap:6px;align-items:center}.spk .c.got{background:var(--sokb);border-color:var(--sok);color:var(--sok)}
 @media (prefers-reduced-motion:reduce){.spk .mic.on{animation:none;outline:5px solid var(--sline)}}
 @media (max-height:520px){.spk .mic{width:66px;height:66px;font-size:25px;margin:8px auto 4px}.spk .ask{padding-top:0}.spk .tm{margin-top:8px}}
 `;
@@ -1191,20 +1192,29 @@ function mount(root, host) {
   const alive = (r) => r === run && root.isConnected;
   const head = (t) => `<div class="st"><button class="sic" data-back aria-label="Back">${ico('back')}</button><h2>${t}</h2></div>`;
   const hear = (label = 'Hear it') => `<button class="sb" data-hear>${ico('ear')} ${label}</button><button class="sb" data-slow>Slower</button>`;
-  const face = (kind) => { const w = host.who(kind); return w.img ? `<img class="av" src="${esc(w.img)}" alt="">` : `<i class="av">${esc(w.n.replace(/^(Le|La|Une|Un) /, '').charAt(0).toUpperCase())}</i>`; };
+  const cast = (k) => { try { return host.who(k) || host.who('friend'); } catch (e) { return host.who('friend'); } };   // Wanderwhy hasn't got a Léo
+  const face = (kind) => { const w = cast(kind); return w.img ? `<img class="av" src="${esc(w.img)}" alt="">` : `<i class="av">${esc(w.n.replace(/^(Le|La|Une|Un) /, '').charAt(0).toUpperCase())}</i>`; };
 
   // ---------- first page
   let pick = [], tab = '';
   const TABS = { you: 'About you', tense: 'Tenses', talk: 'Talk', words: 'Words' };
+  // In Wanderwhy this page is the French island itself: the same four parts, as places. (mPower has the island you walk round.)
+  const PLACES = { you: ['La place', 'The square. Meet people and tell them about you.'], tense: ["L'école", 'The school. Tenses and a little grammar.'], talk: ['Le café', 'The café. Sit down and talk to somebody.'], words: ['Le marché', 'The market. Words and phrases to take home.'] };
+  const land = !window.__G && !host.mini && window.COURSE !== 7;
+  const STAMPS = [['Je me présente', 'me', () => st.met['l:me'] && st.me], ['Avant, ici', 'scene:before', () => st.scenes.before], ['Avant ou maintenant', 'ear', () => st.met.ear], ['Ma ville', 'town', () => st.met['l:town']], ['Plus grand, plus calme', 'cmp', () => st.met['l:cmp']], ['Trop content', 'feel', () => st.met['l:feel']], ['Au café', 'scene:cafe', () => st.scenes.cafe], ['À la boutique', 'scene:clothes', () => st.scenes.clothes]];
+  function passport() {
+    const n = STAMPS.filter((s) => s[2]()).length;
+    return `<div class="pass"><b>Mon passeport</b><small>${n === STAMPS.length ? 'Every page is stamped.' : `${n} of ${STAMPS.length} stamps`}</small><div class="chs">${STAMPS.map(([t, id, f]) => `<button class="c ${f() ? 'got' : ''}" data-go="${id}" lang="fr">${f() ? ico('ok') : ''}${esc(t)}</button>`).join('')}</div></div>`;
+  }
   function home() {
     if (SR) noMic = '';                          // give the mic another chance
     st = blend(st, read(KEY));
     const now = Date.now(), due = dueList(st, [...ITEMS, ...TAUGHT(st)], now).length, s = setts();
     const y7 = window.COURSE === 7, on7 = (t) => (tab || (y7 ? 'tense' : 'you')) === t, little = (t) => `<div class="scs">${LESSONS.filter((l) => (l.tab || 'you') === t).map(lbtn).join('')}`;
     const lbtn = (l) => `<button class="sc" data-ls="${l.id}"><span><b>${esc(l.id === 'me' && st.me ? 'Your introduction' : l.n)}</b><small>${esc(l.id === 'me' && st.me ? 'Practise it, or change your details' : l.sub)}</small></span>${st.met['l:' + l.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : '<small class="nw">New</small>'}</button>`;
-    screen(`<div class="st">${host.exit ? `<button class="sic" data-back aria-label="Close">${ico('back')}</button>` : ''}<h2>Say it out loud</h2></div>
-     <div class="chs tabs" role="tablist">${Object.entries(TABS).filter(([k]) => !y7 || k !== 'you').map(([k, n]) => `<button class="c ${on7(k) ? 'on' : ''}" role="tab" aria-selected="${on7(k)}" data-tab="${k}">${n}</button>`).join('')}</div>
-     ${!on7('you') ? '' : `<p class="sbt">Where you've lived, what it's like, how it's changed.</p>${little('you')}<button class="sc" data-ear><span><b>Before or now?</b><small>Listen, then say which one you heard</small></span>${st.met.ear ? `<i class="dn" title="Done">${ico('ok')}</i>` : '<small class="nw">New</small>'}</button></div>`}
+    screen(`<div class="st">${host.exit ? `<button class="sic" data-back aria-label="Close">${ico('back')}</button>` : ''}<h2>${land ? 'La Belle Île' : 'Say it out loud'}</h2></div>${land ? '<img class="ile" src="ile.webp" alt="" onerror="this.remove()">' : ''}
+     <div class="chs tabs" role="tablist">${Object.entries(TABS).filter(([k]) => !y7 || k !== 'you').map(([k, n]) => `<button class="c ${on7(k) ? 'on' : ''}" role="tab" aria-selected="${on7(k)}" data-tab="${k}">${land ? PLACES[k][0] : n}</button>`).join('')}</div>${land ? `<p class="sbt">${PLACES[Object.keys(TABS).find(on7)][1]}</p>` : ''}
+     ${!on7('you') ? '' : `${land ? '' : `<p class="sbt">Where you've lived, what it's like, how it's changed.</p>`}${little('you')}<button class="sc" data-ear><span><b>Before or now?</b><small>Listen, then say which one you heard</small></span>${st.met.ear ? `<i class="dn" title="Done">${ico('ok')}</i>` : '<small class="nw">New</small>'}</button></div>`}
      ${!on7('tense') ? '' : `<div class="hero"><div><b class="t">${window.COURSE === 7 ? 'Quickfire French' : 'Quickfire tenses'}</b><p>You get English, you say it in French. 10 goes, about 4 minutes.${due ? ` ${due} old one${due > 1 ? 's' : ''} to check.` : ''}</p></div>
       <div class="chs"><button class="c ${pick.length ? '' : 'on'}" data-t="" aria-pressed="${!pick.length}">Mix them all</button>${Object.entries(TENSES).filter(([k]) => window.COURSE !== 7 || k === 'pr').map(([k, t]) => `<button class="c ${pick.includes(k) ? 'on' : ''}" data-t="${k}" aria-pressed="${pick.includes(k)}">${t.n}</button>`).join('')}</div>
       <div class="srow"><button class="sb go" data-start>Start</button>${pick.length === 1 ? '<button class="sb" data-teach style="background:var(--scard)">How it works</button>' : ''}</div></div>
@@ -1212,12 +1222,12 @@ function mount(root, host) {
      ${!on7('words') ? '' : `<h3>Word cousins</h3><p style="color:var(--smu);font-size:14.5px;margin:-4px 0 8px">A French word and its fancy English relative, two for one.</p><div class="scs">${COUSINS.map((c) => `<button class="sc" data-co="${c.id}"><span><b>${esc(c.n)}</b><small>${esc(c.words.map((w) => w.fr.replace(/^(l'|le |la )/, '')).join(', '))}</small></span>${st.met['c:' + c.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : '<small class="nw">New</small>'}</button>`).join('')}</div>
      <h3>Phrases people really use</h3><div class="scs">${PHRASES.map(([g, l]) => { const n = l.filter(([, fr]) => (st.w['p:' + fr.toLowerCase().slice(0, 40)] || {}).b >= 2).length; return `<button class="sc" data-ph="${esc(g)}"><span><b>${g}</b><small>${esc(l.slice(0, 2).map((p) => spoken(p[1])).join(', '))}...</small></span><small>${n}/${l.length}</small></button>`; }).join('')}</div>`}
      ${!on7('talk') ? '' : `<div class="scs">${SCENES.filter((c) => window.COURSE !== 7 || ['meet', 'cafe'].includes(c.id)).map((c) => `<button class="sc" data-sc="${c.id}">${face(c.who)}<span><b>${c.n}</b><small>${c.sub}</small></span>${st.scenes[c.id] ? `<i class="dn" title="Done">${ico('ok')}</i>` : ''}</button>`).join('')}</div>`}
-     <label class="set"><input type="checkbox" ${s.auto ? 'checked' : ''} data-auto> Open the mic by itself</label>
+     ${land ? passport() : ''}<label class="set"><input type="checkbox" ${s.auto ? 'checked' : ''} data-auto> Open the mic by itself</label>
      ${noMic ? `<p class="note">${noMic}</p>` : ''}${st.said ? `<p class="note">You've said ${st.said} things out loud so far.</p>` : ''}`);
     on('[data-back]', leave);
     on('[data-t]', (e) => { const k = e.currentTarget.dataset.t; pick = !k ? [] : pick.includes(k) ? pick.filter((x) => x !== k) : [...pick, k]; home(); });
     on('[data-tab]', (e) => { tab = e.currentTarget.dataset.tab; home(); }); on('[data-ear]', ear);
-    on('[data-start]', () => begin(pick));
+    on('[data-start]', () => begin(pick)); on('[data-go]', (e) => go(e.currentTarget.dataset.go));
     on('[data-teach]', () => teach(pick[0], home));
     on('[data-sc]', (e) => scene(SCENES.find((c) => c.id === e.currentTarget.dataset.sc)));
     on('[data-ls]', (e) => lesson(e.currentTarget.dataset.ls));
@@ -1502,7 +1512,7 @@ function mount(root, host) {
   }
   function chat(sc0) {
     const sc = { ...sc0, turns: sc0.turns.map((T) => { const o = T[5] && st.me && st.me.c1 ? mine(st).filter((i) => T[5].includes(i.k)).map((i) => i.fr) : []; return o.length ? [...T.slice(0, 4), o] : T; }) };
-    const who = host.who(sc.who), v = { pitch: who.pitch, rate: who.rate }; let i = 0, miss = 0, said = [], hits = 0, blind = false; const vous = sc.who !== 'friend';
+    const who = cast(sc.who), v = { pitch: who.pitch, rate: who.rate }; let i = 0, miss = 0, said = [], hits = 0, blind = false; const vous = sc.who !== 'friend' && sc.who !== 'leo';
     screen(`${head(esc(sc.n))}<label class="set" style="margin:-6px 0 8px"><input type="checkbox" data-blind> Hide their words, I'll just listen</label><div class="log" aria-live="polite"></div><div class="turn"></div>`);
     const r = run, log = $('.log'), turn = $('.turn');
     $('[data-blind]').onchange = (e) => { blind = e.target.checked; };
@@ -1585,11 +1595,11 @@ window.SPEAK = { show, mount, newLesson, open: () => {} };
 (function mp(n) {
   const G = window.__G;
   if (!G || !G.TALK || !G.over) { if (n < 100 && document.getElementById('over')) setTimeout(() => mp(n + 1), 150); return; }
-  const CAST = { friend: ['rosa', 'Rosa', 1.15], waiter: ['pierre', 'Pierre', 0.85], stranger: ['coco', 'Madame Coco', 1.05], shop: ['mo', 'Mo', 0.8], pharm: ['laurent', 'Madame Laurent', 1] };
+  const CAST = { friend: ['rosa', 'Rosa', 1.15], leo: ['leo', 'Léo', 0.95], waiter: ['pierre', 'Pierre', 0.85], stranger: ['coco', 'Madame Coco', 1.05], shop: ['mo', 'Mo', 0.8], pharm: ['laurent', 'Madame Laurent', 1] };
   const host = {
-    who: (k) => ({ img: 'img/' + CAST[k][0] + '.webp', n: CAST[k][1], pitch: CAST[k][2] }),
+    who: (k) => (k === 'leo' && !window.FRLAND ? host.who('friend') : { img: 'img/' + CAST[k][0] + '.webp', n: CAST[k][1], pitch: CAST[k][2] }),
     load: () => G.S.speak, store: (st) => { G.S.speak = st; G.save(); }, sfx: (k) => G.sfx(k),
-    reward: (g, why) => { G.gems(g, why); return '+' + g + ' gems'; }, exit: () => G.close(),
+    reward: (n, why) => { const g = window.EARN ? EARN(n) : n; G.gems(g, why); return '+' + g + ' gems'; }, exit: () => G.close(),
     begin: () => G.musStop && G.musStop(), shut: () => G.S.music !== false && G.musStart && G.musStart(),   // the mic would hear the music
     scroller: () => document.getElementById('over'),
   };
