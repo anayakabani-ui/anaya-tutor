@@ -287,3 +287,22 @@ button.nx{border:0;font:inherit;font-size:14px;min-height:36px;padding:5px 12px;
 /* Year 10 / Year 7 switch */
 .cseg{display:flex;gap:6px;flex:none}
 #secourse{cursor:default}
+
+/* opening story */
+#story{position:fixed;inset:0;z-index:80;background:#22365f;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;font-size:18px}
+#story .stp{position:absolute;inset:0;overflow:hidden}#story .stp>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--a,50%) 50%}#story .stp>img[data-n=st_c]{--a:58%;--b:72%}#story .stp>img[data-n=st_d]{--a:42%;--b:58%}#story .stp>canvas{position:absolute;inset:0;width:100%;height:100%}
+#story .skip{position:absolute;right:16px;top:calc(12px + env(safe-area-inset-top));z-index:3}
+#story .cap{position:relative;z-index:2;margin:0 auto calc(20px + env(safe-area-inset-bottom));width:min(760px,calc(100vw - 24px))}#story .in{background:#fff;color:var(--ink);border-radius:26px;padding:20px 24px;max-height:62dvh;overflow:auto;box-sizing:border-box}
+#story .in p{margin:0 0 12px;font-size:20px;line-height:1.45}#story .in h3{margin:0 0 4px;color:var(--p);font-size:18px}#story .row{display:flex;align-items:center;gap:10px;margin-top:14px;justify-content:flex-end}#story .row .ldots,#story .row small{margin-right:auto}#story .row .ldots i{width:18px}
+#story input.amt{width:min(320px,100%);box-sizing:border-box;font-size:18px}
+#story .who2{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:flex-end;gap:24px;height:100%}#story .who2 img{height:min(38dvh,330px);display:block}#story .who2 canvas{height:min(42dvh,365px);width:auto;display:block}
+#story .who2{height:auto;bottom:calc(var(--caph,260px) + 14px)}
+#story .opts{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;align-items:center;margin-top:12px}#story .seg{display:flex;flex-wrap:wrap;gap:6px}#story .sws{display:flex;flex-wrap:wrap;gap:8px}.sw2{width:32px;height:32px;border-radius:50%;border:0;padding:0;cursor:pointer}.sw2.on{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--p)}
+@media (prefers-reduced-motion:no-preference){#story .stp>img.mv{animation:stin .7s ease-out,stpan 16s ease-in-out infinite alternate}@keyframes stin{from{opacity:0}}@keyframes stpan{from{object-position:var(--a,20%) 50%;transform:scale(1.02)}to{object-position:var(--b,80%) 50%;transform:scale(1.08)}}}
+#sttour{position:fixed;left:50%;width:max-content;top:calc(74px + env(safe-area-inset-top));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;background:#FFCB05;color:var(--ink);font-weight:600;font-size:17px;line-height:1.35;border-radius:20px;padding:10px 12px 10px 18px;max-width:min(620px,calc(100vw - 20px));box-sizing:border-box}#sttour button{border:0;border-radius:14px;background:rgba(255,255,255,.65);color:inherit;font:inherit;font-size:15px;padding:8px 14px;cursor:pointer}
+.stgo{display:grid;gap:10px;margin:12px 0}.stgo button{display:block;text-align:left;border:0;border-radius:18px;background:var(--pl);color:var(--ink);font:inherit;padding:14px 18px;cursor:pointer}.stgo b,.stgo small{display:block}.stgo b{font-size:18px}
+body.touch #sttour{font-size:15px;top:calc(62px + env(safe-area-inset-top))}
+@media (max-width:520px){#story .in{padding:16px 18px;border-radius:22px}#story .in p{font-size:17px}#story .who2 img{height:26dvh}#story .who2 canvas{height:29dvh}#story .row small{font-size:12.5px}}
+@media (min-aspect-ratio:1/1){#story.deck .cap{position:absolute;right:5vw;top:50%;transform:translateY(-50%);width:min(52vw,640px);margin:0}#story.deck .in{max-height:calc(100dvh - 40px)}#story.deck .who2{left:22vw;bottom:5dvh;gap:min(24px,2vw)}#story.deck .who2 img{height:min(58dvh,30vw)}#story.deck .who2 canvas{height:min(63dvh,32vw)}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){#story .in p{font-size:17px;margin-bottom:8px}#story .in{padding:14px 18px}#story .cap{margin-bottom:12px}#story.deck .cap{right:12px;width:54vw}#story.deck .in{max-height:calc(100dvh - 24px)}#story.deck .who2{bottom:10px}#story.deck .skip{right:auto;left:12px}#story .opts{gap:6px 10px}.sw2{width:28px;height:28px}}
+/* story end */
