@@ -24,7 +24,11 @@ function stage() {
   keyOff = (e) => { if (!el) return; if (/INPUT/.test((document.activeElement || {}).tagName) && document.activeElement.type !== 'range') { if (e.key === 'Enter') { const b = $('.go', el); if (b) b.click(); } e.stopImmediatePropagation(); return; } if (e.key === 'Tab') return; e.stopImmediatePropagation(); if ([' ', 'Enter', 'ArrowRight', 'e'].includes(e.key)) { if (document.activeElement && el.contains(document.activeElement) && document.activeElement.tagName === 'BUTTON' && !document.activeElement.classList.contains('go') && e.key !== 'ArrowRight') return; e.preventDefault(); if (!e.repeat) { const b = $('.go', el); if (b) b.click(); } } if (e.key === 'Escape') $('.skip', el).click(); };
   addEventListener('keydown', keyOff, true);
 }
-function pic(n) { const i = $('.stp img', el); if (i.dataset.n === n) return; i.dataset.n = n; i.classList.remove('mv'); void i.offsetWidth; i.src = 'img/' + n + '.webp'; i.classList.add('mv'); weather(n === 'st_b'); }
+const SHARP = {}; // the vector drawing, painted once at this screen's sharpness
+function sharp(n) { if (SHARP[n] || SHARP['_' + n]) return; SHARP['_' + n] = 1; const v = new Image(); v.onload = () => { try {
+  const w = Math.min(2880, Math.ceil(Math.max(innerWidth, innerHeight * 16 / 9) * Math.min(devicePixelRatio || 1, 2.5) * 1.08)), c = document.createElement('canvas'); c.width = w; c.height = Math.round(w * 9 / 16); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  c.toBlob((b) => { if (!b) return; SHARP[n] = URL.createObjectURL(b); const i = el && $('.stp img', el); if (i && i.dataset.n === n) i.src = SHARP[n]; }, 'image/webp', .95); } catch (e) {} }; v.src = 'img/' + n + '.svg'; }
+function pic(n) { const i = $('.stp img', el); if (i.dataset.n === n) return; i.dataset.n = n; i.classList.remove('mv'); void i.offsetWidth; i.src = SHARP[n] || 'img/' + n + '.webp'; sharp(n); i.classList.add('mv'); weather(n === 'st_b'); }
 // rain and lightning, only on the storm picture
 function weather(on) {
   cancelAnimationFrame(rain); const c = $('canvas', el), x = c.getContext('2d'); c.width = c.offsetWidth / 2; c.height = c.offsetHeight / 2; x.clearRect(0, 0, c.width, c.height); if (!on || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
