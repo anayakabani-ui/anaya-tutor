@@ -6,7 +6,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const pick = (a) => a[Math.floor(Math.random() * a.length)], ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const shuf = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((q) => q[1]);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, p) => a + (b - a) * p, ease = (p) => (p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p));
-let G, S, WM, bridge, isle;
+let G, S, WM, bridge, isle, OX = 0, OY = 0; // OX, OY: on the Year 7 course the bridge starts at home, so it all moves over
 const D = () => { const d = S.pir = S.pir || {}; d.step = d.step || 0; d.got = d.got || {}; return d; };
 const built = () => D().step >= 4;
 const sum = (o) => Object.values(o || {}).reduce((a, b) => a + b, 0), coins = () => sum(D().got) - sum(D().sp);
@@ -252,7 +252,7 @@ function load() {
   const add = (t) => panel(`<p>${t}</p><p class="big">${n} ${n === 1 ? 'cone' : 'cones'} on <small>${n * 40} kg</small></p>`, [[n ? 'Another cone' : 'Put a cone on', () => { n++; bob = 6; G.sfx('ok'); if (n === 4 && !fixed) { bob = 26; G.sfx('bad'); stage = 'find'; return panel("<p><b>Whoa.</b> That's not a good wobble.</p><p>Something's not right. Look along the bridge and <b>tap what's wrong</b>.</p>"); } if (n >= 7) return setTimeout(held, 500); add(n < 4 ? 'Holding.' : 'Much better. Keep going.'); }]]);
   const tap = (x, y0) => { const spot = { rope: [L + (R - L) * .29, Y - 50], post: [R + 10, Y - 40], plank: [L + (R - L) * .617, Y + 60] }[bad]; if (Math.hypot(x - spot[0], y0 - spot[1]) < 78) { fixed = 1; stage = 'pile'; bob = 4; G.sfx('build'); return add({ rope: 'Frayed rope. You splice in a new bit and pull it tight.', post: 'That post was leaning, because its rope had gone slack. You tighten it back up.', plank: 'A plank with a bolt missing. You put the bolt in and it sits flat.' }[bad]); } G.sfx('bad'); note("That bit's fine. Look for something that doesn't match the rest."); };
   const held = () => { if (!el.classList.contains('on')) return; bob = 5; type("<p><b>All seven. It holds.</b></p><p>Before anyone walks on it you need a limit. The ropes snap at <b>900 kg</b>. Bridges never go past a <b>third</b> of that, just in case. If a person is about <b>75 kg</b>, how many at once?</p>", 4, 'people', { 12: "That's 900 ÷ 75, so the ropes would be right at snapping point. Take a third first.", 300: "300 kg is the safe weight. How many 75 kg people is that?", 36: "That's 3 times too many, not a third. You'd all be in the clouds.", 3: "Not quite, you can fit one more in 300 kg." }, 'A third of 900 is 300. How many 75s in 300?', "900 ÷ 3 = 300, and 300 ÷ 75 = 4. That's called a safety factor of 3.", finish); };
-  const finish = () => { const first = D().step < 4; if (first) { D().step = 4; G.S.gems += 20; D().got.bridge = 10; } G.save(); hide(); G.go(WM, 1120, 726); G.sfx('build'); G.confetti(1190, 700); setTimeout(() => G.confetti(1300, 720), 500); hud();
+  const finish = () => { const first = D().step < 4; if (first) { D().step = 4; G.S.gems += 20; D().got.bridge = 10; } G.save(); hide(); G.go(WM, 1120 + OX, 726 + OY); G.sfx('build'); G.confetti(1190 + OX, 700 + OY); setTimeout(() => G.confetti(1300 + OX, 720 + OY), 500); hud();
     G.chat('drift', first ? ['You did it. You actually did it.', "I've been flying round that gap for a year, feeling sorry for myself.", 'Here, I kept these from my last trip. 10 doubloons. Go on, you go first.'] : ['Solid as ever.'], [{ t: 'Walk across', go: cross }, { t: 'In a minute' }]); };
 }
 
@@ -272,7 +272,7 @@ function atGap() {
   const d = D(), go = { t: d.step ? 'Carry on building' : "Yeah, let's rebuild it", go: () => build() };
   if (d.story) return G.chat('drift', [d.step ? `${['', 'Wood\'s done. Ropes next.', 'Posts are up. We need planks.', 'It looks like a bridge! Now, will it hold?'][d.step]}` : 'So? Fancy fixing a bridge?'], [go, { t: 'Not now' }]);
   d.story = 1; G.save();
-  G.chat('drift', ['See that rope flapping about? That used to be a bridge.', "I found an island on the other side, ages back. Proper pirate place. I was over there all the time.", 'Then the big storm came through and wrecked it. Haven\'t been across since.', "Heard you're good at DT and maths... Perhaps you'd help?"], ask(go));
+  G.chat('drift', ['See that rope flapping about? That used to be a bridge.', window.Y7 ? "Mathland's on the other side. Proper pirate place. I was over there all the time." : "I found an island on the other side, ages back. Proper pirate place. I was over there all the time.", 'Then the big storm came through and wrecked it. Haven\'t been across since.', "Heard you're good at DT and maths... Perhaps you'd help?"], ask(go));
 }
 const ask = (go) => [go, { t: "What's over there?", r: ["A captain who won't stop talking. A parrot who gets everything wrong. A monkey who'll have the money out of your pocket.", 'And doubloons, just lying in the sand. Nobody\'s picked any up since the storm.'], then: [go, { t: 'Maybe later' }] }, { t: "Can't you just fly there?", r: ['Tried it. The wind round that island spins the airship like a leaf.', 'It\'s the bridge or nothing.'], then: [go, { t: 'Maybe later' }] }, { t: 'Maybe later' }];
 function cross() { G.go(bridge, 74, deckY(74)); lastX = 74; }
@@ -287,10 +287,10 @@ function bridgeScene() {
     blocked(x, y) { return x < 8 || x > LEN - 8 || Math.abs(y - deckY(x) - 4) > 24; },
     draw(c, t) {
       const P = G.P; if (P.x !== lastX) { P.y = clamp(P.y + deckY(P.x) - deckY(lastX), deckY(P.x) - 18, deckY(P.x) + 26); lastX = P.x; }
-      if (P.x < 30) return leaveBridge(() => { G.go(WM, 1128, 742); }, c, t); if (P.x > LEN - 30) return leaveBridge(land, c, t);
+      if (P.x < 30) return leaveBridge(() => { G.go(WM, 1128 + OX, 742 + OY); }, c, t); if (P.x > LEN - 30) return leaveBridge(land, c, t);
       const wx = ((t * .55) % 2600) - 500; pic(c, 'whale', wx, 860 + Math.sin(t / 70) * 26, 230, { rot: Math.sin(t / 90) * .05, flip: 1 });
       for (let i = 0; i < 9; i++) puff(c, ((i * 263 + t * (.2 + (i % 3) * .1)) % 2300) - 400, 760 + (i * 97) % 260, 1 + (i % 3) * .4, .82);
-      G.vecIsland(c, -590, 560, 660, 384, 225, G.WSC.math.wip.tint); G.vecIsland(c, LEN + 590, 560, 660, 400, 240, SAND); pic(c, 'palm', LEN + 90, 470, 270); pic(c, 'grass', LEN + 40, 610, 34);
+      G.vecIsland(c, -590, 560, 660, 384, 225, window.Y7 ? undefined : G.WSC.math.wip.tint); G.vecIsland(c, LEN + 590, 560, 660, 400, 240, SAND); pic(c, 'palm', LEN + 90, 470, 270); pic(c, 'grass', LEN + 40, 610, 34);
       const xs = Array.from({ length: 57 }, (_, i) => i * LEN / 56); ropeLine(c, xs.map((x) => [x, hy(x) - 32 + dip(x, t)]), 7); for (let i = 3; i < 56; i += 4) line(c, [[xs[i], hy(xs[i]) - 32 + dip(xs[i], t)], [xs[i], deckY(xs[i]) - 34 + dip(xs[i], t)]], '#c79f66', 4);
       const im = G.IM.pi_plank; if (im && im.naturalWidth) for (let x = 14; x < LEN - 10; x += 27) { c.save(); c.translate(x, deckY(x) + 4 + dip(x, t)); c.rotate(Math.sin(x) * .015); c.drawImage(im, -11.5, -42, 23, 86); c.restore(); }
       ropeLine(c, xs.map((x) => [x, deckY(x) - 36 + dip(x, t)]), 6); ropeLine(c, xs.map((x) => [x, deckY(x) + 42 + dip(x, t)]), 6);
@@ -335,7 +335,7 @@ function islandScene() {
   crabs = [{ x: 380, y: 806, x0: 380, off: 0 }, { x: 1420, y: 906, x0: 1420, off: 0 }]; monkey = { id: 'minus', x: 1190, y: 720 }; turtle = { id: 'pi', x: 1290, y: 900 };
   const sc = { id: 'pisle', wip: { id: 'pisle', name: 'the pirate island', b: 'surd' }, pir: 1, w: 1800, h: 1300, props: [],
     npcs: [{ id: 'surd', x: 800, y: 600 }, { id: 'polly', x: 884, y: 622 }, monkey, turtle],
-    doors: [{ id: 'pback', x: 128, y: 652, name: 'Bridge to Mathland', go: () => { G.go(bridge, LEN - 74, deckY(LEN - 74)); lastX = LEN - 74; } }],
+    doors: [{ id: 'pback', x: 128, y: 652, name: window.Y7 ? 'Bridge home' : 'Bridge to Mathland', go: () => { G.go(bridge, LEN - 74, deckY(LEN - 74)); lastX = LEN - 74; } }],
     spots: [
       { id: 'pw', x: 1330, y: 602, name: 'Shipwreck', go: peek }, { id: 'pba', x: 1066, y: 622, name: 'Rummage in the barrels', go: rummage },
       { id: 'pl', x: 430, y: 408, name: 'Lighthouse', go: shut('light', ['The Lighthouse. Dark since the storm. My keeper got blown clean off the balcony.', "Angles, that light. Point it wrong and ships hit the rocks. I'll need someone sharp once the keeper's back."]) },
@@ -375,7 +375,7 @@ function roam(t) { // the monkey hops about, the turtle takes its time
 }
 function land() { // step onto the sand
   G.go(isle, 196, 660); const d = D(); hud(); tide(); const n = wash.filter((w) => !d.got[w[0]]).length;
-  if (!d.met) { G.toast('The pirate island'); setTimeout(() => { if (G.scene === isle && G.mode === 'walk') G.pop(isle.npcs[0], 'WHO GOES THERE?', 5); }, 600); } else G.toast(n ? `The tide brought in ${n} ${n === 1 ? 'doubloon' : 'doubloons'}` : 'The pirate island');
+  if (!d.met) { G.toast(window.Y7 ? 'Mathland' : 'The pirate island'); setTimeout(() => { if (G.scene === isle && G.mode === 'walk') G.pop(isle.npcs[0], 'WHO GOES THERE?', 5); }, 600); } else G.toast(n ? `The tide brought in ${n} ${n === 1 ? 'doubloon' : 'doubloons'}` : window.Y7 ? 'Mathland' : 'The pirate island');
 }
 function peek() { const d = D(); if (!d.got.c12) { take('c12', 1330, 620); return G.chat('surd', ['*You stick your arm in the hole. Something cold. A doubloon!*', "Oi. That's my ship you're rummaging in.", '...Keep it. But stay out of there for now, the floor\'s rotten. We\'ll patch her up together one day.'], [{ t: 'Deal' }]); } shut('w', ["Isn't she beautiful? Apart from the hole.", "Floor's rotten, so nobody's going in yet. One day we'll have her floating again."])(); }
 function rummage() { if (!D().got.c11) { take('c11', 1066, 590); return G.pop(isle.npcs[0], 'Was that in my barrel?!', 3); } G.toast('Just seaweed now'); }
@@ -383,8 +383,8 @@ function rummage() { if (!D().got.c11) { take('c11', 1066, 590); return G.pop(is
 // ===================================================================== the people (and animals)
 function surdTalk() {
   const d = D(), first = !d.met; d.met = 1; G.save(); const left = FIND.filter((f) => !d.got[f[0]]).length;
-  G.chat('surd', first ? ['A visitor! On a bridge! I thought that bridge was firewood by now.', "Captain Surd. Real name's √2. Go on, write me out as a decimal. I'll wait. I never end and I never repeat.", 'The storm put my ship on the beach and blew my crew all over the place. So nothing works.', "My doubloons are all over the sand too. Finders keepers. You fixed the bridge, it's only fair."] : [pick(['Back again! Mind the crabs.', "1.41421356... oh, hello. You caught me introducing myself.", 'Any sign of my crew? No? Fair enough.'])], [
-    { t: 'Why do you never end?', r: ["Because I'm irrational. There's no fraction in the world that makes exactly √2.", 'And only fractions give you decimals that stop, or go round in a loop. So I just... keep going.', 'People say irrational like it\'s an insult.'], then: [{ t: 'So is √9 irrational?', r: ["Ha! No. √9 is 3. Boring. That one just looks fancy because it's wearing a root.", "Same as √16 and √25. If it's a square number underneath, it isn't one of us."], then: [{ t: 'Good to know' }] }, { t: 'Fair enough' }] },
+  G.chat('surd', first ? ['A visitor! On a bridge! I thought that bridge was firewood by now.', "Captain Surd. Real name's √2." + (window.Y7 ? " That's the number that makes 2 when you times it by itself. Try and find me. I'm more than 1.4 and less than 1.5." : " Go on, write me out as a decimal. I'll wait. I never end and I never repeat."), 'The storm put my ship on the beach and blew my crew all over the place. So nothing works.', "My doubloons are all over the sand too. Finders keepers. You fixed the bridge, it's only fair."] : [pick(['Back again! Mind the crabs.', "1.41421356... oh, hello. You caught me introducing myself.", 'Any sign of my crew? No? Fair enough.'])], [
+    { t: window.Y7 ? 'So what are you as a decimal?' : 'Why do you never end?', r: window.Y7 ? ['1.41421356... and I could keep going all night. I never stop and I never repeat.', "√9 is 3 and √16 is 4. Nice and tidy. Most square roots aren't. I'm proud of it.", "You only need to know the tidy ones for now. The rest of us will wait."] : ["Because I'm irrational. There's no fraction in the world that makes exactly √2.", 'And only fractions give you decimals that stop, or go round in a loop. So I just... keep going.', 'People say irrational like it\'s an insult.'], then: [{ t: 'So is √9 irrational?', r: ["Ha! No. √9 is 3. Boring. That one just looks fancy because it's wearing a root.", "Same as √16 and √25. If it's a square number underneath, it isn't one of us."], then: [{ t: 'Good to know' }] }, { t: 'Fair enough' }] },
     { t: 'Where did your crew go?', r: ['Everywhere. The lighthouse keeper, the gunner, the purser, my helmsman. Gone with the wind.', "There was a map too. Torn to bits. Things do wash up, though. Come back and we'll look for them."], then: [{ t: 'I will' }] },
     { t: 'How many doubloons are left?', r: [left ? `${left} hidden ones, by my count. Ask Pi, the turtle. That one sees everything, slowly.` : "None! You've had the lot. The tide brings a few more in every day, though."], then: [{ t: 'Thanks' }] }, ...(PIR.surd ? PIR.surd() : []), { t: 'Bye, Captain' }]);
 }
@@ -394,7 +394,7 @@ function piTalk() {
   G.chat('pi', [...(first ? ["Hello. I'm Pi. I'm three hundred and fourteen. And a bit."] : []), f.length ? `There's one ${pick(f)[3]}.` : w.length ? `The tide left one ${side(pick(w))}` : "Nothing left today. Sit down. Watch the water. There'll be more tomorrow."], [...(f.length + w.length > 1 ? [{ t: 'Another one?', go: piTalk }] : []), { t: 'Thanks, Pi' }]);
 }
 // Polly says what people get wrong. [what Polly says, right answer or 0 if Polly is right, wrong answer, why]
-const SQ = [
+const SQ = window.Y7 ? Y7.SQ : [
   ['(x + 3)² is x² + 9!', 'x² + 6x + 9', 'x² + 3x + 9', "It's (x + 3)(x + 3), so you get 3x twice. That's the 6x Polly dropped."],
   ['√50 is 25! Just halve it!', '5√2', '2√5', '50 is 25 × 2, and √25 is 5. So 5√2, which is about 7.'],
   ['3⁻² is −9!', '1/9', '−1/9', 'The minus in the power means "one over". 3² is 9, so it\'s 1/9.'],
@@ -431,15 +431,15 @@ function nick() {
 
 // ===================================================================== start
 const boot = setInterval(() => {
-  G = window.__G; if (!G || !G.go || !G.WSC || !G.ISL.npcs.length) return; clearInterval(boot); S = G.S; WM = G.WSC.math;
+  G = window.__G; if (!G || !G.go || !G.WSC || !G.ISL.npcs.length) return; clearInterval(boot); S = G.S; WM = window.Y7 ? G.ISL : G.WSC.math; if (window.Y7) { OX = 818; OY = 429; }
   PICS.forEach((n) => { const i = new Image(); i.src = `img/pi_${n}.webp`; G.IM['pi_' + n] = i; });
   Object.assign(G.CH, { surd: { n: 'Captain Surd', s: 'pi_surd', h: 136 }, polly: { n: 'Polly Nomial', s: 'pi_parrot', h: 58, fc: [0, 0, .78] }, minus: { n: 'Minus the monkey', s: 'pi_monkey', h: 66, fc: [.08, 0, .8] }, pi: { n: 'Pi the turtle', s: 'pi_turtle', h: 46, fc: [.44, 0, .56] } });
   Object.assign(G.TALK, { surd: surdTalk, polly: pollyTalk, pi: piTalk, minus: () => G.chat('minus', [D().mk === today() ? '*He shows you his empty hands. Then his empty feet.*' : '*He is looking at your pocket.*'], [{ t: 'Hm' }]) });
   makeScreen(); hud(); bridge = bridgeScene(); isle = islandScene();
-  WM.under = mathUnder; WM.ents = mathEnts; WM.doors.push({ id: 'pbr', x: 1158, y: 744, get name() { return built() ? 'Cross to the pirate island' : D().step ? 'Carry on with the bridge' : 'Broken bridge'; }, go: atGap });
-  const drift = G.TALK.drift; G.TALK.drift = (n) => { if (G.scene === WM && !built()) { const d = D(); if (!d.story) return atGap(); return G.chat('drift', ['Bridge, or somewhere else?'], [{ t: d.step ? 'Carry on building' : 'The bridge', go: () => build() }, { t: 'Fly me somewhere', go: () => drift(n) }, { t: 'Nothing' }]); } drift(n); };
+  const over = (f) => (c, t) => { c.save(); c.translate(OX, OY); f(c, t); c.restore(); }; WM.under = over(mathUnder); WM.ents = () => mathEnts().map((e) => ({ y: e.y + OY, d: over(e.d) })); WM.doors.push({ id: 'pbr', x: 1158 + OX, y: 744 + OY, get name() { return built() ? (window.Y7 ? 'Cross to Mathland' : 'Cross to the pirate island') : D().step ? 'Carry on with the bridge' : 'Broken bridge'; }, go: atGap });
+  const drift = G.TALK.drift; G.TALK.drift = (n) => { if (G.scene === WM && !built()) { const d = D(); if (!d.story && !window.Y7) return atGap(); if (window.Y7 && !G.S.flags.metDrift) return drift(n); return G.chat('drift', ['Bridge, or somewhere else?'], [{ t: d.step ? 'Carry on building' : 'The bridge', go: () => (d.story ? build() : atGap()) }, { t: 'Fly me somewhere', go: () => drift(n) }, { t: 'Nothing' }]); } drift(n); };
   let was = null; setInterval(() => { const s = G.scene; document.body.classList.toggle('pirate', s === isle || s === bridge); if (s === WM && was !== WM && !built()) setTimeout(() => { if (G.scene === WM && G.mode === 'walk') G.pop(WM.npcs.find((n) => n.id === 'drift'), D().step ? 'Ready to do some more bridge?' : 'Psst. Got a minute?', 6); }, 2600); was = s; }, 250);
-  window.PIR = { kit: { G, $, pick, ri, shuf, clamp, mix, ease, pic, box, line, word, ropeLine, board, puff, panel, note, goOn, choose, type, openScreen, hide, head, D, sum, coins, hud, today, daySeed, inEl, EL, POOL, PROPS, WRECK, q, setView: (v) => { view = v; }, tick: () => tick, fit }, deckY, visit() { if (built()) land(); else { G.go(WM, 1110, 716); atGap(); } }, build, isle, bridge, land, cross, coins, D, nick, fit, get view() { return view; }, FIND, get wash() { return wash; } };
+  window.PIR = { kit: { G, $, pick, ri, shuf, clamp, mix, ease, pic, box, line, word, ropeLine, board, puff, panel, note, goOn, choose, type, openScreen, hide, head, D, sum, coins, hud, today, daySeed, inEl, EL, POOL, PROPS, WRECK, q, setView: (v) => { view = v; }, tick: () => tick, fit }, deckY, visit() { if (built()) land(); else { G.go(WM, 1110 + OX, 716 + OY); atGap(); } }, build, isle, bridge, land, cross, coins, D, nick, fit, get view() { return view; }, FIND, get wash() { return wash; } };
   if (location.hash === '#pirate') setTimeout(() => window.PIR.visit(), 900);
 }, 120);
 })();
