@@ -116,7 +116,7 @@ export function badSource(card) {
 // 2026-12-24: cards nobody would stop for: a news site's front page, a
 // conference listing, a paper about nothing on her course, grim crime. The
 // laptop has the same rule (scroll_more.dull); this hides the ones already here.
-const NOT_ARTICLE = /^bbc home|\|\s*breaking news|\bnews written by\b|\|[^|]*\|[^|]*\||\bsymposium\b|\bproceedings of\b|\bvolume \d+|\border of play\b|\bschedule and results\b|\bcoffee mornings?\b|\bunification bout\b/i;
+const NOT_ARTICLE = /^bbc home|^home\b|\bnews \||\bannual report\b|\bhow to apply\b|\|\s*breaking news|\bnews written by\b|\|[^|]*\|[^|]*\||\bsymposium\b|\bproceedings of\b|\bvolume \d+|\border of play\b|\bschedule and results\b|\bcoffee mornings?\b|\bunification bout\b/i;
 const GRIM = /\b(murder(s|ed|er|ers)?|serial killer|killer confessed|stabb(ed|ing)|rap(e|ed|ist)|sexual(ly)? (assault|abuse|harass)\w*|allegations of abuse|terror attack|counter-terror|fbi used at waco)\b/i;
 export function dull(card) {
   if (!card || !["wow", "lesson", "whimsy"].includes(card.kind)) return false;
@@ -124,13 +124,16 @@ export function dull(card) {
   if (NOT_ARTICLE.test(title) || GRIM.test(title)) return true;
   // three words from Google News is a section of a website ("Early careers")
   if (/news\.google\.com/.test(String(card.link || "")) && title.split(/\s+/).length <= 3 && !/[?!\d]/.test(title)) return true;
-  return card.kind === "whimsy" && hardRead(card) && !card.plain;
+  if (card.kind !== "whimsy") return false;
+  // off her topics, and nobody could say a word about it: a bare link
+  if ((/news\.google\.com/.test(String(card.link || "")) || card.src_kind === "wiki") && !hookWords(card)) return true;
+  return hardRead(card) && !card.plain;
 }
 
 // The line under the title, or "" when it only says the title again.
 export function hookWords(card) {
   const hook = String((card || {}).hook || "").trim();
-  if (/^(full (video|episode)\b|from [\w .]+$|subscribe\b|https?:)/i.test(hook)) return "";
+  if (hook.split(/\s+/).length < 3 || /\bclick here\b/i.test(hook) || /^(full (video|episode)\b|from [\w .()]+$|subscribe\b|https?:)/i.test(hook)) return "";
   const bare = (t) => String(t || "").toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim();
   const title = bare(card.title || card.headline);
   let left = bare(hook);
