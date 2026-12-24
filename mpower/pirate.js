@@ -10,8 +10,8 @@ let G, S, WM, bridge, isle, OX = 0, OY = 0; // OX, OY: on the Year 7 course the 
 const D = () => { const d = S.pir = S.pir || {}; d.step = d.step || 0; d.got = d.got || {}; return d; };
 const built = () => D().step >= 4;
 const sum = (o) => Object.values(o || {}).reduce((a, b) => a + b, 0), coins = () => sum(D().got) - sum(D().sp);
-const today = () => { const d = new Date(); return (d.getMonth() + 1) + '-' + d.getDate(); };
-const daySeed = () => { const d = new Date(); return d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate(); };
+const today = () => { const d = new Date(Date.now() - 18e6); return (d.getMonth() + 1) + '-' + d.getDate(); };
+const daySeed = () => { const d = new Date(Date.now() - 18e6); return d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate(); };
 const PICS = 'surd parrot monkey turtle crab whale wreck palm palm2 light wheel cannon hut stall sign chest dub barrel bottle anchor rocks gull drift grass post plank snap rope oak pine mdf saw lagoon ropeh b_oak b_pine b_mdf'.split(' ');
 const SAND = { lip: '#c9a052', top: '#f3dfa6', patch: 'rgba(252,240,200,.6)', edge: '#fdf1cb' };
 
@@ -264,6 +264,7 @@ function mathUnder(c, t) { // drawn behind Mathland: the bridge and the island f
   const X = 1190, Y = 762, X2 = 1730, Y2 = 850, up = built(), y = (u) => mix(Y, Y2, u) + 150 * u * (1 - u);
   G.vecIsland(c, 1960, 880, 260, 128, 96, SAND); pic(c, 'palm', 1800, 852, 92); pic(c, 'light', 1868, 830, 100); pic(c, 'wreck', 2010, 872, 150, { rot: -.05 }); pic(c, 'palm2', 2130, 880, 74);
   const N = 26, P = Array.from({ length: N + 1 }, (_, i) => [mix(X, X2, i / N), y(i / N)]), hi = (p, i) => [p[0], p[1] - 44 * (1 - .012 * i)];
+  if (up && G.SNAP) return; // the map draws the finished bridge itself, all the way across
   if (up) { ropeLine(c, P.map(hi), 4); for (let i = 0; i < N; i++) { const s = 1 - .016 * i, i0 = G.IM.pi_plank, h = 54 * s, w = 17 * s; if (i0 && i0.naturalWidth) c.drawImage(i0, P[i][0], P[i][1] - h / 2, w, h); } ropeLine(c, P.map(([x, y0], i) => [x, y0 + 26 * (1 - .016 * i)]), 4); ropeLine(c, P.map(([x, y0], i) => [x + 4, y0 - 20 * (1 - .012 * i)]), 4); return; }
   const sw = Math.sin(t / 40) * 6; ropeLine(c, [P[0], [1235, 800], [1262 + sw, 868], [1258 + sw * 1.6, 930]], 4); ropeLine(c, [[P[0][0], P[0][1] - 40], [1240, 760], [1290 + sw, 822], [1296 + sw * 1.7, 890]], 4);
   [[1206, 772, .15], [1228, 786, .4], [1248 + sw * .6, 822, .9]].forEach(([x, yy, r], i) => pic(c, i === 1 ? 'snap' : 'plank', x, yy + 26, 54, { rot: r }));
