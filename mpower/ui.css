@@ -325,3 +325,9 @@ body.atl>*:not(canvas):not(#atlas):not(#toast):not(#load){visibility:hidden!impo
 @media (max-width:640px){#atlas .ai span{padding:4px 9px;border-radius:10px}#atlas .ai b{font-size:14px}#atlas .ai small{font-size:12px}#atlas .ah b{font-size:19px}}
 @media (max-height:520px){#atlas .ah{justify-content:space-between;padding-top:6px}#atlas .ah b{font-size:16px;padding:5px 12px}#atlas .ai span{padding:2px 8px;border-radius:9px;top:80%}#atlas .ai b{font-size:13px}#atlas .ai small{font-size:11.500px;line-height:1.1}}
 /* map end */
+
+/* ===== La Belle Île: the passport (24 Dec) ===== */
+.frpass{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:12px 0}
+.frpass button{border:0;border-radius:16px;background:var(--pl);color:var(--ink);padding:10px 14px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.3;min-height:72px}
+.frpass button:hover{background:var(--pm)}.frpass img{width:44px;height:52px;object-fit:contain;object-position:50% 0;flex:none}.frpass span{flex:1;min-width:0}.frpass b{display:block;color:var(--p);font-size:16px}.frpass small{color:var(--mut)}
+.frpass .got{background:#E2F3E1}.frpass .got:hover{background:#D3EBD1}.frpass i{flex:none;font-style:normal;font-weight:700;font-size:13px;color:#2f7a3f;background:#fff;border-radius:10px;padding:4px 9px;transform:rotate(-7deg)}
