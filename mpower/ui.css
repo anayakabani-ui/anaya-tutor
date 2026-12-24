@@ -270,3 +270,7 @@ button.nx{border:0;font:inherit;font-size:14px;min-height:36px;padding:5px 12px;
 .bammo>b{display:none}}
 
 .dl{display:contents}@media (max-height:520px) and (min-aspect-ratio:1/1){.duo>.dl{display:block}}#qn{scroll-margin-bottom:18px}
+
+/* Year 10 / Year 7 switch */
+.cseg{display:flex;gap:6px;flex:none}
+#secourse{cursor:default}
