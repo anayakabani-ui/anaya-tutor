@@ -473,6 +473,8 @@ def fact_prompt(cards):
             b.append("(a French word and a way to remember it. The link has to be a real shared root, or a picture that truly works. "
                      "If it only sounds a bit like an English word that has nothing to do with it, fix it with a real link or drop it. "
                      "Check the meaning, spelling, silent letters and grammar: homework is mes devoirs.)")
+            if c.get("origins"):              # 2026-12-24: the English relative's been looked up
+                b.append("(what the dictionary says about where both words come from. The link can't say more than this: " + c["origins"] + ")")
         if c.get("verse"):
             b.append("the real lines of the poem: " + " / ".join(c["verse"]))
         if c.get("lines"):
@@ -532,6 +534,8 @@ def take_facts(cards, got, is_clean=None):
         fix = e.get("fix")
         if verdict != "fix" or not isinstance(fix, dict) or not fix:
             continue
+        if c.get("form") == "hook":          # 2026-12-24: the meaning's from the word list. It once "fixed" castle to castellan
+            fix = {k: v for k, v in fix.items() if not any(k == "reveal%d" % n and r.get("h") == "It means" for n, r in enumerate(c.get("reveal") or [], 1))}
         if set(fix) <= {"about"}:            # it marked the exam board's wording, not the card
             out.append(c)
             continue
