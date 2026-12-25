@@ -1,5 +1,5 @@
 {
- "turn": 1,
+ "turn": 0,
  "used": [
   "biology|topic 2 growth and mitosis",
   "chemistry|moles and concentrations of solutions",
@@ -27,7 +27,11 @@
   "physics|p3.14 explain patterns and trends in the use of energy resources",
   "design technology|iconic designers",
   "business|market mapping",
-  "maths|26 algebraic proof"
+  "maths|26 algebraic proof",
+  "chemistry|group 7 halogens: trends and displacement",
+  "business|competition",
+  "maths|25 box plots, cumulative frequency and histograms",
+  "geography|geography coursework"
  ],
  "seeds": [
   "economies of scale",
@@ -37,6 +41,8 @@
   "the planning fallacy",
   "the framing effect",
   "asking 'would you be open-minded to...'",
-  "Hanlon's razor"
+  "Hanlon's razor",
+  "the default effect",
+  "anchoring"
  ]
 }
