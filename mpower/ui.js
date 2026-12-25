@@ -42,6 +42,7 @@ async function full() {
 function settings() {
   const rows = ROWS.filter((r) => !r[4] || r[4]());
   const o = G.over('<h2>Settings</h2>' + (SITE ? `<button class="set" id="seapp"><span>mPower app<small>${line()}</small></span>${isApp() ? '' : '<span class="btn sm">Install</span>'}</button>` : '') + `<button class="set" id="sever"><span>Version<small>${verLine()}</small></span><b class="pin">PIN ${window.MPIN || '?'}</b></button>` + rows.map((r, i) => `<button class="set" role="switch" data-i="${i}"><span>${r[0]}<small>${r[1]}</small></span><span class="tog"></span></button>`).join('')
+    + (window.DOT ? '<button class="set" id="sedot"><span>Your dot<small>Its name and colour</small></span><span class="btn sm alt">Change</span></button>' : '')
     + '<button class="set" id="sestory"><span>Opening story<small>The storm, Drift and Ray</small></span><span class="btn sm alt">Watch</span></button>'
     + (window.Y7LOCK || !window.setCourse ? '' : `<div class="set" id="secourse"><span>Course<small>${window.COURSE === 7 ? 'Year 7' : 'Year 10'} is on. Each one keeps its own save</small></span><span class="cseg"><button class="btn sm ${window.COURSE === 7 ? 'alt' : ''}" data-c="10">Year 10</button><button class="btn sm ${window.COURSE === 7 ? '' : 'alt'}" data-c="7">Year 7</button></span></div>`)
     + ('<button class="set" id="sesave"><span>Your save<small>Share it between your phone and laptop</small></span><span class="btn sm alt">Open</span></button>')
@@ -51,6 +52,7 @@ function settings() {
   o.querySelectorAll('[data-i]').forEach((b) => { b.onclick = async () => { await rows[+b.dataset.i][3](); G.save(); draw(); }; });
   const ap = o.querySelector('#seapp'); if (ap) ap.onclick = () => { if (!isApp()) install(); };
   o.querySelector('#sever').onclick = () => { if (ver === 'old') location.reload(); else check(); }; check();
+  if (window.DOT) o.querySelector('#sedot').onclick = () => DOT.panel();
   o.querySelector('#sestory').onclick = () => STORY.play(true);
   o.querySelector('#x').onclick = G.close; if (o.querySelector('#sesave')) o.querySelector('#sesave').onclick = () => $('#syb').click(); o.querySelectorAll('[data-c]').forEach((b) => { b.onclick = () => { if (+b.dataset.c === window.COURSE) return; G.save(); setCourse(+b.dataset.c); }; }); draw();
 }
