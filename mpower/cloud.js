@@ -201,7 +201,7 @@ function now(ms) {
   return null;
 }
 
-const SPOTS = [[/math/i, ['spot', 'forge', 'trig', 'circ', 'kitchen']], [/english|lit/i, ['ranch', 'pier', 'mill']], [/chem/i, ['mine']], [/phys/i, ['spark']],
+const SPOTS = [[/math/i, ['spot', 'forge', 'trig', 'circ', 'kitchen']], [/english|lit/i, ['ranch', 'pier', 'mill', 'plot', 'sent']], [/chem/i, ['mine']], [/phys/i, ['spark']],
   [/bio/i, ['cell']], [/french/i, ['well', 'cafe']], [/geo/i, ['star']], [/\bdt\b|design|nea/i, ['wood']], [/business/i, ['potion']]];
 function spotFor(subject, id) {
   const hit = SPOTS.find((x) => x[0].test(subject || ''));
