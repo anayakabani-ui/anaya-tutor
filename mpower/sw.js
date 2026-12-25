@@ -7,8 +7,8 @@
 // always comes from the internet first, and pictures catch up one visit later.
 const CACHE = "mpower-app-1";
 const FILES = {
-"index.html": "8b9076c7",
-"y7.html": "707da102",
+"index.html": "90dacc5d",
+"y7.html": "46a0f3ed",
 "y7.js": "2311c748",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
@@ -28,6 +28,7 @@ const FILES = {
 "townjobs.js": "b86a6130",
 "townjobs2.js": "5c6f6a55",
 "townjobs3.js": "db8e760b",
+"scijobs.js": "be0291c4",
 "lessons.js": "ad49a674",
 "arcade.js": "b73de97f",
 "arcade2.js": "94c1a7f8",
@@ -57,6 +58,7 @@ const FILES = {
 "omam.js": "af2bfa9f",
 "poemland.js": "9d507cee",
 "town.js": "2a2fc34f",
+"sciland.js": "071ffda2",
 "atlas.js": "00c51d9e",
 "manifest.webmanifest": "3e4c31f5",
 "y7.webmanifest": "ed1ead02",
@@ -844,7 +846,7 @@ const FILES = {
 "img/wl_pine.webp": "34be73d0",
 "img/wl_shroom.webp": "9c0672f0",
 "img/workbench.webp": "2e273a81",
-"version.js": "24aa897c"
+"version.js": "0ccb401e"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const HOME = new URL("./", self.location).href;
