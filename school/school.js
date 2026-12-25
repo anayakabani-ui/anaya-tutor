@@ -18,7 +18,7 @@ import { leftNow, clockText, phaseWords, resultBadge, goalLine, staleWords, dayT
          subjectsWithoutBig, parseRatio, afterStep, readyWords, photoSize, versionNews, slotName } from "./school-logic.js";
 
 // Every change to this page gets the next number, here AND in version.json.
-const PIN = "103";
+const PIN = "104";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -456,8 +456,9 @@ function start() {
     toast("Starting school on your laptop...");
   });
   $("pause").addEventListener("click", () => {
-    sendEdit({ do: "pause" });
-    toast((state.live || {}).paused ? "Carrying on." : "Pausing. Your laptop asks why if it's a break.");
+    const on = !(state.live || {}).paused;
+    sendEdit({ do: "pause", on });
+    toast(on ? "Pausing. Your mom gets told." : "Carrying on.");
   });
   $("desk-photo").addEventListener("change", (e) => {
     sendPhoto(e.target.files[0]);
