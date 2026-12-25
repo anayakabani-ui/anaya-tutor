@@ -5,20 +5,22 @@
 // Made by make_sw.py. Run that again whenever any file here changes: it
 // refreshes the list below. If someone forgets, nothing breaks: the code
 // always comes from the internet first, and pictures catch up one visit later.
-const CACHE = "mpower-app-1";
+// The Year 7 app (../mpower7/) runs this same file for its own folder, with its own kept copies.
+const HERS = /\/mpower7\/[^/]*$/.test(self.location.pathname);
+const CACHE = HERS ? "mpower7-app-1" : "mpower-app-1", MINE = HERS ? "mpower7-app-" : "mpower-app-";
 const FILES = {
-"index.html": "24d057e7",
-"y7.html": "579362cf",
-"y7.js": "2311c748",
+"index.html": "ec9ae83f",
+"y7.html": "5820c010",
+"y7.js": "ef486807",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
 "y7lang.js": "960e73fa",
 "rage.js": "3cdf1f63",
 "ui.css": "d54b2224",
-"ui.js": "5a8c89c9",
-"cloud.js": "493e18dd",
+"ui.js": "01ac4e29",
+"cloud.js": "45eec893",
 "faces.js": "8733699e",
-"story.js": "0feefccd",
+"story.js": "674abc88",
 "speak.js": "11013019",
 "handson.js": "25fcfc1d",
 "testlab.js": "c2946f56",
@@ -47,7 +49,7 @@ const FILES = {
 "french2.js": "aeee42b4",
 "qbank.js": "9ac57181",
 "pets.js": "86dc62ec",
-"boss.js": "a28d07a7",
+"boss.js": "f1b8a4be",
 "rider.js": "1b3a7775",
 "wild.js": "2a1e1544",
 "frland.js": "7802b9d3",
@@ -849,13 +851,14 @@ const FILES = {
 "img/wl_pine.webp": "34be73d0",
 "img/wl_shroom.webp": "9c0672f0",
 "img/workbench.webp": "2e273a81",
-"version.js": "e9c3f6f0"
+"version.js": "2e7e7b1f"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
-const HOME = new URL("./", self.location).href;
+const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
 const MARK = HOME + "__files";                       // which version of each file is kept
 
-const keyOf = (u) => { const x = new URL(u, HOME); x.search = ""; x.hash = ""; return x.href === HOME ? HOME + "index.html" : x.href; };
+const keyOf = (u) => { const x = new URL(u, HOME); x.search = ""; x.hash = ""; return x.href === HOME ? HOME + "index.html" : x.href === APP ? APP + "index.html" : x.href; };
+const DOOR = HERS ? [APP + "index.html", APP + "manifest.webmanifest"] : [HOME + "../firebase-config.js"];
 
 // Download whatever is missing or changed since last time.
 let filling = null;
@@ -866,7 +869,7 @@ function fill() {
     const have = { ...old }, todo = [];
     for (const [f, h] of Object.entries(FILES)) if (old[f] !== h || !(await c.match(keyOf(f)))) todo.push([f, h]);
     for (const u of SDK) if (!(await c.match(u))) todo.push([u, 0]);
-    if (!(await c.match(keyOf("../firebase-config.js")))) todo.push(["../firebase-config.js", 0]);
+    for (const u of DOOR) if (!(await c.match(keyOf(u)))) todo.push([u, 0]);
     let left = 0;
     const work = async () => {
       for (let t; (t = todo.shift());) {
@@ -888,7 +891,7 @@ function fill() {
 self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(fill()); });
 self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith("mpower-app-") && k !== CACHE) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith(MINE) && k !== CACHE) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -942,7 +945,7 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url), key = keyOf(req.url);
   if (SDK.includes(key)) { e.respondWith(caches.open(CACHE).then(async (c) => (await c.match(key)) || fetch(req))); return; }
   if (key === keyOf("../firebase-config.js")) { e.respondWith(newest(req, key, 4000)); return; }
-  if (url.origin !== self.location.origin || !key.startsWith(HOME)) return;   // cloud save and sign in go straight out
+  if (url.origin !== self.location.origin || !(key.startsWith(HOME) || key.startsWith(APP))) return;   // cloud save and sign in go straight out
   if (url.pathname.endsWith("/version.json")) return;                          // "am I on the latest?" must really ask the site
   if (/\.(webp|png|woff2)$/.test(url.pathname)) e.respondWith(quick(req, key, e));
   else e.respondWith(newest(req, key, 4000, req.mode === "navigate" ? e.resultingClientId : e.clientId));
