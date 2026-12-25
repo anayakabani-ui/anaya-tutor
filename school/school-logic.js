@@ -23,7 +23,7 @@ export function phaseWords(live) {
   if (live.phase === "lesson" && live.stage === "warm") return "Warm-up in mPower";
   if (live.phase === "lesson" && live.stage === "ready") return "Get your desk ready";
   return { change: "Beat the bell! Get to the " + (live.room || "next room"),
-           lesson: "Lesson on", break: { admin: "Before lessons", friends: "Midday" }[live.kind] || "Break", done: "School's done for today" }[live.phase] || "";
+           lesson: "Lesson on", break: { admin: "Before lessons", friends: "Midday", make: "On now", offer: "Only if you want" }[live.kind] || "Break", done: "School's done for today" }[live.phase] || "";
 }
 
 export function readyWords(live) {
