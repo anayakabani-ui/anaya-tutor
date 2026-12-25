@@ -192,3 +192,15 @@ if ((ui().hint || 0) < 3) {
   setTimeout(() => { h.style.opacity = 0; setTimeout(() => h.remove(), 600); }, 9000);
 }
 }
+
+/* accidental double taps (TAPGUARD). A menu opens right where the finger already is, so a quick second tap used to pick a choice, like "Wind them up".
+   Taps are ignored for the first half second after a menu, shop or lesson opens, and choices for a moment after the words change. */
+(() => {
+const IDS = ['dlg', 'over', 'ho', 'pir'], T = {}, seen = (e) => e.offsetWidth > 0 || e.offsetHeight > 0; let last = -1e4;
+const watch = (e) => { if (!e || T[e.id]) return; const s = T[e.id] = { vis: seen(e), open: -1e4, words: -1e4 };
+  new MutationObserver((L) => { const v = seen(e), n = performance.now(); if (v && !s.vis) s.open = n; s.vis = v; if (e.id === 'dlg' && L.some((m) => m.type === 'childList' && m.target.classList.contains('chs') && m.removedNodes.length)) s.words = n; }).observe(e, { attributes: true, attributeFilter: ['style', 'class'], childList: true, subtree: e.id === 'dlg' }); };
+const all = () => IDS.forEach((i) => watch(document.getElementById(i))); all(); new MutationObserver(all).observe(document.body, { childList: true });
+['pointerdown', 'keydown'].forEach((k) => addEventListener(k, () => { last = performance.now(); }, true));
+addEventListener('click', (e) => { const box = e.target.closest && e.target.closest('#dlg,#over,#ho,#pir'), s = box && T[box.id], n = performance.now(); if (!s || !(e.isTrusted || n - last < 50)) return;
+  if (n - s.open < 500 || (e.target.closest('.ch') && n - s.words < 350)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+})();
