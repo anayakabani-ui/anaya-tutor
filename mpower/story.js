@@ -88,7 +88,7 @@ function invite() { F.stAsk = 1; F.stOld = 1; G.save(); G.chat('drift', ['Skippe
 window.STORY = { play, look, finish, land, get tour() { return tour; }, get open() { return !!el; } };
 // start it when the game has finished loading
 const jump = location.hash.length > 1; let n = 0; const wait = setInterval(() => {
-  if (++n > 400) return clearInterval(wait); if ($('#load').style.display !== 'none' || G.mode !== 'walk' || ['#sch', '#ho'].some((s) => { const q = $(s); return q && getComputedStyle(q).display !== 'none'; })) return;
+  if (++n > 400) return clearInterval(wait); if ($('#load').style.display !== 'none' || G.mode !== 'walk' || window.MPASK || ['#sch', '#ho'].some((s) => { const q = $(s); return q && getComputedStyle(q).display !== 'none'; })) return;
   if (F.stNew && !(F.st >= 9)) { clearInterval(wait); if (!F.st) return play(); if (F.st < 2) return look(); tour = F.st < 3 ? 2 : 3; if (F.st >= 4) { tour = 0; return finish(); } if (G.scene !== G.ISL) G.go(G.ISL, 2070, 790); return pill(); }
   if (!F.stNew && !F.st && !F.stAsk) { if (jump || n < 12) return; clearInterval(wait); return invite(); }
   clearInterval(wait);
