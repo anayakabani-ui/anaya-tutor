@@ -176,7 +176,10 @@ const shelfUp=(y,L)=>`${[90,500,910].map(x=>`<path d="M${x-9} ${y+18} h18 v44 h-
 const openShelf=(A,B)=>`<g transform="translate(236 586)"><rect width="528" height="338" rx="16" fill="#8a5029"/><rect x="14" y="14" width="500" height="310" rx="10" fill="#74411f"/>${goods(A,162)}<rect x="14" y="160" width="500" height="14" fill="#c98f58"/>${goods(B,318)}<rect x="14" y="314" width="500" height="12" fill="#c98f58"/></g>`;
 // upright phones: step in closer on the part of the scene that matters, so it isn't a thin strip
 let VW=[0,1000];const upright=matchMedia('(max-aspect-ratio:1/1)');
-function view(x,w){VW=[x,w];const [a,b]=upright.matches?VW:[0,1000];stage.setAttribute('viewBox',`${a} 0 ${b} 560`)}
+// the title and buttons float over the top of the picture, so keep that strip clear of anything that matters (inset = its height)
+const inset=()=>{const e=q('#hotop');return getComputedStyle(e).gridRowStart==='stage'?e.offsetHeight:0};
+function view(x,w){VW=[x,w];const [a,b]=upright.matches?VW:[0,1000],W=stage.clientWidth,H=stage.clientHeight,T=inset();let t=0;if(W&&H>T){const s=W/b,f=H-560*s;t=f>=2*T?0:f>=T?(2*T-f)/s:560*T/(H-T)}stage.setAttribute('viewBox',`${a} ${-t} ${b} ${560+t}`)}
+new ResizeObserver(()=>{if(stage.clientWidth)view(...VW)}).observe(stage);
 upright.addEventListener('change',()=>view(...VW));
 function scenery(f,vx,vw){if(!stage.firstChild)view(vx||0,vw||1000);const B_=f.band||(f.b&&BG[f.b].band);if(B_)put(`${B_[0][0]==='#'?`<rect x="-1100" y="-700" width="3200" height="702" fill="${B_[0]}"/>`:B_[0]}${B_[1][0]==='#'?`<rect x="-1100" y="556" width="3200" height="700" fill="${B_[1]}"/>`:B_[1]}`);put(`<g transform="translate(2 0) scale(-1 1)">${f(1)}</g><g transform="translate(1998 0) scale(-1 1)">${f(1)}</g>`);put(f(0))}
 const img=(src,x,y,h,w,ex)=>`<image href="${src}" x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" ${ex||''} preserveAspectRatio="xMidYMax meet"/>`;
@@ -191,7 +194,7 @@ function drag(h){const r=RUN;let on=false,last=null;const d=e=>{if(!alive(r))ret
 function burst(x,y,cols){const n=put('');for(let i=0;i<22;i++){const a=Math.random()*6.3,d=60+Math.random()*120,c=document.createElementNS('http://www.w3.org/2000/svg','rect');c.setAttribute('width',9);c.setAttribute('height',13);c.setAttribute('fill',pick(cols||['#FFCB05','#6E2585','#f6a5c0','#5fae45','#4a90e2']));n.appendChild(c);c.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+Math.cos(a)*d}px,${y+Math.sin(a)*d+60}px) rotate(300deg)`,opacity:0}],{duration:1000,easing:'ease-out',fill:'forwards'})}setTimeout(()=>n.remove(),1100)}
 Object.assign(HO,{open,shut,sv,view});
 // what testlab.js and the town need from the lesson screen
-HO.core={open,shut,sv,panel,next,talk,tell,ask,O,learn,warmup,addMiss,speech,sub,save,snd,wait,alive,pick,shuf,rnd,root,pan,get run(){return RUN}};
+HO.core={inset,open,shut,sv,panel,next,talk,tell,ask,O,learn,warmup,addMiss,speech,sub,save,snd,wait,alive,pick,shuf,rnd,root,pan,get run(){return RUN}};
 // ===== Of Mice and Men farm: backgrounds =====
 const BG={
 pool:(late,side)=>`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${late?'#c65b4a':'#f2a65e'}"/><stop offset="1" stop-color="${late?'#f0b27a':'#fde2b0'}"/></linearGradient></defs><rect width="1000" height="560" fill="url(#sk)"/>${side?"":`<circle cx="${late?160:220}" cy="${late?218:150}" r="42" fill="#fff1b8" opacity=".9"/>`}
