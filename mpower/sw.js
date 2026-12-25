@@ -7,8 +7,8 @@
 // always comes from the internet first, and pictures catch up one visit later.
 const CACHE = "mpower-app-1";
 const FILES = {
-"index.html": "d252f419",
-"y7.html": "5b5401bb",
+"index.html": "9b204758",
+"y7.html": "a10bd575",
 "y7.js": "2311c748",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
@@ -20,7 +20,11 @@ const FILES = {
 "faces.js": "8733699e",
 "story.js": "0feefccd",
 "speak.js": "11013019",
-"handson.js": "72e4d457",
+"handson.js": "37e8c758",
+"testlab.js": "d6977e73",
+"dtlabs.js": "1913043e",
+"dtlabs2.js": "c90bead3",
+"dtbox.js": "e3782b56",
 "lessons.js": "ad49a674",
 "arcade.js": "b73de97f",
 "arcade2.js": "94c1a7f8",
@@ -752,7 +756,7 @@ const FILES = {
 "img/wl_pine.webp": "34be73d0",
 "img/wl_shroom.webp": "9c0672f0",
 "img/workbench.webp": "2e273a81",
-"version.js": "8acf952f"
+"version.js": "55aa3d6f"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const HOME = new URL("./", self.location).href;
