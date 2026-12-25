@@ -1,5 +1,5 @@
 {
- "turn": 2,
+ "turn": 1,
  "used": [
   "biology|topic 2 growth and mitosis",
   "chemistry|moles and concentrations of solutions",
@@ -23,7 +23,11 @@
   "maths|27 circle theorems",
   "geography|bangladesh flooding case study",
   "biology|6.1 describe photosynthetic organisms as the main producers of food and therefore biomass",
-  "chemistry|empirical formula"
+  "chemistry|empirical formula",
+  "physics|p3.14 explain patterns and trends in the use of energy resources",
+  "design technology|iconic designers",
+  "business|market mapping",
+  "maths|26 algebraic proof"
  ],
  "seeds": [
   "economies of scale",
