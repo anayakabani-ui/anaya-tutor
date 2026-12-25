@@ -45,13 +45,13 @@ const FILES = {
 "poems.js": "f8e90402",
 "french2.js": "aeee42b4",
 "qbank.js": "9ac57181",
-"pets.js": "18c67fdd",
+"pets.js": "86dc62ec",
 "boss.js": "a28d07a7",
 "rider.js": "1b3a7775",
 "wild.js": "2a1e1544",
 "frland.js": "7802b9d3",
 "geogame.js": "c25976d7",
-"pets2.js": "27e289a8",
+"pets2.js": "8cd83971",
 "isles.js": "02ca4997",
 "poems2.js": "814c560c",
 "england.js": "272d8ce5",
@@ -846,7 +846,7 @@ const FILES = {
 "img/wl_pine.webp": "34be73d0",
 "img/wl_shroom.webp": "9c0672f0",
 "img/workbench.webp": "2e273a81",
-"version.js": "0ccb401e"
+"version.js": "a933c511"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const HOME = new URL("./", self.location).href;
