@@ -44,7 +44,7 @@ function settings() {
   const o = G.over('<h2>Settings</h2>' + (SITE ? `<button class="set" id="seapp"><span>mPower app<small>${line()}</small></span>${isApp() ? '' : '<span class="btn sm">Install</span>'}</button>` : '') + `<button class="set" id="sever"><span>Version<small>${verLine()}</small></span><b class="pin">PIN ${window.MPIN || '?'}</b></button>` + rows.map((r, i) => `<button class="set" role="switch" data-i="${i}"><span>${r[0]}<small>${r[1]}</small></span><span class="tog"></span></button>`).join('')
     + '<button class="set" id="sestory"><span>Opening story<small>The storm, Drift and Ray</small></span><span class="btn sm alt">Watch</span></button>'
     + (window.Y7LOCK || !window.setCourse ? '' : `<div class="set" id="secourse"><span>Course<small>${window.COURSE === 7 ? 'Year 7' : 'Year 10'} is on. Each one keeps its own save</small></span><span class="cseg"><button class="btn sm ${window.COURSE === 7 ? 'alt' : ''}" data-c="10">Year 10</button><button class="btn sm ${window.COURSE === 7 ? '' : 'alt'}" data-c="7">Year 7</button></span></div>`)
-    + (window.Y7LOCK ? '' : '<button class="set" id="sesave"><span>Your save<small>Share it between your phone and laptop</small></span><span class="btn sm alt">Open</span></button>')
+    + ('<button class="set" id="sesave"><span>Your save<small>Share it between your phone and laptop</small></span><span class="btn sm alt">Open</span></button>')
     + (B.classList.contains('touch') ? '' : '<h2 style="font-size:20px;margin-top:22px">Controls</h2><div class="keys">' + [['Click', 'walk there, or use it'], ['WASD', 'walk'], ['E', 'talk or use'], ['1 to 6', 'pick an answer'], ['Drag', 'look around'], ['Scroll', 'zoom'], ['T', 'topics'], ['B', 'collection book'], ['N', 'notepad'], ['M', 'music'], ['F', 'full screen'], ['Esc', 'close, or open this']].map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join('') + '</div>')
     + '<p><button class="btn" id="x">Close</button></p>');
   const draw = () => o.querySelectorAll('[data-i]').forEach((b) => b.setAttribute('aria-checked', String(rows[+b.dataset.i][2]())));
@@ -68,7 +68,7 @@ if (SITE) {
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; });
   addEventListener('appinstalled', () => { ask = null; G.toast('mPower is with your apps now'); });
   navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.mpower === 'files') { left = e.data.left; const s = $('#seapp small'); if (s) s.textContent = line(); } });
-  const go = () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(() => navigator.serviceWorker.ready).then((r) => { r.active.postMessage('fill'); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }).catch(() => {});
+  const go = () => navigator.serviceWorker.register((window.MPHER || '') + 'sw.js', { updateViaCache: 'none' }).then(() => navigator.serviceWorker.ready).then((r) => { r.active.postMessage('fill'); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }).catch(() => {});
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
 }
 async function install() {
@@ -101,9 +101,9 @@ async function check() {
     if (v.pin < window.MPIN) { setVer('part'); return; }
     if (!ranOld) ranOld = await keptRan();
     if (!ranOld) { setVer('part'); return; }
-    const box = await caches.open('mpower-app-1');
+    const box = await caches.open(window.MPHER ? 'mpower7-app-1' : 'mpower-app-1');
     for (const [f, h] of Object.entries(v.code)) {
-      const got = ranOld[f] || await print(await box.match(new URL(f, location.href).href.replace(/\?.*/, '')) || await fetch(f));
+      const got = ranOld[f] || await print(await box.match(new URL(f, document.baseURI).href.replace(/\?.*/, '')) || await fetch(f));
       if (got !== h) { setVer('part'); getReady(v, 1); return; }
     }
     setVer('latest'); note(`Cool, you're on the latest version! <b>PIN ${window.MPIN}</b>`, 'pin' + window.MPIN);
