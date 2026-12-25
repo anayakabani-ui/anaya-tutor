@@ -1,9 +1,9 @@
 {
- "pin": 229,
- "sig": "ffce4a41e354",
+ "pin": 230,
+ "sig": "6f9c93e3eb24",
  "code": {
-  "index.html": "b8942392c7",
-  "y7.html": "948b4f41b2",
+  "index.html": "42b838aaa3",
+  "y7.html": "e4555c439a",
   "y7.js": "c4f41589f8",
   "y7p.js": "b1c159b195",
   "y7real.js": "97d2ac0682",
@@ -11,7 +11,7 @@
   "rage.js": "655dbba291",
   "ui.css": "b011c5aa6a",
   "ui.js": "447404ed92",
-  "cloud.js": "5943b24d19",
+  "cloud.js": "5ee88755be",
   "faces.js": "9a5d63e7e0",
   "story.js": "1582f11c05",
   "speak.js": "f4340882bb",
@@ -32,9 +32,9 @@
   "pirate5.js": "0585071ded",
   "pirate6.js": "95c911459e",
   "buddies.js": "c0a3895fbd",
-  "poems.js": "c7375e218b",
+  "poems.js": "0d34973830",
   "french2.js": "27bd4c4d8a",
-  "qbank.js": "6cb033510e",
+  "qbank.js": "96af7911b3",
   "pets.js": "443df3a91b",
   "boss.js": "1fdd2d15a0",
   "rider.js": "100fd18825",
@@ -42,6 +42,11 @@
   "frland.js": "fb6ddf9609",
   "geogame.js": "f0556ffa1d",
   "pets2.js": "bad46fd3a2",
-  "atlas.js": "f93758b965"
+  "isles.js": "857052f283",
+  "poems2.js": "8cfe5cd2e1",
+  "england.js": "dd58408e25",
+  "omam.js": "4c9b2e0f74",
+  "poemland.js": "73dc75edbb",
+  "atlas.js": "eb384f7e05"
  }
 }
