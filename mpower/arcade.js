@@ -143,6 +143,7 @@ const NO = {
 // first say on every chat, before the person's usual lines
 function talk(n) {
   const id = n.id, usual = () => G.TALK[id](n);
+  if (window.SCILAND && G.scene === SCILAND.isle.scene) return false; // on Scienceland everyone's busy with the Fizzival, so the arcade story waits
   if (id === 'jingle') return jingle(n), true;
   if (G.scene.id === 'arcade' && id === 'ken') return inspector(), true;
   if (G.scene.id === 'arcade' && AUD[id]) return audition(id), true;
@@ -265,7 +266,7 @@ function sync() {
   const cast = (id, on, x, y) => { const i = R.npcs.findIndex((n) => n.id === id); if (on && i < 0) R.npcs.push({ id, x, y }); if (!on && i >= 0) R.npcs.splice(i, 1); }, au = A.st === 6 && !!J.on; cast('drift', au, 330, 400); cast('pip', au, 410, 455); cast('pierre', au || isOpen('sing'), 640, 320); cast('ken', A.st === 7 && !!J.on, 650, 480);
   R.spots.forEach((s) => { const id = s.id.slice(4); s.name = isOpen(id) ? M[id].n : id === 'whack' && A.st === 4 && J.on ? 'Talk to the moles' : M[id].n + ' (understaffed)'; });
   if (A.st === 3 && J.on && !J.magSaid && has().mag) { J.magSaid = 1; save(); setTimeout(() => G.toast('A magnet was stuck to that one!'), 1500); }
-  const j = job(), vis = !!j && G.mode === 'walk' && !document.body.classList.contains('fishing'), k = vis + (j ? j[0] : ''); if (k !== pillK) { pillK = k; pill.style.display = vis ? '' : 'none'; pill.innerHTML = j ? `<i></i><span>${j[0]}</span>` : ''; }
+  const j = job(), vis = !!j && G.mode === 'walk' && !(window.SCILAND && G.scene === SCILAND.isle.scene) && !document.body.classList.contains('fishing'), k = vis + (j ? j[0] : ''); if (k !== pillK) { pillK = k; pill.style.display = vis ? '' : 'none'; pill.innerHTML = j ? `<i></i><span>${j[0]}</span>` : ''; }
 }
 pill.style.display = 'none'; setInterval(sync, 350);
 
