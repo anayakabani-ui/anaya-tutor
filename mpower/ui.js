@@ -32,7 +32,7 @@ const ui = () => (G.S.ui = G.S.ui || {});
 const ROWS = [
   ['Music', 'Quiet background tune', () => G.MUS.on, () => G.musToggle()],
   ['Game sounds', 'Right, wrong and building sounds', () => !ui().quiet, () => { ui().quiet = !ui().quiet; G.sfx('ok'); }],
-  ['French voice', 'Pierre and the others read French out loud', () => !G.S.frMute, () => { G.S.frMute = !G.S.frMute; }],
+  [window.Y7 ? 'Voices' : 'French voice', window.Y7 ? 'Spanish, Arabic and French get read out loud' : 'Pierre and the others read French out loud', () => !G.S.frMute, () => { G.S.frMute = !G.S.frMute; }],
   ['Full screen', 'Hides the browser around the game', () => !!document.fullscreenElement, full, () => document.fullscreenEnabled],
 ];
 async function full() {
