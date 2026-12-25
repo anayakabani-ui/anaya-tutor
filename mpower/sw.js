@@ -7,12 +7,12 @@
 // always comes from the internet first, and pictures catch up one visit later.
 const CACHE = "mpower-app-1";
 const FILES = {
-"index.html": "ccad955e",
-"y7.html": "f3773545",
+"index.html": "8b9076c7",
+"y7.html": "707da102",
 "y7.js": "2311c748",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
-"y7lang.js": "753303ca",
+"y7lang.js": "960e73fa",
 "rage.js": "3cdf1f63",
 "ui.css": "4d246b37",
 "ui.js": "c16d506f",
@@ -27,6 +27,7 @@ const FILES = {
 "dtbox.js": "e3782b56",
 "townjobs.js": "b86a6130",
 "townjobs2.js": "5c6f6a55",
+"townjobs3.js": "db8e760b",
 "lessons.js": "ad49a674",
 "arcade.js": "b73de97f",
 "arcade2.js": "94c1a7f8",
@@ -55,7 +56,7 @@ const FILES = {
 "england.js": "272d8ce5",
 "omam.js": "af2bfa9f",
 "poemland.js": "9d507cee",
-"town.js": "7cb9b44c",
+"town.js": "2a2fc34f",
 "atlas.js": "00c51d9e",
 "manifest.webmanifest": "3e4c31f5",
 "y7.webmanifest": "ed1ead02",
@@ -789,7 +790,10 @@ const FILES = {
 "img/tv.webp": "ee9100dd",
 "img/tw_chef.webp": "beda50d0",
 "img/tw_clinic.webp": "9a34537f",
+"img/tw_dir.webp": "efd762bb",
 "img/tw_eng.webp": "684dd460",
+"img/tw_fire.webp": "92ca68d3",
+"img/tw_fireb.webp": "02e4d4da",
 "img/tw_hotel.webp": "3b877235",
 "img/tw_hotelb.webp": "21af72d7",
 "img/tw_lib.webp": "ddafa498",
@@ -797,12 +801,18 @@ const FILES = {
 "img/tw_nurse.webp": "eb026266",
 "img/tw_power.webp": "252a298a",
 "img/tw_r_clinic.webp": "61fd65a1",
+"img/tw_r_fire.webp": "1531b7d5",
 "img/tw_r_hotel.webp": "1eec80b3",
 "img/tw_r_library.webp": "965bd451",
 "img/tw_r_power.webp": "af1ec98e",
 "img/tw_r_rest.webp": "7064c8a0",
+"img/tw_r_school.webp": "948deb0b",
+"img/tw_r_theatre.webp": "add80ae9",
 "img/tw_rest.webp": "fe3a5f0d",
+"img/tw_school.webp": "19eac5bf",
+"img/tw_teach.webp": "fe87a6f5",
 "img/tw_theatre.webp": "d6b43b8d",
+"img/tw_truck.webp": "8e37c704",
 "img/wallshelf.webp": "5909d828",
 "img/wardrobe.webp": "c788fc92",
 "img/wd_blueprint.webp": "cedd2daa",
@@ -834,7 +844,7 @@ const FILES = {
 "img/wl_pine.webp": "34be73d0",
 "img/wl_shroom.webp": "9c0672f0",
 "img/workbench.webp": "2e273a81",
-"version.js": "07007092"
+"version.js": "24aa897c"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const HOME = new URL("./", self.location).href;
