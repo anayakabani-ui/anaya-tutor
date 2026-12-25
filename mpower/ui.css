@@ -357,3 +357,12 @@ body.pirate #arjob{display:none!important}#pihud{top:70px}#pimap{top:122px}#pibi
 @media(max-width:640px){#pihud{top:58px}#pimap{top:108px}#pibig{top:158px}.pgrid.three{grid-template-columns:1fr}.pmon{font-size:13px}.ph2{padding-right:0!important}}
 @media(max-height:520px) and (min-aspect-ratio:1/1){#pihud{top:58px}#pimap{top:58px;left:100px}#pibig{top:108px}}
 @media (max-width:640px){.ptabs button{padding:0 11px;min-height:40px;font-size:14px}}/* pets2 end */
+
+/* lesson screens: no bar across the top. The picture goes all the way up and the title and buttons float on it, like the main game (FLOATTOP) */
+body #ho{background:#fff}body #hopan{border:0}body #hostage,body #holab{border-radius:0}
+body #hotop{grid-area:stage;align-self:start;z-index:2;background:none;gap:0;min-height:0;padding:calc(10px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));pointer-events:none}
+body #hotop b,body #hotop span{background:#fff;height:44px;line-height:44px;box-shadow:var(--sh1);white-space:nowrap}
+body #hotop b{color:var(--p);border-radius:14px 0 0 14px;padding:0 6px 0 16px;flex:0 0 auto}body #hotop b:has(+span:empty){border-radius:14px;padding:0 16px}
+body #hotop span{color:#5d4d6d;opacity:1;flex:0 1 auto;border-radius:0 14px 14px 0;padding:0 16px 0 4px;margin-right:auto;clip-path:inset(-8px -8px -8px 0)}body #hotop span:empty{padding:0;box-shadow:none}
+body #hotop button{pointer-events:auto;flex:none;height:44px;margin-left:8px;border-radius:14px;background:#fff;color:var(--p);box-shadow:var(--sh1)}body #hotop button:hover{background:var(--pl)}
+@media (max-height:520px) and (min-aspect-ratio:1/1){body #hotop{grid-area:top;padding:6px max(10px,env(safe-area-inset-right)) 2px 14px}body #hotop b,body #hotop span{box-shadow:none;padding-left:0;height:38px;line-height:38px}body #hotop button{height:38px;background:var(--pl);box-shadow:none}}
