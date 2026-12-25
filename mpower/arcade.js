@@ -13,7 +13,7 @@ const save = () => G.save();
 const M = {
   blitz: { n: 'Times-Table Blitz', c: '#FFCB05', d: '#D9A900', t: '#EFBB00', sub: 'Maths', his: null },
   inv: { n: 'Number Invaders', c: '#4A66C9', d: '#364E9F', t: '#6F88DE', sub: 'Maths', his: 14 },
-  snake: { n: 'Phrase Snake', c: '#5FAE45', d: '#468A31', t: '#83C96A', sub: 'French', his: 4 },
+  snake: { n: 'Phrase Snake', c: '#5FAE45', d: '#468A31', t: '#83C96A', sub: window.Y7 ? 'Spanish' : 'French', his: 4 },
   claw: { n: window.Y7 ? 'Atom Claw' : 'Ion Claw', c: '#E8637A', d: '#BE4860', t: '#F28C9E', sub: 'Chemistry', his: 6 },
   whack: { n: 'Whack-It', c: '#F28A3C', d: '#C76B25', t: '#F8AC6F', sub: 'A bit of everything', his: 24 },
   pin: { n: 'Angle Pinball', c: '#4A7BD0', d: '#345CA3', t: '#7FA6EA', sub: 'Maths', his: 8 },
@@ -284,7 +284,7 @@ q('.ax').onclick = () => hide();
 const HOW = {
   blitz: ['Race Mr Jingle to 10. Get one wrong and you stand still for two seconds while you see the answer.', 'Tap an answer.', 'Click an answer, or press 1 to 4.'],
   inv: ['A sum comes up. Shoot the right answer before they land. You have 3 lives.', 'Tap a number to shoot it.', 'Arrow keys to move and Space to shoot, or just click a number.'],
-  snake: ['Eat the French words in the right order to build the sentence. Some words are traps. You have 3 lives.', 'Swipe to turn. Going off one edge brings you back on the other.', 'Arrow keys to turn. Going off one edge brings you back on the other.'],
+  snake: [`Eat the ${window.Y7 ? 'Spanish' : 'French'} words in the right order to build the sentence. Some words are traps. You have 3 lives.`, 'Swipe to turn. Going off one edge brings you back on the other.', 'Arrow keys to turn. Going off one edge brings you back on the other.'],
   claw: window.Y7 ? Y7.HOW.claw : ['Grab the exact ions the compound needs, so the charges cancel out. Beat the clock.', 'Tap a ball to grab it.', 'Click a ball to grab it, or use the arrow keys and Space.'],
   pin: ['Work out the missing angle, then bounce the ball into the right answer. Off a wall first is worth 2. You have 3 lives.', 'Slide your finger to aim, let go to shoot.', 'Aim with the mouse and click, or use the arrow keys and Space.'],
   sing: ['Sing along and fill in the missing word before the music runs out. Then say what the line is really about. You have 3 lives.', 'Tap the answer.', 'Click the answer, or press 1 to 3.'],
