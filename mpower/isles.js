@@ -1,0 +1,91 @@
+/* mPower big islands (25 Dec 2026, Salman Kabani): the land-maker behind the ranch island (omam.js) and the poem island (poemland.js).
+   ISLE.make({...}) gives back a scene the game can walk around in: any outline you like, zones, a river with bridges, ponds, roads, scattered trees,
+   and a map you can tap. The ordinary island (the oval, x 26 to 1374, y 134 to 1127) must sit inside the outline, because the game draws it underneath
+   and the airship dock is on its right hand side. Year 10 only for now. */
+(() => {
+const G = window.__G; if (!G) return;
+const rnd = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647, mix = (a, b, t) => a + (b - a) * t;
+const curve = (a, b, c, d, t) => { const q = t * t, r = q * t, f = (k) => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * q + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * r); return [f(0), f(1)]; };
+const smooth = (P, n = 8) => { const o = [], N = P.length; for (let i = 0; i < N; i++) for (let j = 0; j < n; j++) o.push(curve(P[(i + N - 1) % N], P[i], P[(i + 1) % N], P[(i + 2) % N], j / n)); return o; };
+const open = (P, n = 14) => { const Q = [P[0], ...P, P[P.length - 1]], o = []; for (let i = 1; i < Q.length - 2; i++) for (let j = 0; j < n; j++) o.push(curve(Q[i - 1], Q[i], Q[i + 1], Q[i + 2], j / n)); o.push(P[P.length - 1]); return o; };
+const shape = (pts, shut) => { const p = new Path2D(); pts.forEach((q, i) => (i ? p.lineTo(...q) : p.moveTo(...q))); if (shut) p.closePath(); return p; };
+const blob = (cx, cy, rx, ry, s, w = .1) => { const r = rnd(s), n = 14, P = []; for (let i = 0; i < n; i++) { const a = i / n * 6.2832, k = 1 - w + r() * w * 2; P.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]); } return smooth(P, 6); };
+const box = (pts) => { const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+const inP = (pts, x, y) => { let r = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [a, b] = pts[i], [c, d] = pts[j]; if ((b > y) !== (d > y) && x < (c - a) * (y - b) / (d - b) + a) r = !r; } return r; };
+const nearLine = (L, x, y, d) => L.some(([a, b]) => Math.abs(a - x) < d && Math.abs(b - y) < d && Math.hypot(a - x, b - y) < d);
+const load = (...names) => names.flat().forEach((n) => { if (G.IM[n]) return; const i = new Image(); i.src = `img/${n}.webp`; G.IM[n] = i; });
+const ok = (i) => i && (i.naturalWidth || i.width);
+function pic(c, n, x, y, h, o = {}) { const i = G.IM[n]; if (!ok(i)) return; const w = (i.naturalWidth || i.width) * h / (i.naturalHeight || i.height); if (o.rot || o.flip || (o.a != null && o.a < 1)) { c.save(); c.translate(x, y); if (o.rot) c.rotate(o.rot); if (o.flip) c.scale(-1, 1); if (o.a != null) c.globalAlpha *= o.a; c.drawImage(i, -w / 2, -h, w, h); c.restore(); } else c.drawImage(i, x - w / 2, y - h, w, h); }
+// a copy of a picture in one see-through colour (ghosts), or washed out (a poem nobody has read yet). Made once, then kept
+const tinted = {};
+function tint(n, kind) { const k = kind + n; if (tinted[k]) return tinted[k]; const i = G.IM[n]; if (!ok(i)) return null; const cv = document.createElement('canvas'), w = cv.width = i.naturalWidth || i.width, h = cv.height = i.naturalHeight || i.height, c = cv.getContext('2d'); c.drawImage(i, 0, 0); c.globalCompositeOperation = 'source-atop';
+  if (kind === 'ghost') { c.fillStyle = 'rgba(176,220,250,.62)'; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'destination-in'; c.fillStyle = 'rgba(0,0,0,.72)'; c.fillRect(0, 0, w, h); }
+  else { c.globalCompositeOperation = 'saturation'; c.fillStyle = '#888'; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(214,220,232,.5)'; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'destination-in'; c.drawImage(i, 0, 0); }
+  cv.naturalWidth = w; cv.naturalHeight = h; return (tinted[k] = cv); }
+const pay = (n, once) => { const g = window.EARN ? EARN(n, once ? 1 : undefined) : n; G.S.gems += g; return g; };
+const FLAT = /grass|fern|flower|reed|rows|lav|snow/, SWAY = /tree|plane|reed|fern|syc|orch|pine|night/;
+const see = (m = 0) => { if (G.SNAP) return [-1e5, -1e5, 1e5, 1e5]; const z = G.cam.z, w = innerWidth / 2 / z + m, h = innerHeight / 2 / z + m; return [G.cam.x - w, G.cam.y - h, G.cam.x + w, G.cam.y + h]; };
+
+function make(o) {
+  const EDGE = smooth(o.edge, 5), EB = box(EDGE), edge = shape(EDGE, 1), RIV = (o.rivers || []).map((r) => ({ p: open(r.p), w: r.w })), POOLS = o.pools || [], ROADS = (o.roads || []).map((p) => open(p));
+  RIV.forEach((r) => (r.s = shape(r.p))); const ROADP = ROADS.map((r) => shape(r)), BIG = o.big.map((b) => b.slice()), BR = o.bridges || [], keep = (o.keep || []).concat(Object.values(o.place).map((p) => [p[1], p[2], 130]), BIG.map((b) => [b[1], b[2], Math.max(64, b[4] + 44)]), BR.map((b) => [b.x, b.y, b.w / 2 + 90]), [[1250, 560, 210], [1110, 600, 120]]);
+  // sprinkle trees and bushes, the same way every time
+  { const r = rnd(o.seed || 4711); for (const [pts, n, gap, kinds, out] of o.sprinkle || []) { const zone = pts || EDGE, [x0, y0, x1, y1] = box(zone); let got = 0;
+    for (let i = 0; i < n * 40 && got < n; i++) { const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0), z = kinds[Math.floor(r() * kinds.length)]; if (!inP(zone, x, y) || ![[0, 0], [0, 70], [70, 0], [-70, 0]].every(([a, b]) => inP(EDGE, x + a, y + b))) continue; if (out && o.zones.slice(1).some((q) => inP(q.pts, x, y))) continue;
+      if (RIV.some((q) => nearLine(q.p, x, y, q.w / 2 + 46)) || ROADS.some((q) => nearLine(q, x, y, 76)) || POOLS.some((p) => ((x - p.x) / (p.rx + 34)) ** 2 + ((y - p.y) / (p.ry + 30)) ** 2 < 1) || keep.some(([a, b, d]) => Math.hypot(x - a, (y - b) * 1.25) < d) || BIG.some((b) => Math.hypot(b[1] - x, b[2] - y) < gap)) continue;
+      BIG.push([z[0], Math.round(x), Math.round(y), Math.round(z[1] * (.86 + r() * .3)), z[2], z[3]]); got++; } } }
+  // where you can walk: one small picture of the island, looked up as you move
+  const Q = 8, X0 = EB[0] - 40, Y0 = EB[1] - 40, GW = Math.ceil((EB[2] - EB[0] + 80) / Q), GH = Math.ceil((EB[3] - EB[1] + 80) / Q); let grid = null;
+  function build() { const cv = document.createElement('canvas'); cv.width = GW; cv.height = GH; const c = cv.getContext('2d', { willReadFrequently: true }); c.setTransform(1 / Q, 0, 0, 1 / Q, -X0 / Q, -Y0 / Q); c.fillStyle = '#fff'; c.fill(edge); c.globalCompositeOperation = 'destination-out'; c.lineJoin = 'round'; c.lineWidth = 92; c.stroke(edge);
+    for (const r of RIV) { c.lineWidth = r.w + 24; c.lineCap = 'butt'; c.stroke(r.s); } for (const p of POOLS) { c.beginPath(); c.ellipse(p.x, p.y, p.rx + 10, p.ry + 8, 0, 0, 7); c.fill(); }
+    for (const b of BR) if (!b.shut || !b.shut()) { c.globalCompositeOperation = 'source-over'; c.fillRect(b.x - b.w / 2 - 30, b.y - 28, b.w + 60, 56); } c.globalCompositeOperation = 'destination-out';
+    for (const [, x, y, , w, d] of BIG) if (w) c.fillRect(x - w, y - d, w * 2, d + 6); for (const w of o.walls ? o.walls() : []) c.fillRect(...w);
+    const a = c.getImageData(0, 0, GW, GH).data; grid = new Uint8Array(GW * GH); for (let i = 0; i < grid.length; i++) grid[i] = a[i * 4 + 3] > 120 ? 1 : 0; }
+  build();
+  const free = (x, y) => { const i = Math.floor((x - X0) / Q), j = Math.floor((y - Y0) / Q); return i >= 0 && j >= 0 && i < GW && j < GH && grid[j * GW + i] === 1; };
+  // the ground
+  const ZN = o.zones.map((z, i) => { const p = shape(z.pts, 1), r = rnd(i * 7 + 3), [x0, y0, x1, y1] = box(z.pts), sp = new Path2D(); let k = 0; const n = z.n == null ? 18 : z.n; for (let q = 0; q < n * 20 && k < n; q++) { const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0), a = 34 + r() * 66; if (!inP(z.pts, x - a, y) || !inP(z.pts, x + a, y) || !inP(z.pts, x, y - 30) || !inP(z.pts, x, y + 30)) continue; sp.moveTo(x + a, y); sp.ellipse(x, y, a, a * .34, 0, 0, 7); k++; } return { ...z, p, sp, b: [x0, y0, x1, y1] }; });
+  const CLIFF = (() => { const r = rnd(97), out = [], C = o.rock || ['#b5744a', '#8f5637', '#c98a52', '#a5683f', '#7f4a30', '#d29a5c'], cx = (EB[0] + EB[2]) / 2, step = 5, N = EDGE.length, dep = {}; for (let k = 0; k < N; k += step) dep[k] = 130 + r() * 150; const q = (...z) => shape(z, 1);
+    for (let i = 0; i < N; i += step) { const j = i + step >= N ? 0 : i + step, a = EDGE[i], b = EDGE[j], turn = o.cw === 0 ? a[0] - b[0] : b[0] - a[0]; if (turn > -4) continue; const A = [a[0] + (cx - a[0]) * .025, a[1] + dep[i]], B = [b[0] + (cx - b[0]) * .025, b[1] + dep[j]], m1 = [mix(a[0], A[0], .5), mix(a[1], A[1], .35 + r() * .3)], m2 = [mix(b[0], B[0], .5), mix(b[1], B[1], .35 + r() * .3)], mid = [(m1[0] + m2[0]) / 2, (m1[1] + m2[1]) / 2 + r() * 20], k = Math.floor(r() * 6);
+      out.push([a[0], a[1], q([a[0], a[1] - 30], [b[0], b[1] - 30], m2, mid, m1), C[k]], [a[0], a[1], q(m1, mid, A), C[(k + 1) % 6]], [a[0], a[1], q(mid, m2, B, A), C[(k + 3) % 6]]); } return out; })();
+  function ground(c, t) { const V = see(60); for (const [x, y, p, f] of CLIFF) { if (x < V[0] - 300 || x > V[2] + 300 || y < V[1] - 400 || y > V[3] + 100) continue; c.fillStyle = f; c.fill(p); c.strokeStyle = f; c.lineWidth = 1; c.stroke(p); }
+    c.save(); c.translate(0, 16); c.fillStyle = o.tint.lip; c.fill(edge); c.restore(); c.fillStyle = o.tint.top; c.fill(edge); c.strokeStyle = o.tint.edge; c.lineWidth = 5; c.stroke(edge);
+    c.save(); c.clip(edge); for (const z of ZN) { if (z.b[0] > V[2] || z.b[2] < V[0] || z.b[1] > V[3] || z.b[3] < V[1]) continue; c.save(); c.translate(0, 9); c.fillStyle = z.lip; c.fill(z.p); c.restore(); c.fillStyle = z.top; c.fill(z.p); c.fillStyle = z.spots || 'rgba(255,255,255,.13)'; c.fill(z.sp); }
+    if (o.rows) o.rows(c, t, V);
+    c.lineCap = c.lineJoin = 'round'; for (const [w, f] of o.path || [[62, 'rgba(178,138,76,.5)'], [48, '#e6cd96']]) { c.lineWidth = w; c.strokeStyle = f; for (const r of ROADP) c.stroke(r); }
+    for (const r of RIV) { c.lineCap = 'butt'; c.strokeStyle = o.bank || '#7f9a5c'; c.lineWidth = r.w + 24; c.stroke(r.s); c.strokeStyle = '#4fb3d0'; c.lineWidth = r.w; c.stroke(r.s); c.strokeStyle = '#76cbe2'; c.lineWidth = r.w * .56; c.stroke(r.s); c.lineCap = 'round'; c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 5; c.setLineDash([46, 150]); c.lineDashOffset = -t * 1.3; c.stroke(r.s); c.setLineDash([]); }
+    for (const p of POOLS) { const e = (dx, dy, k, f) => { c.fillStyle = f; c.beginPath(); c.ellipse(p.x + dx, p.y + dy, p.rx + k, p.ry + k * .7, 0, 0, 7); c.fill(); }; e(0, 0, p.rim || 16, p.sand || '#d9c48c'); e(0, 3, 0, p.col || '#3a8f86'); e(8, -4, -Math.min(28, p.rx * .24), p.hi || '#55b0a2'); c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 3; for (let i = 0; i < 3; i++) { const x = p.x - p.rx * .5 + i * p.rx * .42 + Math.sin(t / 32 + i) * 7, y = p.y - p.ry * .3 + (i % 2) * p.ry * .5; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 26, y); c.stroke(); } }
+    if (o.floor) o.floor(c, t, V); c.restore();
+    for (const b of BR) { const a = b.x - b.w / 2, shut = b.shut && b.shut(), N = Math.round(b.w / 19); for (let i = 0; i < N; i++) { const u = (i + .5) / N; if (shut && u > .25 && u < .75) continue; c.fillStyle = i % 2 ? '#a5683f' : '#b97a4a'; c.beginPath(); c.roundRect(a + i * b.w / N + 1, b.y - 34 + Math.sin(u * 3.14) * 5, b.w / N - 3, 68, 4); c.fill(); } c.strokeStyle = '#7f4a30'; c.lineWidth = 7; for (const y of [b.y - 34, b.y + 34]) { if (shut) { c.beginPath(); c.moveTo(a, y); c.lineTo(a + b.w * .25, y + 5); c.moveTo(a + b.w * .75, y + 5); c.lineTo(a + b.w, y); c.stroke(); } else { c.beginPath(); c.moveTo(a - 4, y); c.quadraticCurveTo(b.x, y + 10, a + b.w + 4, y); c.stroke(); } } } }
+  const puffs = [...Array(Math.ceil((EB[2] - EB[0]) / 700) + 1)].map((_, i) => [EB[0] + i * 720 - 100, EB[3] + 150 + (i * 61) % 100, 1.2 + (i % 3) * .35]);
+  const puff = (c, x, y, s) => { c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.ellipse(x, y, 110 * s, 30 * s, 0, 0, 7); c.ellipse(x + 46 * s, y - 16 * s, 60 * s, 36 * s, 0, 0, 7); c.fill(); };
+  function ents(c, t) { const E = [], V = see(40), p = G.P;
+    for (const b of BIG) { const [n, x, y, h, w] = b, W = h * 1.1; if (x + W < V[0] || x - W > V[2] || y < V[1] || y - h > V[3]) continue; const flat = FLAT.test(n) && !/tree/.test(n); E.push({ y: flat ? y - 6 : y, d: () => { const hide = !G.SNAP && h > 90 && p.y < y - 6 && p.y > y - h * .96 && Math.abs(p.x - x) < Math.max(w || 0, h * .36); pic(c, n, x, y, h, { a: hide ? .5 : 1, rot: SWAY.test(n) && !G.SNAP ? Math.sin(t / 70 + x) * .012 : 0 }); } }); }
+    if (!G.SNAP) E.push({ y: 1e6, d: () => { for (const [x, y, s] of puffs) puff(c, x + Math.sin(t / 300 + x) * 40, y, s); } });
+    if (o.ents) o.ents(E, c, t, V); return E; }
+  const w = { id: o.id, name: o.name, ask: o.ask, b: o.b, tint: o.tint };
+  G.WIPS.push(w);
+  const sc = G.WSC[o.id] = { id: o.id, wip: w, wild: 1, isle: 1, w: 1400, h: 1000, props: [], npcs: o.npcs, spots: o.spots || [], doors: o.doors, blocked: (x, y) => !free(x, y), draw: ground, ents };
+  if (o.land) { sc.land = o.land; delete sc.wild; }
+  // the map you can tap
+  const vz = () => { const s = o.save(); return (s.vz = s.vz || {}); }, PL = o.place, R = [EB[0] - 60, EB[1] - 130, EB[2] - EB[0] + 120, EB[3] - EB[1] + 400];
+  function go(x, y) { const at = [[0, 0], [0, 40], [40, 20], [-40, 20], [0, 80], [80, 40], [-80, 40], [0, -50], [120, 0], [-120, 0], [0, 130]].find(([a, b]) => free(x + a, y + b)) || [0, 0]; G.go(sc, x + at[0], y + at[1]); G.sfx('ok'); }
+  function map() { if (G.mode !== 'walk') return; const goal = o.goal ? o.goal() : null, W = R[2], H = EB[3] - EB[1] + 260, el = G.over(`<h2>${o.title}</h2><p class="sub">${goal ? goal[0] : 'Tap anywhere you\'ve been to go straight there.'}</p><div class="pimw isl"><div><canvas></canvas>${Object.entries(PL).map(([k, p]) => `<button data-k="${k}" style="left:${(p[1] - R[0]) / W * 100}%;top:${(p[2] - R[1]) / H * 100}%" ${vz()[k] ? '' : 'disabled'}>${vz()[k] ? p[0] : '?'}</button>`).join('')}</div></div>${o.under ? o.under() : ''}<p class="labbar"><button class="btn" id="allisl">All the islands</button> <button class="btn alt" id="x">Close</button></p>`); el.scrollTop = 0; el.querySelector('#allisl').onclick = () => { G.close(); window.ATLAS && ATLAS.open(); }; el.querySelector('#x').onclick = G.close;
+    const cv = el.querySelector('canvas'); cv.width = 1200; cv.height = Math.round(1200 * H / W); const c = cv.getContext('2d'); G.drawBare(c, sc, R[0] + W / 2, R[1] + H / 2, 1200 / W, cv.width, cv.height); const k = 1200 / W; c.setTransform(k, 0, 0, k, -R[0] * k, -R[1] * k); const mark = (x, y, f) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 14 / k, 0, 7); c.fill(); c.fillStyle = f; c.beginPath(); c.arc(x, y, 10 / k, 0, 7); c.fill(); }; if (goal && goal[1] != null) mark(goal[1], goal[2], '#FFCB05'); if (G.scene === sc) mark(G.P.x, G.P.y, '#6E2585');
+    const wr = el.querySelector('.pimw'); wr.scrollLeft = wr.scrollWidth * ((G.P.x - R[0]) / W) - wr.clientWidth / 2; el.querySelectorAll('[data-k]').forEach((b) => (b.onclick = () => { const p = PL[b.dataset.k]; go(p[1], p[2]); })); return el; }
+  setInterval(() => { if (G.scene !== sc || G.mode !== 'walk') return; const v = vz(); for (const [k, [n, x, y, s, r]] of Object.entries(PL)) if (!v[k] && Math.hypot(G.P.x - x, G.P.y - y) < (r || 300)) { v[k] = 1; const g = pay(3, 1); G.save(); G.sfx('ok'); G.toast(`${n}. ${s}. +${g} gems`); break; } }, 500);
+  sc.map = map;
+  const at = setInterval(() => { if (!window.ATLAS) return; clearInterval(at); ATLAS.RECT[o.id] = R; ATLAS.SPOT[o.id] = [1110, 600]; if (!ATLAS.L[o.id] && o.slot) { ATLAS.L[o.id] = o.slot[0]; ATLAS.U[o.id] = o.slot[1]; } }, 150);
+  return { scene: sc, wip: w, go, map, build, free, big: BIG, R, visit() { if (G.scene === sc) return; G.flyTo(o.id); } };
+}
+{ const st = document.createElement('style'); st.textContent = `.omj{display:flex;gap:18px;align-items:center;background:var(--pl);border-radius:18px;padding:14px 18px;margin:10px 0}.omj img{height:120px;flex:none}.omj>div{flex:1;min-width:0}.omj b{font-size:34px;color:var(--p);margin-right:8px}.omj p{margin:8px 0 0;font-weight:700}.omj em,.omr em{display:block;height:12px;border-radius:12px;background:var(--pm);overflow:hidden}.omj em{margin-top:8px}.omj u,.omr u{display:block;height:100%;background:var(--y);border-radius:12px}
+.omr{display:grid;gap:9px;margin:12px 0}.omr>div{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) 96px;gap:10px;align-items:center;font-size:15.5px;line-height:1.25}.omr b{text-align:right}.omr small{font-weight:400;color:var(--mut)}
+.omf{display:flex;gap:16px;align-items:center;margin-bottom:8px}.omf h2{margin:0}.omf img{height:76px;max-width:120px;object-fit:contain;flex:none}.omf.big img{height:130px;max-width:160px}.omf p{margin:6px 0 0}
+.omsack{background:#f1dcae;color:#4a3312;border-radius:22px;padding:26px 22px;font-size:21px;font-weight:700;line-height:1.35;text-align:center;margin:12px 0}.om2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.om2 .btn{min-height:58px;font-size:19px}
+.omw{display:grid;gap:6px;margin:8px 0}.omw>div{background:var(--ok);border-radius:12px;padding:8px 14px;font-size:15.5px;line-height:1.3}.omw small{display:block;font-weight:700;color:var(--p)}
+.omb{position:relative;height:38px;border-radius:16px;background:var(--pl);overflow:hidden;margin-top:14px}.omb i{position:absolute;left:66.5%;width:11%;top:0;bottom:0;background:var(--y);border-radius:8px}.omb u{position:absolute;top:0;bottom:0;width:10px;margin-left:-5px;border-radius:8px;background:var(--p)}
+.pohint{margin:8px 0;padding-left:22px;line-height:1.45}#over textarea#t{width:100%;box-sizing:border-box;border:0;border-radius:16px;background:var(--pl);color:var(--ink);font:inherit;font-size:17px;line-height:1.45;padding:14px 16px;resize:vertical}
+@media (max-width:520px){.omj img{height:92px}.omj b{font-size:28px}.omr>div{grid-template-columns:minmax(0,1fr) 92px}.omr em{grid-row:2;grid-column:1/3}.omf.big img{height:96px;max-width:110px}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){.omj img{height:70px}.omf.big img{height:84px}.omsack{padding:14px 16px;font-size:18px;margin:8px 0}.om2 .btn{min-height:44px}}`; document.head.appendChild(st); }
+window.ISLE = { make, blob, load, pic, tint, pay, see, rnd, mix };
+})();
