@@ -33,7 +33,7 @@ function room(c, v) { if (P.bg) return room2(c, v); const i = im('kb_work'); c.f
 const live = () => cv && C.root.classList.contains('lab') && C.root.style.display === 'grid';
 function paint() { raf = 0; if (!live()) return; raf = requestAnimationFrame(paint); tick++; const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (!w || !h || !V) return;
   if (cv.width !== Math.round(w * d)) cv.width = Math.round(w * d); if (cv.height !== Math.round(h * d)) cv.height = Math.round(h * d);
-  const b = typeof V.box === 'function' ? V.box() : V.box || [120, 60, 760, 420]; K = Math.min(w / b[2], h / b[3]); V.ox = w / 2 - (b[0] + b[2] / 2) * K; V.oy = h / 2 - (b[1] + b[3] / 2) * K;
+  const b = typeof V.box === 'function' ? V.box() : V.box || [120, 60, 760, 420]; const T = C.inset ? Math.min(C.inset(), h / 3) : 0; K = Math.min(w / b[2], (h - T) / b[3]); V.ox = w / 2 - (b[0] + b[2] / 2) * K; V.oy = Math.max(h / 2 - b[3] / 2 * K, T) - b[1] * K; // T = the strip the title floats on
   cx.setTransform(d * K, 0, 0, d * K, d * V.ox, d * V.oy); V.x0 = -V.ox / K; V.y0 = -V.oy / K; V.x1 = V.x0 + w / K; V.y1 = V.y0 + h / K; if (!V.sky) room(cx, V); V.draw(cx, V); }
 function stage(v) { V = v; C.root.classList.add('lab'); if (!raf) paint(); }
 function boot() { C = HO.core; G = window.__G; if (cv) return; const st = document.createElement('style'); st.textContent = `#holab{grid-area:stage;width:100%;height:100%;min-height:0;display:none;touch-action:none;user-select:none;-webkit-user-select:none}#ho.lab #hostage{display:none}#ho.lab #holab{display:block}
