@@ -6,13 +6,13 @@
 const LS = localStorage, MAIN = 'mpower.v1', HERS = !!window.Y7LOCK, app = /[?&]app=1/.test(location.search);
 let has = false; try { has = !!LS.getItem(MAIN); } catch (e) {}
 try {
-  if (HERS && !has) LS.setItem('mpower.lock', '1');                             // this device only ever plays the Year 7 page
+  if (HERS && !has && !window.MPHER) LS.setItem('mpower.lock', '1');                             // this device only ever plays the Year 7 page
   else if (!HERS && !has && LS.getItem('mpower.lock')) { location.replace('y7.html' + (app ? '?app=1' : '')); window.MPGONE = 1; }
 } catch (e) {}
 let c = 10; try { c = HERS || LS.getItem('mpower.course') === '7' ? 7 : 10; } catch (e) {}
 window.COURSE = c;
 window.MPSAVE = HERS ? 'mpower.sis' : c === 7 ? 'mpower.v1.y7' : MAIN;
-window.MPSYNC = c === 7 ? 'mpower.sync.y7' : 'mpower.sync';
+window.MPSYNC = HERS ? 'mpower.sync.sis' : c === 7 ? 'mpower.sync.y7' : 'mpower.sync';
 window.MPDOC = c === 7 ? 'save_y7' : 'save';
 window.setCourse = (n) => { if (HERS || window.MPGONE) return; try { LS.setItem('mpower.course', String(n)); } catch (e) {} location.href = location.pathname + (app ? '?app=1' : ''); };
 if (c !== 7) return;
