@@ -86,9 +86,11 @@ function take(r) {
   let theirs = null;
   try { theirs = JSON.parse(r.data); } catch (e) { return false; }
   if (fresh || (linked && !sync.dirty)) {
+    const blank = fresh && window.Y7LOCK;
     adopt(theirs);
     last = pack();
     sync = { ...sync, at: r.at, dirty: false, uid };
+    if (blank) { put(SYNC, sync); location.reload(); return false; } // start the game again with the real save in it
   } else {
     adopt(merge(JSON.parse(pack()), theirs));
     sync = { ...sync, at: r.at, dirty: true, uid };
@@ -112,11 +114,61 @@ window.addEventListener('mpcloud', (e) => {
   if (FB) {
     const at = (p) => FB.F.doc(FB.db, 'users/' + uid + '/' + p);
     stops.push(FB.F.onSnapshot(at('mpower/' + DOC), saveCame, () => {}));
-    stops.push(FB.F.onSnapshot(at('school/state'), (s) => { school = s.exists() ? s.data() : {}; gems(); paint(); }, () => {}));
+    if (!window.Y7LOCK) stops.push(FB.F.onSnapshot(at('school/state'), (s) => { school = s.exists() ? s.data() : {}; gems(); paint(); }, () => {}));
   }
   if (syncOpen()) drawSync();
   paint();
 });
+
+// ---------------------------------------------------------------- the Year 7 app's own save
+// It signs in to a different place from the main game: the student's own account for their tutor, the one already on
+// their laptop. The save is one field, mp7, on that account's own page. Only that student can write it, and the
+// tutor only ever writes its own fields there, so the two never touch. It's kept apart from the other tutor's sign in
+// on the same phone by having its own name ('mp7').
+const HERE = /github\.io$|^localhost$/.test(location.hostname);
+let asking = false, loading = false;
+async function hers() {
+  if (!HERE || window.__fbAuth || loading) return;
+  loading = true; invite();
+  try {
+    const V = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+    const [A, U, F] = await Promise.all(['app', 'auth', 'firestore'].map((n) => import(V + n + '.js')));
+    const app = A.initializeApp({ apiKey: 'AIzaSyDj9dYVDn0V_DobwG_X9NguR1PrIpfjlU0', authDomain: 'tutor-6936a.firebaseapp.com', projectId: 'tutor-6936a' }, 'mp7');
+    const db = F.getFirestore(app), au = U.getAuth(app);
+    const wrap = (s) => { const v = s.exists() ? s.data().mp7 : null; return { exists: () => Boolean(v), data: () => v, metadata: s.metadata }; };
+    const mine = {
+      doc: (d, p) => F.doc(d, 'kids/' + p.split('/')[1]),
+      getDocFromServer: async (ref) => wrap(await F.getDocFromServer(ref)),
+      setDoc: (ref, v) => F.updateDoc(ref, { mp7: v }),       // update, so it can never make a page for the wrong account
+      onSnapshot: (ref, f, bad) => { let seen; return F.onSnapshot(ref, (s) => { const w = wrap(s), at = w.exists() ? w.data().at : 0; if (!s.exists() || at === seen) return; if (!s.metadata.fromCache) seen = at; f(w); }, bad); },
+    };
+    window.__fbAuth = {
+      in: async (e, p) => { const u = (await U.signInWithEmailAndPassword(au, e, p)).user; const s = await F.getDocFromServer(F.doc(db, 'kids/' + u.uid)).catch(() => null); if (!s || !s.exists()) { await U.signOut(au); throw new Error('not a student'); } go(u); },
+      out: () => U.signOut(au),
+    };
+    let on = '';
+    const go = (u) => { const id = u ? u.uid : ''; if (id === on) return; on = id; window.dispatchEvent(new CustomEvent('mpcloud', { detail: u ? { F: mine, db, uid: id } : null })); };
+    let first = true;
+    U.onAuthStateChanged(au, (u) => { loading = false; if (first || !u) go(u); first = false; asked(u); });
+  } catch (e) { loading = false; asked(); /* no internet: tried again when it's back */ }
+}
+window.addEventListener('online', () => { if (window.Y7LOCK) hers(); });
+// Asked once on each device, the moment the game opens and before the opening story, so a phone picks up where the
+// laptop got to instead of starting again. No internet: it lets you play, and asks next time.
+function invite() {
+  if (asking || get('mpower.sis.ask') || sync.uid || navigator.onLine === false) return;
+  window.MPASK = 1;                                // the opening story waits for this (story.js)
+  const t = setInterval(() => {
+    if (FB || (!loading && !window.__fbAuth)) { window.MPASK = 0; return clearInterval(t); }
+    if ($('#load').style.display !== 'none' || G.mode !== 'walk' || (window.STORY && (STORY.open || STORY.tour))) return;
+    clearInterval(t); asking = true; drawSync(); window.MPASK = 0; if (!loading) put('mpower.sis.ask', 1);
+  }, 30);
+}
+function asked(u) {
+  if (!asking || !syncOpen()) return;
+  if (u || !window.__fbAuth) return G.close();
+  put('mpower.sis.ask', 1); drawSync();
+}
 
 const syncOpen = () => Boolean($('#sy-box'));
 function drawSync(err) {
@@ -125,6 +177,8 @@ function drawSync(err) {
     box.innerHTML = '<h2>Your save</h2><p>Signed in. What you do here shows up on your other devices.</p><p id="sy-when"></p><button class="btn" id="sy-x">Close</button> <button class="btn alt" id="sy-out">Sign out</button>';
     $('#sy-when').textContent = sync.at ? 'Last synced ' + new Date(sync.at).toLocaleString('en-GB', { weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) + '.' : 'Syncing...';
     $('#sy-out').onclick = () => window.__fbAuth.out();
+  } else if (loading) {
+    box.innerHTML = '<h2>Your save</h2><p>One moment…</p><button class="btn" id="sy-x">Close</button>';
   } else if (window.__fbAuth) {
     box.innerHTML = '<h2>Your save</h2><p>Sign in with your tutor\'s email and password. Your phone and laptop then share one save. If you\'ve played on both, nothing gets lost.</p><form id="sy-f"><p><input class="frin" id="sy-e" type="email" autocomplete="username" placeholder="Email" aria-label="Email" required></p><p><input class="frin" id="sy-p" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required></p><p id="sy-err" role="alert" style="color:#b3261e"></p><button class="btn">Sign in</button> <button type="button" class="btn alt" id="sy-x">Not now</button></form>';
     $('#sy-err').textContent = err || '';
@@ -132,12 +186,14 @@ function drawSync(err) {
       ev.preventDefault();
       window.__fbAuth.in($('#sy-e').value.trim(), $('#sy-p').value).catch(() => { if ($('#sy-err')) $('#sy-err').textContent = "That email or password isn't right, or you're offline."; });
     };
+  } else if (window.Y7LOCK && HERE) {
+    box.innerHTML = '<h2>Your save</h2><p>I can\'t reach the internet right now. Everything you do is still saved on this device, and it catches up later.</p><button class="btn" id="sy-x">Close</button>';
   } else {
     box.innerHTML = '<h2>Your save</h2><p>Sharing your save works on your own site, once it\'s online:<br><a href="https://anayakabani-ui.github.io/anaya-tutor/mpower/">anayakabani-ui.github.io/anaya-tutor/mpower</a></p><button class="btn" id="sy-x">Close</button>';
   }
   $('#sy-x').onclick = G.close;
 }
-$('#syb').onclick = () => drawSync(); if (window.Y7LOCK) $('#syb').style.display = 'none';
+$('#syb').onclick = () => drawSync(); if (window.Y7LOCK) $('#syb').style.display = 'none'; if (window.Y7LOCK) hers();
 
 // ---------------------------------------------------------------- school at home
 const pad = (n) => String(n).padStart(2, '0');
@@ -181,6 +237,9 @@ function readLink() {
 readLink();
 window.addEventListener('hashchange', () => { if (location.hash.startsWith('#school=')) { readLink(); paint(); } });
 
+// Only a real prayer locks the game. Any other gap in the day (Break, Replies) is just a break.
+const prayer = (v) => (v.kind ? v.kind === 'namaz' : /fajr|dhuhr|zuhr|asr|maghrib|isha|jum|namaz|prayer/i.test(v.subject || ''));
+
 // What school wants on screen right now, or null for just the game.
 function now(ms) {
   const v = school.live;
@@ -189,9 +248,10 @@ function now(ms) {
     const left = v.left === null || v.left === undefined ? null : Math.max(0, v.left - gone);
     const base = { cloud: true, id: v.id, s: v.subject, room: v.room, g: v.goal || '', left, paused: v.paused, why: v.pause_why, n: v.n, of: v.of, kit: v.kit || [], photo: v.photo };
     if (v.phase === 'lesson') return { ...base, at: v.stage || 'work', warm: Math.max(0, (v.warm_left || 0) - gone) };
-    if (v.phase === 'break') return { ...base, at: v.subject === 'Break' ? 'break' : 'namaz' };
+    if (v.phase === 'break') return { ...base, at: prayer(v) ? 'namaz' : 'break' };
     if (v.phase === 'change') return { ...base, at: 'change' };
-    return null;                                 // school's done
+    if (v.phase === 'away' && link) { link = null; try { sessionStorage.removeItem('mp.school'); } catch (e) { /* fine */ } }
+    return null;                                 // school's done, or paused
   }
   if (link && ms < link.end) {
     const base = { id: link.id, s: link.s, g: link.g, kit: [], left: (link.end - ms) / 1000 };
