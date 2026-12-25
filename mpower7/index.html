@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="author" content="Salman Kabani">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>mPower Year 7</title>
+<!-- The Year 7 app's own front door. It holds no game code: it opens ../mpower/y7.html in here, so every mPower update
+     reaches this app by itself. Nothing in this folder needs changing when the game does. -->
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-full-512.png"><meta name="theme-color" content="#7CC8F2">
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#7CC8F2;font:600 18px system-ui,sans-serif;color:#3b1748;text-align:center}button{font:inherit;border:0;border-radius:14px;padding:12px 22px;background:#6E2585;color:#fff}</style></head>
+<body><div id="m">mPower is loading…</div>
+<script>
+(() => {
+  const here = new URL('./', location.href).href, game = new URL('../mpower/', here).href;
+  window.MPHER = here;                                       // y7.js, ui.js and cloud.js look at this
+  fetch(game + 'y7.html', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw 0; return r.text(); }).then((t) => {
+    if (!t.includes('<head>') || !t.includes('y7.webmanifest')) throw 0;
+    t = t.replace('<head>', '<head><base href="' + game + '">').replace('href="y7.webmanifest"', 'href="' + here + 'manifest.webmanifest"');
+    document.open(); document.write(t); document.close();
+  }).catch(() => {
+    const m = document.getElementById('m'); if (!m) return;
+    m.innerHTML = '<p>I can\'t reach the internet, and the game isn\'t saved on this device yet.</p><button>Try again</button>';
+    m.querySelector('button').onclick = () => location.reload();
+  });
+})();
+</script></body></html>
