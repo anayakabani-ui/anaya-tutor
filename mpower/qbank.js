@@ -16,10 +16,10 @@ T.SETS.dt = { n: 'Design and Technology', who: 'bram', cards: [
 // ===== where each subject's questions come from =====
 const BANK = {
   Chemistry: { gen: ['mine'], sets: ['acids', 'electro', 'metals'] }, Physics: { gen: ['spark'], sets: ['static'] }, Biology: { gen: ['cell'], sets: ['stem', 'nerves'] },
-  Maths: { gen: ['forge', 'trig', 'circ', 'spot'], sets: ['tables', 'graphs'], arc: 1 }, English: { gen: ['ranch', 'pier', 'mill'], sets: Object.keys(window.POEMS ? POEMS.P : {}) },
+  Maths: { gen: ['forge', 'trig', 'circ', 'spot'], sets: ['tables', 'graphs'], arc: 1 }, English: { gen: ['ranch', 'pier', 'mill', 'plot', 'sent'], sets: Object.keys(window.POEMS ? POEMS.P : {}).concat('c1930') },
   Geography: { gen: ['star'], sets: ['coast'] }, Business: { gen: ['potion'], sets: ['bus14', 'bus15'] }, French: { gen: [], sets: ['order', 'reply', 'f2_1', 'f2_2', 'f2_3', 'f2_4', 'f2_5', 'f2_6', 'f2_7'] }, DT: { gen: [], sets: ['dt'] } };
 // not taught in class yet: only used if you've read its cards
-const AHEAD = ['acids', 'electro', 'metals', 'static', 'stem', 'nerves', 'bus14', 'bus15', 'f2_1', 'f2_2', 'f2_3', 'f2_4', 'f2_5', 'f2_6', 'f2_7', ...Object.keys(window.POEMS ? POEMS.P : {})];
+const AHEAD = ['acids', 'electro', 'metals', 'static', 'stem', 'nerves', 'bus14', 'bus15', 'f2_1', 'f2_2', 'f2_3', 'f2_4', 'f2_5', 'f2_6', 'f2_7', ...Object.keys(window.POEMS ? POEMS.P : {}).filter((k) => !(POEMS.FIRST || []).includes(k))];
 const SUBS = Object.keys(BANK), learned = (id) => !!(S.learned || {})['t_' + id];
 const subOf = (id) => SUBS.find((s) => BANK[s].gen.includes(id) || BANK[s].sets.includes(id)) || null;
 const strip = (h) => String(h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), key = (q) => { let h = 7; for (const c of strip(q.q)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36); };
