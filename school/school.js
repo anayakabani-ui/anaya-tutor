@@ -18,7 +18,7 @@ import { leftNow, clockText, phaseWords, resultBadge, goalLine, staleWords, dayT
          subjectsWithoutBig, parseRatio, afterStep, readyWords, photoSize, versionNews, slotName } from "./school-logic.js";
 
 // Every change to this page gets the next number, here AND in version.json.
-const PIN = "104";
+const PIN = "105";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -515,6 +515,7 @@ function start() {
     cloud = { db, base };
     stop = onSnapshot(doc(db, base + "school/state"), (snap) => {
       state = snap.exists() ? snap.data() : {};
+      if (state.live && state.live.real) state.live.phase = state.live.real;   // "away" is for mPower
       draw();
     }, () => toast("Can't reach the cloud. Showing what's saved here."));
     // the laptop looks for edits more often while a page is open
