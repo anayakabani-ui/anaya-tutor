@@ -140,14 +140,14 @@ async function hers() {
       doc: (d, p) => F.doc(d, 'kids/' + p.split('/')[1]),
       getDocFromServer: async (ref) => wrap(await F.getDocFromServer(ref)),
       setDoc: (ref, v) => F.updateDoc(ref, { mp7: v }),       // update, so it can never make a page for the wrong account
-      onSnapshot: (ref, f, bad) => { let seen; return F.onSnapshot(ref, (s) => { const w = wrap(s), at = w.exists() ? w.data().at : 0; if (!s.exists() || at === seen) return; if (!s.metadata.fromCache) seen = at; f(w); }, bad); },
+      onSnapshot: (ref, f, bad) => { let seen; return F.onSnapshot(ref, (s) => { if (s.exists() && !s.metadata.fromCache && window.DOT) DOT.cloud(s.data(), (dot) => F.updateDoc(ref, { dot })); const w = wrap(s), at = w.exists() ? w.data().at : 0; if (!s.exists() || at === seen) return; if (!s.metadata.fromCache) seen = at; f(w); }, bad); },
     };
     window.__fbAuth = {
       in: async (e, p) => { const u = (await U.signInWithEmailAndPassword(au, e, p)).user; const s = await F.getDocFromServer(F.doc(db, 'kids/' + u.uid)).catch(() => null); if (!s || !s.exists()) { await U.signOut(au); throw new Error('not a student'); } go(u); },
       out: () => U.signOut(au),
     };
     let on = '';
-    const go = (u) => { const id = u ? u.uid : ''; if (id === on) return; on = id; window.dispatchEvent(new CustomEvent('mpcloud', { detail: u ? { F: mine, db, uid: id } : null })); };
+    const go = (u) => { const id = u ? u.uid : ''; if (id === on) return; on = id; if (!u && window.DOT) DOT.out(); window.dispatchEvent(new CustomEvent('mpcloud', { detail: u ? { F: mine, db, uid: id } : null })); };
     let first = true;
     U.onAuthStateChanged(au, (u) => { loading = false; if (first || !u) go(u); first = false; asked(u); });
   } catch (e) { loading = false; asked(); /* no internet: tried again when it's back */ }
@@ -170,7 +170,7 @@ function asked(u) {
   put('mpower.sis.ask', 1); drawSync();
 }
 
-const syncOpen = () => Boolean($('#sy-box'));
+const syncOpen = () => Boolean($('#sy-box')) && $('#over').style.display !== 'none'; // closing only hides it, so without this it came back after every save
 function drawSync(err) {
   const o = G.over('<div id="sy-box"></div>'), box = $('#sy-box', o);
   if (FB) {
