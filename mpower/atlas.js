@@ -6,8 +6,8 @@
 const G = window.__G, S = G.S, Y7 = !!window.Y7, $ = (s) => document.querySelector(s), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, u) => a + (b - a) * u;
 const ease = (u) => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // where each island sits: laptop or sideways phone (1600 x 900), and upright phone (900 x 1560)
-const L = { size: [1600, 900], home: [640, 450, 430], sci: [200, 235, 290], math: [1040, 210, 290], magic: [200, 665, 290], eng: [870, 750, 260], fr: [540, 770, 250], pirate: [1290, 545, 590], wild: [625, 165, 150], night: [362, 452, 112], spare: [[1450, 200, 190], [1440, 800, 170], [70, 450, 110]] };
-const U = { size: [900, 1500], home: [450, 660, 480], sci: [205, 340, 310], math: [690, 340, 310], magic: [165, 985, 290], eng: [205, 1300, 280], fr: [525, 1345, 260], pirate: [610, 1040, 560], wild: [448, 190, 150], night: [765, 1300, 150], spare: [[780, 1430, 140], [100, 680, 120], [810, 680, 130]] };
+const L = { size: [1600, 900], home: [640, 450, 430], sci: [200, 235, 290], math: [1040, 210, 290], magic: [200, 665, 290], eng: [870, 750, 260], fr: [540, 770, 250], pirate: [1290, 545, 590], wild: [625, 165, 150], night: [362, 452, 112], spare: [[1440, 800, 170], [70, 450, 110]] };
+const U = { size: [900, 1500], home: [450, 660, 480], sci: [205, 340, 310], math: [690, 340, 310], magic: [165, 985, 290], eng: [205, 1300, 280], fr: [525, 1345, 260], pirate: [610, 1040, 560], wild: [448, 190, 150], night: [765, 1300, 150], spare: [[100, 680, 120], [810, 680, 130]] };
 if (Y7) { L.pirate = [1230, 440, 680]; L.eng = [860, 760, 260]; U.pirate = [560, 1060, 620]; }
 const RECT = { home: [90, 90, 2220, 1720], pirate: [-60, -430, 5720, 3330] }, LAND = [0, 10, 1400, 1140]; // what part of each island's own world is shown
 const SPOT = { home: [2100, 790], pirate: [196, 660] };                                                      // where you touch down
