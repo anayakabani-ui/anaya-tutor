@@ -1,6 +1,6 @@
 {
- "pin": 246,
- "sig": "15b9fefec266",
+ "pin": 247,
+ "sig": "2680ae9c0702",
  "code": {
   "index.html": "c262ef37d8",
   "y7.html": "041ef21752",
@@ -24,7 +24,7 @@
   "townjobs.js": "4fe2edad8d",
   "townjobs2.js": "45cd93ea35",
   "townjobs3.js": "320118d365",
-  "scijobs.js": "baec31da8d",
+  "scijobs.js": "cb7c3be701",
   "sparkjobs.js": "29a5a97396",
   "lessons.js": "d31c7ac4cd",
   "arcade.js": "9db02a19d2",
@@ -56,8 +56,8 @@
   "poemland.js": "73dc75edbb",
   "town.js": "08246b0672",
   "mathjobs.js": "9825addd33",
-  "mathcity.js": "5c378efc2a",
-  "sciland.js": "98b9f345ec",
+  "mathcity.js": "678673a2aa",
+  "sciland.js": "b9343c6d73",
   "atlas.js": "a3fead40d6"
  }
 }
