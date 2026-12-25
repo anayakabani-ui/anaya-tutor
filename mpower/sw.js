@@ -7,28 +7,28 @@
 // always comes from the internet first, and pictures catch up one visit later.
 const CACHE = "mpower-app-1";
 const FILES = {
-"index.html": "90dacc5d",
-"y7.html": "46a0f3ed",
+"index.html": "ea5a9bdb",
+"y7.html": "d3059d04",
 "y7.js": "2311c748",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
 "y7lang.js": "960e73fa",
 "rage.js": "3cdf1f63",
-"ui.css": "4d246b37",
-"ui.js": "c16d506f",
+"ui.css": "d54b2224",
+"ui.js": "5a8c89c9",
 "cloud.js": "493e18dd",
 "faces.js": "8733699e",
 "story.js": "0feefccd",
 "speak.js": "11013019",
-"handson.js": "37e8c758",
-"testlab.js": "89dadae1",
+"handson.js": "25fcfc1d",
+"testlab.js": "c2946f56",
 "dtlabs.js": "1913043e",
 "dtlabs2.js": "c90bead3",
 "dtbox.js": "e3782b56",
 "townjobs.js": "b86a6130",
 "townjobs2.js": "5c6f6a55",
 "townjobs3.js": "db8e760b",
-"scijobs.js": "be0291c4",
+"scijobs.js": "8b546928",
 "lessons.js": "ad49a674",
 "arcade.js": "b73de97f",
 "arcade2.js": "94c1a7f8",
@@ -58,7 +58,9 @@ const FILES = {
 "omam.js": "af2bfa9f",
 "poemland.js": "9d507cee",
 "town.js": "2a2fc34f",
-"sciland.js": "071ffda2",
+"mathjobs.js": "f85f34d5",
+"mathcity.js": "7a0bc13d",
+"sciland.js": "87e6ced2",
 "atlas.js": "00c51d9e",
 "manifest.webmanifest": "3e4c31f5",
 "y7.webmanifest": "ed1ead02",
@@ -846,7 +848,7 @@ const FILES = {
 "img/wl_pine.webp": "34be73d0",
 "img/wl_shroom.webp": "9c0672f0",
 "img/workbench.webp": "2e273a81",
-"version.js": "a933c511"
+"version.js": "b7cd08c7"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const HOME = new URL("./", self.location).href;
