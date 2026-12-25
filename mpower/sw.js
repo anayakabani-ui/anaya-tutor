@@ -7,20 +7,23 @@
 // always comes from the internet first, and pictures catch up one visit later.
 const CACHE = "mpower-app-1";
 const FILES = {
-"index.html": "c9c96515",
-"y7.html": "799113e9",
-"y7.js": "e615387f",
-"y7p.js": "cac115f3",
+"index.html": "d252f419",
+"y7.html": "5b5401bb",
+"y7.js": "2311c748",
+"y7p.js": "ab2193a6",
+"y7real.js": "6f3df0ed",
+"y7lang.js": "0fe6221e",
+"rage.js": "3cdf1f63",
 "ui.css": "4d246b37",
-"ui.js": "7e87691a",
+"ui.js": "c16d506f",
 "cloud.js": "1b16723a",
 "faces.js": "8733699e",
 "story.js": "0feefccd",
 "speak.js": "11013019",
 "handson.js": "72e4d457",
 "lessons.js": "ad49a674",
-"arcade.js": "b7edce8b",
-"arcade2.js": "18db343c",
+"arcade.js": "b73de97f",
+"arcade2.js": "94c1a7f8",
 "teach.js": "fbbd2433",
 "me.js": "50465668",
 "pirate.js": "5ec5952f",
@@ -32,9 +35,9 @@ const FILES = {
 "buddies.js": "70559cb3",
 "poems.js": "25c94f0d",
 "french2.js": "aeee42b4",
-"qbank.js": "9ed66155",
+"qbank.js": "15571443",
 "pets.js": "18c67fdd",
-"boss.js": "e531608e",
+"boss.js": "a28d07a7",
 "rider.js": "1b3a7775",
 "wild.js": "2a1e1544",
 "frland.js": "7802b9d3",
@@ -749,7 +752,7 @@ const FILES = {
 "img/wl_pine.webp": "34be73d0",
 "img/wl_shroom.webp": "9c0672f0",
 "img/workbench.webp": "2e273a81",
-"version.js": "aef32516"
+"version.js": "8acf952f"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const HOME = new URL("./", self.location).href;
