@@ -31,10 +31,10 @@ const FILES = {
 "townjobs.js": "b86a6130",
 "townjobs2.js": "5c6f6a55",
 "townjobs3.js": "db8e760b",
-"scijobs.js": "8b546928",
+"scijobs.js": "04401160",
 "sparkjobs.js": "e59cf9a6",
 "lessons.js": "ad49a674",
-"arcade.js": "b73de97f",
+"arcade.js": "87fcff50",
 "arcade2.js": "94c1a7f8",
 "teach.js": "fbbd2433",
 "me.js": "50465668",
@@ -64,7 +64,7 @@ const FILES = {
 "town.js": "2a2fc34f",
 "mathjobs.js": "f85f34d5",
 "mathcity.js": "7a0bc13d",
-"sciland.js": "f52126aa",
+"sciland.js": "8980afb7",
 "atlas.js": "00c51d9e",
 "manifest.webmanifest": "3e4c31f5",
 "y7.webmanifest": "ed1ead02",
@@ -852,7 +852,7 @@ const FILES = {
 "img/wl_pine.webp": "34be73d0",
 "img/wl_shroom.webp": "9c0672f0",
 "img/workbench.webp": "2e273a81",
-"version.js": "9ee0a7fc"
+"version.js": "51871461"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
