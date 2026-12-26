@@ -42,7 +42,7 @@ lgm.start = (r) => { run = r; if (root.style.display !== 'block') { G.over(''); 
 lgm.quit = () => { if (run && run.stop) run.stop(); run = null; cancelAnimationFrame(raf); raf = 0; root.style.display = 'none'; box.style.display = 'none'; top.innerHTML = bot.innerHTML = ''; hum(0); G.close(); };
 lgm.hide = () => { box.style.display = 'none'; box.innerHTML = ''; };
 // a card over the game. acts = [[label, what to do, yellow?]]
-lgm.card = (html, acts, who) => { hum(0); if (run && run.let) run.let(); const s = who && G.CH[who]; box.innerHTML = `<div>${s ? `<div class="who"><img src="img/${s.s}.webp" alt=""><div style="flex:1">${html}</div></div>` : html}<div class="go">${acts.map((a, i) => `<button data-i="${i}" class="${a[2] ? 'y' : ''}">${a[0]}</button>`).join('')}</div></div>`; box.style.display = 'block'; box.scrollTop = 0;
+lgm.card = (html, acts, who) => { hum(0); if (run && run.let) run.let(); const s = who && (who.s ? who : G.CH[who]); box.innerHTML = `<div>${s ? `<div class="who"><img src="img/${s.s}.webp" alt=""><div style="flex:1">${html}</div></div>` : html}<div class="go">${acts.map((a, i) => `<button data-i="${i}" class="${a[2] ? 'y' : ''}">${a[0]}</button>`).join('')}</div></div>`; box.style.display = 'block'; box.scrollTop = 0;
   const at = Date.now(); box.querySelectorAll('[data-i]').forEach((b) => (b.onclick = () => { if (Date.now() - at < 350) return; const f = acts[+b.dataset.i][1]; lgm.hide(); f && f(); })); return box; };
 // pick one of a few. L = [[title, small print, what to do]]
 lgm.choose = (html, L, who) => { lgm.card(html + L.map((o, i) => `<button class="opt" data-o="${i}">${o[0]}${o[1] ? `<small>${o[1]}</small>` : ''}</button>`).join(''), [], who); const at = Date.now(); box.querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => { if (Date.now() - at < 350) return; lgm.hide(); L[+b.dataset.o][2](); })); };
@@ -65,6 +65,7 @@ lgm.open = (id) => { const g = games[id], b = G.ALLSITES().find((q) => q.id === 
 lgm.pic = (n, x, y, h, o = {}) => { const i = im(n); if (!i.naturalWidth) return 0; const w = i.naturalWidth * h / i.naturalHeight; c.save(); c.translate(x, y); if (o.r) c.rotate(o.r); c.scale((o.flip ? -1 : 1) * (o.sx || 1), o.sy || 1); if (o.a != null) c.globalAlpha = o.a; c.drawImage(i, -w / 2, o.mid ? -h / 2 : -h, w, h); c.restore(); return w; };
 lgm.pill = (t, x, y, o = {}) => { const s = o.s || 16; c.font = `700 ${s}px Flex,"Segoe UI",Arial,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; const w = c.measureText(t).width + s * 1.1; x = clamp(x, w / 2 + 4, lgm.W - w / 2 - 4); if (o.bg !== 0) { c.fillStyle = o.bg || '#fff'; c.beginPath(); c.roundRect(x - w / 2, y - s * .85, w, s * 1.7, s * .8); c.fill(); } c.fillStyle = o.f || '#2a2238'; c.fillText(t, x, y + s * .07); return w; };
 lgm.bar = (x, y, w, h, k, col) => { c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.roundRect(x - w / 2, y, w, h, h / 2); c.fill(); if (k > 0) { c.fillStyle = col; c.beginPath(); c.roundRect(x - w / 2, y, Math.max(h, w * Math.min(1, k)), h, h / 2); c.fill(); } };
+lgm.lines = (c, t, x, y, bad, fit) => { const s = lgm.W < 480 ? 15 : 18, max = Math.min(lgm.W - 40, fit || 620, 620); c.font = `700 ${s}px Flex,"Segoe UI",Arial,sans-serif`; const out = ['']; for (const w of t.split(' ')) { const k = out[out.length - 1] + (out[out.length - 1] ? ' ' : '') + w; if (c.measureText(k).width > max - 28) out.push(w); else out[out.length - 1] = k; } const w = Math.max(...out.map((l) => c.measureText(l).width)) + 30, h = out.length * s * 1.35 + 16; c.fillStyle = bad ? '#FDE6E2' : '#fff'; c.beginPath(); c.roundRect(x - w / 2, y - 12, w, h, 16); c.fill(); c.fillStyle = '#2a2238'; c.textAlign = 'center'; c.textBaseline = 'middle'; out.forEach((l, i) => c.fillText(l, x, y - 4 + s * .68 + i * s * 1.35)); };
 // ===== sound: a buzz while something runs, and short blips. Quiet when the game's sound is off =====
 let osc = null, gain = null;
 const quiet = () => G.S.ui && G.S.ui.quiet, ctx = () => G.MUS.ctx || (G.MUS.ctx = new (window.AudioContext || window.webkitAudioContext)());
@@ -72,9 +73,9 @@ function hum(v, f = 90) { try { if (quiet()) v = 0; if (!v && !osc) return; cons
 lgm.hum = hum; lgm.blip = (f, len = .12, v = .06, to) => { if (quiet()) return; try { const C = ctx(), o = C.createOscillator(), g = C.createGain(), t = C.currentTime; o.type = 'triangle'; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g); g.connect(C.destination); o.start(t); o.stop(t + len + .02); } catch (_) {} };
 // ===== pointer and keys go to the running game =====
 const at = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-cv.addEventListener('pointerdown', (e) => { if (!run) return; try { cv.setPointerCapture(e.pointerId); } catch (_) {} run.down && run.down(...at(e)); });
-cv.addEventListener('pointermove', (e) => run && run.move && run.move(...at(e)));
-['pointerup', 'pointercancel'].forEach((n) => cv.addEventListener(n, (e) => run && run.let && run.let(...at(e))));
+cv.addEventListener('pointerdown', (e) => { if (!run) return; try { cv.setPointerCapture(e.pointerId); } catch (_) {} run.down && run.down(...at(e), e.pointerType); });
+cv.addEventListener('pointermove', (e) => run && run.move && run.move(...at(e), e.pointerType));
+['pointerup', 'pointercancel'].forEach((n) => cv.addEventListener(n, (e) => run && run.let && run.let(...at(e), e.pointerType)));
 cv.addEventListener('contextmenu', (e) => e.preventDefault());
 addEventListener('blur', () => run && run.let && run.let());
 for (const n of ['keydown', 'keyup']) addEventListener(n, (e) => { if (!lgm.up || e.ctrlKey || e.metaKey || e.altKey) return; const q = $('#sch'); if (q && getComputedStyle(q).display !== 'none') return; e.stopPropagation(); const k = e.key.toLowerCase();
