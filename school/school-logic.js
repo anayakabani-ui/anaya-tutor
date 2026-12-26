@@ -68,9 +68,18 @@ export function afterStep(hw, next) {
   // the homework as it'll look once the laptop has taken "I'm on question N"
   const at = Math.max(1, Math.min(hw.total + 1, next));
   const over = at > hw.total;
-  return { ...hw, at, stage: over ? "mark" : "do",
+  return { ...hw, at, marked: Math.min(hw.marked || 0, at - 1), stage: over ? "mark" : "do",
            line: over ? "all answered" : "on Q" + at + " of " + hw.total,
            share: Math.round(80 * (at - 1) / hw.total) };
+}
+
+export function afterMark(hw, got) {
+  // the same for "I've marked up to question N"
+  const marked = Math.max(0, Math.min(hw.at - 1, hw.total, got));
+  if (hw.stage !== "mark") return { ...hw, marked };
+  return { ...hw, marked, share: 80 + Math.floor(10 * marked / hw.total),
+           line: marked >= hw.total ? "all marked, which were wrong?" :
+                 marked ? "all answered, marked up to Q" + marked + " of " + hw.total : "all answered, now mark it" };
 }
 
 export function versionNews(mine, live, seen) {
