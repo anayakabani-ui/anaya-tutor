@@ -1,6 +1,6 @@
 {
- "pin": 248,
- "sig": "4f81570e3870",
+ "pin": 249,
+ "sig": "dc0bc94585af",
  "code": {
   "index.html": "80893ae162",
   "y7.html": "47e50a4619",
@@ -11,7 +11,7 @@
   "rage.js": "655dbba291",
   "ui.css": "8477bc319b",
   "ui.js": "046cbde6e8",
-  "cloud.js": "0383923981",
+  "cloud.js": "4955d29880",
   "dot.js": "9c31ec15cb",
   "faces.js": "9a5d63e7e0",
   "story.js": "5b079c3082",
