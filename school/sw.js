@@ -1,7 +1,7 @@
 // School at home's own service worker (2026-12-18). Scope is this folder
 // only. Keeps the page shell so it opens with no signal; the data comes
 // from Firestore's own copy on the phone.
-const CACHE = "school-home-h8";
+const CACHE = "school-home-h9";
 const SHELL = ["./", "./index.html", "./school.css", "./school.js", "./school-logic.js",
                "../firebase-config.js", "./manifest.webmanifest", "./round-192.png", "./round-512.png", "./sky-512.png"];
 
