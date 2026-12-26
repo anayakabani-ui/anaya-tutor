@@ -35,9 +35,21 @@ function merge(a, b) {
   return a === '' || a === 'none' ? b : a;
 }
 
+// The save changes in place. Pets, the arcade, the story and others hold on to their own part of it from when the game
+// opened, so swapping that part for a new one left them writing to a copy nobody saves, and what you did next was lost.
+const plain = (x) => x && typeof x === 'object' && !Array.isArray(x);
+function pour(t, s, deep) {
+  Object.keys(t).forEach((k) => { if (!(k in s)) { if (plain(t[k]) && deep < 2) pour(t[k], {}, deep + 1); else if (deep !== 1) delete t[k]; } });
+  Object.keys(s).forEach((k) => {
+    if (plain(t[k]) && plain(s[k])) pour(t[k], s[k], deep + 1);
+    else if (Array.isArray(t[k]) && Array.isArray(s[k])) t[k].splice(0, t[k].length, ...s[k]);
+    else t[k] = s[k];
+  });
+}
 function adopt(data) {
-  Object.keys(S).forEach((k) => { if (!OWN.includes(k) && !(k in data)) delete S[k]; });
-  Object.keys(data).forEach((k) => { if (!OWN.includes(k)) S[k] = data[k]; });
+  const own = {}; OWN.forEach((k) => { if (k in S) { own[k] = S[k]; delete S[k]; } });
+  const d = { ...data }; OWN.forEach((k) => { delete d[k]; });
+  pour(S, d, 0); Object.assign(S, own);
   put(SAVE, S);
   fresh = false;
 }
