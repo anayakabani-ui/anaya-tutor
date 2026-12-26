@@ -89,7 +89,9 @@ function draw(c, f, t) {
   });
   crown(c, id, x + 20, y - h - 32, t);
 }
-function crown(c, id, x, y, t) { if (id === 'blitz' ? A.w < 3 : !(A.best[id] > M[id].his)) return; y += Math.sin(t / 30) * 2; c.fillStyle = '#FFCB05'; c.beginPath(); c.moveTo(x - 14, y + 8); c.lineTo(x - 16, y - 9); c.lineTo(x - 7, y - 2); c.lineTo(x, y - 13); c.lineTo(x + 7, y - 2); c.lineTo(x + 16, y - 9); c.lineTo(x + 14, y + 8); c.closePath(); c.fill(); }
+// one rule for the crown you see and the crowns Ken counts
+const beaten = (id) => (id === 'blitz' ? A.w >= 3 : A.best[id] > M[id].his);
+function crown(c, id, x, y, t) { if (!beaten(id)) return; y += Math.sin(t / 30) * 2; c.fillStyle = '#FFCB05'; c.beginPath(); c.moveTo(x - 14, y + 8); c.lineTo(x - 16, y - 9); c.lineTo(x - 7, y - 2); c.lineTo(x, y - 13); c.lineTo(x + 7, y - 2); c.lineTo(x + 16, y - 9); c.lineTo(x + 14, y + 8); c.closePath(); c.fill(); }
 // the lit sign and bulbs on the back wall
 function wall(c, on, m1, t) {
   const p = on(.83); c.save(); c.transform(1, m1, 0, 1, p[0], p[1] - 176); rr(c, -112, -21, 224, 38, 14, '#FFCB05'); txt(c, "MR JINGLE'S ARCADE", 0, 6, 20, '#571a6b'); c.restore();
@@ -117,10 +119,10 @@ function job() { // what to do now: [title, detail, button, where]
   if (A.st === 3) { const h = has(), t = (k, s) => `<li class="${h[k] ? 'done' : ''}">${s}</li>`; return ['Find the claw parts', `<ul class="arl">${t('mag', '<b>A magnet.</b> It got dropped in the lake. Catch 2 fish and it should turn up.')}${t('hook', "<b>A steel hook.</b> Bram has one. He won't hand it to someone who doesn't know their wood.")}${t('ball', '<b>A box of ' + (window.Y7 ? 'atom' : 'ion') + ' balls.</b> Finish a round at any Scienceland site and they\'ll give you some.')}</ul>`, h.mag && h.hook && h.ball ? 'Take them to Mr Jingle' : !h.mag ? 'Go fishing' : !h.hook ? 'Go to Bram' : 'Fly to Scienceland', () => (h.mag && h.hook && h.ball ? inRoom('arcade') : !h.mag ? lake() : !h.hook ? inRoom('wood') : G.flyTo('sci'))]; }
   if (A.st === 5) { const t = (k, s) => `<li class="${k ? 'done' : ''}">${s}</li>`; return ['Fix Angle Pinball', `<ul class="arl">${t(J.pball, '<b>The ball.</b> It rolled out of the door. Somebody saw a shiny thing roll past the lake, heading south.')}${t(J.lev, '<b>A spirit level.</b> The table leans. Archie ' + (window.Y7 ? 'on the pirate island' : 'in Mathland') + ' has one, but he only lends it to people who know their angles.')}</ul>`, J.pball && J.lev ? 'Take them to Mr Jingle' : J.lev ? 'Go to the lake' : (window.Y7 ? 'Go to Mathland' : 'Fly to Mathland'), () => (J.pball && J.lev ? inRoom('arcade') : J.lev ? lake() : G.flyTo('math'))]; }
   if (A.st === 6) { const n = heard(); return ['Hold the auditions', `Three new people want to sing at the arcade. Listen to all of them, then tell Mr Jingle who got their quote <b>exactly</b> right. Heard so far: ${n} of 3.`, ...(G.scene.id !== 'arcade' ? ['Go to the arcade', () => inRoom('arcade')] : n < 3 ? ['Call the next singer over', () => audition(Object.keys(AUD).find((k) => !(J.aud || {})[k]))] : ['Tell Mr Jingle who got it right', () => jingle({ id: 'jingle' })])]; }
-  if (A.st === 7) return ['Get past the inspector', `Ken won't sign off the two-player table until someone has beaten Mr Jingle's score on <b>2 other machines</b>. You've done <b>${Math.min(2, crowns())} of 2</b>. A machine you've beaten has a crown on it.`, crowns() >= 2 ? 'Go and tell Ken' : 'Go to the arcade', () => inRoom('arcade')];
+  if (A.st === 7) return ['Get past the inspector', `Ken won't sign off the two-player table until someone has beaten Mr Jingle on <b>2 machines</b>. You've done <b>${Math.min(2, crowns())} of 2</b>. A machine you've beaten has a crown on it.`, crowns() >= 2 ? 'Go and tell Ken' : 'Go to the arcade', () => inRoom('arcade')];
   const baked = bakeN() > (J.b0 || 0); return ['Settle the mole strike', `The moles in Whack-It have gone on strike. They want ${RISE} gems and something freshly baked.<ul class="arl"><li class="${baked ? 'done' : ''}">Bake something in the Ratio Kitchen</li><li class="${S.gems >= RISE ? 'done' : ''}">Have ${RISE} gems (you have ${S.gems})</li><li>Then go and talk to them at the machine</li></ul>`, baked ? 'Go to the arcade' : 'Go to the Ratio Kitchen', () => inRoom(baked ? 'arcade' : 'kitchen')];
 }
-const crowns = () => ['inv', 'snake', 'claw', 'whack', 'pin', 'sing'].filter((k) => (A.best[k] || 0) > M[k].his).length;
+const crowns = () => ['blitz', 'inv', 'snake', 'claw', 'whack', 'pin', 'sing'].filter(beaten).length;
 // straight through the front door (goHere('cafe') would open Pip's bakery game instead)
 const inRoom = (id) => { const d = G.ISL.doors.find((q) => q.id === id); G.go(G.ISL, d.x, d.y + 14); G.enter(id); };
 const air = () => G.go(G.ISL, 2050, 800), lake = () => G.go(G.ISL, 1385, 1010);
@@ -208,7 +210,7 @@ function judge(why) {
   say('jingle', null, (why ? why + '\n\n' : '') + 'So? Who got every single word right?', [o('otis', 'Otis, with ' + (window.Y7 ? 'true love' : 'Of Mice and Men')), o('bea', 'Bea, with ' + (window.Y7 ? 'the foolish animals' : 'The Tyger')), o('zuri', 'Zuri, with ' + (window.Y7 ? 'love and the mind' : 'War Photographer')), { t: 'Let me hear them again', f: close }]);
 }
 function inspector() {
-  const n = crowns(); if (n < 2) return say('ken', null, `Regulation 12, part B. A two-player table needs a trained player on site. That means someone who has beaten the house score on two machines. I count ${n}. I counted twice.`, [{ t: "I'll go and win some", f: close }]);
+  const n = crowns(); if (n < 2) return say('ken', null, `Regulation 12, part B. A two-player table needs a trained player on site. That means someone with a crown on two machines. I count ${n}. I counted twice.`, [{ t: "I'll go and win some", f: close }]);
   say('ken', null, `${n} crowns. I've checked them, I've measured them, and I've written it down. Regulation 12 is satisfied. Approved.`, [{ t: 'Finally!', f: () => opened('two', "It's OPEN! Two people, one table, pull the rope to your side. Nobody with you? I'll play. I'm very good. I practise on my own.") }]);
 }
 function rosa() {
