@@ -9,15 +9,15 @@
 const HERS = /\/mpower7\/[^/]*$/.test(self.location.pathname);
 const CACHE = HERS ? "mpower7-app-1" : "mpower-app-1", MINE = HERS ? "mpower7-app-" : "mpower-app-";
 const FILES = {
-"index.html": "58ee89ce",
-"y7.html": "f6634ba7",
+"index.html": "1c483983",
+"y7.html": "fab54f66",
 "y7.js": "0edd36d3",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
 "y7lang.js": "960e73fa",
 "rage.js": "cbdf3a48",
 "ui.css": "01fb6137",
-"ui.js": "c92e2ed7",
+"ui.js": "f52b9f44",
 "cloud.js": "6a87d0bb",
 "dot.js": "759a30a7",
 "faces.js": "fccf730b",
@@ -80,6 +80,8 @@ const FILES = {
 "arcade3.js": "e066b286",
 "townbridge.js": "8c576535",
 "popups.js": "7410a29a",
+"link.js": "0480b55b",
+"together.js": "490fd2bb",
 "manifest.webmanifest": "3e4c31f5",
 "y7.webmanifest": "ed1ead02",
 "icon-192.png": "2d524501",
@@ -916,7 +918,7 @@ const FILES = {
 "img/workbench.webp": "2e273a81",
 "img/zuri.webp": "6c8f6f11",
 "img/zuri_v.webp": "2fa7aa64",
-"version.js": "2bfbcf05"
+"version.js": "e83c9dbd"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
