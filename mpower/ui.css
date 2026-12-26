@@ -366,3 +366,6 @@ body #hotop b{color:var(--p);border-radius:14px 0 0 14px;padding:0 6px 0 16px;fl
 body #hotop span{color:#5d4d6d;opacity:1;flex:0 1 auto;border-radius:0 14px 14px 0;padding:0 16px 0 4px;margin-right:auto;clip-path:inset(-8px -8px -8px 0)}body #hotop span:empty{padding:0;box-shadow:none}
 body #hotop button{pointer-events:auto;flex:none;height:44px;margin-left:8px;border-radius:14px;background:#fff;color:var(--p);box-shadow:var(--sh1)}body #hotop button:hover{background:var(--pl)}
 @media (max-height:520px) and (min-aspect-ratio:1/1){body #hotop{grid-area:top;padding:6px max(10px,env(safe-area-inset-right)) 2px 14px}body #hotop b,body #hotop span{box-shadow:none;padding-left:0;height:38px;line-height:38px}body #hotop button{height:38px;background:var(--pl);box-shadow:none}}
+
+/* formula sheet button, in both calculators (formulas.js) */
+.calc .fsb,#pir .pcalc .fsb{grid-column:1/-1;background:var(--y);color:var(--ink);font-weight:600}.calc .fsb:hover{background:var(--yd)}.calc .trg{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.calc .trg button{font-size:15px;padding:0}#scr small{display:block;font-size:13px;line-height:1.35;color:#d9cbe6;overflow-wrap:anywhere}
