@@ -59,7 +59,7 @@ function look(replay) {
 // ===== a first walk round =====
 const site = () => G.ISL.npcs.find((n) => n.build && !S.plots[n.build + 'Done']);
 const AT = () => { if (tour === 2) return { x: 1760, y: 778, t: touch() ? 'Tap where you want to go. Walk to the yellow ring' : 'Walk to the yellow ring with the arrow keys, or click where you want to go' }; const n = site(); if (tour === 3 && n) return { x: n.x, y: n.y, t: `Now find ${G.CH[n.id].n}, over by the orange site. ${touch() ? 'Tap them to talk' : 'Press E to talk'}`, w: n.id }; return null; };
-function land(replay) { shut(); if (replay || F.st >= 9) return; G.go(G.ISL, 2070, 790); G.cam.z = touch() ? .8 : 1; tour = 2; pill(); setTimeout(() => G.pop(G.ISL.npcs.find((n) => n.id === 'drift'), 'Here we are. Home sweet home.', 4), 500); }
+function land(replay) { shut(); if (replay || F.st >= 9) return; G.go(G.ISL, 2070, 790); G.camHome(); tour = 2; pill(); setTimeout(() => G.pop(G.ISL.npcs.find((n) => n.id === 'drift'), 'Here we are. Home sweet home.', 4), 500); }
 let bar = null;
 function pill() { const a = AT(); if (!a) { if (bar) bar.remove(); bar = null; return; } if (!bar) { bar = document.createElement('div'); bar.id = 'sttour'; B.append(bar); } bar.innerHTML = `<span>${a.t}</span><button aria-label="Skip the tour">Skip</button>`; $('button', bar).onclick = () => { tour = 0; pill(); finish(); }; }
 setInterval(() => {
