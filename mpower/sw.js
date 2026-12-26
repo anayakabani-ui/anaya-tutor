@@ -9,9 +9,9 @@
 const HERS = /\/mpower7\/[^/]*$/.test(self.location.pathname);
 const CACHE = HERS ? "mpower7-app-1" : "mpower-app-1", MINE = HERS ? "mpower7-app-" : "mpower-app-";
 const FILES = {
-"index.html": "7f97a74a",
-"y7.html": "4d0675e9",
-"y7.js": "09f353f9",
+"index.html": "7e65068a",
+"y7.html": "1edfc962",
+"y7.js": "3c0209b1",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
 "y7lang.js": "960e73fa",
@@ -50,13 +50,13 @@ const FILES = {
 "poems.js": "f8e90402",
 "french2.js": "aeee42b4",
 "qbank.js": "9ac57181",
-"pets.js": "26bdc28f",
-"boss.js": "f1b8a4be",
+"pets.js": "a233dec0",
+"boss.js": "fe410932",
 "rider.js": "1b3a7775",
-"wild.js": "2a1e1544",
+"wild.js": "6f2b4bc0",
 "frland.js": "7802b9d3",
 "geogame.js": "c25976d7",
-"pets2.js": "f30f9ae9",
+"pets2.js": "329c07e3",
 "isles.js": "c85546b1",
 "poems2.js": "814c560c",
 "england.js": "272d8ce5",
@@ -908,7 +908,7 @@ const FILES = {
 "img/workbench.webp": "2e273a81",
 "img/zuri.webp": "6c8f6f11",
 "img/zuri_v.webp": "2fa7aa64",
-"version.js": "925396bb"
+"version.js": "6df1174f"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
