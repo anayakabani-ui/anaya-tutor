@@ -9,8 +9,8 @@
 const HERS = /\/mpower7\/[^/]*$/.test(self.location.pathname);
 const CACHE = HERS ? "mpower7-app-1" : "mpower-app-1", MINE = HERS ? "mpower7-app-" : "mpower-app-";
 const FILES = {
-"index.html": "ba14608b",
-"y7.html": "8fa4634a",
+"index.html": "ae14178d",
+"y7.html": "32963601",
 "y7.js": "1c95ed77",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
@@ -66,8 +66,10 @@ const FILES = {
 "mathjobs.js": "f85f34d5",
 "mathcity.js": "42de368a",
 "sciland.js": "6ef8f2c6",
-"labgame.js": "678ab62d",
-"fluff.js": "a42612fd",
+"labgame.js": "68dfcefc",
+"fluff.js": "7361028a",
+"molemine.js": "bd89f1d9",
+"cellcity.js": "c7e0b1a1",
 "coding.js": "8e228afe",
 "atlas.js": "52429026",
 "manifest.webmanifest": "3e4c31f5",
@@ -130,6 +132,14 @@ const FILES = {
 "img/cactus.webp": "4c0eb725",
 "img/cafe.webp": "75408ba9",
 "img/cake.webp": "6a6ae753",
+"img/cc_amoeba.webp": "e87ee54e",
+"img/cc_cell.webp": "1437bd35",
+"img/cc_chloro.webp": "ac706e1b",
+"img/cc_fat.webp": "017206d5",
+"img/cc_mito.webp": "39d25afd",
+"img/cc_protein.webp": "19bcb62a",
+"img/cc_ribo.webp": "bcf5b742",
+"img/cc_starch.webp": "2a02231a",
 "img/chair.webp": "2bbf8a04",
 "img/chalk.webp": "77d552a8",
 "img/clock.webp": "56090c1a",
@@ -494,6 +504,14 @@ const FILES = {
 "img/ml_clock.webp": "7e735965",
 "img/ml_hall.webp": "ca9dfa29",
 "img/ml_park.webp": "6b78795c",
+"img/mm_boom.webp": "8e78e21c",
+"img/mm_cart.webp": "29d480c0",
+"img/mm_chest.webp": "2285d890",
+"img/mm_dig.webp": "ef913ee4",
+"img/mm_earth.webp": "19d621cf",
+"img/mm_mole.webp": "72280d55",
+"img/mm_ore.webp": "22935b42",
+"img/mm_rock.webp": "bae0ac84",
 "img/mo.webp": "4187184b",
 "img/om_apple.webp": "5e9743f6",
 "img/om_bank.webp": "04c271dc",
@@ -877,7 +895,7 @@ const FILES = {
 "img/wl_pine.webp": "34be73d0",
 "img/wl_shroom.webp": "9c0672f0",
 "img/workbench.webp": "2e273a81",
-"version.js": "cc6193bf"
+"version.js": "7171c5f0"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
