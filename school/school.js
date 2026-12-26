@@ -15,10 +15,10 @@ import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig } from "../firebase-config.js";
 import { leftNow, clockText, phaseWords, resultBadge, goalLine, staleWords, dayTotals,
-         subjectsWithoutBig, parseRatio, afterStep, readyWords, photoSize, versionNews, slotName } from "./school-logic.js";
+         subjectsWithoutBig, parseRatio, afterStep, afterMark, readyWords, photoSize, versionNews, slotName } from "./school-logic.js";
 
 // Every change to this page gets the next number, here AND in version.json.
-const PIN = "106";
+const PIN = "107";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -187,7 +187,46 @@ async function sendPhoto(file) {
 
 // Homework (2026-12-22): where each one is. Moving the question number makes
 // the laptop deal out the rest again.
-let stepTimer = null;
+let stepTimer = null, sliding = false;
+function slideRow(word, value, top, total, done) {
+  const box = el("label", "slide");
+  const words = (v) => word + ": " + (v >= total ? "all " + total : v ? "up to Q" + v + " of " + total : "none yet");
+  const say = el("span", "muted small", words(value));
+  const bar = el("input");
+  bar.type = "range"; bar.min = 0; bar.max = Math.max(1, top); bar.step = 1;
+  bar.value = value; bar.disabled = top < 1;
+  bar.addEventListener("input", () => { sliding = true; say.textContent = words(Number(bar.value)); });
+  bar.addEventListener("change", () => { sliding = false; done(Number(bar.value)); });
+  box.append(say, bar);
+  return box;
+}
+
+function wrongPick(hw, k) {
+  const box = el("div", "wrongs");
+  const picked = new Set();
+  box.append(el("p", "small", "All marked! Tap the ones you got wrong."));
+  const grid = el("div", "qgrid");
+  for (let q = 1; q <= hw.total; q++) {
+    const b = el("button", "q", String(q));
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      if (!picked.delete(q)) picked.add(q);
+      b.setAttribute("aria-pressed", String(picked.has(q)));
+    });
+    grid.append(b);
+  }
+  const ok = el("button", "small", "That's all of them");
+  ok.addEventListener("click", () => {
+    const wrong = [...picked].sort((a, b) => a - b);
+    sendEdit({ do: "hw_wrong", id: hw.id, wrong });
+    state.homework[k] = { ...hw, stage: wrong.length ? "fix" : "done", share: wrong.length ? 90 : 100,
+                          line: wrong.length ? "marked, now redo Q" + wrong.join(", Q") : "all done" };
+    drawHomework();
+  });
+  box.append(grid, ok);
+  return box;
+}
+
 function homeworkCard(hw, k) {
   const card = el("div", "card hwbox" + (hw.stage === "done" ? " over" : ""));
   const head = el("div", "hwhead");
@@ -199,9 +238,10 @@ function homeworkCard(hw, k) {
   card.append(head, bar);
   const row = el("div", "hwrow");
   const say = el("span", "", hw.line);
+  const slides = [];
   if (hw.total && (hw.stage === "do" || hw.stage === "mark")) {
-    const move = (by) => {
-      const now = afterStep(state.homework[k], state.homework[k].at + by);
+    const move = (at) => {
+      const now = afterStep(state.homework[k], at);
       state.homework[k] = now;
       drawHomework();
       clearTimeout(stepTimer);        // one edit once the tapping stops
@@ -212,11 +252,19 @@ function homeworkCard(hw, k) {
     more.setAttribute("aria-label", "Next question");
     less.disabled = hw.at <= 1;
     more.disabled = hw.at > hw.total;
-    less.addEventListener("click", () => move(-1));
-    more.addEventListener("click", () => move(1));
+    less.addEventListener("click", () => move(state.homework[k].at - 1));
+    more.addEventListener("click", () => move(state.homework[k].at + 1));
     row.append(less, say, more);
+    // 2026-12-26: drag how far you've done, and how far you've marked
+    slides.push(slideRow("Done", hw.at - 1, hw.total, hw.total, (v) => move(v + 1)));
+    if (hw.mark) slides.push(slideRow("Marked", hw.marked || 0, hw.at - 1, hw.total, (v) => {
+      state.homework[k] = afterMark(state.homework[k], v);
+      drawHomework();
+      sendEdit({ do: "hw_mark", id: hw.id, q: v });
+    }));
+    if (hw.mark && hw.stage === "mark" && (hw.marked || 0) >= hw.total) slides.push(wrongPick(hw, k));
   } else row.append(say);
-  card.append(row);
+  card.append(row, ...slides);
   if (hw.stage !== "done") {
     const done = el("button", "ghost small", hw.total && hw.stage !== "do" ? "Marked and finished" : "It's all finished");
     done.addEventListener("click", () => {
@@ -239,6 +287,7 @@ function homeworkCard(hw, k) {
 }
 
 function drawHomework() {
+  if (sliding) return;                // don't pull it from under a finger
   const list = state.homework || [];
   $("hw").hidden = !list.length;
   $("hw-new").hidden = !state.homework || !$("hw-form").hidden;
