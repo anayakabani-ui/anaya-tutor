@@ -1,6 +1,6 @@
 {
- "pin": 257,
- "sig": "422a90c08a35",
+ "pin": 258,
+ "sig": "e919c700152b",
  "code": {
   "index.html": "e7c563f1e4",
   "y7.html": "73ecbcf4fa",
@@ -28,7 +28,7 @@
   "sparkjobs.js": "29a5a97396",
   "lessons.js": "d31c7ac4cd",
   "formulas.js": "300ea677f2",
-  "arcade.js": "0c10c01198",
+  "arcade.js": "6071b5ec9b",
   "arcade2.js": "7267230a1d",
   "teach.js": "92623f66d6",
   "me.js": "4596e4f139",
