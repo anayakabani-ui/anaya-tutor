@@ -491,7 +491,7 @@ const GAMES = {
       if (g.card > 0) { const t = g.r[0].replace(/<\/?b>/g, ''); c.fillStyle = 'rgba(42,34,56,.35)'; c.fillRect(-300, 0, W + 600, H); rr(c, W / 2 - 160, H / 2 - 42, 320, 84, 20, '#fff'); let s = 21; c.font = `700 ${s}px Flex,Segoe UI`; while (c.measureText(t).width > 290 && s > 12) c.font = `700 ${--s}px Flex,Segoe UI`; txt(c, t, W / 2, H / 2 - 3, s, '#6E2585'); txt(c, g.n > 1 ? 'New rule!' : 'Get ready', W / 2, H / 2 + 24, 15, '#665a73', 600); } };
   },
 };
-const kit = { GAMES, INTRO, q, rr, txt, pick, ri, shuf, near, hud, wrong, right, end, burst, size, K, get W() { return W; }, get H() { return H; }, get SC() { return SC; }, get ox() { return size.ox; } };
+const kit = { GAMES, INTRO, HOW, SIZE, q, rr, txt, pick, ri, shuf, near, hud, wrong, right, end, burst, size, K, get W() { return W; }, get H() { return H; }, get SC() { return SC; }, get ox() { return size.ox; } };
 const visit = () => { if (S.plots.arcadeDone) return inRoom('arcade'); G.go(G.ISL, 1530, 1335); G.toast('Rosa is building the arcade here. Give her gems for materials'); };
 window.ARC = { kit, crowns, visit, draw, wall, use, talk, did, sync, intro, start, hide, job, jobPanel, QUICK, GCSE, tables, get g() { return g; }, A, J, M };
 if (location.hash === '#arcade') setTimeout(() => { if (S.plots.arcadeDone) { G.close(); inRoom('arcade'); } }, 900);
