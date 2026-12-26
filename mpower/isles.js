@@ -24,7 +24,7 @@ function tint(n, kind) { const k = kind + n; if (tinted[k]) return tinted[k]; co
   cv.naturalWidth = w; cv.naturalHeight = h; return (tinted[k] = cv); }
 const pay = (n, once) => { const g = window.EARN ? EARN(n, once ? 1 : undefined) : n; G.S.gems += g; return g; };
 const FLAT = /grass|fern|flower|reed|rows|lav|snow/, SWAY = /tree|plane|reed|fern|syc|orch|pine|night/;
-const see = (m = 0) => { if (G.SNAP) return [-1e5, -1e5, 1e5, 1e5]; const z = G.cam.z, w = innerWidth / 2 / z + m, h = innerHeight / 2 / z + m; return [G.cam.x - w, G.cam.y - h, G.cam.x + w, G.cam.y + h]; };
+const see = (m = 0) => { if (G.SNAP && !window.MLIVE) return [-1e5, -1e5, 1e5, 1e5]; const z = G.cam.z, w = innerWidth / 2 / z + m, h = innerHeight / 2 / z + m; return [G.cam.x - w, G.cam.y - h, G.cam.x + w, G.cam.y + h]; };
 
 function make(o) {
   const EDGE = smooth(o.edge, 5), EB = box(EDGE), edge = shape(EDGE, 1), RIV = (o.rivers || []).map((r) => ({ p: open(r.p), w: r.w })), POOLS = o.pools || [], ROADS = (o.roads || []).map((p) => open(p));
