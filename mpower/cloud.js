@@ -63,7 +63,9 @@ window.__saved = () => {                         // the game calls this on every
 // Marked as sent only once the cloud has said yes, so a save made with no
 // internet is never forgotten. Before sending, look at what's up there: if
 // the other device got in first, the two are put together.
-let busy = false, again = false, sending = 0;
+let busy = false, again = false, sending = 0, leaving = false, failed = false;
+const swap = (db, ref, make, F) => F.runTransaction(db, async (t) => { const v = make(await t.get(ref)); if (v) t.set(ref, v); });
+const UA = navigator.userAgent, BY = (/Edg/.test(UA) ? 'Edge' : /OPR/.test(UA) ? 'Opera' : /SamsungBrowser/.test(UA) ? 'Samsung Internet' : /Firefox/.test(UA) ? 'Firefox' : /Chrome|CriOS/.test(UA) ? 'Chrome' : 'Safari') + (/iPhone|iPad/.test(UA) ? ' on an iPhone or iPad' : /Android/.test(UA) ? ' on a phone' : ' on a laptop');
 const soon = (p) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('slow')), 15000))]);
 async function push() {
   clearTimeout(pushT);
@@ -73,15 +75,26 @@ async function push() {
   const { F, db } = FB, me = uid;
   try {
     const ref = F.doc(db, 'users/' + me + '/mpower/' + DOC);
-    const snap = await soon((F.getDocFromServer || F.getDoc)(ref));
-    if (snap.exists()) take(snap.data());
-    const text = pack(), at = Date.now();
-    sending = at;
-    await soon(F.setDoc(ref, { data: text, at, dev: sync.dev }));
-    last = text;
-    sync = { ...sync, at, dirty: pack() !== text, uid: me };
-    again = again || sync.dirty;
+    let text = '', at = 0;
+    // Look and write in one go, so if the other device saves at the same moment this one looks again first.
+    // "at" only ever goes up, whatever this device's clock says: it's what decides which save is newer.
+    await soon((F.swap || swap)(db, ref, (snap) => {
+      const there = snap.exists() ? snap.data() : null;
+      if (there) take(there);
+      if (leaving) return null;
+      text = pack();
+      if (there && there.at === sync.at && there.v === 2 && text === there.data) { at = there.at; return null; }
+      at = sending = Math.max(Date.now(), (sync.at || 0) + 1, there ? there.at + 1 : 0);
+      return { data: text, at, v: 2, dev: sync.dev, by: BY };
+    }, F));
+    if (!leaving) {
+      last = text;
+      sync = { ...sync, at, v: 2, by: BY, dirty: pack() !== text, uid: me };
+      again = again || sync.dirty;
+    }
+    failed = false;
   } catch (e) {
+    failed = true;
     sync.dirty = true;                             // goes up with the next save, or when you're back online
   }
   busy = false; put(SYNC, sync);
@@ -90,22 +103,34 @@ async function push() {
 }
 window.addEventListener('online', () => { if (sync.dirty) setTimeout(push, 1500); });
 
+// A few older copies stay on the device, in case a sync ever brings in something worse. One per half hour, five at most.
+const BAK = SAVE + '.old';
+function backUp() {
+  const L = get(BAK) || [], now = Date.now();
+  if (L.length && now - L[0].at < 18e5) return;
+  try { localStorage.setItem(BAK, JSON.stringify([{ at: now, data: pack() }, ...L].slice(0, 5))); } catch (e) { try { localStorage.removeItem(BAK); } catch (e2) { /* fine */ } }
+}
+
 // Bring in a save from the cloud. Says true if this device has something to add.
 function take(r) {
   if (!r.at || r.at === sync.at || r.at === sending) return sync.dirty;
-  const linked = sync.at && sync.uid === uid;
+  // Until 26 Dec "at" was only the clock, so a device whose clock was ahead ignored the other one. Anything from
+  // then gets joined up with what's here, never dropped and never put on top.
+  const linked = sync.at && sync.uid === uid && sync.v === 2 && r.v === 2;
   if (r.at < sync.at && linked) return sync.dirty; // an old one
   let theirs = null;
   try { theirs = JSON.parse(r.data); } catch (e) { return false; }
   if (fresh || (linked && !sync.dirty)) {
     const blank = fresh && window.Y7LOCK;
+    if (!fresh) backUp();
     adopt(theirs);
     last = pack();
-    sync = { ...sync, at: r.at, dirty: false, uid };
-    if (blank) { put(SYNC, sync); location.reload(); return false; } // start the game again with the real save in it
+    sync = { ...sync, at: r.at, v: r.v, by: r.by, dirty: false, uid };
+    if (blank) { put(SYNC, sync); leaving = true; location.reload(); return false; } // start the game again with the real save in it
   } else {
+    backUp();
     adopt(merge(JSON.parse(pack()), theirs));
-    sync = { ...sync, at: r.at, dirty: true, uid };
+    sync = { ...sync, at: r.at, v: 2, by: r.by, dirty: true, uid };
   }
   put(SYNC, sync);
   return sync.dirty;
@@ -116,8 +141,9 @@ function saveCame(snap) {
   if (syncOpen()) drawSync();
 }
 document.addEventListener('visibilitychange', () => {
-  if (sync.dirty) push();
+  if (sync.dirty || !document.hidden) push();
 });
+setInterval(() => { if (FB && failed && !document.hidden) push(); }, 60000);
 
 // ---------------------------------------------------------------- signing in
 window.addEventListener('mpcloud', (e) => {
@@ -151,7 +177,7 @@ async function hers() {
     const mine = {
       doc: (d, p) => F.doc(d, 'kids/' + p.split('/')[1]),
       getDocFromServer: async (ref) => wrap(await F.getDocFromServer(ref)),
-      setDoc: (ref, v) => F.updateDoc(ref, { mp7: v }),       // update, so it can never make a page for the wrong account
+      swap: (d, ref, make) => F.runTransaction(d, async (t) => { const s = await t.get(ref); if (!s.exists()) throw new Error('no page'); const v = make(wrap(s)); if (v) t.update(ref, { mp7: v }); }), // update, so it can never make a page for the wrong account
       onSnapshot: (ref, f, bad) => { let seen; return F.onSnapshot(ref, (s) => { if (s.exists() && !s.metadata.fromCache && window.DOT) DOT.cloud(s.data(), (dot) => F.updateDoc(ref, { dot })); const w = wrap(s), at = w.exists() ? w.data().at : 0; if (!s.exists() || at === seen) return; if (!s.metadata.fromCache) seen = at; f(w); }, bad); },
     };
     window.__fbAuth = {
@@ -159,7 +185,7 @@ async function hers() {
       out: () => U.signOut(au),
     };
     let on = '';
-    const go = (u) => { const id = u ? u.uid : ''; if (id === on) return; on = id; if (!u && window.DOT) DOT.out(); window.dispatchEvent(new CustomEvent('mpcloud', { detail: u ? { F: mine, db, uid: id } : null })); };
+    const go = (u) => { const id = u ? u.uid : ''; if (id === on) return; on = id; if (!u && window.DOT) DOT.out(); window.dispatchEvent(new CustomEvent('mpcloud', { detail: u ? { F: mine, db, uid: id, who: u.email } : null })); };
     let first = true;
     U.onAuthStateChanged(au, (u) => { loading = false; if (first || !u) go(u); first = false; asked(u); });
   } catch (e) { loading = false; asked(); /* no internet: tried again when it's back */ }
@@ -186,8 +212,10 @@ const syncOpen = () => Boolean($('#sy-box')) && $('#over').style.display !== 'no
 function drawSync(err) {
   const o = G.over('<div id="sy-box"></div>'), box = $('#sy-box', o);
   if (FB) {
-    box.innerHTML = '<h2>Your save</h2><p>Signed in. What you do here shows up on your other devices.</p><p id="sy-when"></p><button class="btn" id="sy-x">Close</button> <button class="btn alt" id="sy-out">Sign out</button>';
-    $('#sy-when').textContent = sync.at ? 'Last synced ' + new Date(sync.at).toLocaleString('en-GB', { weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) + '.' : 'Syncing...';
+    box.innerHTML = '<h2>Your save</h2><p>Signed in. What you do here shows up on your other devices.</p><p id="sy-when"></p><p id="sy-who"></p><button class="btn" id="sy-now">Sync now</button> <button class="btn" id="sy-x">Close</button> <button class="btn alt" id="sy-out">Sign out</button>';
+    $('#sy-when').textContent = busy || !sync.at ? 'Syncing...' : failed ? "I couldn't reach the shared save just now. What you do is safe on this device, and I'll keep trying." : `This is the newest save: ${S.gems} gems, last changed ${new Date(sync.at).toLocaleString('en-GB', { weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true })}${sync.by ? ' in ' + sync.by : ''}.`;
+    $('#sy-who').textContent = `You're in ${BY}${FB.who ? ', signed in as ' + FB.who : ''}. Another browser on the same laptop counts as another device, so sign in there too.`;
+    $('#sy-now').onclick = () => { push(); drawSync(); };
     $('#sy-out').onclick = () => window.__fbAuth.out();
   } else if (loading) {
     box.innerHTML = '<h2>Your save</h2><p>One moment…</p><button class="btn" id="sy-x">Close</button>';
