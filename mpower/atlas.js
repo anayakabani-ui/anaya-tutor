@@ -59,8 +59,8 @@ const view = () => { const u = ease(clamp(t0 / dur, 0, 1)); return st === 'up' |
 function end() { st = ''; document.body.classList.remove('atl'); if (ui) ui.style.display = 'none'; }
 function next() {
   if (st === 'up') { V = fitView(); if (to && to.id !== from.id) return go(); if (to) return home(done); phase('map', 1e9); const b = ui.querySelector('.ai.me'); b && b.focus({ preventScroll: true }); return; }
-  if (st === 'fly') { const d = to.fog ? get(to.bridge) : to, p = touch(); C0 = V; C1 = at(d, p[0], p[1], 1); return phase('down', 1250); }
-  if (st === 'down') { const d = to, f = done; end(); G.travel(0); if (!d) { G.cam.z = back.z; if (f) setTimeout(f, 60); return; } G.cam.z = 1; if (d.id === 'pirate') { visit(); G.cam.z = 1; } else G.arrive(d.id); }
+  if (st === 'fly') { const d = to.fog ? get(to.bridge) : to, p = touch(); C0 = V; C1 = at(d, p[0], p[1], G.roomZ()); return phase('down', 1250); }
+  if (st === 'down') { const d = to, f = done; end(); G.travel(0); if (!d) { G.cam.z = back.z; if (f) setTimeout(f, 60); return; } G.cam.z = G.roomZ(); if (d.id === 'pirate') visit(); else G.arrive(d.id); }
 }
 const CL = Array.from({ length: 16 }, (_, i) => [((i * 397) % 1000) / 1000, ((i * 263) % 1000) / 1000, .5 + (i % 4) * .3]);
 const PUFF = [[0, 0, 110, 30], [46, -16, 60, 36], [-40, -8, 44, 26]], cloud = (c, x, y, s, a) => { c.fillStyle = `rgba(255,255,255,${a})`; c.beginPath(); for (const [px, py, w, h] of PUFF) { c.moveTo(x + (px + w) * s, y + py * s); c.ellipse(x + px * s, y + py * s, w * s, h * s, 0, 0, Math.PI * 2); } c.fill(); };
