@@ -270,10 +270,16 @@ function mathUnder(c, t) { // drawn behind Mathland: the bridge and the island f
   [[1206, 772, .15], [1228, 786, .4], [1248 + sw * .6, 822, .9]].forEach(([x, yy, r], i) => pic(c, i === 1 ? 'snap' : 'plank', x, yy + 26, 54, { rot: r }));
 }
 function mathEnts() { return [{ y: 730, d: (c) => pic(c, 'post', 1196, 738, 64) }, { y: 792, d: (c) => pic(c, 'post', 1184, 800, 66) }, ...(built() ? [] : [{ y: 770, d: (c) => pic(c, 'snap', 1118, 800, 40, { rot: 1.2 }) }])]; }
+// Paying to have it done (Salman's own game only). It gives no bridge gems or doubloons back.
+function skip() {
+  const F = G.FAST, left = (4 - D().step) * 25, o = G.over(`<h2>Pay for the bridge</h2><p>Drift can get a crew in. You can still do the wood, the ropes and the maths another time.</p>${F.html(left, 'the bridge')}<p><button class="btn alt" id="x">Not now</button></p>`);
+  o.querySelector('#x').onclick = G.close;
+  F.wire(o, left, 'bridge', () => { D().step = 4; G.save(); G.close(); G.sfx('build'); G.confetti(1190 + OX, 700 + OY); G.toast('The bridge is up'); });
+}
 function atGap() {
   if (built()) return cross();
-  const d = D(), go = { t: d.step ? 'Carry on building' : "Yeah, let's rebuild it", go: () => build() };
-  if (d.story) return G.chat('drift', [d.step ? `${['', 'Wood\'s done. Ropes next.', 'Posts are up. We need planks.', 'It looks like a bridge! Now, will it hold?'][d.step]}` : 'So? Fancy fixing a bridge?'], [go, { t: 'Not now' }]);
+  const d = D(), go = { t: d.step ? 'Carry on building' : "Yeah, let's rebuild it", go: () => build() }, not = { t: 'Not now' }, pays = G.FAST && G.FAST.on && d.story ? [{ t: 'Pay to get it finished', go: skip }] : [];
+  if (d.story) return G.chat('drift', [d.step ? `${['', 'Wood\'s done. Ropes next.', 'Posts are up. We need planks.', 'It looks like a bridge! Now, will it hold?'][d.step]}` : 'So? Fancy fixing a bridge?'], [go, ...pays, not]);
   d.story = 1; G.save();
   G.chat('drift', ['See that rope flapping about? That used to be a bridge.', window.Y7 ? "Mathland's on the other side. Proper pirate place. I was over there all the time." : "I found an island on the other side, ages back. Proper pirate place. I was over there all the time.", 'Then the big storm came through and wrecked it. Haven\'t been across since.', "Heard you're good at DT and maths... Perhaps you'd help?"], ask(go));
 }
