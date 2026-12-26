@@ -1,9 +1,9 @@
 {
- "pin": 251,
- "sig": "e99e5af89dd4",
+ "pin": 252,
+ "sig": "bb55d59476ad",
  "code": {
-  "index.html": "311ef0aeb2",
-  "y7.html": "f42be3ce26",
+  "index.html": "d8fd9c7554",
+  "y7.html": "b147bea4cd",
   "y7.js": "f0200e1130",
   "y7p.js": "b1c159b195",
   "y7real.js": "97d2ac0682",
@@ -59,6 +59,8 @@
   "mathjobs.js": "9825addd33",
   "mathcity.js": "15a3f4f71f",
   "sciland.js": "3b8bf663af",
+  "labgame.js": "05b377b70a",
+  "fluff.js": "508292f0d4",
   "coding.js": "6c1970e66b",
   "atlas.js": "efc121e096"
  }
