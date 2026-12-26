@@ -74,7 +74,7 @@ function make(o) {
     const cv = el.querySelector('canvas'); cv.width = 1200; cv.height = Math.round(1200 * H / W); const c = cv.getContext('2d'); G.drawBare(c, sc, R[0] + W / 2, R[1] + H / 2, 1200 / W, cv.width, cv.height); const k = 1200 / W; c.setTransform(k, 0, 0, k, -R[0] * k, -R[1] * k); const mark = (x, y, f) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 14 / k, 0, 7); c.fill(); c.fillStyle = f; c.beginPath(); c.arc(x, y, 10 / k, 0, 7); c.fill(); }; if (goal && goal[1] != null) mark(goal[1], goal[2], '#FFCB05'); if (G.scene === sc) mark(G.P.x, G.P.y, '#6E2585');
     const wr = el.querySelector('.pimw'); wr.scrollLeft = wr.scrollWidth * ((G.P.x - R[0]) / W) - wr.clientWidth / 2; el.querySelectorAll('[data-k]').forEach((b) => (b.onclick = () => { const p = PL[b.dataset.k]; go(p[1], p[2]); })); return el; }
   setInterval(() => { if (G.scene !== sc || G.mode !== 'walk') return; const v = vz(); for (const [k, [n, x, y, s, r]] of Object.entries(PL)) if (!v[k] && Math.hypot(G.P.x - x, G.P.y - y) < (r || 300)) { v[k] = 1; const g = pay(3, 1); G.save(); G.sfx('ok'); G.toast(`${n}. ${s}. +${g} gems`); break; } }, 500);
-  sc.map = map;
+  sc.map = map; sc.places = PL;
   const at = setInterval(() => { if (!window.ATLAS) return; clearInterval(at); ATLAS.RECT[o.id] = R; ATLAS.SPOT[o.id] = [1110, 600]; if (!ATLAS.L[o.id] && o.slot) { ATLAS.L[o.id] = o.slot[0]; ATLAS.U[o.id] = o.slot[1]; } }, 150);
   return { scene: sc, wip: w, go, map, build, free, big: BIG, R, visit() { if (G.scene === sc) return; G.flyTo(o.id); } };
 }
