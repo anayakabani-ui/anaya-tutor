@@ -1,5 +1,5 @@
 {
- "made": "2026-12-26T08:42:13+04:00",
+ "made": "2026-12-26T20:42:39+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -151,7 +151,6 @@
    "1.9 Explain the effects of temperature, substrate concentration and pH on enzyme activity 1.1 0",
    "1.11 Demonstrate an understanding of rate calculations for enzyme activity 1.1 2",
    "1.12 Explain the importance of enzymes as biological catalysts in the synthesis of carbohydrates, proteins and lipids and their breakdown into sugars, amino acids and fatty acids and glycerol 1.1 3...",
-   "1.16 Core Practical: Investigate osmosis in potatoes 1.1 7",
    "6.1 Describe photosynthetic organisms as the main producers of food and therefore biomass",
    "6.2 Describe photosynthesis in plants and algae as an endothermic reaction that uses light energy to react carbon dioxide and water to produce glucose and oxygen",
    "6.3 Explain the effect of temperature, light intensity and carbon dioxide concentration as limiting factors on the rate of photosynthesis",
@@ -201,14 +200,14 @@
    "2.5.1 Organisational structures Different organisational structures and when each are appropriate: hierarchical and flat centralised and decentralised. The importance of effective communication: the...",
    "2.5.2 Effective recruitment Different job roles and responsibilities: key job roles and their responsibilities: directors, senior managers, supervisors/team leaders, operational and support staff....",
    "2.5.3 Effective training and development How businesses train and develop employees: different ways of training and developing employees: formal and informal training, self-learning, ongoing training...",
+   "2.2 Making marketing decisions Topic",
    "2.3 Making operational decisions Topic",
    "1.1.1 The dynamic nature of business Term Definition Source Dynamic Always changing. Businesses must constantly adapt to respond to consumers' wants and needs. Spec + slides Changes in technology New...",
    "1.1.2 Risk and reward Term Definition Source Risk Something that may stop the business reaching its goals, for example not making a profit. Slides Business failure When a business stops trading, or...",
    "1.1.3 The role of business enterprise Term Definition Source Business enterprise Starting and running a business, using initiative and taking risks. Spec Goods Physical items you can touch, such as...",
    "1.2.2 Market research Term Definition Source Market research The process of gaining information about customers, competitors and market trends through collecting primary and secondary data. Spec +...",
    "1.3.1 Business aims and objectives What business aims and business objectives are. Business aims and objectives when starting up: financial aims and objectives: survival, profit, sales, market share...",
-   "1.3.3 Cash and cash-flow The importance of cash to a business: to pay suppliers, overheads and employees to prevent business failure (insolvency) the difference between cash and profit. Calculation...",
-   "1.5.4 The economy and business The impact of the economic climate on businesses: unemployment, changing levels of consumer income, inflation, changes in interest rates, government taxation, changes..."
+   "1.3.3 Cash and cash-flow The importance of cash to a business: to pay suppliers, overheads and employees to prevent business failure (insolvency) the difference between cash and profit. Calculation..."
   ],
   "Chemistry": [
    "2.1 Solids, liquids and gases Solid Random Close together Vibrate Fixed positions Very high Name Particle diagram Particle arrangement Particle movement Particle energy",
@@ -258,7 +257,6 @@
    "1.6.3 Outputs, including: a the role of outputs in electronic systems b buzzers c light-emitting diodes (LEDs)",
    "1.7 The use of programmable components to embed functionality into products in order to enhance and customise their operation The performance and functionality of using programmable components",
    "1.7.1 How to make use of flowcharts",
-   "1.7.2 How to switch outputs on/off in relation to inputs and decisions",
    "1.7.3 How to process and respond to analogue inputs",
    "1.8 The categorisation of the types, properties and structure of ferrous and non-ferrous metals To apply knowledge and understanding of working properties, characteristics, applications, advantages...",
    "1.8.1 Ferrous metals, including: a mild steel b stainless steel c cast iron",
@@ -274,7 +272,8 @@
    "1.11.3 Woven, including: a plain, calico b twill, denim",
    "1.11.5 Knitted, including: a weft-knitted fabrics b warp-knitted fabrics",
    "1.11.6 Properties, including: a elasticity b resilience c durability. CORE",
-   "1.12 The categorisation of the types, properties and structure of natural and manufactured timbers To apply knowledge and understanding of working properties, characteristics, applications..."
+   "1.12 The categorisation of the types, properties and structure of natural and manufactured timbers To apply knowledge and understanding of working properties, characteristics, applications...",
+   "1.12.1 Natural timbers, hardwoods, including: a oak b mahogany c beech d balsa"
   ],
   "Geography": [
    "1.1 The main hydrological characteristics and processes which operate in rivers and drainage basins",
@@ -325,7 +324,6 @@
    "M1.I3 Solve three-part equations and check solution by",
    "M1.I4 Solve four-part equations and check solutions by",
    "M2.C2 Convert between fractions, decimals and percentages. Convert 64% into a fraction in its simplest form.",
-   "M2.C5 Calculate a price inclusive of V.A.T or any other tax or",
    "M2.I1 Calculate a percentage increase/decrease using a percentage",
    "M2.I2 Know the term ‘inflation’, give a basic definition, and answer",
    "M2.I3 Find a percentage change (percentage increase and decrease)",
@@ -358,7 +356,8 @@
    "M5.I5 Solve problems relating to adjoined right-angled",
    "M6 Transformations of Shapes",
    "M6.C4 Know the direction of a positive and negative rotation. Know that a positive rotation is anti-clockwise and a negative",
-   "M6.I2 Identify coordinates of invariant points for any"
+   "M6.I2 Identify coordinates of invariant points for any",
+   "M6.I4 Know that the image of a rotation, reflection or translation is"
   ],
   "Physics": [
    "P2.13 Recall that the acceleration, g, in free fall is 10 m/s 2 and be able to estimate the magnitudes of everyday accelerations",
@@ -404,6 +403,13 @@
   ]
  },
  "known": [
+  "Why Metals Bend Differently",
+  "Flat Teams vs Tall Bosses",
+  "Box Volume in Seconds",
+  "How Countries Fight Climate Change",
+  "Why potatoes shrink in salty water",
+  "Unfinished tasks stick in your mind",
+  "Why we shake hands",
   "Cash flow and profit aren't the same",
   "When Ethics Meet the Bottom Line",
   "The Parabola Shortcut",
@@ -547,13 +553,6 @@
   "Stakeholder Goals Clash",
   "Seeing Growth on a Curve",
   "How Climate Change Shapes Your Future",
-  "The Open‑Mind Question",
-  "Your Personal Comparative Advantage",
-  "Linking Time Words for Strong Answers",
-  "If‑Clauses for Realistic Wishes",
-  "Near Future with Aller + Infinitive",
-  "One‑off vs Background Events",
-  "Backing Up Your Opinion",
   "Your hand moves before you feel the burn",
   "The man whose personality left with his frontal lobe",
   "Why nerve signals have their own fast lane",
@@ -605,5 +604,5 @@
   "The angle at the centre is always double",
   "Histograms lie if you read the height"
  ],
- "french_unit": 2
+ "french_unit": 7
 }
