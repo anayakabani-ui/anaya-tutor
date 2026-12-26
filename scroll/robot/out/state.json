@@ -1,5 +1,5 @@
 {
- "turn": 0,
+ "turn": 6,
  "used": [
   "biology|topic 2 growth and mitosis",
   "chemistry|moles and concentrations of solutions",
@@ -31,7 +31,13 @@
   "chemistry|group 7 halogens: trends and displacement",
   "business|competition",
   "maths|25 box plots, cumulative frequency and histograms",
-  "geography|geography coursework"
+  "geography|geography coursework",
+  "biology|6.4 explain the interactions of temperature, light intensity and carbon dioxide concentration in limiting the rate of photosynthesis",
+  "chemistry|group 1 alkali metals: reactivity trend",
+  "physics|p2.8 recall and use the equation: acceleration (metre per second squared, m/s 2 ) = change in velocity (metre per second, m/s) / time taken (second, s) a = ( v, u )/ t",
+  "design technology|1.6.1 sensors, including: a the role of sensors in electronic systems b light-dependent resistors (ldrs) c thermistor",
+  "business|2.5 making human resource decisions assessment overview the paper is divided into three sections: section a: 35 marks section b: 30 marks section c: 25 marks. the paper will consist of calculations...",
+  "maths|24 upper and lower bounds"
  ],
  "seeds": [
   "economies of scale",
@@ -43,6 +49,7 @@
   "asking 'would you be open-minded to...'",
   "Hanlon's razor",
   "the default effect",
-  "anchoring"
+  "anchoring",
+  "cash flow vs profit"
  ]
 }
