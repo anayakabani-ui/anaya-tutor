@@ -9,8 +9,8 @@
 const HERS = /\/mpower7\/[^/]*$/.test(self.location.pathname);
 const CACHE = HERS ? "mpower7-app-1" : "mpower-app-1", MINE = HERS ? "mpower7-app-" : "mpower-app-";
 const FILES = {
-"index.html": "c34c68f2",
-"y7.html": "0a86ce4d",
+"index.html": "ac4a205c",
+"y7.html": "0dabadf3",
 "y7.js": "1c95ed77",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
@@ -66,7 +66,8 @@ const FILES = {
 "mathjobs.js": "f85f34d5",
 "mathcity.js": "42de368a",
 "sciland.js": "6ef8f2c6",
-"atlas.js": "00c51d9e",
+"coding.js": "8e228afe",
+"atlas.js": "52429026",
 "manifest.webmanifest": "3e4c31f5",
 "y7.webmanifest": "ed1ead02",
 "icon-192.png": "2d524501",
@@ -868,7 +869,7 @@ const FILES = {
 "img/wl_pine.webp": "34be73d0",
 "img/wl_shroom.webp": "9c0672f0",
 "img/workbench.webp": "2e273a81",
-"version.js": "aaa54410"
+"version.js": "1b830049"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
