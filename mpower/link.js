@@ -81,7 +81,7 @@ const REAL = (() => {
   const me = Math.random().toString(36).slice(2, 10);
   const topic = (c) => 'mpower-room-' + c.toLowerCase() + '-v1';
   let role = '', code = '', on = null, pc = null, rel = null, los = null, peer = '', up = false, es = null, hb = 0, last = 0, peerHidden = false, retry = 0, seen = new Set();
-    // ntfy.sh only takes notes up to 4 KB (bigger ones turn into file attachments), and a connection note can be bigger,
+  // ntfy.sh only takes notes up to 4 KB (bigger ones turn into file attachments), and a connection note can be bigger,
   // so long notes go in numbered parts of 3000 characters and get joined back together on the other side.
   const PART = 3000;
   const send1 = (o) => fetch(NTFY + topic(code), { method: 'POST', body: JSON.stringify(o) }).catch(() => {});
