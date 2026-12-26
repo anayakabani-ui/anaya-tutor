@@ -130,7 +130,7 @@ function write(L, back, name) { busy(); const n0 = L.length, miss = new Map(); l
 function review() { const L = shuf(ALL.filter((w) => known(w.k) && due(w.k))).slice(0, 12); if (!L.length) return hub(); write(L, hub, 'Words coming back'); }
 
 // ===== the ways in: Madame Laurent (at home and on La Belle Île), the school on La Belle Île, and the Topics board =====
-{ const l0 = G.TALK.laurent; G.TALK.laurent = (n) => { if (l0) l0(n); if (window.TEACH && TEACH.add) TEACH.add('All my French words', hub); }; }
+{ const l0 = G.TALK.laurent; G.TALK.laurent = (n) => { if (l0) l0(n); if (window.TEACH && TEACH.add) TEACH.add('All my French words', hub, true); }; }
 if (window.EXT && G.WSC.fr) EXT.t.push((sc) => (sc === G.WSC.fr ? [{ t: 'door', o: { id: 'frw_school', x: 470, y: 400, name: 'L\'école: all my French words', go: hub } }] : []));
 // the Topics board calls this once it's drawn (patch_frwords.py): a yellow button on the French row
 function topics(o) { const row = [...o.querySelectorAll('.tp')].find((t) => (t.querySelector('.tph b') || {}).textContent === 'French'); if (!row || row.querySelector('.frwgo')) return; const box = row.querySelector('div[style]') || row; const b = document.createElement('button'); b.className = 'btn sm y frwgo'; b.textContent = 'Go here: all my French words (57 units)'; b.onclick = () => { G.close(); hub(); }; box.prepend(b); }
