@@ -20,9 +20,9 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1);
 let st = '', t0 = 0, spd = 1, A = [], M = L, V = null, from = null, to = null, C0 = null, C1 = null, dur = 0, done = null, ui = null, back = null, ship = null, last = 0, queue = [];
 const wide = () => { const n = !!(G.WSC.omam || G.WSC.poems); L.size[1] = n ? 1180 : 900; U.size[1] = n ? 1960 : 1500; };
 function places() {
-  wide(); M = innerWidth / innerHeight < .9 ? U : L; const sp = M.spare.slice(), cur = curId(), out = [], add = (id, name, sub, more) => { const q = M[id] || (more && more.slot) || sp.shift(); if (q) out.push(Object.assign({ id, name, sub, x: q[0], y: q[1], w: q[2] }, more)); };
+  wide(); M = innerWidth / innerHeight < .9 ? U : L; const sp = M.spare.slice(), cur = curId(), out = [], add = (id, name, sub, more) => { if (out.some((o) => o.id === id)) return; const q = M[id] || (more && more.slot) || sp.shift(); if (q) out.push(Object.assign({ id, name, sub, x: q[0], y: q[1], w: q[2] }, more)); };
   add('home', 'Home', '');
-  for (const w of G.WIPS) { if (Y7 && w.id === 'math') continue; if (w.wild) { if (!(w.up && w.up()) && w.id !== cur) continue; const n = w.id === 'w_night'; add(w.id, w.name, n ? (w.up && w.up() ? 'Until 8 pm' : 'Off to bed') : 'Only today', { slot: n ? M.night : M.wild, wild: 1 }); continue; } const p = pct(w.id); if (w.id === 'mcity') { add(w.id, "Archie's town", MCITY.nBuilt() + ' of 5 built', { join: 'math' }); continue; } add(w.id, cap(w.name), p == null ? '' : p >= 100 ? 'All built' : p + '% built'); }
+  for (const w of G.WIPS) { if (Y7 && w.id === 'math') continue; if (w.wild) { if (!(w.up && w.up()) && w.id !== cur) continue; const n = w.id === 'w_night'; add(w.id, w.name, n ? (w.up && w.up() ? 'Until 8 pm' : 'Off to bed') : 'Only today', { slot: n ? M.night : M.wild, wild: 1 }); continue; } const p = pct(w.id); if (w.id === 'town' && window.TBRIDGE) { add(w.id, cap(w.name), p == null ? '' : p >= 100 ? 'All built' : p + '% built', { join: 'home' }); continue; } if (w.id === 'mcity') { add(w.id, "Archie's town", MCITY.nBuilt() + ' of 5 built', { join: 'math' }); continue; } add(w.id, cap(w.name), p == null ? '' : p >= 100 ? 'All built' : p + '% built'); }
   if (window.PIR && PIR.isle) add('pirate', built() ? (Y7 ? 'Mathland' : 'Pirate island') : Y7 ? 'Mathland' : 'Somewhere foggy', built() ? '' : 'Build the bridge first', { fog: !built(), bridge: Y7 ? 'home' : 'math' });
   if (window.CODEI) add('code', 'Computing island', CODEI.sub(), { fog: 1, lock: CODEI.lock, slot: CODEI.slot(), bridge: 'home' });
   return out;
@@ -86,6 +86,7 @@ function draw(c, t) {
     if (a.cv && a.ok) { a.in = Math.min(1, (a.in || 0) + (a === live ? 1 : .08)); c.globalAlpha = a.in; if (a.fog) c.globalAlpha = a.in * .3; c.drawImage(a.cv, x - w / 2, y - h / 2, w, h); c.globalAlpha = 1; }
     if (a.fog) { for (let j = 0; j < 22; j++) { const u = j / 22 * 6.283 * 3.1, r = Math.sqrt((j + .5) / 22); cloud(c, x + Math.cos(u) * r * w * .4 + Math.sin(t / 170 + j) * w * .02, y + Math.sin(u) * r * h * .36, w / 560 * (.95 + (j % 3) * .3), .82); } lock(c, x, y - h * .02, w * .075); } });
   { const m = get('math'), k = m && get('mcity'); if (m && k && far > 0) { c.globalAlpha = far; joined(c, toA(k, 1350, 770), toA(m, 90, 600), X, Y, z); c.globalAlpha = 1; } }
+  if (window.TBRIDGE) TBRIDGE.map(c, { get, toA, X, Y, z, far, joined });
   // the airship, with you in it
   let q = ship, face = 0; if (st === 'fly') { const u = ease(clamp(t0 / dur, 0, 1)), e = land(to); q = [mix(ship[0], e[0], u), mix(ship[1], e[1], u) - Math.sin(u * 3.1416) * 70]; face = e[0] > ship[0] ? 1 : 0; } else if (st === 'down' && to) { q = land(to); face = q[0] > ship[0] ? 1 : 0; }
   const near = z * sc(live || from), up = st === 'up' ? ease(clamp(t0 / dur * 1.6, 0, 1)) : st === 'down' ? 1 - ease(clamp((t0 / dur - .55) / .45, 0, 1)) : 1, hh = clamp(170 * near, W < 640 || H < 520 ? 58 : 82, 185), sx = X(q[0]), sy = Y(q[1]) - up * hh * .35 + Math.sin(t / 16) * 3 * up;
