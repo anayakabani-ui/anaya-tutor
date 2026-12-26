@@ -9,8 +9,8 @@
 const HERS = /\/mpower7\/[^/]*$/.test(self.location.pathname);
 const CACHE = HERS ? "mpower7-app-1" : "mpower-app-1", MINE = HERS ? "mpower7-app-" : "mpower-app-";
 const FILES = {
-"index.html": "ecf8dd9f",
-"y7.html": "b6a4fed9",
+"index.html": "95593a71",
+"y7.html": "f6be8066",
 "y7.js": "09f353f9",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
@@ -39,7 +39,7 @@ const FILES = {
 "arcade2.js": "3d12538d",
 "teach.js": "fbbd2433",
 "me.js": "50465668",
-"pirate.js": "86f9801a",
+"pirate.js": "7d5b1134",
 "pirate2.js": "2741505b",
 "pirate3.js": "5534b362",
 "pirate4.js": "ccc9ce4f",
@@ -57,21 +57,21 @@ const FILES = {
 "frland.js": "7802b9d3",
 "geogame.js": "c25976d7",
 "pets2.js": "570f1357",
-"isles.js": "02ca4997",
+"isles.js": "c85546b1",
 "poems2.js": "814c560c",
 "england.js": "272d8ce5",
 "omam.js": "af2bfa9f",
 "poemland.js": "9d507cee",
 "town.js": "2a2fc34f",
 "mathjobs.js": "f85f34d5",
-"mathcity.js": "42de368a",
+"mathcity.js": "74a8bd03",
 "sciland.js": "6ef8f2c6",
 "labgame.js": "68dfcefc",
 "fluff.js": "7361028a",
 "molemine.js": "bd89f1d9",
 "cellcity.js": "c7e0b1a1",
 "coding.js": "8e228afe",
-"atlas.js": "52429026",
+"atlas.js": "41583721",
 "manifest.webmanifest": "3e4c31f5",
 "y7.webmanifest": "ed1ead02",
 "icon-192.png": "2d524501",
@@ -908,7 +908,7 @@ const FILES = {
 "img/workbench.webp": "2e273a81",
 "img/zuri.webp": "6c8f6f11",
 "img/zuri_v.webp": "2fa7aa64",
-"version.js": "e87643ce"
+"version.js": "4d7c41f5"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
