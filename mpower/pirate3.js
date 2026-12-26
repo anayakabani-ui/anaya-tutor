@@ -33,6 +33,7 @@ const slider = (min, max, val, f, name) => { const e = q('.pb .sl'); e.innerHTML
 function sums(txt) {
   let t = txt; const F = { 'sin⁻¹(': 'as(', 'cos⁻¹(': 'ac(', 'tan⁻¹(': 'at(', 'sin(': 'sn(', 'cos(': 'cs(', 'tan(': 'tn(', '√(': 'rt(' };
   for (const k in F) t = t.split(k).join(F[k]); t = t.replace(/²/g, '**2').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/(\d|\)|\*\*2)(?=(as|ac|at|sn|cs|tn|rt)?\()/g, '$1*').replace(/\)(?=\d)/g, ')*');
+  if (window.FSHEET) return FSHEET.sums(txt);
   if (!/^[\d.+\-*/() a-z]*$/.test(t) || !/\d/.test(t)) return null; const o = (t.match(/\(/g) || []).length - (t.match(/\)/g) || []).length; if (o > 0) t += ')'.repeat(o);
   try { const v = Function('as', 'ac', 'at', 'sn', 'cs', 'tn', 'rt', `"use strict";return (${t.replace(/(^|[(*/+])-(\d+(?:\.\d+)?)\*\*2/g, '$1-($2**2)')})`)((x) => deg(Math.asin(x)), (x) => deg(Math.acos(x)), (x) => deg(Math.atan(x)), sin, cos, (x) => Math.tan(rad(x)), Math.sqrt); return isFinite(v) ? +v.toPrecision(10) : null; } catch (e) { return null; }
 }
@@ -40,8 +41,8 @@ let calcOn = false, tape = '';
 function calc() {
   const n = q('.pb .pn'); if (!n || q('.pb .pcalc')) return; const b = document.createElement('button'); b.className = 'btn alt sm pct'; b.textContent = calcOn ? 'Hide calculator' : 'Calculator'; n.after(b); const box = document.createElement('div'); box.className = 'pcalc'; b.after(box);
   const draw = () => { box.style.display = calcOn ? '' : 'none'; b.textContent = calcOn ? 'Hide calculator' : 'Calculator'; const v = sums(tape); box.querySelector('output').innerHTML = `<span>${tape || '&nbsp;'}</span><b>${v == null ? '' : '= ' + (Math.abs(v) < 1e-9 ? 0 : +v.toFixed(5))}</b>`; };
-  box.innerHTML = '<output></output>' + ['sin(', 'cos(', 'tan(', '√(', '²', 'C', 'sin⁻¹(', 'cos⁻¹(', 'tan⁻¹(', '(', ')', '⌫', '7', '8', '9', '4', '5', '6', '1', '2', '3', '0', '.', '+', '−', '×', '÷'].map((k) => `<button data-k="${k}">${k.length > 1 ? k.replace('(', '') : k === '²' ? 'x²' : k}</button>`).join('');
-  box.onclick = (e) => { const k = e.target.dataset && e.target.dataset.k; if (!k) return; e.preventDefault(); if (k === 'C') tape = ''; else if (k === '⌫') tape = tape.replace(/(sin⁻¹\(|cos⁻¹\(|tan⁻¹\(|sin\(|cos\(|tan\(|√\(|.)$/, ''); else tape += k; draw(); };
+  box.innerHTML = '<output></output><button class="fsb" data-fs>Formula sheet</button>' + ['sin(', 'cos(', 'tan(', '√(', '²', 'C', 'sin⁻¹(', 'cos⁻¹(', 'tan⁻¹(', '(', ')', '⌫', '7', '8', '9', '4', '5', '6', '1', '2', '3', '0', '.', '+', '−', '×', '÷', 'π', '^'].map((k) => `<button data-k="${k}">${k.length > 1 ? k.replace('(', '') : k === '²' ? 'x²' : k}</button>`).join('');
+  box.onclick = (e) => { if (e.target.dataset && 'fs' in e.target.dataset) { e.preventDefault(); return FSHEET.open((s) => { tape = s; draw(); box.querySelector('output').scrollIntoView({ block: 'nearest' }); }); } const k = e.target.dataset && e.target.dataset.k; if (!k) return; e.preventDefault(); if (k === 'C') tape = ''; else if (k === '⌫') tape = tape.replace(/(sin⁻¹\(|cos⁻¹\(|tan⁻¹\(|sin\(|cos\(|tan\(|√\(|.)$/, ''); else tape += k; draw(); };
   b.onclick = () => { calcOn = !calcOn; draw(); if (calcOn) box.scrollIntoView({ block: 'nearest' }); }; tape = ''; draw();
 }
 const num = (...a) => { type(...a); calc(); };
