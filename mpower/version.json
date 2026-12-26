@@ -1,9 +1,9 @@
 {
- "pin": 260,
- "sig": "305b8849500a",
+ "pin": 261,
+ "sig": "de42fa5e5b84",
  "code": {
-  "index.html": "ad0b6e616c",
-  "y7.html": "0ae7f03f7e",
+  "index.html": "4d0740b6eb",
+  "y7.html": "657d99bd01",
   "y7.js": "e93a62fd8b",
   "y7p.js": "b1c159b195",
   "y7real.js": "97d2ac0682",
@@ -42,6 +42,8 @@
   "buddies.js": "a8657f4b0a",
   "poems.js": "0d34973830",
   "french2.js": "27bd4c4d8a",
+  "frwords-data.js": "201ba61dae",
+  "frwords.js": "53f2bb6dd9",
   "qbank.js": "96af7911b3",
   "pets.js": "1c6d233ba3",
   "boss.js": "353b840378",
