@@ -451,9 +451,9 @@ Y.LEVEL = [
   ['The leg, the floor and the wall make a triangle. Two corners are 90° and 35°. What\'s the third?', ['55°, a triangle adds up to 180°', 1], ['125°, a line adds up to 180°', 'You took off the 35 and forgot the right angle.'], ['235°, a shape adds up to 360°', "That's for four corners. This has three."]],
   ['The table top has four corners. Three of them are 90°, 90° and 80°. What\'s the last one?', ['100°, four corners make 360°', 1], ['90°, tables have square corners', 'Not this one. That\'s why it leans.'], ['80°, it matches the other one', "Then it would only add up to 340."]]];
 Y.AUD = {
-  drift: ["Ahem. *mi mi miiii* This one's from A Midsummer Night's Dream.\n\n\u201cThe course of true love never did run straight.\u201d\n\nMoving, eh?", "It's <b>smooth</b>, not straight. Drift was thinking about a river."],
-  pip: ["Ooh, I'm nervous. It's Puck, darling, from the same one.\n\n\u201cLord, what fools these animals be!\u201d\n\nWas that alright?", "It's <b>mortals</b>. Puck is a fairy laughing at people, not at animals."],
-  pierre: ["You said it was a joystick. This is not a joystick. This is a STAGE. Helena, from the same play.\n\n\u201cLove looks not with the eyes, but with the mind.\u201d\n\nI will not be doing it again. It would kill me."] };
+  otis: ["Good evening, arcade! I sang on ferries for thirty years. This one's from A Midsummer Night's Dream.\n\n\u201cThe course of true love never did run straight.\u201d\n\nThank you, thank you. I'm here all week.", "It's <b>smooth</b>, not straight. Otis was thinking about his ferry."],
+  bea: ["Hi. Sorry. I've got cards. Um. It's Puck, from the same play.\n\n\u201cLord, what fools these animals be!\u201d\n\nWas that alright? You can say no.", "It's <b>mortals</b>. Puck is a fairy laughing at people, not at animals."],
+  zuri: ["Is this on? Okay. Helena, from the same play.\n\n\u201cLove looks not with the eyes, but with the mind.\u201d\n\nThat's it. That's the line. I don't do encores."] };
 Y.HOW = { claw: ['Grab the exact atoms you need to build it. Beat the clock.', 'Tap a ball to grab it.', 'Click a ball to grab it, or use the arrow keys and Space.'] };
 Y.S1 = [
   ['My name is Lina and I am eleven.', ['Je m\'appelle', 'Lina', 'et', 'j\'ai', 'onze', 'ans'], ['je suis', 'You <b>have</b> years in French: j\'ai onze ans.'], ['année', 'For your age it\'s always <b>ans</b>.']],
