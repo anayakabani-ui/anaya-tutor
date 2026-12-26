@@ -35,7 +35,7 @@ const FILES = {
 "sparkjobs.js": "e59cf9a6",
 "lessons.js": "ad49a674",
 "formulas.js": "716e9dde",
-"arcade.js": "87fcff50",
+"arcade.js": "1d572fdd",
 "arcade2.js": "94c1a7f8",
 "teach.js": "fbbd2433",
 "me.js": "50465668",
@@ -877,7 +877,7 @@ const FILES = {
 "img/wl_pine.webp": "34be73d0",
 "img/wl_shroom.webp": "9c0672f0",
 "img/workbench.webp": "2e273a81",
-"version.js": "13edc314"
+"version.js": "cc6193bf"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
