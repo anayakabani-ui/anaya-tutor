@@ -81,12 +81,23 @@ const REAL = (() => {
   const me = Math.random().toString(36).slice(2, 10);
   const topic = (c) => 'mpower-room-' + c.toLowerCase() + '-v1';
   let role = '', code = '', on = null, pc = null, rel = null, los = null, peer = '', up = false, es = null, hb = 0, last = 0, peerHidden = false, retry = 0, seen = new Set();
-  const post = (m) => fetch(NTFY + topic(code), { method: 'POST', body: JSON.stringify(m) }).catch(() => {});
+    // ntfy.sh only takes notes up to 4 KB (bigger ones turn into file attachments), and a connection note can be bigger,
+  // so long notes go in numbered parts of 3000 characters and get joined back together on the other side.
+  const PART = 3000;
+  const send1 = (o) => fetch(NTFY + topic(code), { method: 'POST', body: JSON.stringify(o) }).catch(() => {});
+  const post = (m) => { const s = JSON.stringify(m); if (s.length <= PART) return send1(m);
+    const id = Math.random().toString(36).slice(2, 8), n = Math.ceil(s.length / PART);
+    let chain = Promise.resolve(); for (let i = 0; i < n; i++) { const d = s.slice(i * PART, (i + 1) * PART); chain = chain.then(() => send1({ k: 'part', from: me, id, i, n, d })); } return chain; };
+  const parts = new Map();
+  const joinPart = (m) => { if (typeof m.id !== 'string' || m.id.length > 12 || !Number.isInteger(m.n) || m.n < 1 || m.n > 12 || !Number.isInteger(m.i) || m.i < 0 || m.i >= m.n || typeof m.d !== 'string' || m.d.length > PART) return null;
+    const key = m.from + ':' + m.id; let b = parts.get(key); if (!b) { if (parts.size > 20) parts.clear(); b = { n: m.n, got: new Array(m.n), c: 0 }; parts.set(key, b); }
+    if (b.n !== m.n || b.got[m.i] !== undefined) return null; b.got[m.i] = m.d; b.c++; if (b.c < b.n) return null; parts.delete(key);
+    try { const whole = JSON.parse(b.got.join('')); return whole && typeof whole === 'object' && whole.from === m.from ? whole : null; } catch (x) { return null; } };
   // listen on the room's topic. Resolves once listening, fails if ntfy can't be reached
   function listen(c, got) { if (es) es.close(); return new Promise((ok, no) => { let done = false; const t = setTimeout(() => { if (!done) { done = true; no({ why: 'offline' }); } }, 8000);
     es = new EventSource(NTFY + topic(c) + '/sse'); es.onopen = () => { if (!done) { done = true; clearTimeout(t); ok(); } };
     es.onerror = () => { if (!done && es.readyState === 2) { done = true; clearTimeout(t); no({ why: 'offline' }); } };
-    es.onmessage = (e) => { let d, m; try { d = JSON.parse(e.data); m = JSON.parse(d.message); } catch (x) { return; } if (!m || typeof m !== 'object' || m.from === me || typeof m.k !== 'string') return; if (d.id && seen.has(d.id)) return; if (d.id) seen.add(d.id); got(m); }; }); }
+    es.onmessage = (e) => { let d, m; try { d = JSON.parse(e.data); m = JSON.parse(d.message); } catch (x) { return; } if (!m || typeof m !== 'object' || m.from === me || typeof m.k !== 'string') return; if (d.id && seen.has(d.id)) return; if (d.id) seen.add(d.id); if (m.k === 'part') { m = joinPart(m); if (!m || typeof m.k !== 'string' || m.k === 'part') return; } got(m); }; }); }
   // ice gathered in one go, so each side sends one note and that's it
   const gathered = (p) => new Promise((ok) => { if (p.iceGatheringState === 'complete') return ok(); const t = setTimeout(ok, 3000); p.addEventListener('icegatheringstatechange', () => { if (p.iceGatheringState === 'complete') { clearTimeout(t); ok(); } }); });
   function wire(ch) { ch.onmessage = (e) => { let m; try { if (typeof e.data !== 'string' || e.data.length > MAX + 100) return; m = JSON.parse(e.data); } catch (x) { return; } last = Date.now();
