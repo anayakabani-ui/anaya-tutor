@@ -478,5 +478,5 @@ function when(fn, n = 0) {
 // While it's locked, keys don't reach the game underneath.
 ['keydown', 'keyup'].forEach((n) => window.addEventListener(n, (e) => { if (el.style.display === 'block') { e.stopImmediatePropagation(); } }, true));
 setInterval(paint, 1000); paint();
-window.__MP = { merge, now, pack, get sync() { return sync; }, spotFor, drawSync, setSchool: (x) => { school = x; paint(); } };
+window.__MP = { locked: () => locked(now(Date.now())), home: (ms) => { const d = new Date(ms || Date.now()).toDateString(), same = (x) => !!x && new Date(x).toDateString() === d; return same(school.live && school.at_ms) || same(link && link.end); }, merge, now, pack, get sync() { return sync; }, spotFor, drawSync, setSchool: (x) => { school = x; paint(); } };
 })();
