@@ -18,7 +18,7 @@ const FILES = {
 "rage.js": "3cdf1f63",
 "ui.css": "d54b2224",
 "ui.js": "2fa7cc6a",
-"cloud.js": "378c6d29",
+"cloud.js": "37406d2e",
 "dot.js": "759a30a7",
 "faces.js": "8733699e",
 "story.js": "aaee4ccd",
@@ -867,7 +867,7 @@ const FILES = {
 "img/wl_pine.webp": "34be73d0",
 "img/wl_shroom.webp": "9c0672f0",
 "img/workbench.webp": "2e273a81",
-"version.js": "9b9808be"
+"version.js": "88a18796"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
