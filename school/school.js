@@ -18,7 +18,7 @@ import { leftNow, clockText, phaseWords, resultBadge, goalLine, staleWords, dayT
          subjectsWithoutBig, parseRatio, afterStep, readyWords, photoSize, versionNews, slotName } from "./school-logic.js";
 
 // Every change to this page gets the next number, here AND in version.json.
-const PIN = "105";
+const PIN = "106";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
