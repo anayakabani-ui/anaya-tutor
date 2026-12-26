@@ -1,9 +1,9 @@
 {
- "pin": 256,
- "sig": "7e186967a7f4",
+ "pin": 257,
+ "sig": "422a90c08a35",
  "code": {
-  "index.html": "7f52dbc7de",
-  "y7.html": "f85a7bb2ed",
+  "index.html": "e7c563f1e4",
+  "y7.html": "73ecbcf4fa",
   "y7.js": "0a8269b2fa",
   "y7p.js": "b1c159b195",
   "y7real.js": "97d2ac0682",
@@ -32,7 +32,7 @@
   "arcade2.js": "7267230a1d",
   "teach.js": "92623f66d6",
   "me.js": "4596e4f139",
-  "pirate.js": "ae59e75ed2",
+  "pirate.js": "1436602831",
   "pirate2.js": "404d16df14",
   "pirate3.js": "b9a262c342",
   "pirate4.js": "b076ec8b39",
@@ -50,20 +50,20 @@
   "frland.js": "fb6ddf9609",
   "geogame.js": "f0556ffa1d",
   "pets2.js": "f0771f9a2d",
-  "isles.js": "857052f283",
+  "isles.js": "35d4d70e05",
   "poems2.js": "8cfe5cd2e1",
   "england.js": "dd58408e25",
   "omam.js": "4c9b2e0f74",
   "poemland.js": "73dc75edbb",
   "town.js": "08246b0672",
   "mathjobs.js": "9825addd33",
-  "mathcity.js": "15a3f4f71f",
+  "mathcity.js": "1ad45fa3b1",
   "sciland.js": "3b8bf663af",
   "labgame.js": "fcf940ad0a",
   "fluff.js": "be3246b2ce",
   "molemine.js": "e423d78e1e",
   "cellcity.js": "620a004c72",
   "coding.js": "6c1970e66b",
-  "atlas.js": "efc121e096"
+  "atlas.js": "cc5ca664d3"
  }
 }
