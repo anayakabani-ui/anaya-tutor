@@ -1,5 +1,5 @@
 {
- "made": "2026-12-25T15:56:01+04:00",
+ "made": "2026-12-26T08:42:13+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -151,9 +151,7 @@
    "1.9 Explain the effects of temperature, substrate concentration and pH on enzyme activity 1.1 0",
    "1.11 Demonstrate an understanding of rate calculations for enzyme activity 1.1 2",
    "1.12 Explain the importance of enzymes as biological catalysts in the synthesis of carbohydrates, proteins and lipids and their breakdown into sugars, amino acids and fatty acids and glycerol 1.1 3...",
-   "1.15 Explain how substances are transported into and out of cells, including by diffusion, osmosis and active transport 1.1 6",
    "1.16 Core Practical: Investigate osmosis in potatoes 1.1 7",
-   "1.17 Calculate percentage gain and loss of mass in osmosis RAG BIOLOGY SPEC CHECKSHEET (Triple Science): Topic 6, Plant structures and their functions NEXT STEPS RAG",
    "6.1 Describe photosynthetic organisms as the main producers of food and therefore biomass",
    "6.2 Describe photosynthesis in plants and algae as an endothermic reaction that uses light energy to react carbon dioxide and water to produce glucose and oxygen",
    "6.3 Explain the effect of temperature, light intensity and carbon dioxide concentration as limiting factors on the rate of photosynthesis",
@@ -189,8 +187,6 @@
    "1.4.3 The marketing mix What the marketing mix is and the importance of each element: price, product, promotion, place. How the elements of the marketing mix work together: balancing the marketing...",
    "1.4.4 Business plans The role and importance of a business plan: to identify: the business idea; business aims and objectives; target market (market research); forecast revenue, cost and profit...",
    "1.5.1 Business stakeholders Who business stakeholders are and their different objectives: shareholders (owners), employees, customers, managers, suppliers, local community, pressure groups, the...",
-   "1.5.2 Technology and business Different types of technology used by business: e-commerce social media digital communication payment systems. How technology influences business activity in terms of...",
-   "1.5.3 Legislation and business The purpose of legislation: principles of consumer law: quality and consumer rights principles of employment law: recruitment, pay, discrimination and health and...",
    "1.5.5 External influences The importance of external influences on business: possible responses by the business to changes in: technology, legislation, the economic climate",
    "2.1.1 Business growth Methods of business growth and their impact: internal (organic) growth: new products (innovation, research and development), new markets (through changing the marketing mix or...",
    "2.1.2 Changes in business aims and objectives Why business aims and objectives change as businesses evolve: in response to: market conditions, technology, performance, legislation, internal reasons....",
@@ -210,7 +206,9 @@
    "1.1.2 Risk and reward Term Definition Source Risk Something that may stop the business reaching its goals, for example not making a profit. Slides Business failure When a business stops trading, or...",
    "1.1.3 The role of business enterprise Term Definition Source Business enterprise Starting and running a business, using initiative and taking risks. Spec Goods Physical items you can touch, such as...",
    "1.2.2 Market research Term Definition Source Market research The process of gaining information about customers, competitors and market trends through collecting primary and secondary data. Spec +...",
-   "1.3.1 Business aims and objectives What business aims and business objectives are. Business aims and objectives when starting up: financial aims and objectives: survival, profit, sales, market share..."
+   "1.3.1 Business aims and objectives What business aims and business objectives are. Business aims and objectives when starting up: financial aims and objectives: survival, profit, sales, market share...",
+   "1.3.3 Cash and cash-flow The importance of cash to a business: to pay suppliers, overheads and employees to prevent business failure (insolvency) the difference between cash and profit. Calculation...",
+   "1.5.4 The economy and business The impact of the economic climate on businesses: unemployment, changing levels of consumer income, inflation, changes in interest rates, government taxation, changes..."
   ],
   "Chemistry": [
    "2.1 Solids, liquids and gases Solid Random Close together Vibrate Fixed positions Very high Name Particle diagram Particle arrangement Particle movement Particle energy",
@@ -231,6 +229,7 @@
    "1.3 Charge & mass of sub-atomic particles Particle Relative mass Relative charge",
    "1.7 Mass number An atom’s mass number tells us the total number of and",
    "1.8 Atomic number Atoms of an element always contain the same number of . The number of in any element is to that element",
+   "1.9 Isotopes Isotopes of an element always contain the same number of, but a different number of in their nuclei This means that the number is always the same, but different isotopes have different",
    "1.17 Arrangement of the elements The elements are arranged in rows called . The elements are arranged in columns called, with elements which have similar properties",
    "1.19 Electronic configuration * Can be shown in diagram form, for example: Or electron notation, for example: 2.8.8.2",
    "S1 Draw an atom and label it to describe the arrangement and properties of its subatomic particles. 3 Complete the table about subatomic particles using the information in the box below. neutron +1..."
@@ -309,7 +308,6 @@
    "3.3 Characteristics of the tropical rainforest ecosystem",
    "3.3.1 The global distribution of tropical rainforests",
    "3.3.3 The characteristics and structure of the tropical rainforest ecosystem",
-   "3.3.4 The interrelationships between abiotic and biotic factors in the tropical rainforest ecosystem and how flora and fauna adapt to survive",
    "3.4 Threats to tropical rainforest ecosystems and how they can be managed",
    "3.4.1 The threats to tropical rainforest ecosystems, for example, deforestation, resource exploitation, logging, road and railway building, cattle ranching, hydroelectric power, farming, settlements",
    "3.4.2 The impacts of the destruction and deforestation of tropical rainforest ecosystems",
@@ -317,7 +315,8 @@
    "4.1 The structure of the Earth and distribution of earthquakes and volcanoes",
    "4.1.2 The names and location of the main tectonic plates and how tectonic plates move",
    "4.1.3 Types of plate boundary: divergent/constructive, convergent/destructive, convergent/collision, conservative/transform and the location of earthquakes and volcanoes",
-   "4.2 The processes and features associated with earthquakes and volcanoes"
+   "4.2 The processes and features associated with earthquakes and volcanoes",
+   "4.2.1 The processes experienced at each type of plate boundary which cause earthquakes and volcanic eruptions"
   ],
   "Maths": [
    "M1.C2 Multiply two or more single algebraic terms Simplify x2 × x. Simplify a2 × ab3. Simplify (2x)2. Simplify (2xy4)2",
@@ -405,6 +404,17 @@
   ]
  },
  "known": [
+  "Cash flow and profit aren't the same",
+  "When Ethics Meet the Bottom Line",
+  "The Parabola Shortcut",
+  "Saving the Jungle While Cutting Trees Sustainably",
+  "How Plants Turn Sunlight Into Food",
+  "The Hidden Power in a Moving Bike",
+  "Talking About Past Habits in French",
+  "Choosing the Right Word for Thin",
+  "Why Old Rules May Still Matter",
+  "When Past Money Traps You",
+  "The Mystery of Phantom Traffic Jams",
   "Butter side down mystery",
   "Stacking two functions together",
   "When rivers overflow",
@@ -544,17 +554,6 @@
   "Near Future with Aller + Infinitive",
   "One‑off vs Background Events",
   "Backing Up Your Opinion",
-  "When \"On\" Beats \"Nous\"",
-  "Everyday Acceleration Guessing",
-  "Elasticity vs Resilience vs Durability",
-  "Profit Margins Made Simple",
-  "Drawing Sine, Cosine, Tangent",
-  "What Numbers Really Tell About a Country",
-  "When Everyone’s Doing It",
-  "Recall Beats Rereading",
-  "From Hand Saw to 3‑D Printer",
-  "Slice the Market Like a Pizza",
-  "When Enzymes Lose Their Shape",
   "Your hand moves before you feel the burn",
   "The man whose personality left with his frontal lobe",
   "Why nerve signals have their own fast lane",
@@ -606,5 +605,5 @@
   "The angle at the centre is always double",
   "Histograms lie if you read the height"
  ],
- "french_unit": 7
+ "french_unit": 2
 }
