@@ -1,5 +1,5 @@
 {
- "turn": 6,
+ "turn": 5,
  "used": [
   "biology|topic 2 growth and mitosis",
   "chemistry|moles and concentrations of solutions",
@@ -37,7 +37,12 @@
   "physics|p2.8 recall and use the equation: acceleration (metre per second squared, m/s 2 ) = change in velocity (metre per second, m/s) / time taken (second, s) a = ( v, u )/ t",
   "design technology|1.6.1 sensors, including: a the role of sensors in electronic systems b light-dependent resistors (ldrs) c thermistor",
   "business|2.5 making human resource decisions assessment overview the paper is divided into three sections: section a: 35 marks section b: 30 marks section c: 25 marks. the paper will consist of calculations...",
-  "maths|24 upper and lower bounds"
+  "maths|24 upper and lower bounds",
+  "geography|4.2 the processes and features associated with earthquakes and volcanoes",
+  "chemistry|group 0 noble gases",
+  "physics|4.0 vectors & scalars a vector has magnitude and direction a scalar has just magnitude, generally, scalar cannot be negative, but vectors can be, as a certain direction is positive examples, speed is",
+  "design technology|1.5.8 gear types: a simple and compound gear train b idler gear c revolutions per minute (rpm) calculations d bevel gears e rack and pinion",
+  "business|1.2.4 the competitive environment understanding the competitive environment: strengths and weaknesses of competitors based on: price, quality, location, product range and customer service the impact..."
  ],
  "seeds": [
   "economies of scale",
@@ -50,6 +55,8 @@
   "Hanlon's razor",
   "the default effect",
   "anchoring",
-  "cash flow vs profit"
+  "cash flow vs profit",
+  "the testing effect (active recall)",
+  "Chesterton's fence"
  ]
 }
