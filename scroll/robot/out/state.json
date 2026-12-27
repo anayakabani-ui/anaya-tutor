@@ -1,5 +1,5 @@
 {
- "turn": 5,
+ "turn": 4,
  "used": [
   "biology|topic 2 growth and mitosis",
   "chemistry|moles and concentrations of solutions",
@@ -42,7 +42,12 @@
   "chemistry|group 0 noble gases",
   "physics|4.0 vectors & scalars a vector has magnitude and direction a scalar has just magnitude, generally, scalar cannot be negative, but vectors can be, as a certain direction is positive examples, speed is",
   "design technology|1.5.8 gear types: a simple and compound gear train b idler gear c revolutions per minute (rpm) calculations d bevel gears e rack and pinion",
-  "business|1.2.4 the competitive environment understanding the competitive environment: strengths and weaknesses of competitors based on: price, quality, location, product range and customer service the impact..."
+  "business|1.2.4 the competitive environment understanding the competitive environment: strengths and weaknesses of competitors based on: price, quality, location, product range and customer service the impact...",
+  "maths|m2.i1 calculate a percentage increase/decrease using a percentage",
+  "geography|3.4.1 the threats to tropical rainforest ecosystems, for example, deforestation, resource exploitation, logging, road and railway building, cattle ranching, hydroelectric power, farming, settlements",
+  "biology|1.6 core practical: investigate biological specimens using microscopes, including magnification calculations and labeled scientific drawings from observations 1.7",
+  "chemistry|2.2 changing state e b c d s m 2.3, par ticle change referring to the table above, explain what happens when: a) a solid becomes a liquid. b) a gas becomes a liquid. 2.4, predic ting",
+  "physics|p3.7 explain that mechanical processes become wasteful when they cause a rise in temperature so dissipating energy in heating the surroundings"
  ],
  "seeds": [
   "economies of scale",
@@ -57,6 +62,7 @@
   "anchoring",
   "cash flow vs profit",
   "the testing effect (active recall)",
-  "Chesterton's fence"
+  "Chesterton's fence",
+  "the bandwagon effect"
  ]
 }
