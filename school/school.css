@@ -138,3 +138,6 @@ summary { border-radius: 10px; }
 .pin { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; background: #FFFFFF; color: #10293A; padding: 3px 11px; border-radius: 999px; }
 .latest button { box-shadow: none; background: #10293A; color: #FFFFFF; padding: 9px 14px; }
 .version { text-align: center; margin-top: 14px; }
+
+/* 2026-12-29: Do this now sits under the lesson, not in the time column */
+.lesson .do-now { grid-column: 2; justify-self: start; white-space: nowrap; margin-top: 6px; }
