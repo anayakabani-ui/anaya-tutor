@@ -9,8 +9,8 @@
 const HERS = /\/mpower7\/[^/]*$/.test(self.location.pathname);
 const CACHE = HERS ? "mpower7-app-1" : "mpower-app-1", MINE = HERS ? "mpower7-app-" : "mpower-app-";
 const FILES = {
-"index.html": "ee3aded8",
-"y7.html": "65ff187b",
+"index.html": "864aa466",
+"y7.html": "6b761988",
 "y7.js": "477b6b9e",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
@@ -80,6 +80,7 @@ const FILES = {
 "arcade3.js": "e066b286",
 "townbridge.js": "8c576535",
 "popups.js": "7410a29a",
+"trighand.js": "92d08405",
 "link.js": "0480b55b",
 "together.js": "490fd2bb",
 "manifest.webmanifest": "3e4c31f5",
@@ -918,7 +919,7 @@ const FILES = {
 "img/workbench.webp": "2e273a81",
 "img/zuri.webp": "6c8f6f11",
 "img/zuri_v.webp": "2fa7aa64",
-"version.js": "0290531e"
+"version.js": "2a51f720"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
@@ -1013,6 +1014,7 @@ self.addEventListener("fetch", (e) => {
   if (SDK.includes(key)) { e.respondWith(caches.open(CACHE).then(async (c) => (await c.match(key)) || fetch(req))); return; }
   if (key === keyOf("../firebase-config.js")) { e.respondWith(newest(req, key, 4000)); return; }
   if (url.origin !== self.location.origin || !(key.startsWith(HOME) || key.startsWith(APP))) return;   // cloud save and sign in go straight out
+  if (url.pathname.endsWith(".mp4")) return;                                   // clips arrive in pieces, which can't be kept: straight from the site
   if (url.pathname.endsWith("/version.json")) return;                          // "am I on the latest?" must really ask the site
   if (/\.(webp|png|woff2)$/.test(url.pathname)) e.respondWith(quick(req, key, e));
   else e.respondWith(newest(req, key, 4000, req.mode === "navigate" ? e.resultingClientId : e.clientId));
