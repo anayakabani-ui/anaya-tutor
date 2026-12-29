@@ -9,8 +9,8 @@
 const HERS = /\/mpower7\/[^/]*$/.test(self.location.pathname);
 const CACHE = HERS ? "mpower7-app-1" : "mpower-app-1", MINE = HERS ? "mpower7-app-" : "mpower-app-";
 const FILES = {
-"index.html": "864aa466",
-"y7.html": "6b761988",
+"index.html": "101aa9d4",
+"y7.html": "86dbe7f7",
 "y7.js": "477b6b9e",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
@@ -18,7 +18,7 @@ const FILES = {
 "rage.js": "cbdf3a48",
 "ui.css": "01fb6137",
 "ui.js": "f52b9f44",
-"cloud.js": "6a87d0bb",
+"cloud.js": "6e1ec5a2",
 "dot.js": "759a30a7",
 "faces.js": "fccf730b",
 "story.js": "189c5434",
@@ -33,7 +33,7 @@ const FILES = {
 "townjobs3.js": "db8e760b",
 "scijobs.js": "7212a4fa",
 "sparkjobs.js": "e59cf9a6",
-"lessons.js": "ad49a674",
+"lessons.js": "c1c9f0fc",
 "formulas.js": "716e9dde",
 "arcade.js": "ddd99ed6",
 "arcade2.js": "3d12538d",
@@ -81,6 +81,9 @@ const FILES = {
 "townbridge.js": "8c576535",
 "popups.js": "7410a29a",
 "trighand.js": "92d08405",
+"essay-data.js": "c845b022",
+"essay.js": "7e2a4705",
+"essayrooms.js": "14296431",
 "link.js": "0480b55b",
 "together.js": "490fd2bb",
 "manifest.webmanifest": "3e4c31f5",
@@ -919,7 +922,7 @@ const FILES = {
 "img/workbench.webp": "2e273a81",
 "img/zuri.webp": "6c8f6f11",
 "img/zuri_v.webp": "2fa7aa64",
-"version.js": "2a51f720"
+"version.js": "10f9faae"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
