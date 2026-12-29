@@ -9,9 +9,9 @@
 const HERS = /\/mpower7\/[^/]*$/.test(self.location.pathname);
 const CACHE = HERS ? "mpower7-app-1" : "mpower-app-1", MINE = HERS ? "mpower7-app-" : "mpower-app-";
 const FILES = {
-"index.html": "1c483983",
-"y7.html": "fab54f66",
-"y7.js": "0edd36d3",
+"index.html": "ee3aded8",
+"y7.html": "65ff187b",
+"y7.js": "477b6b9e",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
 "y7lang.js": "960e73fa",
@@ -52,13 +52,13 @@ const FILES = {
 "frwords-data.js": "abde7846",
 "frwords.js": "d0ae190b",
 "qbank.js": "9ac57181",
-"pets.js": "a233dec0",
+"pets.js": "6897a435",
 "boss.js": "fe410932",
 "rider.js": "1b3a7775",
 "wild.js": "6f2b4bc0",
 "frland.js": "7802b9d3",
 "geogame.js": "c25976d7",
-"pets2.js": "329c07e3",
+"pets2.js": "9e746d1d",
 "isles.js": "f643200a",
 "poems2.js": "814c560c",
 "england.js": "272d8ce5",
@@ -918,7 +918,7 @@ const FILES = {
 "img/workbench.webp": "2e273a81",
 "img/zuri.webp": "6c8f6f11",
 "img/zuri_v.webp": "2fa7aa64",
-"version.js": "e83c9dbd"
+"version.js": "0290531e"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
