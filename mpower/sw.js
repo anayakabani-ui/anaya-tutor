@@ -9,8 +9,8 @@
 const HERS = /\/mpower7\/[^/]*$/.test(self.location.pathname);
 const CACHE = HERS ? "mpower7-app-1" : "mpower-app-1", MINE = HERS ? "mpower7-app-" : "mpower-app-";
 const FILES = {
-"index.html": "101aa9d4",
-"y7.html": "86dbe7f7",
+"index.html": "705ba78c",
+"y7.html": "a3605726",
 "y7.js": "477b6b9e",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
@@ -24,7 +24,7 @@ const FILES = {
 "story.js": "189c5434",
 "speak.js": "11013019",
 "handson.js": "25fcfc1d",
-"testlab.js": "9df58c3b",
+"testlab.js": "ae024594",
 "dtlabs.js": "1913043e",
 "dtlabs2.js": "c90bead3",
 "dtbox.js": "e3782b56",
@@ -75,7 +75,7 @@ const FILES = {
 "coding.js": "8e228afe",
 "atlas.js": "c61df9b6",
 "levels.js": "a3b41b89",
-"daily.js": "be04d6c2",
+"daily.js": "f396827b",
 "magicmap.js": "42bbbd35",
 "arcade3.js": "e066b286",
 "townbridge.js": "8c576535",
@@ -86,6 +86,8 @@ const FILES = {
 "essayrooms.js": "14296431",
 "link.js": "0480b55b",
 "together.js": "490fd2bb",
+"theory.js": "f1c32424",
+"theory_deep.js": "e22e4911",
 "manifest.webmanifest": "3e4c31f5",
 "y7.webmanifest": "ed1ead02",
 "icon-192.png": "2d524501",
@@ -922,7 +924,7 @@ const FILES = {
 "img/workbench.webp": "2e273a81",
 "img/zuri.webp": "6c8f6f11",
 "img/zuri_v.webp": "2fa7aa64",
-"version.js": "10f9faae"
+"version.js": "e039aed9"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
