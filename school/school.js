@@ -6,7 +6,8 @@
 // lesson, the report card). This page only reads that, and sends small
 // edits back: {kind: "school", do: "big" | "mini" | "remake" | "ratio" |
 // "hw_add" | "hw_at" | "hw_stage" | "hw_remove" | "start" | "pause" |
-// "warm_done" | "kit" | "desk_photo"}. No AI key here.
+// "warm_done" | "kit" | "desk_photo" | "task" | "task_tick" | "work_on"}.
+// No AI key here.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -18,7 +19,7 @@ import { leftNow, clockText, phaseWords, resultBadge, goalLine, staleWords, dayT
          subjectsWithoutBig, parseRatio, afterStep, afterMark, readyWords, photoSize, versionNews, slotName } from "./school-logic.js";
 
 // Every change to this page gets the next number, here AND in version.json.
-const PIN = "107";
+const PIN = "108";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -79,6 +80,13 @@ function lessonRow(row, isNow) {
   mini.addEventListener("click", () => openEdit(row));
   box.append(mini);
   if (row.carry && !row.goal) box.append(el("div", "carry", "Plus, carried over: " + row.carry));
+  if (row.id && !isNow && !row.result && laterToday(row)) {   // 2026-12-29
+    var go = el("button", "ghost small do-now", "Do this now");
+    go.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (sendEdit({ do: "work_on", id: row.id })) toast("Sent. It starts on your laptop.");
+    });
+  }
   const tags = el("div", "tags");
   if (row.of) tags.append(el("span", "tag", "Mini goal " + row.n + " of " + row.of));
   if (row.src === "me") tags.append(el("span", "tag", "Yours"));
@@ -87,6 +95,7 @@ function lessonRow(row, isNow) {
   const badge = resultBadge(row);
   if (badge.text) tags.append(el("span", "tag " + badge.cls, badge.text));
   box.append(tags);
+  if (typeof go !== "undefined") box.append(go);
   return box;
 }
 
@@ -294,10 +303,60 @@ function drawHomework() {
   $("hw-list").replaceChildren(...list.map(homeworkCard));
 }
 
+// ---------------------------------------------------------------- tasks (2026-12-29)
+function laterToday(row) {
+  const day = (state.days || []).find((d) => d.date === state.today);
+  if (!day || !day.slots.includes(row)) return false;
+  const live = state.live || {};
+  if (!live.phase || live.phase === "done") return Boolean(state.school_today);
+  const at = day.slots.findIndex((x) => x.id && x.id === live.id);
+  return at < 0 || day.slots.indexOf(row) > at;
+}
+
+function dayWord(iso) {
+  const d = new Date(iso + "T12:00:00"), t = new Date(state.today + "T12:00:00");
+  const n = Math.round((d - t) / 86400000);
+  if (n <= 0) return "Today";
+  if (n === 1) return "Tomorrow";
+  return d.toLocaleDateString(undefined, { weekday: "long", day: n >= 7 ? "numeric" : undefined, month: n >= 7 ? "short" : undefined });
+}
+
+let daysFor = "";
+function drawTasks() {
+  const pick = $("task-day");
+  if (state.today && daysFor !== state.today) {
+    daysFor = state.today;
+    pick.replaceChildren();
+    const t = new Date(state.today + "T12:00:00");
+    for (let n = 0; n < 14; n++) {
+      const d = new Date(t.getTime() + n * 86400000);
+      const iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      const o = el("option", "", dayWord(iso));
+      o.value = iso;
+      pick.append(o);
+    }
+  }
+  const list = $("task-list");
+  list.replaceChildren();
+  const rows = (state.tasks || []).slice().sort((a, b) => (a.day + a.at).localeCompare(b.day + b.at));
+  if (!rows.length) { list.append(el("p", "muted small", "Nothing on the list.")); return; }
+  rows.forEach((t) => {
+    const lab = el("label", "check");
+    const box = el("input");
+    box.type = "checkbox";
+    box.checked = Boolean(t.done);
+    box.addEventListener("change", () => sendEdit({ do: "task_tick", text: t.text, on: box.checked }));
+    const when = t.day && t.day > state.today ? dayWord(t.day) + (t.at ? " at " + t.at : "") : (t.at ? "at " + t.at : "");
+    lab.append(box, el("span", "", t.text + (when ? " (" + when + ")" : "")));
+    list.append(lab);
+  });
+}
+
 function drawToday() {
   drawNow();
   drawReady();
   drawHomework();
+  drawTasks();
   const day = (state.days || []).find((d) => d.date === state.today);
   const list = $("today-list");
   list.replaceChildren();
@@ -503,6 +562,16 @@ function start() {
   $("start").addEventListener("click", () => {
     sendEdit({ do: "start" });
     toast("Starting school on your laptop...");
+  });
+  $("task-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = $("task-text").value.trim();
+    if (!text) return;
+    if (sendEdit({ do: "task", text, day: $("task-day").value || state.today, at_time: $("task-time").value || "" })) {
+      toast("Added. It's on your laptop's list next time it looks.");
+      $("task-text").value = "";
+      $("task-time").value = "";
+    }
   });
   $("pause").addEventListener("click", () => {
     const on = !(state.live || {}).paused;
