@@ -1,5 +1,5 @@
 {
- "turn": 4,
+ "turn": 3,
  "used": [
   "biology|topic 2 growth and mitosis",
   "chemistry|moles and concentrations of solutions",
@@ -47,7 +47,10 @@
   "geography|3.4.1 the threats to tropical rainforest ecosystems, for example, deforestation, resource exploitation, logging, road and railway building, cattle ranching, hydroelectric power, farming, settlements",
   "biology|1.6 core practical: investigate biological specimens using microscopes, including magnification calculations and labeled scientific drawings from observations 1.7",
   "chemistry|2.2 changing state e b c d s m 2.3, par ticle change referring to the table above, explain what happens when: a) a solid becomes a liquid. b) a gas becomes a liquid. 2.4, predic ting",
-  "physics|p3.7 explain that mechanical processes become wasteful when they cause a rise in temperature so dissipating energy in heating the surroundings"
+  "physics|p3.7 explain that mechanical processes become wasteful when they cause a rise in temperature so dissipating energy in heating the surroundings",
+  "business|2.2.2 price price pricing strategies influences on pricing strategies: technology, competition, market segments, product life cycle",
+  "geography|3.1.4 the interrelationships between abiotic and biotic factors in the antarctic ecosystem and how flora and fauna adapt to survive",
+  "biology|4.0 osmosis aim immerse plant tissue in a range of concentrations of salt or sugar solution, find the change in mass of the plant tissue to investigate the movement of water by osmosis into or"
  ],
  "seeds": [
   "economies of scale",

@@ -1,0 +1,107 @@
+{
+ "id": "pr202612290227",
+ "made": "2026-12-29T02:27:50+00:00",
+ "by": "Wanderwhy robot, while the laptop was off",
+ "cards": [
+  {
+   "title": "How tech changes product prices",
+   "hook": "You see a new phone launch and the older model drops in price the next day. That shift isn’t random.",
+   "why": "Knowing what pushes prices lets you pick the right moment to buy or set a price for something you sell.",
+   "core": "Four forces drive pricing: technology that makes production cheaper, competition that forces lower rates, the market segment you target, and the stage of the product life cycle.",
+   "joins": "When a tech breakthrough cuts manufacturing cost, companies can lower price to stay competitive, so the price falls. When rivals release a similar item, you must match or undercut, so competition also pushes price down. When a product moves from introduction to growth, demand rises and price can stay high, but later in decline price drops to clear stock, so the life cycle stage tells you when price will shift.",
+   "example": "The iPhone 14 price fell after the iPhone 15 was announced, while the new model kept a premium price.",
+   "try": "Check the price history of your favourite gaming headset on an online shop and note the biggest drop.",
+   "practice": "When a friend asks when to buy a new bike, use the four factors to advise.",
+   "rabbit": "price elasticity demand",
+   "keyword": "pricing influences",
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Business",
+   "life": false,
+   "topic": "2.2.2 Price Price pricing strategies influences on pricing strategies: technology, competition, market segments, product life cycle",
+   "spec_text": "2.2.2 Price Price pricing strategies influences on pricing strategies: technology, competition, market segments, product life cycle",
+   "headline": "How tech changes product prices",
+   "link": "https://en.wikipedia.org/w/index.php?search=price%20elasticity%20demand",
+   "src_kind": "wiki",
+   "source": "",
+   "also": [],
+   "also_why": {},
+   "scores": {
+    "memorable": 8,
+    "actionable": 7,
+    "upgrade": 8
+   },
+   "id": "pr202612290227-01",
+   "by": "robot",
+   "comments": []
+  },
+  {
+   "title": "Surviving Antarctica’s harsh world",
+   "hook": "Watch a penguin waddling on ice while a storm rages around it. It lives there because everything around it is tuned to its needs.",
+   "why": "Understanding how life fits extreme places helps you see why climate change matters and how species might shift.",
+   "core": "Abiotic factors like freezing temperature, strong winds, low sunlight, and salty sea water set the limits. Flora and fauna have adaptations: antifreeze proteins in fish, thick feathers in birds, low growth rates in mosses, and dark colours to absorb heat.",
+   "joins": "Because the air is below freezing, water inside cells would form ice, so some Antarctic fish produce antifreeze proteins that stop crystals forming, helping them survive. Because wind removes heat quickly, penguins huddle and have dense feathers, so they keep warm. Because sunlight is scarce, mosses grow slowly and can photosynthesise at low light, so they survive on rock surfaces.",
+   "example": "Antarctic krill (Euphausia superba) live in the water column near sea ice, feeding on phytoplankton. Their transparent bodies make them hard to see, helping them avoid predators.",
+   "try": "Search a short video of a penguin colony and write down one physical feature that helps it keep warm.",
+   "practice": "When discussing climate impact in class, explain which adaptation might fail first if temperatures rise.",
+   "rabbit": "antifreeze proteins",
+   "keyword": "adaptation",
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Geography",
+   "life": false,
+   "topic": "3.1.4 The interrelationships between abiotic and biotic factors in the Antarctic ecosystem and how flora and fauna adapt to survive",
+   "spec_text": "3.1.4 The interrelationships between abiotic and biotic factors in the Antarctic ecosystem and how flora and fauna adapt to survive",
+   "headline": "Surviving Antarctica’s harsh world",
+   "link": "https://en.wikipedia.org/w/index.php?search=antifreeze%20proteins",
+   "src_kind": "wiki",
+   "source": "",
+   "also": [
+    "Biology"
+   ],
+   "also_why": {
+    "Biology": "the same survival tricks are studied in cells"
+   },
+   "scores": {
+    "memorable": 9,
+    "actionable": 8,
+    "upgrade": 8
+   },
+   "id": "pr202612290227-02",
+   "by": "robot",
+   "comments": []
+  },
+  {
+   "title": "Why veggies change in salty water",
+   "hook": "Put a cucumber slice in a bowl of salt water and watch it shrink. The change tells you how water moves in cells.",
+   "why": "Knowing osmosis helps you cook better, keep plants healthy, and understand how our bodies balance fluids.",
+   "core": "Osmosis is the movement of water from an area of low solute concentration to an area of high solute concentration through a semipermeable membrane. Plant cells gain water and swell in pure water, lose water and shrink in salty water.",
+   "joins": "If the outside solution has less solute than the cell interior, water flows into the cell to equalise, so the cell swells. If the outside solution has more solute, water leaves the cell, so it shrinks. The amount of change shows the direction of water movement.",
+   "example": "A carrot piece left in sugar water becomes turgid and crisp, while one left in salt water becomes limp.",
+   "try": "Cut two equal potato pieces, place one in tap water and one in a glass of salty water, leave for an hour and compare their firmness.",
+   "practice": "",
+   "rabbit": "osmotic pressure",
+   "keyword": "osmosis",
+   "kind": "learn",
+   "cat": "learn",
+   "subject": "Biology",
+   "life": false,
+   "topic": "4.0 Osmosis Aim Immerse plant tissue in a range of concentrations of salt or sugar solution, find the change in mass of the plant tissue to investigate the movement of water by osmosis into or",
+   "spec_text": "4.0 Osmosis Aim Immerse plant tissue in a range of concentrations of salt or sugar solution, find the change in mass of the plant tissue to investigate the movement of water by osmosis into or",
+   "headline": "Why veggies change in salty water",
+   "link": "https://en.wikipedia.org/w/index.php?search=osmotic%20pressure",
+   "src_kind": "wiki",
+   "source": "",
+   "also": [],
+   "also_why": {},
+   "scores": {
+    "memorable": 8,
+    "actionable": 9,
+    "upgrade": 8
+   },
+   "id": "pr202612290227-03",
+   "by": "robot",
+   "comments": []
+  }
+ ]
+}
