@@ -76,6 +76,16 @@
           <button type="button" id="hw-cancel" class="ghost">Cancel</button>
         </div>
       </form>
+      <div id="tasks" class="card">
+        <h2>To do</h2>
+        <form id="task-form" class="row">
+          <input id="task-text" maxlength="80" placeholder="eg washing out" required aria-label="Task">
+          <select id="task-day" aria-label="Which day"></select>
+          <input id="task-time" type="time" aria-label="Time, if it has one">
+          <button type="submit" class="primary">Add a task</button>
+        </form>
+        <div id="task-list"></div>
+      </div>
       <h2 id="today-title">Today</h2>
       <div id="today-list"></div>
     </section>
