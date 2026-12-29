@@ -1,5 +1,5 @@
 {
- "made": "2026-12-28T10:35:10+04:00",
+ "made": "2026-12-29T13:04:39+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -160,7 +160,10 @@
    "1.5 Demonstrate an understanding of the relationship between quantitative units in relation to cells, including: a) milli (10−3) b) micro (10−6) c) nano (10−9) d) pico (10−12) e) calculations with...",
    "1.7 Explain the mechanism of enzyme action including the active site and enzyme specificity 1.8",
    "1.10 Core Practical: Investigate the effect of pH on enzyme activity 1.1 1",
+   "1.15 Explain how substances are transported into and out of cells, including by diffusion, osmosis and active transport 1.1 6",
+   "1.17 Calculate percentage gain and loss of mass in osmosis RAG BIOLOGY SPEC CHECKSHEET (Triple Science): Topic 6, Plant structures and their functions NEXT STEPS RAG",
    "6.4 Explain the interactions of temperature, light intensity and carbon dioxide concentration in limiting the rate of photosynthesis",
+   "6.7 Explain how the structure of the root hair cells is adapted to absorb water and mineral ions",
    "6.10 Describe how sucrose is transported around the plant by translocation 6.11B Explain how the structure of a leaf is adapted for photosynthesis and gas exchange",
    "6.13 Demonstrate an understanding of rate calculations for transpiration 6.14B Explain how plants are adapted to survive in extreme environments including the effect of leaf size and shape, the..."
   ],
@@ -227,7 +230,8 @@
    "1.9 Isotopes Isotopes of an element always contain the same number of, but a different number of in their nuclei This means that the number is always the same, but different isotopes have different",
    "1.17 Arrangement of the elements The elements are arranged in rows called . The elements are arranged in columns called, with elements which have similar properties",
    "1.19 Electronic configuration * Can be shown in diagram form, for example: Or electron notation, for example: 2.8.8.2",
-   "S1 Draw an atom and label it to describe the arrangement and properties of its subatomic particles. 3 Complete the table about subatomic particles using the information in the box below. neutron +1..."
+   "S1 Draw an atom and label it to describe the arrangement and properties of its subatomic particles. 3 Complete the table about subatomic particles using the information in the box below. neutron +1...",
+   "1.11 Elements with relative atomic masses (Ar) that aren’t whole numbers Explain why chlorine and copper have Ar values that are not whole numbers"
   ],
   "Design Technology": [
    "1.1 The impact of new and emerging technologies To apply a breadth of technical knowledge and understanding of the characteristics, advantages and disadvantages of the following in relation to new...",
@@ -310,8 +314,8 @@
    "4.2 The processes and features associated with earthquakes and volcanoes",
    "4.2.1 The processes experienced at each type of plate boundary which cause earthquakes and volcanic eruptions",
    "4.2.2 The main characteristics of earthquakes: focus, epicentre, seismic waves",
-   "4.2.4 The classification of volcanoes as active, dormant, or extinct",
-   "4.2.5 The main features of volcanoes: crater, vent, magma, magma chamber, secondary cone"
+   "4.2.5 The main features of volcanoes: crater, vent, magma, magma chamber, secondary cone",
+   "4.2.6 Volcanic hazards: lava flows, ash falls, lahars, pyroclastic flows, tephra, volcanic rocks, toxic gases; the significance of speed, size, frequency, and spread"
   ],
   "Maths": [
    "M1.C2 Multiply two or more single algebraic terms Simplify x2 × x. Simplify a2 × ab3. Simplify (2x)2. Simplify (2xy4)2",
@@ -399,6 +403,16 @@
   ]
  },
  "known": [
+  "Reading River Maps Made Easy",
+  "Enzymes: The Goldilocks Zone",
+  "Why Things Stay on a Merry Go Round",
+  "How tube size decides strength",
+  "Finding the right crowd for your product",
+  "Linking ideas smoothly in French",
+  "Why one word can change a whole line",
+  "First Impressions Shape Judgement",
+  "Break Problems to Basics",
+  "Why the Other Line Looks Faster",
   "Seeing Inside Cells",
   "What Makes Things Hard to Push",
   "How Global Trade Shapes Your Favourite Brand",
@@ -539,16 +553,6 @@
   "Why Metals Corrode Faster in Salt Water",
   "Why Salt Makes Ice Melt Faster",
   "Why Metal Rusts Faster in Salt Water",
-  "Why Some Metals Corrode Faster",
-  "How Catalysts Speed Up Reactions",
-  "How pH Affects Drug Absorption",
-  "How Batteries Store Energy",
-  "The Hidden Power of Catalysts",
-  "Why Metals Corrode Faster in Saltwater",
-  "The Real Reason Food Preserves",
-  "Why salts melt ice",
-  "Electronegativity and bond type",
-  "Why Batteries Lose Power Over Time",
   "Your hand moves before you feel the burn",
   "The man whose personality left with his frontal lobe",
   "Why nerve signals have their own fast lane",
@@ -600,5 +604,5 @@
   "The angle at the centre is always double",
   "Histograms lie if you read the height"
  ],
- "french_unit": 2
+ "french_unit": 7
 }
