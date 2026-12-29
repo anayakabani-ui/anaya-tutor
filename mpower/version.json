@@ -1,9 +1,9 @@
 {
- "pin": 266,
- "sig": "96e7235607d0",
+ "pin": 267,
+ "sig": "322c214146c6",
  "code": {
-  "index.html": "0e4cfb5961",
-  "y7.html": "47e5e37f7a",
+  "index.html": "9dca413372",
+  "y7.html": "9049be7985",
   "y7.js": "cee5e4f2b0",
   "y7p.js": "b1c159b195",
   "y7real.js": "97d2ac0682",
@@ -17,7 +17,7 @@
   "story.js": "53d10a285a",
   "speak.js": "f4340882bb",
   "handson.js": "0e53fe46b9",
-  "testlab.js": "deb1098bb3",
+  "testlab.js": "e7ea722c4c",
   "dtlabs.js": "0dd9eacb14",
   "dtlabs2.js": "e698739767",
   "dtbox.js": "74c4ccae3b",
@@ -68,7 +68,7 @@
   "coding.js": "6c1970e66b",
   "atlas.js": "8fcfdc9493",
   "levels.js": "d42f067136",
-  "daily.js": "5e34c0a56c",
+  "daily.js": "38599fda43",
   "magicmap.js": "d960ab3369",
   "arcade3.js": "1f6974ac2f",
   "townbridge.js": "01b4a18f34",
@@ -78,6 +78,8 @@
   "essay.js": "19b03108e4",
   "essayrooms.js": "3c94b6d3cf",
   "link.js": "316a8793c8",
-  "together.js": "d49ccd776c"
+  "together.js": "d49ccd776c",
+  "theory.js": "ae2c150da9",
+  "theory_deep.js": "ea4d1cf396"
  }
 }
