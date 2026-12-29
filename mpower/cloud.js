@@ -478,5 +478,15 @@ function when(fn, n = 0) {
 // While it's locked, keys don't reach the game underneath.
 ['keydown', 'keyup'].forEach((n) => window.addEventListener(n, (e) => { if (el.style.display === 'block') { e.stopImmediatePropagation(); } }, true));
 setInterval(paint, 1000); paint();
+// ---------------------------------------------------------------- the essay coach (29 Dec): what you wrote goes to the laptop, which marks it with its own key
+(() => { const fns = []; let stop = null;
+  const attach = () => { if (stop) { stop(); stop = null; } if (!FB || !fns.length) return;
+    stop = FB.F.onSnapshot(FB.F.doc(FB.db, 'users/' + uid + '/mpower/coach'), (s) => { if (!s.exists()) return; let d = null; try { d = JSON.parse(s.data().data || 'null'); } catch (e) {} if (d && typeof d === 'object') fns.forEach((f) => { try { f(d); } catch (e) {} }); }, () => {}); };
+  window.addEventListener('mpcloud', () => setTimeout(attach, 0));
+  window.MPC = { on: () => !!FB && navigator.onLine !== false,
+    send(obj) { if (!FB) return Promise.reject(new Error('offline')); const d = new Date();
+      return FB.F.addDoc(FB.F.collection(FB.db, 'users/' + uid + '/edits'), { kind: 'coach', at: stamp(d) + '.' + String(d.getMilliseconds()).padStart(3, '0'), data: JSON.stringify(obj).slice(0, 12000) }); },
+    listen(f) { fns.push(f); attach(); return () => { const i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); if (!fns.length) attach(); }; } };
+})();
 window.__MP = { locked: () => locked(now(Date.now())), home: (ms) => { const d = new Date(ms || Date.now()).toDateString(), same = (x) => !!x && new Date(x).toDateString() === d; return same(school.live && school.at_ms) || same(link && link.end); }, merge, now, pack, get sync() { return sync; }, spotFor, drawSync, setSchool: (x) => { school = x; paint(); } };
 })();
