@@ -56,7 +56,7 @@ function shut(what) { if (cloudLock()) return ''; const s = state(); if (s.mode 
   return `${WHAT[what] ? WHAT[what][0].toUpperCase() + WHAT[what].slice(1) : 'That'} opens once today's daily 5s are done. Still to go: ${list(s.left.map((x) => `${x} (${mins(secs(s.day, x))})`))}.`; }
 
 // ===== what to practise: two or three different things a subject, a different mix each day =====
-const PLACE = { svolt: 'Physics', sfair: 'Physics', power: 'Physics', sburger: 'Chemistry', sgreen: 'Biology', clinic: 'Biology', mdraw: 'Maths', hotel: 'Maths', library: 'English', rest: 'Business', fire: 'Physics', theatre: 'English', school: 'Maths' };
+const PLACE = { theory: 'DT', svolt: 'Physics', sfair: 'Physics', power: 'Physics', sburger: 'Chemistry', sgreen: 'Biology', clinic: 'Biology', mdraw: 'Maths', hotel: 'Maths', library: 'English', rest: 'Business', fire: 'Physics', theatre: 'English', school: 'Maths' };
 const JOB = { desk: 'French', shelve: 'Maths', burn: 'Chemistry', split: 'Chemistry', exting: 'Chemistry', ladder: 'Maths', lights: 'Physics', tickets: 'Maths', acid: 'Chemistry', wave: 'Physics' };
 const jobSub = (L) => L ? JOB[L.id] || (L.place ? PLACE[L.place] : 'DT') || null : null;
 const bank = (sub) => (window.QB && QB.BANK && QB.BANK[sub]) || { gen: [], sets: [] };
