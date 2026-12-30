@@ -1,5 +1,5 @@
 {
- "made": "2026-12-30T01:10:36+04:00",
+ "made": "2026-12-30T13:12:44+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -164,6 +164,7 @@
    "1.16 Core Practical: Investigate osmosis in potatoes 1.1 7",
    "1.17 Calculate percentage gain and loss of mass in osmosis RAG BIOLOGY SPEC CHECKSHEET (Triple Science): Topic 6, Plant structures and their functions NEXT STEPS RAG",
    "6.7 Explain how the structure of the root hair cells is adapted to absorb water and mineral ions",
+   "6.8 Explain how the structures of the xylem and phloem are adapted to their function in the plant, including: a) lignified dead cells in xylem transporting water and minerals through the plant b)...",
    "6.10 Describe how sucrose is transported around the plant by translocation 6.11B Explain how the structure of a leaf is adapted for photosynthesis and gas exchange",
    "6.13 Demonstrate an understanding of rate calculations for transpiration 6.14B Explain how plants are adapted to survive in extreme environments including the effect of leaf size and shape, the..."
   ],
@@ -231,6 +232,7 @@
    "1.17 Arrangement of the elements The elements are arranged in rows called . The elements are arranged in columns called, with elements which have similar properties",
    "1.19 Electronic configuration * Can be shown in diagram form, for example: Or electron notation, for example: 2.8.8.2",
    "S1 Draw an atom and label it to describe the arrangement and properties of its subatomic particles. 3 Complete the table about subatomic particles using the information in the box below. neutron +1...",
+   "1.3 Charge & mass of sub-atomic particles Particle Relative mass Relative charge",
    "1.11 Elements with relative atomic masses (Ar) that aren’t whole numbers Explain why chlorine and copper have Ar values that are not whole numbers"
   ],
   "Design Technology": [
@@ -246,14 +248,12 @@
    "1.4.2 Composites: a concrete b plywood c fibre/carbon/glass d reinforced polymers e robotic materials. CORE",
    "1.4.3 Technical textiles: a agro-textiles b construction textiles c geo-textiles d domestic textiles e environmentally friendly textiles f protective textiles g sports textiles",
    "1.5 The functions of mechanical devices used to produce different sorts of movements, including the changing of magnitude and the direction of forces The performance, principles, applications and the...",
-   "1.5.2 Classification of levers: a class 1, 2 and 3 b calculations related to mechanical advantage (MA), velocity ratio (VR), load, effort and efficiency",
    "1.5.5 Followers: a roller b knife c flat followers",
    "1.5.6 Pulleys and belts: a V-belt b velocity ratio (VR) c input and output speeds. CORE",
    "1.5.8 Gear types: a simple and compound gear train b idler gear c revolutions per minute (RPM) calculations d bevel gears e rack and pinion",
    "1.6.1 Sensors, including: a the role of sensors in electronic systems b light-dependent resistors (LDRs) c thermistor",
    "1.6.2 Control devices and components, including: a the role of switches in electronic systems b transistors c resistors",
    "1.6.3 Outputs, including: a the role of outputs in electronic systems b buzzers c light-emitting diodes (LEDs)",
-   "1.7 The use of programmable components to embed functionality into products in order to enhance and customise their operation The performance and functionality of using programmable components",
    "1.7.1 How to make use of flowcharts",
    "1.7.3 How to process and respond to analogue inputs",
    "1.8 The categorisation of the types, properties and structure of ferrous and non-ferrous metals To apply knowledge and understanding of working properties, characteristics, applications, advantages...",
@@ -273,7 +273,9 @@
    "1.12 The categorisation of the types, properties and structure of natural and manufactured timbers To apply knowledge and understanding of working properties, characteristics, applications...",
    "1.12.1 Natural timbers, hardwoods, including: a oak b mahogany c beech d balsa",
    "1.12.2 Natural timbers, softwoods, including: a pine b cedar",
-   "1.12.3 Manufactured timbers, including: a plywood b medium density fibreboard (MDF)"
+   "1.12.3 Manufactured timbers, including: a plywood b medium density fibreboard (MDF)",
+   "1.12.4 Properties, including: a hardness b toughness c durability",
+   "1.13 All design and technological practice takes place within contexts which inform outcomes Performance characteristics of a wide range of materials, components and manufacturing processes, in order..."
   ],
   "Geography": [
    "1.1 The main hydrological characteristics and processes which operate in rivers and drainage basins",
@@ -385,7 +387,6 @@
    "Y11 Physics page 5 PMT Summary Notes, Motion and Forces (SP1, SP2) page 8 PMT Definitions, Motion and Forces page 14 PMT Mind Maps, Motion and Forces page 16 PMT Summary Notes",
    "4.0 Vectors & Scalars A Vector has magnitude and direction A Scalar has just magnitude, Generally, scalar cannot be negative, but vectors can be, as a certain direction is positive Examples, Speed is",
    "P2.1 Explain that a scalar quantity has magnitude (size) but no specific direction",
-   "P2.2 Explain that a vector quantity has both magnitude (size) and a specific direction",
    "P2.3 Explain the difference between vector and scalar quantities",
    "P2.5 Recall that velocity is speed in a stated direction",
    "P2.6 Recall and use the equations: a) (average) speed (metre per second, m/s) = distance (metre, m) ÷ time (s) b) distance travelled (metre, m) = average speed (metre per second, m/s) × time (s)",
@@ -397,12 +398,19 @@
    "P3.6 Explain that where there are energy transfers in a closed system there is no net change to the total energy in that system",
    "P3.5 Analyse the changes involved in the way energy is stored when a system changes, including: a) an object projected upwards or up a slope b) a moving object hitting an obstacle c) an object",
    "P3.3 Draw and interpret diagrams to represent energy transfers",
+   "P3.8 Explain, using examples, how in all system changes energy is dissipated so that it is stored in less useful ways",
    "P3.12 Explain how efficiency can be increased",
    "P3.7 Explain that mechanical processes become wasteful when they cause a rise in temperature so dissipating energy in heating the surroundings",
    "P3.10 Describe the effects of the thickness and thermal conductivity of the walls of a building on its rate of cooling qualitatively"
   ]
  },
  "known": [
+  "Dalton's atomic theory explained",
+  "Using \"on\" instead of \"nous\"",
+  "Beyond happy and sad tones",
+  "Space out your study sessions",
+  "Money grows faster than you think",
+  "The contagious yawn mystery",
   "Inequalities shape everyday limits",
   "Why coral reefs matter to you",
   "How light, wind and heat drive plant thirst",
@@ -547,12 +555,6 @@
   "Energy leaks in every change",
   "Why energy sources shift over time",
   "Mendeleev’s Missing Gaps",
-  "Counting Protons, Electrons, Neutrons",
-  "Atomic Number: The Element’s ID",
-  "Spotting Protons, Neutrons, Electrons",
-  "Rows, Columns and Electron Shells",
-  "Why Solids Feel Hard",
-  "Mendeleev’s Secret Sorting Trick",
   "Your hand moves before you feel the burn",
   "The man whose personality left with his frontal lobe",
   "Why nerve signals have their own fast lane",
@@ -604,5 +606,5 @@
   "The angle at the centre is always double",
   "Histograms lie if you read the height"
  ],
- "french_unit": 2
+ "french_unit": 7
 }
