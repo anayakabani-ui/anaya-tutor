@@ -152,6 +152,8 @@ window.addEventListener('mpcloud', (e) => {
   if (FB) {
     const at = (p) => FB.F.doc(FB.db, 'users/' + uid + '/' + p);
     stops.push(FB.F.onSnapshot(at('mpower/' + DOC), saveCame, () => {}));
+    // the tutor already sends the next two weeks' lessons here (holidays, closures and week A/B worked out), for its own website
+    if (!window.Y7LOCK && !window.Y7) stops.push(FB.F.onSnapshot(at('live/alldays'), (s) => { if (!s.exists()) return; try { const h = JSON.parse(s.data().data); window.MPTT = { today: h.today, school: h.school }; window.dispatchEvent(new Event('mptt')); } catch (e) { /* not a timetable, leave it */ } }, () => {}));
     if (!window.Y7LOCK) stops.push(FB.F.onSnapshot(at('school/state'), (s) => { school = s.exists() ? s.data() : {}; gems(); paint(); }, () => {}));
   }
   if (syncOpen()) drawSync();
