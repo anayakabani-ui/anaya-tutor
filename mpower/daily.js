@@ -1,7 +1,8 @@
 /* mPower daily 5s (26 Dec 2026, Salman Kabani). Year 10 only.
    After school on a school day, every subject you had that day gets 5 active minutes of practice before the fun parts open:
    the arcade, pets, fishing, wild islands and the rewards shelf. Lessons, walking about and talking are never locked.
-   The timetable is never in a file: a small setup card keeps it in your own save (S.daily). Until it's filled in, nothing locks.
+   The timetable comes from your own tutor once you're signed in, holidays and week A/B included. It's never in a file. If the tutor has
+   nothing to say about a day, the small setup card in your own save (S.daily) is used, and if that's empty too, nothing locks.
    No lock on days off, holidays, school at home days or after 9 pm. cloud.js's own locks (prayer times, school at home) always win.
    One check for everything: DAILY.shut(what) gives '' or the friendly reason. Testing: ?day=2026-12-29T15:30 sets this file's clock.
    Later questions: ideas you've been taught come back after about 1, 3, 7 and 21 days. Add more to LATER below. */
@@ -33,14 +34,31 @@ function add(sub, n) { const d = D(), k = dkey(now()), t = d.t[k] = d.t[k] || {}
 function prune() { const d = D(), today = dnum(dkey(now())); for (const k of Object.keys(d.t)) if (today - dnum(k) > 31) delete d.t[k]; for (const k of Object.keys(d.treat)) if (today - dnum(k) > 62) delete d.treat[k];
   const v = Object.keys(d.sets).map(Number).sort((a, b) => b - a); for (const k of v.slice(3)) delete d.sets[k]; }
 
+// ===== the timetable from the tutor (29 Dec). cloud.js hears it once you're signed in, and it's kept on this device for when there's no internet =====
+const TK = 'mpower.tt', NAME = [[/math/i, 'Maths'], [/english|literature/i, 'English'], [/bio/i, 'Biology'], [/chem/i, 'Chemistry'], [/physics/i, 'Physics'], [/geog/i, 'Geography'], [/business/i, 'Business'], [/french/i, 'French'], [/design|\bd\s*&?\s*t\b|product/i, 'DT']];
+const NOT = /^(unscheduled|free|break|lunch|recess|registration|reg)$/i, subName = (n) => (NAME.find(([r]) => r.test(n)) || [])[1] || '';
+let TT = (() => { try { return JSON.parse(localStorage.getItem(TK)) || null; } catch (e) { return null; } })();
+const iso = (n) => new Date(n * 864e5 + 432e5).toISOString().slice(0, 10);
+function fromTutor(t) { if (!t || !/^\d{4}-\d\d-\d\d$/.test(t.today || '') || !t.school || typeof t.school !== 'object' || Array.isArray(t.school)) return;
+  const real = (L) => Array.isArray(L) && L.some((l) => l && String(l.subject || '').trim());
+  if (!Object.values(t.school).some(real) && !(TT && TT.seen)) return; // never had a lesson in it: no timetable in the tutor yet
+  const a = dnum(t.today), days = (TT && TT.days) || {}, clock = (v) => /^\d\d:\d\d$/.test(v || '') ? v : '';
+  for (let k = a; k < a + 14; k++) { const L = (Array.isArray(t.school[iso(k)]) ? t.school[iso(k)] : []).filter((l) => l && String(l.subject || '').trim() && !NOT.test(String(l.subject).trim()));
+    days[iso(k)] = L.length ? { s: SUBS.filter((x) => L.some((l) => subName(l.subject) === x)), end: L.map((l) => clock(l.end)).sort().pop() || '', no: [...new Set(L.filter((l) => !subName(l.subject)).map((l) => String(l.subject).trim()))] } : 0; }
+  for (const k in days) if (a - dnum(k) > 62 || dnum(k) >= a + 14) delete days[k];
+  TT = { seen: 1, at: t.today, days }; try { localStorage.setItem(TK, JSON.stringify(TT)); } catch (e) { /* full, it comes again next time */ } was = ''; }
+// undefined = the tutor hasn't said anything about that day, so your own card counts. 0 = no school
+const tutorDay = (k) => TT && TT.days ? TT.days[k] : undefined;
+const linked = () => tutorDay(dkey(now())) !== undefined;
+
 // ===== cloud.js wins: while one of its screens is up, this shows nothing and counts nothing =====
 const cloudLock = () => { try { return !!(window.__MP && __MP.locked && __MP.locked()); } catch (e) { return false; } };
 const atHome = () => { try { return !!(window.__MP && __MP.home && __MP.home(now())); } catch (e) { return false; } };
 
 // ===== where today stands =====
 function state() {
-  const c = setup(); if (!c) return { mode: 'none' };
-  const ms = now(), d = new Date(ms), day = dkey(ms), subs = (c.d[d.getDay()] || []).filter((s) => SUBS.includes(s));
+  const ms = now(), d = new Date(ms), day = dkey(ms), T = tutorDay(day), c = T === undefined ? setup() : { end: (T && T.end) || (setup() || {}).end }; if (!c) return { mode: 'none' };
+  const subs = T === undefined ? (c.d[d.getDay()] || []).filter((s) => SUBS.includes(s)) : T ? T.s : [];
   if (!subs.length) return { mode: 'off', day };
   if (c.off && day < c.off) return { mode: 'holiday', day, subs };
   const [h, m] = String(c.end || '15:00').split(':').map(Number), mins = d.getHours() * 60 + d.getMinutes();
@@ -90,7 +108,7 @@ setInterval(() => { sense(); if (!open()) { cur = null; return; }
 setInterval(() => { prune(); G.save(); }, 30000);
 function done1(sub) { G.sfx('build'); G.toast(`${sub}: 5 minutes done!`); const s = state(); if (s.mode === 'done' && !D().treat[s.day]) treat(s); paint(); }
 function treat(s) { const d = D(); d.treat[s.day] = 1; const g = window.EARN ? EARN(15) : 15; if (g) S.gems += g; G.save(); try { G.confetti(); } catch (e) {} setTimeout(() => G.toast(`Daily 5s done! +${g} gems. Everything's open`), 700); }
-const streak = () => { const t = D().treat, c = setup() || { d: {} }; let n = 0, gap = 0, k = dnum(dkey(now())); if (!t[dkey(now())]) k--; for (; ; k--) { const day = new Date(k * 864e5).toISOString().slice(0, 10), ms = Date.parse(day + 'T12:00:00'); if (t[day]) { n++; gap = 0; } else if (!((c.d || {})[new Date(ms).getDay()] || []).length && ++gap < 7) continue; /* a day off doesn't break it */ else break; if (n > 60) break; } return n; };
+const streak = () => { const t = D().treat, c = setup() || { d: {} }; let n = 0, gap = 0, k = dnum(dkey(now())); if (!t[dkey(now())]) k--; for (; ; k--) { const day = new Date(k * 864e5).toISOString().slice(0, 10), ms = Date.parse(day + 'T12:00:00'); if (t[day]) { n++; gap = 0; } else if (tutorDay(day) !== undefined ? !tutorDay(day) || !tutorDay(day).s.length : !((c.d || {})[new Date(ms).getDay()] || []).length && ++gap < 7) continue; /* a day off doesn't break it */ else break; if (n > 60) break; } return n; };
 
 // ===== the sunflower: a petal for every subject done today, and it grows taller every day in a row =====
 function flower(s) { const n = s.subs ? s.subs.length : 0, d = s.subs ? s.subs.filter((x) => secs(s.day, x) >= NEED).length : 0, h = 30 + Math.min(10, streak()) * 5, cx = 60, cy = 104 - h, P = [];
@@ -118,13 +136,19 @@ function card() {
   const rows = (s.subs || []).map((x) => { const t = secs(s.day, x), ok = t >= NEED, th = ok ? [] : things(x);
     return `<div class="${ok ? 'ok' : ''}"><b>${esc(x)}</b> ${ok ? '· done' : `· ${mins(t)} to go`}<em><u style="width:${Math.min(100, t / NEED * 100).toFixed(0)}%"></u></em>${ok ? '' : `<div class="rowb">${th.map((o, i) => `<button class="btn sm ${i ? 'alt' : 'y'}" data-s="${esc(x)}" data-i="${i}">${esc(o.t)}</button>`).join('')}</div>`}</div>`; }).join('');
   const due = laterDue();
-  const el = G.over(`<div class="dyh">${flower(s)}<div><h2>Daily 5s</h2><p class="sub">${head}${streak() > 1 ? ` ${streak()} school days in a row.` : ''}</p></div></div><div class="dyl">${rows}</div>${due.length ? `<p><button class="btn" data-later>Look back: ${due.length} quick ${due.length === 1 ? 'question' : 'questions'}</button></p>` : ''}<p class="labbar"><button class="btn alt" data-set>Change my week</button> <button class="btn alt" data-x>Close</button></p>`);
+  const el = G.over(`<div class="dyh">${flower(s)}<div><h2>Daily 5s</h2><p class="sub">${head}${streak() > 1 ? ` ${streak()} school days in a row.` : ''}</p></div></div><div class="dyl">${rows}</div>${due.length ? `<p><button class="btn" data-later>Look back: ${due.length} quick ${due.length === 1 ? 'question' : 'questions'}</button></p>` : ''}<p class="labbar"><button class="btn alt" data-set>${linked() ? 'My timetable' : 'Change my week'}</button> <button class="btn alt" data-x>Close</button></p>`);
   el.querySelectorAll('[data-s]').forEach((b) => (b.onclick = () => { const o = things(b.dataset.s)[+b.dataset.i]; if (!o) return; G.close(); cur = b.dataset.s; setTimeout(() => { cur = b.dataset.s; o.go(); }, 30); }));
   const L = el.querySelector('[data-later]'); if (L) L.onclick = () => later(due[0]);
   el.querySelector('[data-set]').onclick = setupCard; el.querySelector('[data-x]').onclick = G.close; return el;
 }
-// ===== the setup card: which subjects each day, when school ends, and holidays =====
-function setupCard() { const c = setup() || { d: {}, end: '15:00', off: '' }, w = JSON.parse(JSON.stringify(c.d || {}));
+// ===== with the tutor linked, the timetable is only shown here. It's changed in the tutor =====
+function tutorCard() { const a = dnum(dkey(now())), rows = [];
+  for (let k = a; k < a + 14 && rows.length < 5; k++) { const t = tutorDay(iso(k)); if (!t) continue; const d = new Date(iso(k) + 'T12:00:00');
+    rows.push(`<div><b>${k === a ? 'Today' : `${DAYS[d.getDay()]} ${d.getDate()} ${d.toLocaleDateString('en-GB', { month: 'short' })}`}</b> ${t.s.length ? esc(t.s.join(', ')) : 'Nothing to practise'}${t.no.length ? `<br><small>Not in the game: ${esc(t.no.join(', '))}</small>` : ''}${t.end ? `<br><small>Opens after ${esc(t.end)}</small>` : ''}</div>`); }
+  const el = G.over(`<h2>Your daily 5s</h2><p class="sub">Your subjects come straight from the timetable in your tutor, holidays included. If a day looks wrong, change it in the tutor and it'll update here.</p><div class="dyl">${rows.join('') || '<p>No school in the next two weeks.</p>'}</div><p class="labbar"><button class="btn alt" id="dyx">Close</button></p>`);
+  el.querySelector('#dyx').onclick = G.close; return el; }
+// ===== the setup card: which subjects each day, when school ends, and holidays. Only used without the tutor =====
+function setupCard() { if (linked()) return tutorCard(); const c = setup() || { d: {}, end: '15:00', off: '' }, w = JSON.parse(JSON.stringify(c.d || {}));
   const el = G.over(`<h2>Your daily 5s</h2><p class="sub">Tap the subjects you have on each day. After school, each one needs 5 minutes of practice before the arcade, pets, fishing, wild islands and the real-life shelf open. A day with nothing ticked is a day off. This stays in your own save.</p>
     <div class="dyset">${[0, 1, 2, 3, 4, 5, 6].map((d) => `<div><b>${DAYS[d]}</b>${SUBS.map((x) => `<button data-d="${d}" data-s="${x}" class="${(w[d] || []).includes(x) ? 'on' : ''}">${x}</button>`).join('')}</div>`).join('')}</div>
     <div class="dyrow"><label>School ends at <input type="time" id="dyend" value="${esc(c.end || '15:00')}"></label></div>
@@ -136,7 +160,7 @@ function setupCard() { const c = setup() || { d: {}, end: '15:00', off: '' }, w 
   el.querySelector('#dyx').onclick = G.close; return el; }
 // one friendly nudge, once, until it's set up
 let nT = 0;
-setInterval(() => { if (setup() || D().nudged || G.mode !== 'walk' || cloudLock()) return; if (++nT < 30) return; D().nudged = 1; G.save();
+setInterval(() => { if (linked() || setup() || D().nudged || G.mode !== 'walk' || cloudLock()) return; if (++nT < 30) return; D().nudged = 1; G.save();
   const el = G.over(`<h2>Daily 5s</h2><p>Want the game to help with five minutes of each subject after school? Tell it which subjects you have on which days. Until you do, nothing's locked.</p><p class="labbar"><button class="btn y" id="dygo">Set it up</button> <button class="btn alt" id="dyno">Not now</button></p><p class="sub">You can always do it later in Settings.</p>`);
   el.querySelector('#dygo').onclick = setupCard; el.querySelector('#dyno').onclick = G.close; }, 1000);
 
@@ -152,6 +176,8 @@ const wild = (id) => /^w_/.test(String(id || '')), wildScene = (sc) => !!sc && O
 guard(G, 'flyTo', 'wild', wild); guard(G, 'arrive', 'wild', wild); guard(G, 'go', 'wild', (sc) => wildScene(sc) && G.scene !== sc);
 if (window.ATLAS) guard(ATLAS, 'fly', 'wild', wild); if (window.WILD) guard(WILD, 'visit', 'wild');
 addEventListener('click', (e) => { const b = e.target && e.target.closest && e.target.closest('#atlas .ai'); if (!b || !wild(b.dataset.i) || !shut('wild')) return; e.stopPropagation(); e.preventDefault(); const f = $('#atlas .fly'); G.sfx('bad'); if (f) { f.textContent = 'Wild islands open once your daily 5s are done.'; f.classList.remove('ask'); } else G.toast('Wild islands open once your daily 5s are done'); }, true);
+
+addEventListener('mptt', () => { fromTutor(window.MPTT); }); if (window.MPTT) fromTutor(window.MPTT);
 
 // ===== the pill at the top: only while something's still to do =====
 function paint() { const s = state(), show = s.mode === 'due' && G.mode === 'walk' && !cloudLock() && !document.body.classList.contains('atl');
