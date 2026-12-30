@@ -9,9 +9,9 @@
 const HERS = /\/mpower7\/[^/]*$/.test(self.location.pathname);
 const CACHE = HERS ? "mpower7-app-1" : "mpower-app-1", MINE = HERS ? "mpower7-app-" : "mpower-app-";
 const FILES = {
-"index.html": "705ba78c",
-"y7.html": "a3605726",
-"y7.js": "477b6b9e",
+"index.html": "518b78b7",
+"y7.html": "089a0254",
+"y7.js": "b00fa130",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
 "y7lang.js": "960e73fa",
@@ -52,13 +52,13 @@ const FILES = {
 "frwords-data.js": "abde7846",
 "frwords.js": "d0ae190b",
 "qbank.js": "9ac57181",
-"pets.js": "6897a435",
+"pets.js": "51803c51",
 "boss.js": "fe410932",
 "rider.js": "1b3a7775",
 "wild.js": "6f2b4bc0",
 "frland.js": "7802b9d3",
 "geogame.js": "c25976d7",
-"pets2.js": "9e746d1d",
+"pets2.js": "b1710a4b",
 "isles.js": "f643200a",
 "poems2.js": "814c560c",
 "england.js": "272d8ce5",
@@ -807,12 +807,20 @@ const FILES = {
 "img/po_war.webp": "586bb931",
 "img/pt_ball.webp": "424c2b4d",
 "img/pt_bowl.webp": "35eecc98",
+"img/pt_bunny.webp": "f60df392",
+"img/pt_cat.webp": "121570b1",
+"img/pt_dog.webp": "0feb3e20",
 "img/pt_drake.webp": "97709f61",
 "img/pt_duck.webp": "ddb122ad",
 "img/pt_fox.webp": "43d53a9d",
 "img/pt_hog.webp": "2036d14b",
+"img/pt_horse.webp": "ddaa7d53",
 "img/pt_otter.webp": "d2fea1d5",
 "img/pt_owl.webp": "64cee9d7",
+"img/pt_peg.webp": "9b5f840a",
+"img/pt_peng.webp": "c2aa740c",
+"img/pt_pony.webp": "cff6de76",
+"img/pt_tort.webp": "04866aa9",
 "img/r_brownies.webp": "56a9f070",
 "img/r_burnt.webp": "940afa41",
 "img/r_cookie.webp": "e10222de",
@@ -924,7 +932,7 @@ const FILES = {
 "img/workbench.webp": "2e273a81",
 "img/zuri.webp": "6c8f6f11",
 "img/zuri_v.webp": "2fa7aa64",
-"version.js": "e039aed9"
+"version.js": "55086aec"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
