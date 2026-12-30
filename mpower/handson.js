@@ -160,8 +160,8 @@ function addMiss(m){if(!m)return;const h=sv();if(!h.miss.find(x=>x.q===m.q)){h.m
 async function warmup(area){const h=sv();h.miss=h.miss.filter(m=>m.area!=='farm'||m.v===2);const due=h.miss.filter(m=>m.area===area&&m.due<=Date.now()).slice(0,3);if(!due.length)return;
  for(const m of due){sub('Warm-up: from last time');const r=await ask(`<h2>From last time</h2><p>${m.q}</p>`,O(m.a,m.w),{why:m.y});if(r.ok){m.box++;if(m.box>=3)h.miss.splice(h.miss.indexOf(m),1);else m.due=Date.now()+[1,3,7][m.box]*864e5}else{m.box=0;m.due=Date.now()+864e5}save()}}
 // lesson cards, same look as the rest of mPower
-async function learn(area,teacher,cards,force){const h=sv();if(h.learned[area]&&!force)return;for(let i=0;i<cards.length;i++){sub(`Learn it first: card ${i+1} of ${cards.length}`);panel(G.cardHTML(cards[i],teacher).replace(/img\/ho_(\w+)\.webp/g,(m,k)=>HO.svg[k]||m));
-  if(cards[i].chk){await next('Quick check');const c=cards[i].chk;if(c.best)await bestOf(c.best,{nolink:cards===FARM_CARDS&&i>0});else await ask(`<h2>${cards[i].h}</h2><p>${c.q}</p>`,O(c.a,c.opts.filter(x=>x!==c.a)),{why:c.why,miss:{area,q:c.q,a:c.a,w:c.opts.filter(x=>x!==c.a),y:c.why}})}else await next('Got it')}
+async function learn(area,teacher,cards,force){const h=sv();if(h.learned[area]&&!force)return;for(let i=0;i<cards.length;i++){window.LCARD={c:cards[i],chk:0};sub(`Learn it first: card ${i+1} of ${cards.length}`);panel(G.cardHTML(cards[i],teacher).replace(/img\/ho_(\w+)\.webp/g,(m,k)=>HO.svg[k]||m));
+  if(cards[i].chk){await next('Quick check');window.LCARD={c:cards[i],chk:1};const c=cards[i].chk;if(c.best)await bestOf(c.best,{nolink:cards===FARM_CARDS&&i>0});else await ask(`<h2>${cards[i].h}</h2><p>${c.q}</p>`,O(c.a,c.opts.filter(x=>x!==c.a)),{why:c.why,miss:{area,q:c.q,a:c.a,w:c.opts.filter(x=>x!==c.a),y:c.why}})}else await next('Got it')}window.LCARD=null;
  if(!h.learned[area])G.gems(3,'learned it first');h.learned[area]=Date.now();save()}
 // svg helpers
 const el=(s)=>{const t=document.createElementNS('http://www.w3.org/2000/svg','g');t.innerHTML=s;return t};
