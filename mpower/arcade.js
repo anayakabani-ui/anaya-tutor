@@ -43,6 +43,7 @@ function screenArt(c, id, t) { // 58 wide, 44 tall, centred on 0,0
   if (id === 'blitz') { const q = [['7×8', '56'], ['6×9', '54'], ['12×4', '48'], ['8×8', '64']][Math.floor(t / 90) % 4]; txt(c, t % 90 < 55 ? q[0] : q[1], 0, 7, 21, t % 90 < 55 ? '#fff' : '#FFCB05'); }
   if (id === 'inv') { for (let i = 0; i < 4; i++) rr(c, -24 + i * 12 + Math.sin(t / 25) * 4, -15, 9, 8, 3, ['#8FD16A', '#FFCB05', '#F28C9E', '#7cc8f2'][i]); rr(c, -5 + Math.sin(t / 40) * 14, 12, 10, 6, 2, '#fff'); rr(c, -1 + Math.sin(t / 40) * 14, 8 - (t % 40) * .6, 2, 5, 1, '#FFCB05'); }
   if (id === 'snake') { for (let i = 0; i < 6; i++) { const a = t / 22 - i * .35; rr(c, Math.cos(a) * 17 - 4, Math.sin(a) * 11 - 4, 8, 8, 3, i ? '#8FD16A' : '#FFCB05'); } }
+  if (window.ARC4) ARC4.screen(c, id, t);
   c.restore();
 }
 const cloth = (id) => ({ pin: '#CFC2DD', sing: '#C6B8D6', two: '#D5C9E1' }[id] || '#CDBFDB');
@@ -53,7 +54,7 @@ function draw(c, f, t) {
     const k = cloth(id); box(c, x, y - 3, w, d, h, k, '#A897BC', '#E4DAEC');
     onFront(c, x, y - 3, () => {
       c.fillStyle = 'rgba(110,80,140,.16)'; for (const q of [-.3, .02, .33]) { c.beginPath(); c.moveTo(w * q, -h + 6); c.quadraticCurveTo(w * q + 7, -h / 2, w * q - 3, 0); c.lineTo(w * q + 8, 0); c.quadraticCurveTo(w * q + 14, -h / 2, w * q, -h + 6); c.fill(); }
-      c.save(); c.translate(0, -h * .56); c.rotate(-.05); const s = Math.min(1, w / 94); c.scale(s, s); rr(c, -44, -17, 88, 34, 9, '#FFCB05'); txt(c, 'UNDERSTAFFED', 0, -2, 10.5, '#2a2238'); txt(c, m.n, 0, 10.5, 9, '#571a6b', 600); c.restore();
+      c.save(); c.translate(0, -h * .56); c.rotate(-.05); const s = Math.min(1, w / 94); c.scale(s, s); rr(c, -44, -17, 88, 34, 9, '#FFCB05'); txt(c, m.sheet || 'UNDERSTAFFED', 0, -2, 10.5, '#2a2238'); txt(c, m.n, 0, 10.5, 9, '#571a6b', 600); c.restore();
     });
     return;
   }
@@ -82,7 +83,7 @@ function draw(c, f, t) {
   }
   box(c, x, y, w, d, h, m.c, m.d, m.t);
   onFront(c, x, y, () => {
-    rr(c, -37, -h + 5, 74, 24, 8, '#fff'); const nm = { blitz: 'BLITZ', inv: 'INVADERS', snake: 'SNAKE' }[id]; txt(c, nm, 0, -h + 22.500, 14, m.d);
+    rr(c, -37, -h + 5, 74, 24, 8, '#fff'); const nm = { blitz: 'BLITZ', inv: 'INVADERS', snake: 'SNAKE' }[id] || m.tag || ''; txt(c, nm, 0, -h + 22.500, 14, m.d);
     c.save(); c.translate(0, -h + 58); c.scale(1.18, 1.05); screenArt(c, id, t); c.restore();
     rr(c, -40, -h + 88, 80, 17, 7, m.d); rr(c, -26, -h + 79, 5, 15, 2, '#2a2238'); c.fillStyle = '#fff'; c.beginPath(); c.arc(-23.500, -h + 78, 6, 0, 7); c.fill(); for (let i = 0; i < 3; i++) { c.fillStyle = ['#E8637A', '#fff', '#7cc8f2'][i]; c.beginPath(); c.arc(6 + i * 13, -h + 96, 4.500, 0, 7); c.fill(); }
     rr(c, -15, -34, 30, 22, 6, m.d); rr(c, -1.5, -30, 3, 11, 1.5, '#2a2238');
@@ -103,7 +104,8 @@ const fishN = () => Object.values(S.fish || {}).reduce((a, b) => a + b, 0), bake
 const NEXT = { 1: 'inv', 2: 'snake', 3: 'claw', 4: 'whack', 5: 'pin', 6: 'sing', 7: 'two' }, J = A.j = A.j || {};
 const FUND = 60, RISE = 30;
 const has = () => ({ mag: fishN() - (J.f0 || 0) >= 2, hook: !!J.hook, ball: !!J.ball });
-function job() { // what to do now: [title, detail, button, where]
+function job() { const b = window.ARC4 && ARC4.job(); return b || job0(); }
+function job0() { // what to do now: [title, detail, button, where]
   if (!S.plots.arcadeDone) return null;
   if (A.st === 0) return A.w ? [`Beat Mr Jingle: ${A.w} of 3`, 'Win the Times-Table Blitz race three times.', 'Go to the arcade', () => inRoom('arcade')] : null;
   if (A.st > 7) return null;
