@@ -9,8 +9,8 @@
 const HERS = /\/mpower7\/[^/]*$/.test(self.location.pathname);
 const CACHE = HERS ? "mpower7-app-1" : "mpower-app-1", MINE = HERS ? "mpower7-app-" : "mpower-app-";
 const FILES = {
-"index.html": "05d0c70b",
-"y7.html": "1f2fe440",
+"index.html": "90c5a265",
+"y7.html": "09d70161",
 "y7.js": "b00fa130",
 "y7p.js": "ab2193a6",
 "y7real.js": "6f3df0ed",
@@ -23,15 +23,15 @@ const FILES = {
 "faces.js": "fccf730b",
 "story.js": "189c5434",
 "speak.js": "11013019",
-"handson.js": "25fcfc1d",
-"testlab.js": "ae024594",
+"handson.js": "aa70eada",
+"testlab.js": "a60a847f",
 "dtlabs.js": "1913043e",
 "dtlabs2.js": "c90bead3",
 "dtbox.js": "e3782b56",
 "townjobs.js": "b86a6130",
 "townjobs2.js": "5c6f6a55",
 "townjobs3.js": "db8e760b",
-"scijobs.js": "7212a4fa",
+"scijobs.js": "ac2681fc",
 "sparkjobs.js": "e59cf9a6",
 "lessons.js": "c1c9f0fc",
 "formulas.js": "716e9dde",
@@ -67,7 +67,7 @@ const FILES = {
 "town.js": "2a2fc34f",
 "mathjobs.js": "f85f34d5",
 "mathcity.js": "74a8bd03",
-"sciland.js": "6ef8f2c6",
+"sciland.js": "ec4792a7",
 "labgame.js": "68dfcefc",
 "fluff.js": "7361028a",
 "molemine.js": "bd89f1d9",
@@ -75,7 +75,7 @@ const FILES = {
 "coding.js": "dfb5fb56",
 "subjects7.js": "08e87e28",
 "atlas.js": "a57483c9",
-"levels.js": "a3b41b89",
+"levels.js": "17fd83cc",
 "daily.js": "f396827b",
 "magicmap.js": "42bbbd35",
 "arcade3.js": "e066b286",
@@ -371,6 +371,10 @@ const FILES = {
 "img/fx_leo_happy.webp": "89bff451",
 "img/fx_leo_sad.webp": "ef4b37cb",
 "img/fx_leo_shock.webp": "957e47b8",
+"img/fx_lola_cross.webp": "5f2c6042",
+"img/fx_lola_happy.webp": "53136eba",
+"img/fx_lola_sad.webp": "54bc564e",
+"img/fx_lola_shock.webp": "3f189edf",
 "img/fx_mabel_cross.webp": "72090fbc",
 "img/fx_mabel_happy.webp": "a2321b57",
 "img/fx_mabel_sad.webp": "d28088b6",
@@ -521,6 +525,7 @@ const FILES = {
 "img/leo.webp": "00301af8",
 "img/log.webp": "c9adc02c",
 "img/logs.webp": "4abd34e5",
+"img/lola.webp": "e9e7b21b",
 "img/lookout.webp": "4482bac1",
 "img/mabel.webp": "3e6e8966",
 "img/macaron.webp": "fd12ff4f",
@@ -849,6 +854,7 @@ const FILES = {
 "img/sl_shed.webp": "03af6b76",
 "img/sl_stage.webp": "d986498b",
 "img/sl_stand.webp": "144e750b",
+"img/sl_ticket.webp": "138cf9f7",
 "img/sl_tower.webp": "348f17c4",
 "img/sl_wheel.webp": "a5c858d6",
 "img/st_a.svg": "d06efed8",
@@ -933,7 +939,7 @@ const FILES = {
 "img/workbench.webp": "2e273a81",
 "img/zuri.webp": "6c8f6f11",
 "img/zuri_v.webp": "2fa7aa64",
-"version.js": "8acec4b5"
+"version.js": "76e7b6ac"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
