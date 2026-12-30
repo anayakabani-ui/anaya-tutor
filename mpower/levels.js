@@ -45,23 +45,45 @@ const doneAll = (L) => !!lab()[L.id];
 const isDone = (L, i) => doneAll(L) || !!J(L.id).d[i];
 const nextOf = (L) => { const lv = levelsOf(L); const i = lv.findIndex((_, k) => !isDone(L, k)); return i < 0 ? -1 : i; };
 
-// ===== the path =====
-function path(id, place) { const L = find(id); if (!L) return; window.LABNOW = L.id; /* so daily.js counts the time for its subject */ K.boot(); K.use(L); const C = K.C, lv = levelsOf(L), nx = nextOf(L), back = () => LAB.menu(L.place);
-  C.open(L.n, 'Levels', back); K.stage({ box: [250, 0, 500, 420], draw: (c) => { D.shadow(c, 500, 432, 90); const P = LAB.PLACES[L.place]; D.pic(c, host(L), 500, (P && P.foot) || 640, (P && P.h) || 560); } });
-  const say = nx < 0 ? 'All done. Play any level again whenever you like.' : nx === 0 ? `${lv.length} short levels. A few minutes each, and you can stop after any of them.` : `Welcome back. Level ${nx + 1} is next.`;
-  C.panel(`${C.speech(host(L), say)}<p style="margin:4px 0 0;color:#6b5b7a;font-size:14px">${esc(L.sub || '')}</p><div class="lvp">${lv.map((v, i) => `<button data-v="${i}" class="${isDone(L, i) ? 'dn' : ''} ${i === nx ? 'nx' : ''}"><i>${isDone(L, i) ? '✓' : i + 1}</i><b>${esc(v.n)}</b><small>${esc(v.t)} · about ${v.m} min</small><em>${isDone(L, i) ? 'Done' : i === nx ? 'Next' : ''}</em></button>`).join('')}</div>
-    <div class="hbar">${nx >= 0 ? `<button class="hbt y" data-go>${nx === 0 ? 'Start level 1' : `Level ${nx + 1}`}</button>` : ''}<button class="hbt" data-all>Play it all in one go</button><button class="hbt g" data-x>Back</button></div>`);
-  K.btn('[data-v]', (b) => play(L, +b.dataset.v)); K.btn('[data-go]', () => play(L, nx)); K.btn('[data-all]', () => LAB.run(L.id)); K.btn('[data-x]', back);
-  return C.pan; }
+// ===== the trail (a Duolingo style path, drawn by trail.js). One panel at a time, anyone can use it =====
+const tcss = document.createElement('style');
+tcss.textContent = `.lvtr{position:fixed;inset:0;z-index:30;background:#f6f1f9;display:flex;flex-direction:column}.lvtr-in{flex:1;min-height:0;width:100%;max-width:760px;margin:0 auto;background:#fff}.lvtr-ft{flex:none;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 10px calc(8px + env(safe-area-inset-bottom));width:100%;max-width:760px;margin:0 auto;background:#fff}.lvtr-ft button{min-height:48px;padding:0 20px;border-radius:24px;border:3px solid #6E2585;background:#fff;color:#6E2585;font:inherit;font-weight:800;cursor:pointer}@media (max-height:420px){.lvtr-ft{padding:4px 10px}.lvtr-ft button{min-height:38px;font-size:14px}}`;
+document.head.append(tcss);
+let TR = null;
+const who2 = (h) => { if (!h) return null; if (typeof h === 'object') return h; const c = G.CH[h]; return c ? { name: c.n, img: 'img/' + c.s + '.webp' } : null; };
+function trail(o) { o = o || {}; if (TR) TR.close();
+  if (document.body.classList.contains('hoon') && K.C) K.C.shut(); else if (G.close) G.close();
+  const box = document.createElement('div'), inn = document.createElement('div'); box.className = 'lvtr'; inn.className = 'lvtr-in'; box.append(inn); document.body.append(box);
+  let t = null; const close = () => { if (!box.isConnected) return; if (t) t.close(); box.remove(); removeEventListener('keydown', key, true); if (TR && TR.box === box) TR = null; };
+  const leave = (f) => () => { close(); if (f) f(); };
+  const key = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); leave(o.back)(); } else if (/^Arrow|^[wasd ]$/i.test(e.key)) e.stopPropagation(); };
+  addEventListener('keydown', key, true);
+  if ((o.foot || []).length) { const ft = document.createElement('div'); ft.className = 'lvtr-ft'; o.foot.forEach((f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = f.label; b.onclick = leave(f.go); ft.append(b); }); box.append(ft); }
+  const units = (o.units || []).map((u) => Object.assign({}, u, { guide: typeof u.guide === 'function' ? leave(u.guide) : undefined, nodes: (u.nodes || []).map((n) => Object.assign({}, n, { go: n.go ? leave(n.go) : undefined })) }));
+  t = TRAIL.draw(inn, { title: o.title || '', host: who2(o.host) || { name: '' }, units, back: leave(o.back) });
+  TR = { box, close }; return TR; }
+
+const ICON = { idea: 'book', try: 'try', use: 'person', g1: 'person', g2: 'person', prove: 'trophy', play: 'star' };
+function chest(L) { const j = J(L.id); if (j.chest) return path(L.id); const g = window.EARN ? EARN(5, 1) : 5; j.chest = 1; S.gems += g; G.save(); if (G.sfx) G.sfx('build'); path(L.id); try { G.confetti(); } catch (e) {} G.toast(`The chest had ${g} gem${g === 1 ? '' : 's'} in it`); }
+let gbH = null;
+function guide(L) { const o = G.over(`<h2>${esc(L.n)}: the guidebook</h2>${(L.cards || []).map((c) => `<h3>${esc(c.h)}</h3>${c.idea ? `<p>${c.idea}</p>` : ''}${c.ex ? `<p>${c.ex}</p>` : ''}${c.tip ? `<p><small>${c.tip}</small></p>` : ''}`).join('')}<p class="labbar"><button class="btn y" id="lvgb">Back to the levels</button></p>`); o.scrollTop = 0;
+  // Year 7 rewrites the words in this box a moment later, so listen on the box, not the button
+  if (gbH) gbH.o.removeEventListener('click', gbH.f); gbH = { o, f: (e) => { if (!e.target.closest || !e.target.closest('#lvgb')) return; o.removeEventListener('click', gbH.f); gbH = null; path(L.id); } }; o.addEventListener('click', gbH.f); }
+
+// ===== the path for one job =====
+function path(id, place) { const L = find(id); if (!L) return; window.LABNOW = L.id; /* so daily.js counts the time for its subject */ K.boot(); K.use(L);
+  const lv = levelsOf(L), j = J(L.id), P = LAB.PLACES[L.place] || {};
+  const nodes = lv.map((v, i) => ({ id: 'l' + i, name: v.n, text: v.t, mins: v.m, icon: ICON[v.k] || 'star', done: isDone(L, i), locked: '', go: () => play(L, i) }));
+  const two = isDone(L, Math.min(1, lv.length - 1));
+  nodes.splice(Math.min(2, nodes.length), 0, { id: 'chest', name: 'Treasure chest', text: 'Something shiny inside. It only opens once.', icon: 'chest', done: !!j.chest, locked: two ? '' : 'Finish level 2 first.', go: () => chest(L) });
+  return trail({ title: P.n || L.n, host: host(L), back: () => LAB.menu(L.place), foot: [{ label: 'Play it all in one go', go: () => LAB.run(L.id) }],
+    units: [{ id: L.id, title: L.n, note: L.sub || `${lv.length} short levels. Stop after any of them.`, guide: (L.cards || []).length ? () => guide(L) : undefined, nodes }] }); }
 
 // ===== playing one level =====
 const SEEN = {};
 const seenOf = (L) => SEEN[L.id] || (SEEN[L.id] = Object.assign({}, J(L.id).seen || {}));
 function mark(L, i, r = 0, a = 0) { const j = J(L.id); j.d[i] = 1; j.r += r; j.a += a; if (SEEN[L.id]) j.seen = SEEN[L.id]; G.save(); }
-function after(L, i) { const lv = levelsOf(L), C = K.C, nx = nextOf(L), more = nx >= 0;
-  C.sub('Level done'); C.snd('build');
-  C.panel(`${C.speech(host(L), more ? `Level ${i + 1} done. ${lv[nx].n} is next, whenever you're ready.` : 'That\'s every level.')}<div class="hbar">${more ? `<button class="hbt y" data-n>Level ${nx + 1}: ${esc(lv[nx].n)}</button>` : ''}<button class="hbt" data-p>See the levels</button><button class="hbt g" data-x>Leave</button></div>`);
-  K.btn('[data-n]', () => play(L, nx)); K.btn('[data-p]', () => path(L.id)); K.btn('[data-x]', () => C.shut()); }
+function after(L, i) { const C = K.C; C.snd('build'); path(L.id); G.toast(`Level ${i + 1} done`); }
 async function play(L, i) { const lv = levelsOf(L), v = lv[i]; if (!v) return path(L.id); window.LABNOW = L.id; K.boot(); K.use(L); const C = K.C;
   C.open(L.n, `Level ${i + 1} of ${lv.length}: ${v.n}`, () => path(L.id)); const run = C.run;
   K.stage({ box: L.box || [250, 0, 500, 420], draw(c, vv) { if (L.idle) L.idle(c, vv, window.LCARD); else { D.shadow(c, 500, 432, 90); const P = LAB.PLACES[L.place]; D.pic(c, host(L), 500, (P && P.foot) || 640, (P && P.h) || 560); } } });
@@ -116,5 +138,5 @@ function tidy() { const box = $('#dlg .chs'), dlg = $('#dlg'); if (!box || busy 
 let open1 = null;
 { const box = $('#dlg .chs'); if (box && window.MutationObserver) new MutationObserver(() => { if (busy) return; if (box.dataset.lvopen && box.firstElementChild !== open1) delete box.dataset.lvopen; Promise.resolve().then(tidy); }).observe(box, { childList: true }); }
 
-window.LEVELS = { path, play, levelsOf, board, tidy, nextOf };
+window.LEVELS = { path, play, levelsOf, board, tidy, nextOf, trail };
 })();
