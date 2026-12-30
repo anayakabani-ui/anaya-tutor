@@ -64,7 +64,7 @@ function after(L, i) { const lv = levelsOf(L), C = K.C, nx = nextOf(L), more = n
   K.btn('[data-n]', () => play(L, nx)); K.btn('[data-p]', () => path(L.id)); K.btn('[data-x]', () => C.shut()); }
 async function play(L, i) { const lv = levelsOf(L), v = lv[i]; if (!v) return path(L.id); window.LABNOW = L.id; K.boot(); K.use(L); const C = K.C;
   C.open(L.n, `Level ${i + 1} of ${lv.length}: ${v.n}`, () => path(L.id)); const run = C.run;
-  K.stage({ box: L.box || [250, 0, 500, 420], draw(c, vv) { if (L.idle) L.idle(c, vv); else { D.shadow(c, 500, 432, 90); const P = LAB.PLACES[L.place]; D.pic(c, host(L), 500, (P && P.foot) || 640, (P && P.h) || 560); } } });
+  K.stage({ box: L.box || [250, 0, 500, 420], draw(c, vv) { if (L.idle) L.idle(c, vv, window.LCARD); else { D.shadow(c, 500, 432, 90); const P = LAB.PLACES[L.place]; D.pic(c, host(L), 500, (P && P.foot) || 640, (P && P.h) || 560); } } });
   // the last level finishes the job the normal way, with everything right so far added in
   const last = (r, a) => { const j = J(L.id), R = j.r + r, A = j.a + a; mark(L, i); j.r = 0; j.a = 0; G.save(); return K.finish(L, R, Math.max(1, A)); };
   const fin = (r, a) => { if (C.run !== run) return; mark(L, i, r, a); after(L, i); };
