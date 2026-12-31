@@ -1,5 +1,5 @@
 {
- "made": "2026-12-31T01:17:33+04:00",
+ "made": "2026-12-31T13:41:12+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -162,10 +162,12 @@
    "1.15 Explain how substances are transported into and out of cells, including by diffusion, osmosis and active transport 1.1 6",
    "1.16 Core Practical: Investigate osmosis in potatoes 1.1 7",
    "1.17 Calculate percentage gain and loss of mass in osmosis RAG BIOLOGY SPEC CHECKSHEET (Triple Science): Topic 6, Plant structures and their functions NEXT STEPS RAG",
+   "6.6 Explain how the rate of photosynthesis is directly proportional to light intensity and inversely proportional to the distance from a light source, including the use of the inverse square law...",
    "6.7 Explain how the structure of the root hair cells is adapted to absorb water and mineral ions",
    "6.8 Explain how the structures of the xylem and phloem are adapted to their function in the plant, including: a) lignified dead cells in xylem transporting water and minerals through the plant b)...",
    "6.10 Describe how sucrose is transported around the plant by translocation 6.11B Explain how the structure of a leaf is adapted for photosynthesis and gas exchange",
-   "6.13 Demonstrate an understanding of rate calculations for transpiration 6.14B Explain how plants are adapted to survive in extreme environments including the effect of leaf size and shape, the..."
+   "6.13 Demonstrate an understanding of rate calculations for transpiration 6.14B Explain how plants are adapted to survive in extreme environments including the effect of leaf size and shape, the...",
+   "6.9 Describe how water and mineral ions are transported through the plant by transpiration, including the structure and function of the stomata"
   ],
   "Business": [
    "1.1 Enterprise and entrepreneurship Business: Spec Notes 1.1 and",
@@ -216,7 +218,6 @@
    "1.6 Mass of the atom Most of the mass of the atom is in the . This is because",
    "1.10 Calculate the PEN numbers in atoms* Atom Protons Electrons Neutrons",
    "1.12 Calculate relative atomic mass values* (HT only) ((% isotope 1 x mass isotope 1)+(% isotope 2 x mass isotope 2)+[…] ) 100 Calculate the relative atomic mass of oxygen. Give your answer to 5",
-   "1.13 Mendeleev & the organisation of elements Mendeleev organised the elements into by using their: a) properties, b) properties and c) atomic",
    "1.14 Mendeleev & his table Mendeleev was unique amongst scientists of his time as he the existence of elements. He also accurately predicted some of their",
    "1.15 Mendeleev & the organisation of the elements Although he ordered most elements by atomic weight, the (unknown at the time) existence of meant that some elements switched positions, for example...",
    "1.16 Atomic number The elements are ordered in the modern periodic table by atomic number. This atomic number is to that particular element",
@@ -320,8 +321,6 @@
   "Maths": [
    "M1.C2 Multiply two or more single algebraic terms Simplify x2 × x. Simplify a2 × ab3. Simplify (2x)2. Simplify (2xy4)2",
    "M1.C4 Multiply out and simplify more than one bracket where",
-   "M1.I2 Formulate expressions and linear equations, to solve",
-   "M1.I3 Solve three-part equations and check solution by",
    "M1.I4 Solve four-part equations and check solutions by",
    "M2.C2 Convert between fractions, decimals and percentages. Convert 64% into a fraction in its simplest form.",
    "M2.I1 Calculate a percentage increase/decrease using a percentage",
@@ -340,7 +339,6 @@
    "M4.C2 Solve simple factorised equations Solve 2x(x + 4) = 0. Solve",
    "M4.C4 Solve simple quadratic equations by factorising into one",
    "M4.C5 Solve simple quadratic equations by factorising into two",
-   "M4.I1 Solve quadratic equations where one side is not equal to zero Solve 367c",
    "M4.I2 Recognise and solve a quadratic equation involving simple",
    "M4.I3 Solve a quadratic equation using the quadratic formula",
    "M4.I4 Solve quadratic equations with non-unitary coefficients of x2",
@@ -357,11 +355,13 @@
    "M6 Transformations of Shapes",
    "M6.C4 Know the direction of a positive and negative rotation. Know that a positive rotation is anti-clockwise and a negative",
    "M6.I2 Identify coordinates of invariant points for any",
-   "M6.I4 Know that the image of a rotation, reflection or translation is"
+   "M6.I4 Know that the image of a rotation, reflection or translation is",
+   "M7 Simultaneous Equations",
+   "M7.C1 Add and subtract simple expressions, knowing whether",
+   "M7.I2 Multiply both sides of an equation by an integer, noting that"
   ],
   "Physics": [
    "P2.13 Recall that the acceleration, g, in free fall is 10 m/s 2 and be able to estimate the magnitudes of everyday accelerations",
-   "P2.10 Analyse velocity/time graphs to: a) compare acceleration from gradients qualitatively b) calculate the acceleration from the gradient (for uniform acceleration only) c) determine the distance...",
    "CP2 Forces and Motion RAG",
    "P2.14 Recall Newton’s First Law and use it in the following situations: a) where the resultant force on a body is zero, i.e. the body is moving at a constant velocity or is at rest",
    "P2.20 Explain that an object moving in a circular orbit at constant speed has a changing velocity (qualitative only)",
@@ -375,10 +375,8 @@
    "P2.24 Define momentum, recall and use the equation: p = m × v",
    "P2.25 Describe examples of momentum in collisions",
    "P2.27 Explain methods of measuring human reaction times and recall typical results",
-   "P2.29 Explain that the stopping distance of a vehicle is affected by a range of factors",
    "SP3 Contents Checklist, SP1 and",
    "P3.4 Explain what is meant by conservation of energy",
-   "P3.9 Explain ways of reducing unwanted energy transfer, including through lubrication, thermal insulation",
    "P3.2 Recall and use the equation to calculate the amounts of energy associated with a moving object: kinetic energy (J) = ½ × mass (kg) × (speed) 2 (m/s) 2 ) KE = ½ ×",
    "P3.14 Explain patterns and trends in the use of energy resources",
    "SP2 Motion and Forces page 2 Checklist -",
@@ -392,17 +390,28 @@
    "P2.12 Recall some typical speeds encountered in everyday experience for wind and sound, and for walking, running, cycling and other transportation systems A",
    "P2.8 Recall and use the equation: acceleration (metre per second squared, m/s 2 ) = change in velocity (metre per second, m/s) / time taken (second, s) a = ( v, u )/ t",
    "P2.28 Recall that the stopping distance of a vehicle is made up of the sum of the thinking distance and the braking distance",
+   "P2.30 Describe the factors affecting a driver’s reaction time including drugs and distractions",
    "P2.31 Explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road Edexcel Physics Checklist Topic RAG",
    "P3.6 Explain that where there are energy transfers in a closed system there is no net change to the total energy in that system",
    "P3.5 Analyse the changes involved in the way energy is stored when a system changes, including: a) an object projected upwards or up a slope b) a moving object hitting an obstacle c) an object",
-   "P3.3 Draw and interpret diagrams to represent energy transfers",
    "P3.8 Explain, using examples, how in all system changes energy is dissipated so that it is stored in less useful ways",
    "P3.12 Explain how efficiency can be increased",
    "P3.7 Explain that mechanical processes become wasteful when they cause a rise in temperature so dissipating energy in heating the surroundings",
-   "P3.10 Describe the effects of the thickness and thermal conductivity of the walls of a building on its rate of cooling qualitatively"
+   "P3.10 Describe the effects of the thickness and thermal conductivity of the walls of a building on its rate of cooling qualitatively",
+   "P3.1 Recall and use the equation to calculate the change in gravitational PE when an object is raised above the ground: ∆ GPE = m × g × ∆ h",
+   "P3.13 Describe the main energy sources available for use on Earth (including fossil fuels, nuclear fuel…), and compare the ways in which both renewable and non-renewable sources are used",
+   "P2.11 Describe a range of laboratory methods for determining the speeds of objects such as the use of light gates"
   ]
  },
  "known": [
+  "How Force Makes Things Speed Up",
+  "Why a Business Plan Saves Money",
+  "How Cities Keep Growing Without Crashing",
+  "Why Your Morning Routine Needs Reflexive Verbs",
+  "Why The Story Starts And Ends At The Same Pool",
+  "Don’t trust gut when odds are low",
+  "Remember more when you write it",
+  "Why cats press paws on soft things",
   "How Tiny Switches Power Your Phone",
   "The Formula That Finds Hidden Roots",
   "How Fast Does an Enzyme Work?",
@@ -545,14 +554,6 @@
   "Energy Never Vanishes",
   "Why Heavy Things Resist Moving",
   "The Real Meaning of F = ma",
-  "Speed, Distance and Time: The Triangle Trick",
-  "Why Friction Can Be Your Friend",
-  "Push, Mass, Speed, The Real Deal",
-  "Measuring Your Reflexes",
-  "Scalars: Size Without Direction",
-  "Energy Flow Sketches",
-  "Speed Maths Made Easy",
-  "Weight and Gravity Link",
   "Your hand moves before you feel the burn",
   "The man whose personality left with his frontal lobe",
   "Why nerve signals have their own fast lane",
@@ -604,5 +605,5 @@
   "The angle at the centre is always double",
   "Histograms lie if you read the height"
  ],
- "french_unit": 2
+ "french_unit": 7
 }
