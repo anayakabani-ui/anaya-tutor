@@ -12,7 +12,7 @@
 const G = window.__G; if (!G || !window.LINK) return;
 const S = G.S, P = G.P, Y7 = !!window.Y7, $ = (s, r = document) => r.querySelector(s);
 const now = () => Date.now();
-const LIFE = 20000;                       // how long to wait when the connection drops
+const LIFE = 60000;                       // how long to wait when the connection drops
 const PHRASES = ['Hi!', 'Over here!', 'Wait for me', 'Follow me', 'Nice one!'];
 let role = '', other = null, state = 'off', lostAt = 0, isl = null, ghosts = {}, worldV = null, myN = 0, lastSent = { k: '', x: 0, y: 0, t: 0 }, follow = null, asked = '', helloSent = false;
 
@@ -35,6 +35,8 @@ function ids(sc) { const L = [...((sc.land && G.LANDS[sc.land]) ? G.LANDS[sc.lan
 const overlap = (a, b) => { const A = new Set(a), B = new Set(b), n = new Set([...a, ...b]).size; if (!n) return 1; let k = 0; for (const x of A) if (B.has(x)) k++; return k / n; };
 const alike = (a, b) => { if (!a || !b || a.length !== b.length) return 0; let same = 0, n = 0; for (let i = 0; i < a.length; i++) { const x = parseInt(a[i], 16), y = parseInt(b[i], 16); for (let k = 0; k < 4; k++) { n++; if (((x >> k) & 1) === ((y >> k) & 1)) same++; } } return same / n; };
 function myIslands() { const L = [['home', 'Home', G.ISL]]; for (const w of G.WIPS) { if (/^tog_/.test(w.id) || L.some((x) => x[0] === w.id)) continue; const sc = G.WSC[w.id]; if (sc && sc.blocked) L.push([w.id, String(w.name || w.id), sc]); }
+  // places you reach another way (a door, the magic map, a portal) and that aren't on the island list: the guest can still follow you there
+  for (const k of Object.keys(G.WSC)) { const sc = G.WSC[k]; if (/^tog_/.test(k) || L.some((x) => x[0] === k) || !sc || !sc.blocked || sc === G.ISL || (window.PIR && sc === PIR.isle)) continue; L.push([k, String((sc.wip && sc.wip.name) || sc.name || k), sc]); }
   if (window.PIR && PIR.isle && PIR.isle.blocked) L.push(['pirate', 'The pirate island', PIR.isle]); return L; }
 
 // ===== trust nothing that arrives =====
@@ -147,10 +149,17 @@ function swapIn() { if (swapped || role !== 'guest' || !worldV || !shared(key())
   queueMicrotask(swapOut); }
 function swapOut() { const w = swapped; if (!w) return; swapped = null; for (const [k, v] of Object.entries(w.sci)) { if (v === undefined) delete S.sci[k]; else S.sci[k] = v; } for (const [k, v] of Object.entries(w.plots)) { if (v === undefined) delete S.plots[k]; else S.plots[k] = v; } if (w.did) { if (w.had) S.pir.step = w.step; else delete S.pir.step; } }
 { const sv = G.save; G.save = function () { swapOut(); return sv.apply(this, arguments); }; }   // belt and braces: never save while the host's numbers are in
+// index.html's own save() writes straight to localStorage without going through G.save, and it can run while drawing (a first visit, a reward).
+// So catch the write itself: if the host's numbers are in, take them out and write the guest's own save instead.
+{ const set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (swapped && k === (window.MPSAVE || 'mpower.v1')) { swapOut(); try { v = JSON.stringify(S); } catch (e) {} } return set.call(this, k, v); }; }
+addEventListener('pagehide', swapOut);
 
 // ===== drawing the other player =====
 const tall = (av) => !!av && av.type !== 'blue';
-function drawOther(c, t) { const o = other; if (!o || !o.look) return; const x = o.rx, y = o.ry, l = o.look;
+// the two bridges join two places into one walk: Mathland and Archie's town, home and the town. A spot on one = the same spot + T on the other
+const PAIRS = () => [window.MCITY && MCITY.T && ['math', 'mcity', MCITY.T], window.TBRIDGE && TBRIDGE.T && ['home', 'town', TBRIDGE.T]].filter(Boolean);
+function shift(from, to) { for (const [a, b, T] of PAIRS()) { if (from === a && to === b) return [T[0], T[1]]; if (from === b && to === a) return [-T[0], -T[1]]; } return null; }
+function drawOther(c, t, dx = 0, dy = 0) { const o = other; if (!o || !o.look) return; const x = o.rx + dx, y = o.ry + dy, l = o.look;
   const sa = S.av, sh = S.hat, sd = window.MPDOT;
   let saved = false;
   try { S.av = Object.assign({}, sa, l.av); S.hat = l.hat; if (l.dot) window.MPDOT = Object.assign({}, sd || {}, l.dot, { name: l.name });
@@ -158,14 +167,15 @@ function drawOther(c, t) { const o = other; if (!o || !o.look) return; const x =
   catch (e) { if (saved) { c.restore(); saved = false; } c.fillStyle = (l.dot && l.dot.BODY) || '#5E9FD0'; c.beginPath(); c.arc(x, y - 30, 22, 0, 7); c.fill(); }
   finally { if (saved) c.restore(); S.av = sa; S.hat = sh; window.MPDOT = sd; }
   // name, and away or busy
-  const tag = o.a ? `${l.name} (away)` : o.b ? `${l.name} (busy)` : l.name; c.save(); c.font = '700 18px Flex,"Segoe UI",Arial,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; const w = c.measureText(tag).width, ty = y - (tall(l.av) ? 150 : 74);
+  const nm = l.name.length > 12 ? l.name.slice(0, 11) + '…' : l.name, tag = o.a ? `${nm} (away)` : o.b ? `${nm} (busy)` : nm; /* long names cut so the pill fits a phone */ c.save(); c.font = '700 18px Flex,"Segoe UI",Arial,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; const w = c.measureText(tag).width, ty = y - (tall(l.av) ? 150 : 74);
   c.globalAlpha = o.a ? .6 : 1; c.fillStyle = '#6E2585'; c.beginPath(); c.roundRect(x - w / 2 - 12, ty - 14, w + 24, 28, 14); c.fill(); c.fillStyle = '#fff'; c.fillText(tag, x, ty + 1);
   if (o.wave && now() - o.wave.t < 3500) bubble(c, x, ty - 40, PHRASES[o.wave.i]); c.restore(); }
 function bubble(c, x, y, s) { c.font = '700 20px Flex,"Segoe UI",Arial,sans-serif'; const w = c.measureText(s).width; c.fillStyle = '#FFCB05'; c.beginPath(); c.roundRect(x - w / 2 - 14, y - 18, w + 28, 36, 18); c.fill(); c.beginPath(); c.moveTo(x - 8, y + 16); c.lineTo(x + 8, y + 16); c.lineTo(x, y + 28); c.fill(); c.fillStyle = '#2a2238'; c.fillText(s, x, y + 1); }
 let myWave = null;
 if (window.EXT) EXT.e.push((E, c, t) => { if (state === 'off') return;
   E.push({ y: -1e9, d: swapIn }); E.push({ y: 1e9, d: swapOut });
-  const o = other; if (o && o.k && o.k === key() && o.look) { const f = o.rx == null || Math.hypot(o.x - o.rx, o.y - o.ry) > 300 ? 1 : .22; o.rx = o.rx == null ? o.x : o.rx + (o.x - o.rx) * f; o.ry = o.ry == null ? o.y : o.ry + (o.y - o.ry) * f; E.push({ y: o.ry, d: () => drawOther(c, t) }); }
+  const o = other, mk = key(), sh = o && o.k && o.k !== mk && !(G.scene && G.scene.togKey) ? shift(o.k, mk) : null;   // on the far half of a bridge, they're drawn there too
+  if (o && o.k && (o.k === mk || sh) && o.look) { const f = o.rx == null || Math.hypot(o.x - o.rx, o.y - o.ry) > 300 ? 1 : .22; o.rx = o.rx == null ? o.x : o.rx + (o.x - o.rx) * f; o.ry = o.ry == null ? o.y : o.ry + (o.y - o.ry) * f; const dx = sh ? sh[0] : 0, dy = sh ? sh[1] : 0; E.push({ y: o.ry + dy, d: () => drawOther(c, t, dx, dy) }); }
   if (myWave && now() - myWave.t < 3500) E.push({ y: 1e9 - 1, d: () => { c.save(); bubble(c, P.x, P.y - (tall(S.av) ? 170 : 84), PHRASES[myWave.i]); c.restore(); } }); });
 
 // ===== free ground next to somebody =====
@@ -197,13 +207,14 @@ addEventListener('click', (e) => { if (state !== 'on' || role !== 'guest') retur
 
 // ===== the messages =====
 function onMsg(m) { if (!m || typeof m !== 'object' || typeof m.t !== 'string') return;
-  if (m.t === 'hi') { if (m.v !== window.MPIN) { send({ t: 'hi', v: window.MPIN, look: myLook() }); return stop('pin'); } const l = cleanLook(m.look); if (!l) return; other = Object.assign(other || {}, { look: l }); if (!helloSent) sayHi(); if (state === 'hi') start(); return; }
+  if (m.t === 'hi') { if (m.v !== window.MPIN) { send({ t: 'hi', v: window.MPIN, look: myLook() }); return stop('pin'); } const l = cleanLook(m.look); if (!l) return; other = Object.assign(other || {}, { look: l }); if (!helloSent || role === 'host') sayHi(); if (state === 'hi') start(); return; }   
   if (state !== 'on') return;
   if (m.t === 'p') { if (!numIn(m.n, 0, 1e9) || !KEY.test(String(m.k || '')) || !numIn(m.x, -6000, 9000) || !numIn(m.y, -6000, 9000)) return; const o = other || (other = {}); if (o.n != null && m.n <= o.n && m.n > o.n - 1e6) return;
-    Object.assign(o, { n: m.n, k: m.k, x: m.x, y: m.y, d: m.d === -1 ? -1 : 1, m: !!m.m, b: !!m.b, a: !!m.a, seen: now() }); if (o.rx != null && o.k !== o.lk) { o.rx = o.ry = null; } o.lk = o.k; paint(); return; }
+    Object.assign(o, { n: m.n, k: m.k, x: m.x, y: m.y, d: m.d === -1 ? -1 : 1, m: !!m.m, b: !!m.b, a: !!m.a, seen: now() }); if (o.rx != null && o.k !== o.lk) { const sh = shift(o.lk, o.k); if (sh) { o.rx += sh[0]; o.ry += sh[1]; } else o.rx = o.ry = null; } o.lk = o.k; paint(); return; }
   if (m.t === 'wave') { if (numIn(m.i, 0, PHRASES.length - 1) && Number.isInteger(m.i) && other) { other.wave = { i: m.i, t: now() }; } return; }
   if (m.t === 'w' && role === 'guest') { if (m.sci && typeof m.sci === 'object' && m.plots && typeof m.plots === 'object') { const sci = {}, plots = {}; for (const [k, v] of Object.entries(m.sci).slice(0, 400)) if (/^[a-z0-9_]{1,40}$/i.test(k) && numIn(v, 0, 100)) sci[k] = v; for (const [k, v] of Object.entries(m.plots).slice(0, 400)) if (/^[a-z0-9_]{1,40}$/i.test(k) && (typeof v === 'boolean' || numIn(v, -1e6, 1e6))) plots[k] = v; worldV = { sci, plots, step: numIn(m.step, 0, 99) ? m.step : 0 }; } return; }
   if (m.t === 'isl' && role === 'guest') { const first = !isl; if (Array.isArray(m.L) && m.L.length <= 60) gotIslands(m.L.filter((q) => Array.isArray(q) && KEY.test(String(q[0])) && numIn(q[2], 100, 6000) && numIn(q[3], 100, 6000) && typeof q[4] === 'string' && /^[0-9a-f]{160}$/.test(q[4]) && Array.isArray(q[5]) && q[5].length <= 80 && q[5].every((x) => typeof x === 'string' && /^[a-z0-9_:]{1,30}$/i.test(x))).map((q) => [q[0], str(q[1], 40) || 'An island', q[2], q[3], q[4], q[5]])); if (first) joinPlace(); return; }
+  if (m.t === 'want' && role === 'host') { sendIsl(); const w = worldNow(); lastWorld = JSON.stringify(w); send(w); return; }
   if (m.t === 'need' && role === 'host') { if (typeof m.k === 'string') sendLand(m.k); return; }
   if (m.t === 'land' && role === 'guest') { if (typeof m.k === 'string' && ghosts[m.k] && numIn(m.of, 1, 60) && Number.isInteger(m.i) && m.i >= 0 && m.i < m.of && typeof m.s === 'string' && m.s.length <= 6000) gotLand(m); return; }
   if (m.t === 'bye') { stop('left'); } }
@@ -215,6 +226,8 @@ function joinPlace() { if (role !== 'guest' || !other || !other.k) return setTim
 const handlers = { open(back) { if (back && state === 'lost') { state = 'on'; lostAt = 0; G.toast('Back together'); sayHi(); if (role === 'host') sendIsl(); paint(); return; } state = 'hi'; helloSent = false; sayHi(); },
   msg: onMsg, close(why) { if (why === 'lost') { if (state !== 'on') return; state = 'lost'; lostAt = now(); paint(); G.toast('Lost the connection. Waiting a moment in case it comes back'); return; } stop(why); } };
 function sayHi() { helloSent = true; LINK.send({ t: 'hi', v: window.MPIN, look: myLook() }); }
+// if a hello or the island list goes missing on the way, the guest asks again (the host answers every hello)
+setInterval(() => { if (role !== 'guest') return; if (state === 'hi') sayHi(); else if (state === 'on' && (!isl || !worldV)) send({ t: 'want' }); }, 1500);
 function sendIsl() { send({ t: 'isl', L: myIslands().map(([k, n, sc]) => { const b = bounds(sc); return [k, n, b.W, b.H, sig(sc), ids(sc)]; }) }); lastWorld = ''; }
 function start() { state = 'on'; G.close(); G.toast(`${other.look.name} ${role === 'host' ? 'joined you' : 'is here'}`); sendPos(true); if (role === 'host') sendIsl(); paint(); }
 setInterval(() => { if (state === 'lost' && now() - lostAt > LIFE) { G.toast('They didn\'t come back, so it\'s just you again'); stop('gone'); } }, 1000);
@@ -229,13 +242,13 @@ function leave() { if (state !== 'off') { send({ t: 'bye' }); } stop('me'); if (
 const css = document.createElement('style');
 css.textContent = `#togp{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 66px);transform:translateX(-50%);z-index:40;display:none;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 8px 6px 14px;box-shadow:0 4px 18px rgba(60,30,80,.18);font-weight:700;color:#2a2238;max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center}
 #togp b{color:#6E2585;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}#togp small{color:#6b5b7a;font-weight:600}#togp button{min-height:40px;border:0;border-radius:999px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer;background:#F3EDF7;color:#2a2238}#togp button.y{background:#FFCB05}
-#togw{display:none;gap:6px;flex-wrap:wrap;justify-content:center;width:100%}#togw.on{display:flex}body.hoon #togp,body.atl #togp{display:none!important}
+body.togon #toast{pointer-events:none}#togw{display:none;gap:6px;flex-wrap:wrap;justify-content:center;width:100%}#togw.on{display:flex}body.hoon #togp,body.atl #togp{display:none!important}
 .togcode{font-size:44px;font-weight:800;letter-spacing:.18em;color:#6E2585;text-align:center;margin:10px 0;user-select:all}.togin{font-size:28px;letter-spacing:.2em;text-transform:uppercase;text-align:center;width:100%;max-width:280px}`;
 document.head.appendChild(css);
 const pill = document.createElement('div'); pill.id = 'togp'; pill.style.display = 'none'; pill.innerHTML = '<span><b></b> <small></small></span><button data-g>Go to them</button><button data-w>Wave</button><button data-l>Leave</button><div id="togw"></div>'; document.body.appendChild(pill);
 PHRASES.forEach((p, i) => { const b = document.createElement('button'); b.textContent = p; b.onclick = () => { myWave = { i, t: now() }; send({ t: 'wave', i }); $('#togw').classList.remove('on'); }; $('#togw').append(b); });
 pill.querySelector('[data-g]').onclick = goToThem; pill.querySelector('[data-w]').onclick = () => $('#togw').classList.toggle('on'); pill.querySelector('[data-l]').onclick = leave;
-function paint() { if (state === 'off') { pill.style.display = 'none'; return; } pill.style.display = 'flex'; const o = other, n = o && o.look ? o.look.name : '...';
+function paint() { document.body.classList.toggle('togon', state !== 'off'); if (state === 'off') { pill.style.display = 'none'; return; } pill.style.display = 'flex'; const o = other, n = o && o.look ? o.look.name : '...';
   pill.querySelector('b').textContent = state === 'lost' ? 'Connection lost' : `With ${n}`; pill.querySelector('small').textContent = state === 'lost' ? 'waiting...' : o && o.a ? 'away' : o && o.b ? 'busy' : o && o.k && o.k !== key() ? 'somewhere else' : ''; }
 setInterval(paint, 1000);
 function panel(h, p, html = '') { const o = G.over(`<h2></h2><p></p>${html}<p class="labbar" id="togbar"></p>`); o.querySelector('h2').textContent = h; o.querySelector('p').textContent = p; return o; }
@@ -246,10 +259,10 @@ function open() { if (state === 'on' || state === 'lost') return panel('Playing 
 function wire(m) { const o = $('#over'); for (const [id, f] of Object.entries(m)) { const b = o.querySelector('#' + id); if (b) b.onclick = f; } }
 function host() { role = 'host'; state = 'wait'; panel('Your code', 'Getting one...'); LINK.host(handlers).then((code) => { const o = panel('Your code', 'Tell them this code. They type it in under Play together. Keep this game open.', '<div class="togcode"></div><p class="labbar"><button class="btn alt" id="togx">Stop</button></p>'); o.querySelector('.togcode').textContent = code; wire({ togx: () => { leave(); G.close(); } }); })
   .catch((e) => { role = ''; state = 'off'; panel('Play together', e && e.why === 'offline' ? 'Playing together needs the internet.' : 'That didn\'t work. Try again in a moment.'); }); }
-function joinScreen() { const o = panel('Type their code', 'Six letters and numbers, from their screen.', '<p><input class="togin" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC123"></p><p class="labbar"><button class="btn" id="togg">Join</button> <button class="btn alt" id="togc">Back</button></p><p class="sub" id="togm"></p>');
+function joinScreen() { const o = panel('Type their code', 'Six letters and numbers, from their screen.', '<p><input class="togin" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC123"></p><p class="labbar"><button class="btn" id="togg">Join</button> <button class="btn alt" id="togc">Back</button></p><p class="sub" id="togm"></p>');
   const inp = o.querySelector('input'), msg = o.querySelector('#togm'); inp.oninput = () => { inp.value = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); }; inp.onkeydown = (e) => { if (e.key === 'Enter') join(); }; if (!document.body.classList.contains('touch')) inp.focus();
   const join = () => { const c = inp.value; if (c.length !== 6) { msg.textContent = 'The code has six letters and numbers.'; return; } msg.textContent = 'Joining...'; role = 'guest'; state = 'wait';
-    LINK.join(c, handlers).catch((e) => { role = ''; state = 'off'; msg.textContent = e && e.why === 'full' ? 'That game already has two players.' : e && e.why === 'offline' ? 'Playing together needs the internet.' : e && e.why === 'blocked' ? 'Found them, but your internet won\'t join the two games up. Try with both of you on the same wifi.' : 'No game with that code. Check it with them and try again.'; }); };
+    LINK.join(c, handlers).catch((e) => { role = ''; state = 'off'; msg.textContent = e && e.why === 'full' ? 'That game already has two players.' : e && e.why === 'offline' ? 'Playing together needs the internet.' : e && e.why === 'blocked' ? 'Found their game, but your two internets won\'t link up. Try both on the same wifi. No luck? One of you turns on a phone hotspot and the other joins it.' : 'No game with that code. Check it with them and try again.'; }); };
   wire({ togg: join, togc: open }); }
 // the button in Settings (patch_together.py adds the row) and on the map screen
 addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('#setog,#atltog'); if (!b) return; e.preventDefault(); if (b.id === 'atltog' && window.ATLAS && ATLAS.st) { const t = setInterval(() => { if (!ATLAS.st) { clearInterval(t); open(); } }, 100); const x = $('#atlas [data-x]'); if (x) x.click(); return; } open(); });
