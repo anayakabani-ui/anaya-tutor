@@ -1,6 +1,6 @@
 {
- "pin": 277,
- "sig": "b7a5fecdc43f",
+ "pin": 278,
+ "sig": "1a8692163df8",
  "code": {
   "index.html": "b9fa321f0c",
   "y7.html": "240c761ba6",
@@ -47,7 +47,9 @@
   "qbank.js": "96af7911b3",
   "pets.js": "b982d3cd44",
   "boss.js": "353b840378",
-  "rider.js": "100fd18825",
+  "rider.js": "3aaa03f67e",
+  "rider3d.js": "77a5dcb923",
+  "three.rider.js": "a603c999c7",
   "wild.js": "8205dd0d42",
   "frland.js": "fb6ddf9609",
   "geogame.js": "f0556ffa1d",
