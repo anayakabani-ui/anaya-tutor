@@ -1,6 +1,6 @@
 {
- "pin": 278,
- "sig": "1a8692163df8",
+ "pin": 280,
+ "sig": "208f61d9d554",
  "code": {
   "index.html": "b9fa321f0c",
   "y7.html": "240c761ba6",
@@ -53,7 +53,7 @@
   "wild.js": "8205dd0d42",
   "frland.js": "fb6ddf9609",
   "geogame.js": "f0556ffa1d",
-  "pets2.js": "48ee90f55f",
+  "pets2.js": "1e5477879f",
   "isles.js": "509bbd18b8",
   "poems2.js": "8cfe5cd2e1",
   "england.js": "dd58408e25",
