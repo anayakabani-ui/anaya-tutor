@@ -1,4 +1,5 @@
-/* mPower graph rider (24 Dec 2026, 3D coaster and joined tracks 30 Dec 2026): type an equation, it becomes the track, and you ride it. Booth in Mathland.
+/* mPower graph rider (24 Dec 2026, 3D coaster and joined tracks 30 Dec 2026, speed pill 1 Jan 2027). Author: Salman Kabani.
+   type an equation, it becomes the track, and you ride it. Booth in Mathland.
    The answer isn't fixed: any track that goes through every star works. The ride is 3D when it can be (rider3d.js and three.rider.js, loaded when
    a ride starts) and the flat ride when it can't. The maths (RIDEMATH) has no page code in it, so test_rider.mjs checks it in plain Node. */
 (() => {
@@ -77,8 +78,14 @@ function levelPath(f, d0, d1, step = .02) { const [s0, s1] = span(f, d0, d1), pt
 function events(pts, stars, rocks, f) { const rk = pts.findIndex((p) => (rocks || []).some((r) => Math.hypot(r[0] - p.x, r[1] - p.y) < .55)), end = rk >= 0 ? rk : pts.length - 1;
   const st = (stars || []).map((s) => { if (!f || near(f, s) >= HIT) return -1; let k = pts.findIndex((p) => !p.lp && p.x >= s[0] - .15); if (k < 0 && rk < 0) k = end; return k < 0 || k > end ? -1 : k; }); return { st, end, rock: rk >= 0 }; }
 // speed from height: v² = v0² + 2g(h0 − h), never below the chain lift, so the cart always reaches the end
-const SP = { v0: 2.4, g: 6, lift: 1.5, top: 14 };
+// top is the cap at Normal (1x). The speed pill multiplies all of it, chain lift included, up to max (3 x 14), so faster picks really are faster
+const SP = { v0: 2.4, g: 6, lift: 1.5, top: 14, max: 42 };
 const speed = (h0, h, o = SP) => Math.min(o.top, Math.sqrt(Math.max(o.lift * o.lift, o.v0 * o.v0 + 2 * o.g * (h0 - h))));
+const SPEEDS = [{ k: 'slow', n: 'Slow', x: .5 }, { k: 'normal', n: 'Normal', x: 1 }, { k: 'fast', n: 'Fast', x: 1.5 }, { k: 'turbo', n: 'Turbo', x: 2 }, { k: 'insane', n: 'Insane', x: 3 }], CALMX = 1.5;
+const speedOf = (k) => SPEEDS.find((d) => d.k === k) || SPEEDS[1], rideX = (k, calm) => Math.min(speedOf(k).x, calm ? CALMX : Infinity);
+const speedAt = (h0, h, x = 1, o = SP) => Math.min(o.max, x * speed(h0, h, o));
+// move s along the track for dt seconds in steps no longer than ds, working the speed out again at every step. each(s) runs after every step, so nothing is jumped over
+const advance = (s, sEnd, dt, v, ds = .08, each) => { let t = 0, k = 0; while (t < dt - 1e-9 && s < sEnd && k < 4000) { const vv = Math.max(1e-6, v(s)), h = Math.min(dt - t, ds / vv); s = Math.min(sEnd, s + vv * h); t += h; k++; if (each) each(s); } return s; };
 // helpers for the joined levels' rules: worked out from values, never from the text typed
 const isLine = (f, a, b) => { const fa = f(a), fb = f(b); for (let k = 1; k < 20; k++) if (!(Math.abs(f(a + (b - a) * k / 20) - (fa + (fb - fa) * k / 20)) < .01)) return false; return true; };
 const grad = (f, a, b) => (f(b) - f(a)) / (b - a);
@@ -101,7 +108,7 @@ const readCoasters = (C) => Object.keys(C || {}).map((id) => { const v = C[id]; 
 const newId = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function saveCoaster(C, c, oldId, now) { const live = readCoasters(C).filter((x) => x.id !== oldId); if (live.length >= 8) return null; const id = newId(); C[id] = JSON.stringify({ n: String(c.n || 'My coaster').slice(0, 30), at: now || Date.now(), segs: c.segs.map((s) => ({ eq: String(s.eq), from: s.from, to: s.to })), links: (c.links || []).slice(0, Math.max(0, c.segs.length - 1)).map((l) => (l === 'loop' || l === 'cork' ? l : '')) }); if (oldId && C[oldId] != null) C[oldId] = 'gone'; return id; }
 const dropCoaster = (C, id) => { if (C[id] != null) C[id] = 'gone'; };
-return { parse, num, L, JL, HIT, near, judge, why, show, span, check, undef, coasterPath, levelPath, loopPts, events, speed, SP, judgeJ, segsOf, readCoasters, saveCoaster, dropCoaster, isLine, grad, ext, GAP, JOLT };
+return { parse, num, L, JL, HIT, near, judge, why, show, span, check, undef, coasterPath, levelPath, loopPts, events, speed, SP, SPEEDS, CALMX, speedOf, rideX, speedAt, advance, judgeJ, segsOf, readCoasters, saveCoaster, dropCoaster, isLine, grad, ext, GAP, JOLT };
 })();
 (typeof window !== 'undefined' ? window : globalThis).RIDEMATH = RM;
 if (typeof window === 'undefined' || !window.__G) return; // plain Node (test_rider.mjs) stops here
@@ -126,7 +133,7 @@ if (!document.getElementById('ridecss')) { const st = document.createElement('st
 .gr3 .gtl{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));max-width:44%}.gr3 .gtr{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));justify-content:flex-end;max-width:54%}
 .gr3 .gpill{background:rgba(255,255,255,.92);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;box-shadow:var(--sh1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .gr3 button{border:0;border-radius:999px;min-height:44px;padding:8px 16px;font-weight:700;font-size:15px;cursor:pointer;background:#fff;color:var(--pd);box-shadow:var(--sh1);font-family:inherit}
-.gr3 button.grp{background:var(--p);color:#fff}.gr3 button[aria-pressed=true]{background:var(--pm)}
+.gr3 button.grp{background:var(--p);color:#fff}.gr3 button.gsm{min-height:36px;padding:6px 12px;font-size:14px;background:var(--pl)}.gr3{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.gr3 button[aria-pressed=true]{background:var(--pm)}
 @media (max-width:600px){.gr3 .gtl{max-width:none;right:max(10px,env(safe-area-inset-right))}.gr3 .gtr{top:auto;bottom:max(14px,env(safe-area-inset-bottom));left:max(10px,env(safe-area-inset-left));max-width:none;justify-content:center}}
 @media (max-height:430px){.gr3 button{min-height:38px;padding:6px 12px;font-size:14px}.gr3 .gpill{padding:6px 11px;font-size:14px}}
 .gpcs{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}.gpc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:var(--pl);border-radius:14px;padding:8px 10px}
@@ -138,12 +145,13 @@ if (!document.getElementById('ridecss')) { const st = document.createElement('st
 // ===== is Graph Rider open? popups.js asks RIDE.on =====
 let tok = null, R3 = null, L3 = null, raf = 0;
 const mark = (o) => { tok = o.firstElementChild; return o; }, panelOn = () => { const ov = document.getElementById('over'); return !!(tok && tok.isConnected && ov && ov.style.display !== 'none'); };
+const speedPref = () => { let v = null; try { v = localStorage.getItem('mpower.rideSpeed'); } catch (e) {} return RM.speedOf(v).k; };
 const calmPref = () => { let v = null; try { v = localStorage.getItem('mpower.rideCalm'); } catch (e) {} return v == null ? !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) : v === '1'; };
 // ===== 3D: loaded the first time a ride starts, never before. Anything goes wrong and the flat ride takes over =====
 function load3D() { if (window.R3D && window.THREE_R) return Promise.resolve(); if (L3) return L3; const add = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(src); }; document.head.appendChild(s); });
   L3 = new Promise((ok, no) => { const to = setTimeout(() => no('slow'), 20000); (window.THREE_R ? Promise.resolve() : add('three.rider.js')).then(() => (window.R3D ? 0 : add('rider3d.js'))).then(() => { clearTimeout(to); window.R3D && window.THREE_R ? ok() : no('missing'); }, (e) => { clearTimeout(to); no(e); }); });
   L3.catch(() => { L3 = null; }); return L3; }
-function ride3(o) { if (!RIDE.d3 || !o.pts || o.pts.length < 2) return Promise.resolve(false); return load3D().then(() => { if (!panelOn()) return false; try { R3 = R3D.start(Object.assign({ calm: calmPref(), setCalm: (v) => { try { localStorage.setItem('mpower.rideCalm', v ? '1' : '0'); } catch (e) {} }, speed: RM.speed, rate: RIDE.rate || 1, blue: window.MPDOT, alive: panelOn, onStar: (k) => { G.sfx('ok'); if (o.star) o.star(k); }, done: (sk) => { R3 = null; o.end(sk); } }, o)); return true; } catch (e) { console.warn('Graph rider: 3D failed, using the flat ride', e); R3 = null; RIDE.d3fail = String(e && e.message || e); return false; } }, (e) => { RIDE.d3fail = String(e); return false; }); }
+function ride3(o) { if (!RIDE.d3 || !o.pts || o.pts.length < 2) return Promise.resolve(false); return load3D().then(() => { if (!panelOn()) return false; try { R3 = R3D.start(Object.assign({ calm: calmPref(), setCalm: (v) => { try { localStorage.setItem('mpower.rideCalm', v ? '1' : '0'); } catch (e) {} }, speedKey: speedPref(), setSpeed: (k) => { try { localStorage.setItem('mpower.rideSpeed', k); } catch (e) {} }, speeds: RM.SPEEDS, speedX: RM.rideX, speedAt: RM.speedAt, advance: RM.advance, speed: RM.speed, rate: RIDE.rate || 1, blue: window.MPDOT, alive: panelOn, onStar: (k) => { G.sfx('ok'); if (o.star) o.star(k); }, done: (sk) => { R3 = null; o.end(sk); } }, o)); return true; } catch (e) { console.warn('Graph rider: 3D failed, using the flat ride', e); R3 = null; RIDE.d3fail = String(e && e.message || e); return false; } }, (e) => { RIDE.d3fail = String(e); return false; }); }
 function level(i, text) { const lv = L[i], free = i < 0, W = 640, H = 420, U = 32, X = (x) => W / 2 + x * U, Y = (y) => H / 2 - y * U; let f = null, ride = null, busy = false, tries = 0, t = 0, bits = [], got = [];
   const o = mark(G.over(`<div class="duo"><div class="dl"><div class="bfh"><div><h2>${free ? 'Free ride' : lv.n}</h2><small>${free ? 'Any equation you like' : `Level ${i + 1} of ${L.length}`}</small></div><button class="btn alt sm" id="gx">${free ? 'Back' : 'Levels'}</button></div><p>${free ? 'Type anything with an x in it and ride it. Try y = x³/8 − x, or y = 5/(x² + 1).' : lv.t}</p><canvas id="grc"></canvas></div><div class="gside"><div class="gin"><b>y =</b><input id="gi" class="frin" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" value="${text != null ? text : free ? 'x^2/4 - 3' : lv.s}"><button class="btn y" id="gg">Ride it</button></div><div class="gkeys">${['x', '\u00b2', '\u00b3', '(', ')', '/', '+', '\u2212'].map((k) => `<button class="btn sm alt" data-k="${k}">${k}</button>`).join('')}</div><div id="gm" aria-live="polite"></div></div></div>`)); o.scrollTop = 0;
   const cv = o.querySelector('#grc'), c = cv.getContext('2d'), inp = o.querySelector('#gi'), msg = o.querySelector('#gm'), ghost = !free && lv.g ? parse(lv.g) : null; const [d0, d1] = (!free && lv.dom) || [-6.6, 6.6];
