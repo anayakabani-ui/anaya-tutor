@@ -1,5 +1,5 @@
 {
- "turn": 1,
+ "turn": 0,
  "used": [
   "biology|topic 2 growth and mitosis",
   "chemistry|moles and concentrations of solutions",
@@ -61,7 +61,13 @@
   "business|1.4.2 business location factors influencing business location: proximity to: market, labour, materials and competitors nature of the business activity the impact of the internet on location...",
   "maths|m2.i5 corresponding value and percentage problems. 35% of a school population are boys. if there are 140 boys in the",
   "geography|1.2.1 the characteristics and formation of landforms: waterfalls, rapids, gorges, v-shaped valleys, meanders, oxbow lakes, levées, floodplains, deltas, interlocking spurs, potholes",
-  "biology|1.15 explain how substances are transported into and out of cells, including by diffusion, osmosis and active transport 1.1 6"
+  "biology|1.15 explain how substances are transported into and out of cells, including by diffusion, osmosis and active transport 1.1 6",
+  "chemistry|e1 name each particle (a, b and c) on the diagram below. explain your answer. 2 an experiment was carried out to investigate the properties of the three main subatomic particles, protons, neutrons and",
+  "physics|p2.31 explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road edexcel physics checklist topic rag",
+  "design technology|1.11.5 knitted, including: a weft-knitted fabrics b warp-knitted fabrics",
+  "business|2.1.4 ethics, the environment and business the impact of ethical and environmental considerations on businesses: how ethical considerations influence business activity: possible trade-offs between...",
+  "maths|m6 transformations of shapes",
+  "geography|2.1 physical processes that shape the coast"
  ],
  "seeds": [
   "economies of scale",
@@ -80,6 +86,8 @@
   "the bandwagon effect",
   "Occam's razor",
   "the curse of knowledge",
-  "the decoy effect"
+  "the decoy effect",
+  "Parkinson's law",
+  "the two-minute rule for starting tasks"
  ]
 }
