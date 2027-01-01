@@ -64,7 +64,12 @@ const ICON = { sc_disaster: 'person', sc_medical: 'person', sc_travel: 'person',
 const opens = (i) => { const d = new Date(START.getTime() + 6048e5 * Math.floor(i / 2)); return `Opens ${d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}`; };
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 let shut = null, self = false; // self: LEVELS.trail closes itself before it calls go, guide or back
-function units() { addOpen(); return UNITS.map((u) => ({ id: u.id, title: u.title, note: u.note, guide: () => { close(); G.say('bram', null, u.guide, [{ t: 'Back to the trail', f: () => { G.close(); open(); } }, { t: 'Got it', f: G.close }]); },
+// first looks that now have a full stand move up into their own unit, so "Coming up" only holds the short ones
+const deep = (id) => { const j = job(id); return !!(j && !j.first); };
+const NAMES = { fl_energy: 'energy', fl_materials: 'new materials', fl_systems: 'systems', fl_mech: 'mechanisms', fl_props: 'materials and properties' };
+function groups() { const D = FL.map((f) => f.id).filter(deep), rest = FL.map((f) => f.id).filter((id) => !deep(id)), base = UNITS.filter((u) => !u.first), last = UNITS.find((u) => u.first);
+  return [...base, ...(D.length ? [{ id: 'dt7f', title: cap(`Unit 7: ${D.map((id) => NAMES[id]).join(' and ')}`), note: `Spec ${D.map((id) => FL.find((f) => f.id === id).spec).join(', ')}, now in full`, ids: D, guide: 'These started as first looks and are now full units. Your progress carried over.' }] : []), ...(rest.length ? [Object.assign({}, last, { ids: rest })] : [])]; }
+function units() { addOpen(); return groups().map((u) => ({ id: u.id, title: u.title, note: u.note, guide: () => { close(); G.say('bram', null, u.guide, [{ t: 'Back to the trail', f: () => { G.close(); open(); } }, { t: 'Got it', f: G.close }]); },
   nodes: u.ids.map((id) => { const j = job(id), f = FL.find((x) => x.id === id), i = FL.indexOf(f);
     return j ? { id, name: cap(j.n.replace(/^First look: /, '')), text: j.sub, mins: j.first ? 3 : 6, icon: j.first ? 'book' : ICON[id] || 'try', done: done(id), locked: '', go: () => { close(); THEORY.go(id); } }
       : { id, name: f ? cap(f.n.replace(/^First look: /, '')) : id, text: f ? f.sub : '', mins: 3, icon: 'book', done: false, locked: f ? opens(i) : 'Not built yet', go: () => {} }; }) })); }
