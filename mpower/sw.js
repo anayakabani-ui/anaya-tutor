@@ -54,8 +54,8 @@ const FILES = {
 "qbank.js": "9ac57181",
 "pets.js": "92016502",
 "boss.js": "fe410932",
-"rider.js": "d613d872",
-"rider3d.js": "22ea29a5",
+"rider.js": "2f643907",
+"rider3d.js": "9e493c12",
 "three.rider.js": "4b634395",
 "wild.js": "6f2b4bc0",
 "frland.js": "7802b9d3",
@@ -945,7 +945,7 @@ const FILES = {
 "img/workbench.webp": "2e273a81",
 "img/zuri.webp": "6c8f6f11",
 "img/zuri_v.webp": "2fa7aa64",
-"version.js": "93d75b3f"
+"version.js": "fd2677ee"
 };
 const SDK = ["app", "auth", "firestore"].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}.js`);
 const APP = new URL("./", self.location).href, HOME = HERS ? new URL("../mpower/", self.location).href : APP;
