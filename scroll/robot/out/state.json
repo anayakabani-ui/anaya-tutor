@@ -1,5 +1,5 @@
 {
- "turn": 3,
+ "turn": 2,
  "used": [
   "biology|topic 2 growth and mitosis",
   "chemistry|moles and concentrations of solutions",
@@ -50,7 +50,13 @@
   "physics|p3.7 explain that mechanical processes become wasteful when they cause a rise in temperature so dissipating energy in heating the surroundings",
   "business|2.2.2 price price pricing strategies influences on pricing strategies: technology, competition, market segments, product life cycle",
   "geography|3.1.4 the interrelationships between abiotic and biotic factors in the antarctic ecosystem and how flora and fauna adapt to survive",
-  "biology|4.0 osmosis aim immerse plant tissue in a range of concentrations of salt or sugar solution, find the change in mass of the plant tissue to investigate the movement of water by osmosis into or"
+  "biology|4.0 osmosis aim immerse plant tissue in a range of concentrations of salt or sugar solution, find the change in mass of the plant tissue to investigate the movement of water by osmosis into or",
+  "design technology|1.11.6 properties, including: a elasticity b resilience c durability. core",
+  "business|1.5 understanding external influences on business assessment overview the paper is divided into three sections: section a: 35 marks section b: 30 marks section c: 25 marks. the paper will consist of...",
+  "maths|m4.i3 solve a quadratic equation using the quadratic formula",
+  "geography|4.1.2 the names and location of the main tectonic plates and how tectonic plates move",
+  "biology|6.8 explain how the structures of the xylem and phloem are adapted to their function in the plant, including: a) lignified dead cells in xylem transporting water and minerals through the plant b)...",
+  "chemistry|1.11 elements with relative atomic masses (ar) that aren’t whole numbers explain why chlorine and copper have ar values that are not whole numbers"
  ],
  "seeds": [
   "economies of scale",
@@ -66,6 +72,8 @@
   "cash flow vs profit",
   "the testing effect (active recall)",
   "Chesterton's fence",
-  "the bandwagon effect"
+  "the bandwagon effect",
+  "Occam's razor",
+  "the curse of knowledge"
  ]
 }
