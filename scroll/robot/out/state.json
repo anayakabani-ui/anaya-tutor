@@ -1,5 +1,5 @@
 {
- "turn": 2,
+ "turn": 1,
  "used": [
   "biology|topic 2 growth and mitosis",
   "chemistry|moles and concentrations of solutions",
@@ -56,7 +56,12 @@
   "maths|m4.i3 solve a quadratic equation using the quadratic formula",
   "geography|4.1.2 the names and location of the main tectonic plates and how tectonic plates move",
   "biology|6.8 explain how the structures of the xylem and phloem are adapted to their function in the plant, including: a) lignified dead cells in xylem transporting water and minerals through the plant b)...",
-  "chemistry|1.11 elements with relative atomic masses (ar) that aren’t whole numbers explain why chlorine and copper have ar values that are not whole numbers"
+  "chemistry|1.11 elements with relative atomic masses (ar) that aren’t whole numbers explain why chlorine and copper have ar values that are not whole numbers",
+  "physics|p3.4 explain what is meant by conservation of energy",
+  "business|1.4.2 business location factors influencing business location: proximity to: market, labour, materials and competitors nature of the business activity the impact of the internet on location...",
+  "maths|m2.i5 corresponding value and percentage problems. 35% of a school population are boys. if there are 140 boys in the",
+  "geography|1.2.1 the characteristics and formation of landforms: waterfalls, rapids, gorges, v-shaped valleys, meanders, oxbow lakes, levées, floodplains, deltas, interlocking spurs, potholes",
+  "biology|1.15 explain how substances are transported into and out of cells, including by diffusion, osmosis and active transport 1.1 6"
  ],
  "seeds": [
   "economies of scale",
@@ -74,6 +79,7 @@
   "Chesterton's fence",
   "the bandwagon effect",
   "Occam's razor",
-  "the curse of knowledge"
+  "the curse of knowledge",
+  "the decoy effect"
  ]
 }
