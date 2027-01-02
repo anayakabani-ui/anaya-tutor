@@ -36,7 +36,8 @@ function prune() { const d = D(), today = dnum(dkey(now())); for (const k of Obj
 
 // ===== the timetable from the tutor (29 Dec). cloud.js hears it once you're signed in, and it's kept on this device for when there's no internet =====
 const TK = 'mpower.tt', NAME = [[/math/i, 'Maths'], [/english|literature/i, 'English'], [/bio/i, 'Biology'], [/chem/i, 'Chemistry'], [/physics/i, 'Physics'], [/geog/i, 'Geography'], [/business/i, 'Business'], [/french/i, 'French'], [/design|\bd\s*&?\s*t\b|product/i, 'DT']];
-const NOT = /^(unscheduled|free|break|lunch|recess|registration|reg)$/i, subName = (n) => (NAME.find(([r]) => r.test(n)) || [])[1] || '';
+// clubs and after-school time (ECAs, library) aren't lessons and don't push back when the Daily 5s open (Salman 2 Jan: the 3:15 clubs are mostly his sister's, he's in the library)
+const NOT = /^(unscheduled|free|break|lunch|recess|registration|reg)$|\b(ecas?|clubs?|library|after ?school)\b/i, subName = (n) => (NAME.find(([r]) => r.test(n)) || [])[1] || '';
 let TT = (() => { try { return JSON.parse(localStorage.getItem(TK)) || null; } catch (e) { return null; } })();
 const iso = (n) => new Date(n * 864e5 + 432e5).toISOString().slice(0, 10);
 function fromTutor(t) { if (!t || !/^\d{4}-\d\d-\d\d$/.test(t.today || '') || !t.school || typeof t.school !== 'object' || Array.isArray(t.school)) return;
