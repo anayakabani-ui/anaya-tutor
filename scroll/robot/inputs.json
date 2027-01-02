@@ -1,5 +1,5 @@
 {
- "made": "2026-12-31T13:41:12+04:00",
+ "made": "2027-01-02T10:27:52+04:00",
  "classroom": {
   "Chemistry": [
    [
@@ -154,8 +154,6 @@
    "6.2 Describe photosynthesis in plants and algae as an endothermic reaction that uses light energy to react carbon dioxide and water to produce glucose and oxygen",
    "6.3 Explain the effect of temperature, light intensity and carbon dioxide concentration as limiting factors on the rate of photosynthesis",
    "6.5 Core Practical: Investigate the effect of light intensity on the rate of photosynthesis",
-   "6.12 Explain the effect of environmental factors on the rate of water uptake by a plant, to include light intensity, air movement and temperature",
-   "4.0 Osmosis Aim Immerse plant tissue in a range of concentrations of salt or sugar solution, find the change in mass of the plant tissue to investigate the movement of water by osmosis into or",
    "1.5 Demonstrate an understanding of the relationship between quantitative units in relation to cells, including: a) milli (10−3) b) micro (10−6) c) nano (10−9) d) pico (10−12) e) calculations with...",
    "1.7 Explain the mechanism of enzyme action including the active site and enzyme specificity 1.8",
    "1.10 Core Practical: Investigate the effect of pH on enzyme activity 1.1 1",
@@ -167,6 +165,7 @@
    "6.8 Explain how the structures of the xylem and phloem are adapted to their function in the plant, including: a) lignified dead cells in xylem transporting water and minerals through the plant b)...",
    "6.10 Describe how sucrose is transported around the plant by translocation 6.11B Explain how the structure of a leaf is adapted for photosynthesis and gas exchange",
    "6.13 Demonstrate an understanding of rate calculations for transpiration 6.14B Explain how plants are adapted to survive in extreme environments including the effect of leaf size and shape, the...",
+   "6.4 Explain the interactions of temperature, light intensity and carbon dioxide concentration in limiting the rate of photosynthesis",
    "6.9 Describe how water and mineral ions are transported through the plant by transpiration, including the structure and function of the stomata"
   ],
   "Business": [
@@ -175,7 +174,6 @@
    "1.3 Putting a business idea into practice Topic",
    "1.4 Making the business effective Topic",
    "1.5 Understanding external influences on business Assessment overview The paper is divided into three sections: Section A: 35 marks Section B: 30 marks Section C: 25 marks. The paper will consist of...",
-   "2.1 Growing the business Topic",
    "2.4 Making financial decisions Topic",
    "2.5 Making human resource decisions Assessment overview The paper is divided into three sections: Section A: 35 marks Section B: 30 marks Section C: 25 marks. The paper will consist of calculations...",
    "1.2.1 Customer needs Term Definition Source Price Customers want a price that suits their income and feels like value for money. A higher price often signals higher quality. Spec + slides Quality By...",
@@ -187,7 +185,6 @@
    "1.4.3 The marketing mix What the marketing mix is and the importance of each element: price, product, promotion, place. How the elements of the marketing mix work together: balancing the marketing...",
    "1.4.4 Business plans The role and importance of a business plan: to identify: the business idea; business aims and objectives; target market (market research); forecast revenue, cost and profit...",
    "1.5.1 Business stakeholders Who business stakeholders are and their different objectives: shareholders (owners), employees, customers, managers, suppliers, local community, pressure groups, the...",
-   "1.5.5 External influences The importance of external influences on business: possible responses by the business to changes in: technology, legislation, the economic climate",
    "2.1.1 Business growth Methods of business growth and their impact: internal (organic) growth: new products (innovation, research and development), new markets (through changing the marketing mix or...",
    "2.1.2 Changes in business aims and objectives Why business aims and objectives change as businesses evolve: in response to: market conditions, technology, performance, legislation, internal reasons....",
    "2.1.3 Business and globalisation The impact of globalisation on businesses: imports: competition from overseas, buying from overseas exports: selling to overseas markets changing business locations...",
@@ -207,16 +204,17 @@
    "1.1.2 Risk and reward Term Definition Source Risk Something that may stop the business reaching its goals, for example not making a profit. Slides Business failure When a business stops trading, or...",
    "1.1.3 The role of business enterprise Term Definition Source Business enterprise Starting and running a business, using initiative and taking risks. Spec Goods Physical items you can touch, such as...",
    "1.2.2 Market research Term Definition Source Market research The process of gaining information about customers, competitors and market trends through collecting primary and secondary data. Spec +...",
+   "1.2.4 The competitive environment Understanding the competitive environment: strengths and weaknesses of competitors based on: price, quality, location, product range and customer service the impact...",
    "1.3.1 Business aims and objectives What business aims and business objectives are. Business aims and objectives when starting up: financial aims and objectives: survival, profit, sales, market share...",
    "1.3.3 Cash and cash-flow The importance of cash to a business: to pay suppliers, overheads and employees to prevent business failure (insolvency) the difference between cash and profit. Calculation...",
-   "1.5.2 Technology and business Different types of technology used by business: e-commerce social media digital communication payment systems. How technology influences business activity in terms of..."
+   "1.5.2 Technology and business Different types of technology used by business: e-commerce social media digital communication payment systems. How technology influences business activity in terms of...",
+   "1.5.3 Legislation and business The purpose of legislation: principles of consumer law: quality and consumer rights principles of employment law: recruitment, pay, discrimination and health and..."
   ],
   "Chemistry": [
    "2.1 Solids, liquids and gases Solid Random Close together Vibrate Fixed positions Very high Name Particle diagram Particle arrangement Particle movement Particle energy",
    "1.4 Numbers of protons and electrons Explain why the overall charge of an atom is always zero. ",
    "1.5 Size of the nucleus Compared to the size of the atom overall, the nucleus is",
    "1.6 Mass of the atom Most of the mass of the atom is in the . This is because",
-   "1.10 Calculate the PEN numbers in atoms* Atom Protons Electrons Neutrons",
    "1.12 Calculate relative atomic mass values* (HT only) ((% isotope 1 x mass isotope 1)+(% isotope 2 x mass isotope 2)+[…] ) 100 Calculate the relative atomic mass of oxygen. Give your answer to 5",
    "1.14 Mendeleev & his table Mendeleev was unique amongst scientists of his time as he the existence of elements. He also accurately predicted some of their",
    "1.15 Mendeleev & the organisation of the elements Although he ordered most elements by atomic weight, the (unknown at the time) existence of meant that some elements switched positions, for example...",
@@ -244,7 +242,6 @@
    "1.3.3 Factors to consider when choosing appropriate energy sources to make products and power systems: a portability of the power source b environmental impact c power output d circuit/system...",
    "1.4.1 Modern and smart materials: a shape-memory alloys (SMAs) b nanomaterials c reactive glass d piezoelectric materials e temperature-responsive polymers f conductive inks",
    "1.4.3 Technical textiles: a agro-textiles b construction textiles c geo-textiles d domestic textiles e environmentally friendly textiles f protective textiles g sports textiles",
-   "1.5 The functions of mechanical devices used to produce different sorts of movements, including the changing of magnitude and the direction of forces The performance, principles, applications and the...",
    "1.5.5 Followers: a roller b knife c flat followers",
    "1.5.6 Pulleys and belts: a V-belt b velocity ratio (VR) c input and output speeds. CORE",
    "1.5.8 Gear types: a simple and compound gear train b idler gear c revolutions per minute (RPM) calculations d bevel gears e rack and pinion",
@@ -274,7 +271,8 @@
    "1.12.4 Properties, including: a hardness b toughness c durability",
    "1.13 All design and technological practice takes place within contexts which inform outcomes Performance characteristics of a wide range of materials, components and manufacturing processes, in order...",
    "1.14.2 An appreciation of the environmental, social and economic issues relating to the design and manufacture of products, including, fair trade, carbon offsetting, product disassembly and disposal",
-   "1.15.1 Analysing a product to the following specification criteria: a form b function c client and user requirements d performance requirements e materials and components/systems f scale of..."
+   "1.15.1 Analysing a product to the following specification criteria: a form b function c client and user requirements d performance requirements e materials and components/systems f scale of...",
+   "1.16 Use different design strategies to generate initial ideas and avoid design fixation Strategies, techniques and approaches employed when generating design ideas"
   ],
   "Geography": [
    "1.1 The main hydrological characteristics and processes which operate in rivers and drainage basins",
@@ -284,11 +282,8 @@
    "1.2.1 The characteristics and formation of landforms: waterfalls, rapids, gorges, V-shaped valleys, meanders, oxbow lakes, levées, floodplains, deltas, interlocking spurs, potholes",
    "1.3 Rivers present opportunities and hazards for people",
    "1.3.1 The opportunities and hazards of living near a river",
-   "1.3.2 The human and natural causes of river flooding",
    "1.3.3 The impacts of river flooding",
-   "1.3.6 The impacts of river pollution",
    "1.3.7 An evaluation of the strategies and techniques used to manage river pollution; including sustainable",
-   "1.3.8 One detailed specific example to include: the causes and impacts of a flood for a named river the strategies and techniques used to manage the flooding of the river; including sustainable",
    "1.3.9 One detailed specific example to include: the causes and impacts of pollution in a named river the strategies and techniques used to manage pollution levels in the river; including sustainable....",
    "2.1 Physical processes that shape the coast",
    "2.1.2 Types of waves: constructive and destructive and wave refraction",
@@ -316,7 +311,10 @@
    "4.2.6 Volcanic hazards: lava flows, ash falls, lahars, pyroclastic flows, tephra, volcanic rocks, toxic gases; the significance of speed, size, frequency, and spread",
    "4.3.1 Reasons why people live in areas at risk from earthquakes and volcanic eruptions",
    "4.3.2 The impacts of earthquakes",
-   "4.4 Managing the impacts of tectonic hazards"
+   "4.4 Managing the impacts of tectonic hazards",
+   "4.4.1 Primary and secondary responses",
+   "5.1.1 Evidence of climate change: global temperature data, ice cores, sea ice positions, historic writing and paintings",
+   "5.1.2 Factors influencing natural climate change: orbital changes (Milankovitch cycles), sunspots, volcanic activity"
   ],
   "Maths": [
    "M1.C2 Multiply two or more single algebraic terms Simplify x2 × x. Simplify a2 × ab3. Simplify (2x)2. Simplify (2xy4)2",
@@ -327,7 +325,6 @@
    "M2.I2 Know the term ‘inflation’, give a basic definition, and answer",
    "M2.I3 Find a percentage change (percentage increase and decrease)",
    "M2.I4 Understand the terms ‘deposit’ and ‘instalment’ and use in",
-   "M2.I5 Corresponding value and percentage problems. 35% of a school population are boys. If there are 140 boys in the",
    "M3 Expanding and Factorising",
    "M3.C2 Factorise simple linear expressions into one bracket Factorise 8x + 10, 12x + 6x2, 8a2b2 + 6ab2 253",
    "M3.C5 Factorise simple quadratic trinomials into two brackets. Factorise 𝑥2 + 5𝑥 + 4, Factorise 𝑥2 + 6𝑥 + 8 362a",
@@ -358,10 +355,10 @@
    "M6.I4 Know that the image of a rotation, reflection or translation is",
    "M7 Simultaneous Equations",
    "M7.C1 Add and subtract simple expressions, knowing whether",
-   "M7.I2 Multiply both sides of an equation by an integer, noting that"
+   "M7.I2 Multiply both sides of an equation by an integer, noting that",
+   "M7.I5 Solve a pair of simultaneous equations graphically (by"
   ],
   "Physics": [
-   "P2.13 Recall that the acceleration, g, in free fall is 10 m/s 2 and be able to estimate the magnitudes of everyday accelerations",
    "CP2 Forces and Motion RAG",
    "P2.14 Recall Newton’s First Law and use it in the following situations: a) where the resultant force on a body is zero, i.e. the body is moving at a constant velocity or is at rest",
    "P2.20 Explain that an object moving in a circular orbit at constant speed has a changing velocity (qualitative only)",
@@ -400,10 +397,32 @@
    "P3.10 Describe the effects of the thickness and thermal conductivity of the walls of a building on its rate of cooling qualitatively",
    "P3.1 Recall and use the equation to calculate the change in gravitational PE when an object is raised above the ground: ∆ GPE = m × g × ∆ h",
    "P3.13 Describe the main energy sources available for use on Earth (including fossil fuels, nuclear fuel…), and compare the ways in which both renewable and non-renewable sources are used",
-   "P2.11 Describe a range of laboratory methods for determining the speeds of objects such as the use of light gates"
+   "P2.11 Describe a range of laboratory methods for determining the speeds of objects such as the use of light gates",
+   "P2.18 Describe the relationship between the weight of a body and the gravitational field strength"
   ]
  },
  "known": [
+  "Seeing the unseen: how microscopes got better",
+  "How tiny is the nucleus?",
+  "Why objects speed up or slow down",
+  "Why your sports shirt stays fresh",
+  "Turning Words Into a Two Way Table",
+  "What ‘If’ Really Means in French",
+  "How Line Breaks Shape a Poem",
+  "Plan backwards to avoid failure",
+  "When success breeds more success",
+  "Why chopping onions hurts eyes",
+  "Finding Oxygen’s Average Mass",
+  "When Direction Matters",
+  "Plastic That Breaks Down",
+  "When Sales Cover All Costs",
+  "Predicting Patterns with the nth Term",
+  "How Food Gets From Farm to Fork",
+  "Snapshots vs Movies in French Tenses",
+  "Finding the Right Tone in Writing",
+  "How a Word Shapes Your Choice",
+  "The 80/20 Shortcut for School",
+  "Why Your Fingers Prune in Water",
   "How Force Makes Things Speed Up",
   "Why a Business Plan Saves Money",
   "How Cities Keep Growing Without Crashing",
@@ -533,27 +552,6 @@
   "Craft a thesis that hits the point",
   "Finding tone and the turn in hidden poems",
   "Steinbeck’s hidden warnings",
-  "Why Curley's Wife stays nameless",
-  "What each setting tells you",
-  "Essay skeleton: PEEL",
-  "Why the story ends where it began",
-  "Senses over adjectives",
-  "Weather as mood without naming it",
-  "How order builds tension",
-  "What pushes a moving object?",
-  "What makes a car need more space to stop?",
-  "Why objects keep moving",
-  "Momentum in everyday crashes",
-  "Weight is more than mass",
-  "Why turning needs a pull",
-  "What slows a driver’s reflexes?",
-  "Every push has an equal pull",
-  "Stopping heat before it spreads",
-  "How we really weigh things",
-  "Energy in Motion",
-  "Energy Never Vanishes",
-  "Why Heavy Things Resist Moving",
-  "The Real Meaning of F = ma",
   "Your hand moves before you feel the burn",
   "The man whose personality left with his frontal lobe",
   "Why nerve signals have their own fast lane",
@@ -605,5 +603,5 @@
   "The angle at the centre is always double",
   "Histograms lie if you read the height"
  ],
- "french_unit": 7
+ "french_unit": 2
 }
