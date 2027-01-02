@@ -33,6 +33,7 @@ const ROWS = [
   ['Music', 'Quiet background tune', () => G.MUS.on, () => G.musToggle()],
   ['Game sounds', 'Right, wrong and building sounds', () => !ui().quiet, () => { ui().quiet = !ui().quiet; G.sfx('ok'); }],
   [window.Y7 ? 'Voices' : 'French voice', window.Y7 ? 'Spanish, Arabic and French get read out loud' : 'Pierre and the others read French out loud', () => !G.S.frMute, () => { G.S.frMute = !G.S.frMute; }],
+  ['Original eyes', 'The old eyes with white and shine. The game restarts', () => !!window.EYES0, () => { try { localStorage.setItem('mpower.eyes0', window.EYES0 ? '0' : '1'); } catch (e) {} G.save(); location.reload(); }],
   ['Full screen', 'Hides the browser around the game', () => !!document.fullscreenElement, full, () => document.fullscreenEnabled],
 ];
 async function full() {
